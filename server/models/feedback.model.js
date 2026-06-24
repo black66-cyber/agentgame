@@ -1,0 +1,41 @@
+import { newId, nowIso } from "../utils/ids.js";
+
+export function createFeedback({
+  taskId,
+  subtaskId,
+  executionId,
+  rating,
+  reasons = [],
+  comment = "",
+  source = "user",
+  isExplicit = true,
+  checkpointStatus = "ready",
+  checkpointReasons = [],
+  refinementInstructions = "",
+  classification = "",
+  evolutionDirection = "",
+  accepted = false,
+  repairRound = 0,
+  valueGate = {},
+}) {
+  return {
+    id: newId("feedback"),
+    task_id: taskId,
+    subtask_id: subtaskId,
+    execution_id: executionId,
+    rating,
+    reasons,
+    comment,
+    source,
+    is_explicit: isExplicit,
+    checkpoint_status: checkpointStatus,
+    checkpoint_reasons: checkpointReasons,
+    refinement_instructions: refinementInstructions,
+    classification,
+    evolution_direction: evolutionDirection,
+    accepted,
+    repair_round: repairRound,
+    value_gate: valueGate,
+    created_at: nowIso(),
+  };
+}

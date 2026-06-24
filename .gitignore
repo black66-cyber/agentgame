@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+apps/backend/data/*.json
+server/data/*.json
+server/artifacts/
+cache/tasks/
+skills/seedskill_*.SKILL.md
+tmp/

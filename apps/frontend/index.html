@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenClaw MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">OpenClaw MVP</p>
+          <h1>任务驱动 Skill 进化工作台</h1>
+        </div>
+        <div class="status-pill" id="taskStatus">未开始</div>
+      </section>
+
+      <section class="composer">
+        <textarea id="questionInput" rows="4" placeholder="输入用户 Q，例如：帮我规划一个用户提交问题后，自动拆解子任务、推荐技能、执行并收集反馈的产品流程。"></textarea>
+        <button id="submitTaskBtn">提交 Q</button>
+      </section>
+
+      <section id="planEditorPanel" class="panel plan-editor hidden">
+        <div class="panel-head">
+          <h2>Edit Execution Plan</h2>
+          <div class="inline-actions">
+            <button id="cancelPlanBtn">取消</button>
+            <button id="savePlanBtn">保存并重新生成 Subtasks</button>
+          </div>
+        </div>
+        <textarea id="planEditorInput" rows="6" placeholder="每行一个 subtask。保存后会生成新的 plan revision。"></textarea>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel subtasks-panel">
+          <div class="panel-head">
+            <h2>Subtasks</h2>
+            <span id="progressText">0 / 0</span>
+          </div>
+          <div id="subtaskList" class="subtask-list"></div>
+        </aside>
+
+        <section class="panel main-panel">
+          <div class="panel-head">
+            <h2 id="currentSubtaskTitle">等待任务</h2>
+            <div class="inline-actions">
+              <button id="editPlanBtn" disabled>编辑计划</button>
+              <button id="executeBtn" disabled>执行</button>
+            </div>
+          </div>
+
+          <div id="interactionPanel" class="interaction-panel hidden">
+            <div>
+              <h3 id="interactionTitle">自动继续窗口</h3>
+              <p id="interactionHint">用户可在窗口期修改选择。</p>
+            </div>
+            <div class="interaction-actions">
+              <span id="interactionCountdown">--</span>
+              <button id="pauseAutoBtn">暂停</button>
+              <button id="continueNowBtn">立即继续</button>
+            </div>
+          </div>
+
+          <div>
+            <h3>Top-3 Skill Cards</h3>
+            <div id="skillCards" class="skill-grid"></div>
+          </div>
+
+          <div id="skillUsagePanel" class="usage-panel hidden">
+            <h3>Edit Skill Usage</h3>
+            <textarea id="skillUsageInstructions" rows="2" placeholder="说明这个 skill 必须先怎么用，可留空"></textarea>
+            <button id="saveSkillUsageBtn" disabled>设为必须先用</button>
+          </div>
+
+          <div class="stream-section">
+            <h3>Execution Stream</h3>
+            <div id="traceList" class="trace-list"></div>
+          </div>
+
+          <div id="summaryPanel" class="summary-panel hidden">
+            <h3>Subtask Summary</h3>
+            <dl id="summaryList"></dl>
+            <div class="feedback-box">
+              <h3>Checkpoint</h3>
+              <div class="checkpoint-row">
+                <button data-checkpoint="ready">Ready for the Next Step</button>
+                <button data-checkpoint="not_ready">Not Ready for the Next Step</button>
+              </div>
+              <div id="checkpointReasons" class="reason-grid hidden"></div>
+              <textarea id="refinementInstructions" rows="3" class="hidden" placeholder="Enter your refinement instructions"></textarea>
+              <h3>User Evaluation</h3>
+              <div class="rating-row">
+                <button data-rating="good">Good</button>
+                <button data-rating="normal">Normal</button>
+                <button data-rating="bad">Bad</button>
+              </div>
+              <div id="badReasons" class="reason-grid hidden"></div>
+              <textarea id="feedbackComment" rows="3" placeholder="补充反馈，可留空"></textarea>
+              <button id="submitFeedbackBtn" disabled>提交评价</button>
+            </div>
+          </div>
+
+          <div id="finalPanel" class="summary-panel hidden">
+            <h3>Final Evaluation</h3>
+            <section class="final-answer-box">
+              <h3>Final Result</h3>
+              <pre id="finalResult">等待任务完成</pre>
+            </section>
+            <div class="final-grid">
+              <label>Is the final result useful?<input id="finalUseful" placeholder="yes / no / partly" /></label>
+              <label>Does it match your original goal?<input id="finalGoalMatch" placeholder="yes / no / partly" /></label>
+              <label>What should be improved next time?<textarea id="finalImprove" rows="2"></textarea></label>
+              <label>Which part feels most helpful?<textarea id="finalHelpful" rows="2"></textarea></label>
+              <label>Which part feels unnecessary or wrong?<textarea id="finalWrong" rows="2"></textarea></label>
+            </div>
+            <button id="submitFinalBtn">完成总评价</button>
+            <pre id="globalReview"></pre>
+          </div>
+        </section>
+
+        <aside class="panel character-panel">
+          <div class="panel-head">
+            <h2>Character</h2>
+            <span id="characterState">idle</span>
+          </div>
+          <div class="character-stage">
+            <div id="character" class="character idle">
+              <div class="head"></div>
+              <div class="body"></div>
+              <div class="arm left"></div>
+              <div class="arm right"></div>
+              <div class="leg left"></div>
+              <div class="leg right"></div>
+            </div>
+          </div>
+          <div class="upgrade-box">
+            <h3>Skill Upgrade</h3>
+            <ol id="upgradeTags"></ol>
+            <div id="upgradeDetail" class="upgrade-detail"></div>
+          </div>
+          <div class="unity-box">
+            <h3>Unity State API</h3>
+            <code id="unityUrl">等待任务创建</code>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel skill-library">
+        <div class="panel-head">
+          <h2>Skill Library</h2>
+          <div class="library-tabs">
+            <button data-library-tab="your_skill">Your Skill</button>
+            <button data-library-tab="core">Core</button>
+            <button data-library-tab="less_used">Less Used</button>
+            <button data-library-tab="locked">Locked</button>
+          </div>
+        </div>
+        <div class="library-layout">
+          <div id="libraryList" class="library-list"></div>
+          <div id="libraryDetail" class="library-detail">
+            <h3>Skill detail</h3>
+            <p>提交任务后会显示可用 skill。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

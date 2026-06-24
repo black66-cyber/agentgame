@@ -1,0 +1,12 @@
+{
+  "name": "openclaw-server",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js",
+    "check": "node --check index.js"
+  }
+}
+
