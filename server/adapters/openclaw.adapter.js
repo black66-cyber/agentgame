@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { buildOpenClawCliPrompt, openClawExecutePrompt } from "../prompts/index.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -44,13 +45,7 @@ export class OpenClawAdapter {
 
     const fromModel = await this.llmAdapter?.generateJson({
       purpose: "openclaw_execute_task",
-      system: [
-        "You are a local OpenClaw agent executor.",
-        "Load the provided Skill markdown if present, execute the subtask, and return user-facing result plus execution traces.",
-        "The result must answer the user's task, not describe internal logs.",
-        "Return JSON with keys: result, traces.",
-        "Each trace item must have: thinking_summary, action, character_state, payload.",
-      ].join("\n"),
+      system: openClawExecutePrompt,
       input: {
         task: { id: task.id, question: task.question },
         subtask: { id: subtask.id, goal: subtask.goal },
@@ -90,7 +85,7 @@ export class OpenClawAdapter {
   }
 
   async callOpenClawCli({ task, subtask, skill }) {
-    const prompt = buildOpenClawPrompt({ task, subtask, skill });
+    const prompt = buildOpenClawCliPrompt({ task, subtask, skill });
     const args = [
       "agent",
       "--agent",
@@ -160,30 +155,6 @@ function fallbackExecution(task, subtask, skill) {
   };
 }
 
-function buildOpenClawPrompt({ task, subtask, skill }) {
-  const skillText = skill?.is_no_skill ? "s=empty，没有可用 skill。" : [
-    `Skill name: ${skill?.name || ""}`,
-    `Skill description: ${skill?.description || ""}`,
-    `Skill tags: ${(skill?.tags || []).join(", ")}`,
-    `Skill activation_condition: ${skill?.activation_condition || ""}`,
-    "Skill content:",
-    skill?.content || "",
-  ].join("\n");
-  return [
-    "你是 OpenClaw agent。请真正执行下面的用户任务。",
-    "要求：",
-    "1. 输出给用户可直接使用的结果，不要只输出执行日志。",
-    "2. 如使用 skill，请遵守 skill 的 Purpose、Output Contract 和执行规则。",
-    "3. 回复简洁，但要完成任务。",
-    "",
-    `Original Task: ${task.question}`,
-    `Current Subtask: ${subtask.goal}`,
-    "",
-    "Selected Skill:",
-    skillText,
-  ].join("\n");
-}
-
 function extractOpenClawCliText(payload) {
   const payloadTexts = payload.result?.payloads?.map((item) => item.text).filter(Boolean) || [];
   if (payloadTexts.length) return payloadTexts.join("\n");
@@ -226,3 +197,4 @@ function scheduleFallbackResult(question, skill) {
   const exerciseBlock = hasExercise ? "\n- 17:30-18:15 运动时间：快走、跑步、健身或拉伸，强度按当天状态调整。" : "";
   return `明天日程表：\n\n- ${start}-09:30 起床、洗漱、早餐，整理当天要做的 3 件关键事项。\n- 09:30-11:30 专注处理最重要的学习/工作任务。\n- 11:30-12:30 午餐和短休息。\n- 12:30-14:30 处理第二优先级任务或外出事项。\n- 14:30-15:00 休息、补水、简单整理。\n- 15:00-17:00 完成收尾任务，检查消息和明天准备。${exerciseBlock}\n- 18:30 以后 晚餐、放松、复盘当天完成情况。\n\n备注：已按「${start} 以后开始」组织；如果还有固定工作/上课时间，可以继续反馈，我会把它写进 skill 的执行规则。`;
 }
+

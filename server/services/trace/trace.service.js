@@ -1,6 +1,7 @@
 import { createFeedback } from "../../models/feedback.model.js";
 import { createSkillUpgradeEvent } from "../../models/skill-upgrade-event.model.js";
 import { nowIso } from "../../utils/ids.js";
+import { valueGateMecScoringPrompt } from "../../prompts/index.js";
 import { inferEnhancementTagsFromFeedback, NO_SKILL_ID } from "../runtime/recommend.service.js";
 import { checkpointPatch } from "./checkpoint.service.js";
 
@@ -302,12 +303,7 @@ async function scoreValueGateWithLlm({ llmAdapter, subtask, selectedSkill, outpu
   if (!llmAdapter) return fallbackPayload;
   const result = await llmAdapter.generateJson({
     purpose: "value_gate_mec_scoring",
-    system: [
-      "你是 OpenClaw 的 Value Gate 打分器。",
-      "请给当前子任务执行结果打 M/E/C 三个分数，范围都是 0 到 1。",
-      "M=任务匹配度/输出质量；E=执行效率，综合耗时、工具调用次数、执行复杂度；C=修复成本，综合反馈严重度、重跑次数、需要修改 skill 的幅度。",
-      "必须返回 JSON：{ \"M\": number, \"E\": number, \"C\": number, \"rationale\": {\"M\":\"...\", \"E\":\"...\", \"C\":\"...\"} }。",
-    ].join("\n"),
+    system: valueGateMecScoringPrompt,
     input: {
       subtask_goal: subtask?.goal,
       selected_skill: selectedSkill ? {
@@ -434,3 +430,4 @@ function runtimeSeconds(startedAt, endedAt) {
   if (Number.isNaN(start) || Number.isNaN(end)) return null;
   return Math.max(0, (end - start) / 1000);
 }
+
