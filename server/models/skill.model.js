@@ -26,7 +26,7 @@ export function createSkill({
     tags,
     version,
     scope,
-    task_id: taskId,
+    task_id: taskId, //为什么skill会和subtask相关？
     subtask_id: subtaskId,
     parent_skill_id: parentSkillId,
     origin,
