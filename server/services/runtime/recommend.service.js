@@ -8,11 +8,27 @@ const SIMILARITY_THRESHOLD = 6;
 export const NO_SKILL_ID = "__no_skill__";
 
 export class RecommendService {
-  constructor({ repo, skillsDir, cacheDir, llmAdapter = null }) {
+  constructor({ repo, skillsDir, cacheDir, llmAdapter = null, auditLog = null }) {
     this.repo = repo;
     this.skillsDir = skillsDir;
     this.cacheDir = cacheDir;
     this.llmAdapter = llmAdapter;
+    this.auditLog = auditLog;
+  }
+
+  readFileIfExists(filePath) {
+    return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+  }
+
+  writeSkillFile(filePath, content, metadata = {}) {
+    const beforeContent = this.readFileIfExists(filePath);
+    fs.writeFileSync(filePath, content);
+    this.auditLog?.recordSkillFileChange({
+      filePath,
+      beforeContent,
+      afterContent: content || "",
+      ...metadata,
+    });
   }
 
   syncSeedSkills() {
@@ -165,7 +181,14 @@ export class RecommendService {
     fs.mkdirSync(dir, { recursive: true });
     return this.taskSkills(taskId).map((skill) => {
       const cachePath = path.join(dir, `${skill.id}.SKILL.md`);
-      fs.writeFileSync(cachePath, skill.content || "");
+      this.writeSkillFile(cachePath, skill.content || "", {
+        action: "task_skill_snapshot_written",
+        task_id: taskId,
+        skill_id: skill.id,
+        skill_name: skill.name,
+        skill_scope: skill.scope,
+        skill_origin: skill.origin,
+      });
       const existing = this.repo.allBy("skill_snapshots", "task_id", taskId).find((snapshot) => snapshot.skill_id === skill.id);
       const snapshot = createSkillSnapshot({ taskId, skill, cachePath });
       return this.repo.upsert("skill_snapshots", existing ? { ...snapshot, id: existing.id } : snapshot);
@@ -179,7 +202,14 @@ export class RecommendService {
     const dir = path.join(this.cacheDir, "tasks", taskId, "skills");
     fs.mkdirSync(dir, { recursive: true });
     const cachePath = path.join(dir, `${skill.id}.selected.SKILL.md`);
-    fs.writeFileSync(cachePath, skill.content || "");
+    this.writeSkillFile(cachePath, skill.content || "", {
+      action: "selected_skill_snapshot_written",
+      task_id: taskId,
+      subtask_id: subtaskId,
+      skill_id: skill.id,
+      skill_name: skill.name,
+      recommendation_score: recommendationScore,
+    });
     const snapshot = {
       ...createSkillSnapshot({ taskId, skill: { ...skill, subtask_id: subtaskId }, cachePath, snapshotType: "recommendation", recommendationScore }),
       subtask_id: subtaskId,
@@ -412,7 +442,15 @@ export class RecommendService {
     if (!skill) return null;
     const content = finalizeAcceptedSkillContent(skill.content || "");
     if (content === `${String(skill.content || "").trim()}\n`) return skill;
-    if (skill.source_path && fs.existsSync(skill.source_path)) fs.writeFileSync(skill.source_path, content);
+    if (skill.source_path && fs.existsSync(skill.source_path)) {
+      this.writeSkillFile(skill.source_path, content, {
+        action: "accepted_skill_source_finalized",
+        task_id: taskId,
+        skill_id: skillId,
+        skill_name: skill.name,
+        feedback_id: feedbackId,
+      });
+    }
     const updated = this.repo.upsert("skills", {
       ...skill,
       content,
@@ -542,7 +580,18 @@ export class RecommendService {
           targetSeed.name,
         ),
       );
-      if (targetSeed.source_path) fs.writeFileSync(targetSeed.source_path, content);
+      if (targetSeed.source_path) {
+        this.writeSkillFile(targetSeed.source_path, content, {
+          action: "seed_skill_updated_from_accepted_task_skill",
+          task_id: taskId,
+          subtask_id: subtaskId,
+          source_skill_id: skillId,
+          seed_skill_id: targetSeed.id,
+          seed_skill_name: targetSeed.name,
+          feedback_id: feedbackId,
+          value_gate: valueGate,
+        });
+      }
       const updatedSeed = this.repo.upsert("skills", {
         ...targetSeed,
         description: source.description || targetSeed.description || summarizeSkill(content),
@@ -597,7 +646,16 @@ export class RecommendService {
     const fileName = `${seedId}_${safeFileName(seedName)}.SKILL.md`;
     const sourcePath = path.join(this.skillsDir, fileName);
     fs.mkdirSync(this.skillsDir, { recursive: true });
-    fs.writeFileSync(sourcePath, content);
+    this.writeSkillFile(sourcePath, content, {
+      action: "seed_skill_created_from_accepted_task_skill",
+      task_id: taskId,
+      subtask_id: subtaskId,
+      source_skill_id: skillId,
+      seed_skill_id: seedId,
+      seed_skill_name: seedName,
+      feedback_id: feedbackId,
+      value_gate: valueGate,
+    });
     const seed = createSkill({
       id: seedId,
       name: seedName,
@@ -1063,10 +1121,13 @@ function stripGeneratedPatchSections(content) {
   return next.trim();
 }
 
+const PATCH_EXECUTION_RULE_SECTIONS = ["## 新增执行规则", "## Added Execution Rules"];
+const PATCH_OUTPUT_REQUIREMENT_SECTIONS = ["## 输出要求增强", "## Output Requirement Enhancements"];
+
 function pendingPatchRulesForExecution(patch) {
   return [
-    ...extractSection(patch, ["## 新增执行规则"]),
-    ...extractSection(patch, ["## 输出要求增强"]),
+    ...extractSection(patch, PATCH_EXECUTION_RULE_SECTIONS),
+    ...extractSection(patch, PATCH_OUTPUT_REQUIREMENT_SECTIONS),
   ].map(normalizeRule).filter(Boolean);
 }
 
@@ -1076,12 +1137,12 @@ function mergePendingPatches(existingPatch, incomingPatch) {
     ...extractPendingFeedbackItems(incomingPatch),
   ]);
   const rules = uniqueStrings([
-    ...extractSection(existingPatch, ["## 新增执行规则"]).map(normalizeRule),
-    ...extractSection(incomingPatch, ["## 新增执行规则"]).map(normalizeRule),
+    ...extractSection(existingPatch, PATCH_EXECUTION_RULE_SECTIONS).map(normalizeRule),
+    ...extractSection(incomingPatch, PATCH_EXECUTION_RULE_SECTIONS).map(normalizeRule),
   ]);
   const outputRequirements = uniqueStrings([
-    ...extractSection(existingPatch, ["## 输出要求增强"]).map(normalizeRule),
-    ...extractSection(incomingPatch, ["## 输出要求增强"]).map(normalizeRule),
+    ...extractSection(existingPatch, PATCH_OUTPUT_REQUIREMENT_SECTIONS).map(normalizeRule),
+    ...extractSection(incomingPatch, PATCH_OUTPUT_REQUIREMENT_SECTIONS).map(normalizeRule),
   ]);
   const tags = uniqueStrings([
     ...extractPatchTags(existingPatch),
@@ -1165,15 +1226,15 @@ function summarizeSkillBeforeUpgrade(content) {
 
 function summarizeSkillPatch(patch) {
   const rules = [
-    ...extractSection(patch, ["## 新增执行规则"]).slice(0, 8),
-    ...extractSection(patch, ["## 输出要求增强"]).slice(0, 4),
+    ...extractSection(patch, PATCH_EXECUTION_RULE_SECTIONS).slice(0, 8),
+    ...extractSection(patch, PATCH_OUTPUT_REQUIREMENT_SECTIONS).slice(0, 4),
   ].join("；");
   return rules || summarizeSkill(patch);
 }
 
 function buildPatchUpgradeDetails({ skill, patch, feedbackSummary, enhancementTags, repairState = {}, beforeSummary, afterSummary, valueGate }) {
-  const addedRules = extractSection(patch, ["## 新增执行规则"]).map(normalizeRule).filter(Boolean);
-  const outputRequirements = extractSection(patch, ["## 输出要求增强"]).map(normalizeRule).filter(Boolean);
+  const addedRules = extractSection(patch, PATCH_EXECUTION_RULE_SECTIONS).map(normalizeRule).filter(Boolean);
+  const outputRequirements = extractSection(patch, PATCH_OUTPUT_REQUIREMENT_SECTIONS).map(normalizeRule).filter(Boolean);
   const feedbackText = repairState.f_t || feedbackSummary || "用户未提供具体文字反馈。";
   const concreteChanges = [
     ...addedRules.map((rule) => `新增规则：${rule}`),
@@ -1395,8 +1456,8 @@ function chooseFeedbackGroundedPatch(rawPatch, fallbackPatch, feedbackText) {
 function isFeedbackGroundedPatch(patch, feedbackText) {
   const feedback = String(feedbackText || "").trim();
   if (!feedback || feedback === "用户未提供具体文字反馈。") return true;
-  if (extractSection(patch, ["## 新增执行规则"]).length > 3) return false;
-  if (extractSection(patch, ["## 输出要求增强"]).length > 2) return false;
+  if (extractSection(patch, PATCH_EXECUTION_RULE_SECTIONS).length > 3) return false;
+  if (extractSection(patch, PATCH_OUTPUT_REQUIREMENT_SECTIONS).length > 2) return false;
   if (hasMorningToAfternoonConstraint(feedback) && !(patch.includes("上午") && patch.includes("下午"))) return false;
   if (hasNineOClockStartConstraint(feedback) && !(/9\s*点|九点|09:00/.test(patch))) return false;
   if (hasAny(feedback, ["运动", "锻炼", "健身"]) && !hasAny(patch, ["运动", "锻炼", "健身"])) return false;

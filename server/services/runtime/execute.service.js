@@ -5,12 +5,13 @@ import { nowIso } from "../../utils/ids.js";
 import { NO_SKILL_ID } from "./recommend.service.js";
 
 export class ExecuteService {
-  constructor({ repo, eventBus, openClawAdapter = null, artifactService = null, recommendService = null }) {
+  constructor({ repo, eventBus, openClawAdapter = null, artifactService = null, recommendService = null, auditLog = null }) {
     this.repo = repo;
     this.eventBus = eventBus;
     this.openClawAdapter = openClawAdapter;
     this.artifactService = artifactService;
     this.recommendService = recommendService;
+    this.auditLog = auditLog;
   }
 
   startExecution(subtaskId, skillId = null) {
@@ -27,6 +28,14 @@ export class ExecuteService {
       execution_id: execution.id,
       status: "running",
       updated_at: nowIso(),
+    });
+    this.auditLog?.recordExecution("execution_started", {
+      task_id: task.id,
+      subtask_id: subtaskId,
+      execution_id: execution.id,
+      selected_skill_id: noSkill ? null : selectedSkillId,
+      selected_skill_name: skill.name,
+      no_skill: noSkill,
     });
     setTimeout(() => this.runExecution(execution.id, subtask, skill), 0);
     return execution;
@@ -59,6 +68,12 @@ export class ExecuteService {
         this.repo.upsert("traces", trace);
         traceIds.push(trace.id);
         this.repo.update("executions", executionId, { trace_ids: [...traceIds] });
+        this.auditLog?.recordExecution("trace_recorded", {
+          task_id: subtask.task_id,
+          subtask_id: subtask.id,
+          execution_id: executionId,
+          trace,
+        });
         this.eventBus.publish(executionChannel(executionId), { event: "trace", data: trace });
         if (index === steps.length - 1) this.completeExecution(executionId, subtask, skill, steps, traceIds, openClawResult);
       }, 700 * (index + 1));
@@ -74,6 +89,13 @@ export class ExecuteService {
         ended_at: nowIso(),
         trace_ids: traceIds,
         error: "task terminated before execution completion",
+      });
+      this.auditLog?.recordExecution("execution_terminated", {
+        task_id: subtask.task_id,
+        subtask_id: subtask.id,
+        execution_id: executionId,
+        trace_ids: traceIds,
+        error: execution.error,
       });
       this.eventBus.publish(executionChannel(executionId), { event: "execution_complete", data: execution });
       return;
@@ -119,6 +141,18 @@ export class ExecuteService {
       selected_skill_id: bootstrapSkill?.skill_id || latestSubtask.selected_skill_id || null,
       candidate_skill_ids: bootstrapSkill?.candidate_skill_ids || latestSubtask.candidate_skill_ids || [],
       updated_at: nowIso(),
+    });
+    this.auditLog?.recordExecution("execution_completed", {
+      task_id: subtask.task_id,
+      subtask_id: subtask.id,
+      execution_id: executionId,
+      skill_id: skill.id,
+      skill_name: skill.name,
+      trace_ids: traceIds,
+      result,
+      summary,
+      artifact_ids: artifacts.map((artifact) => artifact.id),
+      bootstrap_skill: bootstrapSkill,
     });
     this.eventBus.publish(executionChannel(executionId), { event: "execution_complete", data: execution });
   }

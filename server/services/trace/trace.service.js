@@ -1,4 +1,4 @@
-import { createFeedback } from "../../models/feedback.model.js";
+﻿import { createFeedback } from "../../models/feedback.model.js";
 import { createSkillUpgradeEvent } from "../../models/skill-upgrade-event.model.js";
 import { nowIso } from "../../utils/ids.js";
 import { valueGateMecScoringPrompt } from "../../prompts/index.js";
@@ -6,10 +6,11 @@ import { inferEnhancementTagsFromFeedback, NO_SKILL_ID } from "../runtime/recomm
 import { checkpointPatch } from "./checkpoint.service.js";
 
 export class TraceService {
-  constructor({ repo, recommendService, valueGate = {}, llmAdapter = null }) {
+  constructor({ repo, recommendService, valueGate = {}, llmAdapter = null, auditLog = null }) {
     this.repo = repo;
     this.recommendService = recommendService;
     this.llmAdapter = llmAdapter;
+    this.auditLog = auditLog;
     this.valueGate = {
       alpha: valueGate.alpha ?? 0.6,
       beta: valueGate.beta ?? 0.25,
@@ -87,6 +88,21 @@ export class TraceService {
       checkpoint,
       enhancement_tags: tags,
       updated_at: nowIso(),
+    });
+    this.auditLog?.record("skill_evolution", {
+      task_id: subtask.task_id,
+      subtask_id: subtaskId,
+      execution_id: executionId,
+      feedback_id: feedback.id,
+      selected_skill_id: subtask.selected_skill_id || null,
+      accepted: feedback.accepted,
+      classification,
+      evolution_direction: direction,
+      enhancement_tags: tags,
+      value_gate: valueGate,
+      skill_update: skillUpdate,
+      skill_upgrade_id: skillUpgrade?.id || null,
+      seed_promotion: seedPromotion,
     });
     return { feedback, classification, evolution_direction: direction, skill_update: skillUpdate, skill_upgrade: skillUpgrade, seed_promotion: seedPromotion, subtask: updatedSubtask };
   }
@@ -238,6 +254,10 @@ function explicitPositiveEnhancementTags(comment, traces = []) {
   return tags.slice(0, 3);
 }
 
+function hasAny(text, keywords) {
+  const source = String(text || "").toLowerCase();
+  return keywords.some((keyword) => source.includes(String(keyword).toLowerCase()));
+}
 function isConcreteComment(comment) {
   const text = String(comment || "").trim();
   return Boolean(text) && !/^(checkpoint_|negative_feedback|positive_trace|neutral_preference_signal)/.test(text);
@@ -430,4 +450,5 @@ function runtimeSeconds(startedAt, endedAt) {
   if (Number.isNaN(start) || Number.isNaN(end)) return null;
   return Math.max(0, (end - start) / 1000);
 }
+
 

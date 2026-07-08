@@ -1,4 +1,4 @@
-import http from "node:http";
+﻿import http from "node:http";
 import { env } from "./config/env.js";
 import { JsonRepository } from "./repositories/json.repository.js";
 import { EventBus } from "./events/event-bus.js";
@@ -17,6 +17,7 @@ import { SessionService } from "./services/session/session.service.js";
 import { SkillLibraryService } from "./services/skill/skill-library.service.js";
 import { GameStateService } from "./services/game/game-state.service.js";
 import { ArtifactService } from "./services/artifact/artifact.service.js";
+import { AuditLogService } from "./services/audit/runtime-audit.service.js";
 
 import { ChatController } from "./controllers/chat.controller.js";
 import { TaskController } from "./controllers/task.controller.js";
@@ -25,6 +26,7 @@ import { GameController } from "./controllers/game.controller.js";
 import { OpenClawController } from "./controllers/openclaw.controller.js";
 
 const repo = new JsonRepository(env.dataDir);
+const auditLog = new AuditLogService({ dataDir: env.dataDir });
 const eventBus = new EventBus();
 const llmAdapter = createLlmAdapter(env.llm);
 const openClawAdapter = createOpenClawAdapter({
@@ -48,12 +50,13 @@ const recommendService = new RecommendService({
   skillsDir: env.skillsDir,
   cacheDir: env.cacheDir,
   llmAdapter,
+  auditLog,
 });
 recommendService.syncSeedSkills();
 
-const traceService = new TraceService({ repo, recommendService, valueGate: env.valueGate, llmAdapter });
+const traceService = new TraceService({ repo, recommendService, valueGate: env.valueGate, llmAdapter, auditLog });
 const artifactService = new ArtifactService({ repo, artifactsDir: env.artifactsDir });
-const executeService = new ExecuteService({ repo, eventBus, openClawAdapter, artifactService, recommendService });
+const executeService = new ExecuteService({ repo, eventBus, openClawAdapter, artifactService, recommendService, auditLog });
 const skillUsageService = new SkillUsageService(repo);
 const skillLibraryService = new SkillLibraryService(repo);
 const gameStateService = new GameStateService(repo);
@@ -69,6 +72,7 @@ const sessionService = new SessionService({
   skillLibraryService,
   gameStateService,
   artifactService,
+  auditLog,
 });
 
 const controllers = {
@@ -91,3 +95,4 @@ const server = http.createServer(async (req, res) => {
 server.listen(env.port, env.host, () => {
   console.log(`OpenClaw MVP server listening on http://${env.host}:${env.port}`);
 });
+
