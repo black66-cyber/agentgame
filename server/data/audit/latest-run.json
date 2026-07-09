@@ -1,7 +1,0 @@
-{
-  "run_id": "run-2026-07-09T02-25-39-833Z-33136",
-  "log_file": "E:\\tongjiu\\2026Summer\\suanfa\\agentgame\\server\\data\\audit\\runs\\run-2026-07-09T02-25-39-833Z-33136.jsonl",
-  "started_at": "2026-07-09T02:25:39.834Z",
-  "format": "jsonl",
-  "note": "Each line is a complete JSON event. Files are timestamped per server run and are never overwritten."
-}

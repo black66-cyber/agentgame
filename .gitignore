@@ -1,10 +1,49 @@
-__pycache__/
-*.pyc
+﻿# OS / editor noise
 .DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Environment and local secrets
 .env
+.env.*
+!.env.example
+!server/.env.example
+
+# Python / Node runtime artifacts
+__pycache__/
+*.py[cod]
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build and temporary output
+dist/
+build/
+coverage/
+tmp/
+temp/
+*.tmp
+
+# Local runtime data stores
 apps/backend/data/*.json
 server/data/*.json
+
+# Generated artifacts and run outputs
 server/artifacts/
-cache/tasks/
-skills/seedskill_*.SKILL.md
-tmp/
+server/data/audit/
+server/data/test-runs/
+benchmark_runs/
+*.log
+
+# Intermediate task cache. Keep only the directory placeholder.
+cache/*
+!cache/.gitkeep
+
+# Keep source-controlled skills and test scripts.
+!skills/
+!skills/**/*.SKILL.md
+!server/tests/
+!server/tests/**/*.js
