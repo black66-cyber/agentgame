@@ -4,6 +4,8 @@ import { executionChannel } from "../../events/execution-events.js";
 import { nowIso } from "../../utils/ids.js";
 import { NO_SKILL_ID } from "./recommend.service.js";
 
+const DEFAULT_OPENCLAW_TIMEOUT_SECONDS = Number(process.env.OPENCLAW_TIMEOUT_SECONDS || 0);
+
 export class ExecuteService {
   constructor({ repo, eventBus, openClawAdapter = null, artifactService = null, recommendService = null }) {
     this.repo = repo;
@@ -20,7 +22,22 @@ export class ExecuteService {
     const selectedSkillId = skillId || subtask.selected_skill_id || subtask.candidate_skill_ids[0] || NO_SKILL_ID;
     const noSkill = selectedSkillId === NO_SKILL_ID;
     const skill = noSkill ? noSkillRuntimeSkill() : this.require("skills", selectedSkillId);
-    const execution = createExecution({ taskId: task.id, subtaskId, skillId: noSkill ? null : selectedSkillId });
+    const latestSelection = [...(subtask.skill_selection_log || [])].reverse().find((item) => (
+      item.selected_skill_id === (noSkill ? null : selectedSkillId)
+    ));
+    const recommendedSkillIds = latestSelection?.recommended_skill_ids || subtask.candidate_skill_ids || [];
+    const selectedRank = noSkill
+      ? recommendedSkillIds.indexOf(NO_SKILL_ID) + 1
+      : recommendedSkillIds.indexOf(selectedSkillId) + 1;
+    const execution = createExecution({
+      taskId: task.id,
+      subtaskId,
+      skillId: noSkill ? null : selectedSkillId,
+      skillVersion: noSkill ? null : skill.version || 1,
+      recommendedSkillIds,
+      systemTop1SkillId: latestSelection?.system_top1_skill_id || recommendedSkillIds[0] || null,
+      selectedSkillRank: latestSelection?.selected_skill_rank || (selectedRank > 0 ? selectedRank : null),
+    });
     this.repo.upsert("executions", execution);
     this.repo.update("subtasks", subtaskId, {
       selected_skill_id: noSkill ? null : selectedSkillId,
@@ -34,8 +51,19 @@ export class ExecuteService {
 
   async runExecution(executionId, subtask, skill) {
     const task = this.require("tasks", subtask.task_id);
+    const traceIds = [];
+    this.recordExecutionTrace(executionId, traceIds, {
+      thinkingSummary: "已创建执行记录，准备调用 OpenClaw Agent。",
+      action: `开始执行子任务：${subtask.goal}`,
+      characterState: "preparing_to_executing",
+      payload: {
+        execution_id: executionId,
+        openclaw_timeout_seconds: DEFAULT_OPENCLAW_TIMEOUT_SECONDS,
+        selected_skill_id: skill.is_no_skill ? NO_SKILL_ID : skill.id,
+      },
+    });
     const openClawResult = await this.openClawAdapter?.execute({ task, subtask, skill }).catch((error) => ({
-      result: resultFor(task, subtask, skill),
+      result: fallbackResultForFailedAgent(task, subtask, skill, error.message),
       traces: [{
         thinking_summary: "OpenClaw 执行器调用失败，记录错误并使用本地 fallback。",
         action: error.message,
@@ -43,23 +71,18 @@ export class ExecuteService {
         payload: { error: error.message },
       }],
       adapter_error: error.message,
+      fallback_used: true,
     })) || { result: resultFor(task, subtask, skill), traces: [] };
     const steps = executionSteps(subtask, skill, openClawResult);
-    const traceIds = [];
     steps.forEach((step, index) => {
       setTimeout(() => {
-        const trace = createTrace({
-          executionId,
-          stepIndex: index + 1,
+        this.recordExecutionTrace(executionId, traceIds, {
+          stepIndex: traceIds.length + 1,
           thinkingSummary: step.thinking_summary,
           action: step.action,
           characterState: step.character_state,
           payload: step.payload || {},
         });
-        this.repo.upsert("traces", trace);
-        traceIds.push(trace.id);
-        this.repo.update("executions", executionId, { trace_ids: [...traceIds] });
-        this.eventBus.publish(executionChannel(executionId), { event: "trace", data: trace });
         if (index === steps.length - 1) this.completeExecution(executionId, subtask, skill, steps, traceIds, openClawResult);
       }, 700 * (index + 1));
     });
@@ -78,7 +101,26 @@ export class ExecuteService {
       this.eventBus.publish(executionChannel(executionId), { event: "execution_complete", data: execution });
       return;
     }
-    const result = openClawResult.result || "";
+    const rawResult = typeof openClawResult.result === "string" ? openClawResult.result : "";
+    const agentFailure = classifyAgentFailure(openClawResult, rawResult);
+    const result = agentFailure.use_fallback
+      ? fallbackResultForFailedAgent(latestTask, subtask, skill, agentFailure.error)
+      : rawResult;
+    const executionError = openClawResult.adapter_error || openClawResult.error || openClawResult.llm_error || agentFailure.error || null;
+    const fallbackUsed = Boolean(
+      openClawResult.fallback_used
+      || agentFailure.use_fallback
+      || (openClawResult.traces || []).some((trace) => trace.payload?.fallback === true),
+    );
+    const resultValid = typeof result === "string" && result.trim().length > 0;
+    const executionSuccess = resultValid && !executionError && !fallbackUsed;
+    const executionMode = openClawResult.used_openclaw_cli
+      ? "cli"
+      : openClawResult.used_openclaw_executor
+        ? "http_executor"
+        : openClawResult.used_llm
+          ? "llm"
+          : "fallback";
     const summary = {
       subtask_goal: subtask.goal,
       used_skill: skill.name,
@@ -88,13 +130,24 @@ export class ExecuteService {
       openclaw_used: Boolean(openClawResult.used_openclaw_executor || openClawResult.used_openclaw_cli),
       openclaw_mode: openClawResult.used_openclaw_cli ? "cli" : openClawResult.used_openclaw_executor ? "http_executor" : "fallback",
       execution_trace_summary: steps.map((step) => step.action),
-      system_errors_and_repairs: openClawResult.adapter_error ? [openClawResult.adapter_error] : [],
+      execution_success: executionSuccess,
+      result_valid: resultValid,
+      fallback_used: fallbackUsed,
+      system_errors_and_repairs: executionError ? [
+        executionError,
+        fallbackUsed ? "已使用本地 fallback 生成可见结果，避免前端和实验流程悬挂。" : "",
+      ].filter(Boolean) : [],
     };
     const execution = this.repo.update("executions", executionId, {
       status: "completed",
       ended_at: nowIso(),
       result,
       trace_ids: traceIds,
+      error: executionError,
+      execution_success: executionSuccess,
+      result_valid: resultValid,
+      fallback_used: fallbackUsed,
+      execution_mode: executionMode,
     });
     const artifacts = this.artifactService?.createArtifactsForExecution({
       task: this.require("tasks", subtask.task_id),
@@ -121,6 +174,28 @@ export class ExecuteService {
       updated_at: nowIso(),
     });
     this.eventBus.publish(executionChannel(executionId), { event: "execution_complete", data: execution });
+  }
+
+  recordExecutionTrace(executionId, traceIds, {
+    stepIndex = traceIds.length + 1,
+    thinkingSummary,
+    action,
+    characterState,
+    payload = {},
+  }) {
+    const trace = createTrace({
+      executionId,
+      stepIndex,
+      thinkingSummary,
+      action,
+      characterState,
+      payload,
+    });
+    this.repo.upsert("traces", trace);
+    traceIds.push(trace.id);
+    this.repo.update("executions", executionId, { trace_ids: [...traceIds] });
+    this.eventBus.publish(executionChannel(executionId), { event: "trace", data: trace });
+    return trace;
   }
 
   require(collection, id) {
@@ -175,6 +250,41 @@ function resultFor(task, subtask, skill) {
     return `我会围绕你的原始问题来回答：${question}\n\n简单建议：先给出最直接的结论，再补 2-3 个可选方案，每个方案只说明适合谁、为什么适合、下一步怎么做。`;
   }
   return `围绕原始目标「${question}」，本步骤完成了：${subtask.goal}。\n使用 skill：${skill.name}。\n这是给用户看的阶段结果；执行流和 trace 只作为系统日志保留。`;
+}
+
+function fallbackResultForFailedAgent(task, subtask, skill, reason) {
+  return [
+    "OpenClaw Agent 本次执行没有返回可靠结果，系统已停止等待并使用本地 fallback，避免任务卡死。",
+    "",
+    `失败原因：${reason || "unknown execution failure"}`,
+    "",
+    resultFor(task, subtask, skill),
+  ].join("\n");
+}
+
+function classifyAgentFailure(openClawResult = {}, result = "") {
+  const text = String(result || "").trim();
+  const raw = JSON.stringify({
+    error: openClawResult.error || null,
+    adapter_error: openClawResult.adapter_error || null,
+    llm_error: openClawResult.llm_error || null,
+    status: openClawResult.raw?.status || null,
+    summary: openClawResult.raw?.summary || null,
+  }).toLowerCase();
+  if (!text) {
+    return {
+      error: "OpenClaw returned an empty result.",
+      use_fallback: true,
+    };
+  }
+  const failurePattern = /llm request timed out|model idle timeout|did not produce a response|stalled_agent_run|active_work_without_progress|aborterror|aborted|timeout|timed out/i;
+  if (failurePattern.test(text) || failurePattern.test(raw)) {
+    return {
+      error: text.slice(0, 600) || "OpenClaw model call timed out or was aborted.",
+      use_fallback: true,
+    };
+  }
+  return { error: null, use_fallback: false };
 }
 
 function requirementsAnswer(question) {

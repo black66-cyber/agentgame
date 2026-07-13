@@ -12,6 +12,7 @@ const collections = [
   "final_evaluations",
   "plan_revisions",
   "skill_upgrade_events",
+  "skill_failure_pool",
   "artifacts",
 ];
 

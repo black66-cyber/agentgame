@@ -39,7 +39,7 @@ export class LlmAdapter {
           ],
           temperature: 0.2,
         }),
-        signal: AbortSignal.timeout(this.config.timeoutMs),
+        signal: timeoutSignal(this.config.timeoutMs),
       });
       if (!response.ok) throw new Error(`LLM ${response.status}: ${await response.text()}`);
       const payload = await response.json();
@@ -62,6 +62,11 @@ export class LlmAdapter {
       };
     }
   }
+}
+
+function timeoutSignal(timeoutMs) {
+  const ms = Number(timeoutMs);
+  return Number.isFinite(ms) && ms > 0 ? AbortSignal.timeout(ms) : undefined;
 }
 
 export function createLlmAdapter(config) {

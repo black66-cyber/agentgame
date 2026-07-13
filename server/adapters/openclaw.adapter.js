@@ -18,8 +18,9 @@ export class OpenClawAdapter {
       cli_path: this.cli.path || null,
       cli_agent: this.cli.agent || null,
       cli_session_key: this.cli.sessionKey || null,
+      cli_session_scope: "task_subtask",
       cli_model: this.cli.model || null,
-      llm_fallback_enabled: Boolean(this.llmAdapter?.isEnabled?.()),
+      cli_timeout_seconds: effectiveCliTimeoutSeconds(this.cli.timeoutSeconds),
     };
   }
 
@@ -42,29 +43,7 @@ export class OpenClawAdapter {
       return fromCli;
     }
 
-    const fromModel = await this.llmAdapter?.generateJson({
-      purpose: "openclaw_execute_task",
-      system: [
-        "You are a local OpenClaw agent executor.",
-        "Load the provided Skill markdown if present, execute the subtask, and return user-facing result plus execution traces.",
-        "The result must answer the user's task, not describe internal logs.",
-        "Return JSON with keys: result, traces.",
-        "Each trace item must have: thinking_summary, action, character_state, payload.",
-      ].join("\n"),
-      input: {
-        task: { id: task.id, question: task.question },
-        subtask: { id: subtask.id, goal: subtask.goal },
-        skill: skill?.is_no_skill ? null : skill,
-      },
-      fallback: () => fallbackExecution(task, subtask, skill),
-    });
-
-    return {
-      ...(fromModel?.data || fallbackExecution(task, subtask, skill)),
-      used_openclaw_executor: false,
-      used_llm: Boolean(fromModel?.used_llm),
-      llm_error: fromModel?.error || null,
-    };
+    throw new Error("OpenClaw CLI is disabled and no OpenClaw executor URL is configured.");
   }
 
   async callOpenClawExecutor({ task, subtask, skill }) {
@@ -76,7 +55,7 @@ export class OpenClawAdapter {
         subtask,
         skill: skill?.is_no_skill ? null : skill,
       }),
-      signal: AbortSignal.timeout(this.timeoutMs),
+      signal: timeoutSignal(this.timeoutMs),
     });
     if (!response.ok) throw new Error(`OpenClaw executor ${response.status}: ${await response.text()}`);
     const payload = await response.json();
@@ -85,31 +64,43 @@ export class OpenClawAdapter {
       traces: Array.isArray(payload.traces) ? payload.traces : [],
       used_openclaw_executor: true,
       used_llm: Boolean(payload.used_llm),
+      error: payload.error || null,
+      fallback_used: Boolean(payload.fallback_used),
       raw: payload.raw || null,
     };
   }
 
   async callOpenClawCli({ task, subtask, skill }) {
     const prompt = buildOpenClawPrompt({ task, subtask, skill });
+    const sessionKey = buildScopedSessionKey({
+      baseSessionKey: this.cli.sessionKey || "agent:main:openclaw-mvp",
+      taskId: task?.id,
+      subtaskId: subtask?.id,
+    });
+    const timeoutSeconds = effectiveCliTimeoutSeconds(this.cli.timeoutSeconds);
     const args = [
       "agent",
       "--agent",
       this.cli.agent || "main",
       "--session-key",
-      this.cli.sessionKey || "agent:main:openclaw-mvp",
+      sessionKey,
       "--json",
       "--message",
       prompt,
       "--timeout",
-      String(this.cli.timeoutSeconds || 180),
+      String(timeoutSeconds),
     ];
     if (this.cli.model) args.push("--model", this.cli.model);
     const { stdout } = await execFileAsync(this.cli.path || "openclaw", args, {
       maxBuffer: 1024 * 1024 * 12,
-      timeout: (this.cli.timeoutSeconds || 180) * 1000 + 10000,
+      ...(timeoutSeconds > 0 ? { timeout: timeoutSeconds * 1000 + 60000 } : {}),
     });
     const payload = JSON.parse(stdout);
     const result = extractOpenClawCliText(payload);
+    const meta = payload.result?.meta || payload.meta || {};
+    const agentMeta = meta.agentMeta || {};
+    const runId = payload.runId || meta.sessionId || null;
+    const status = payload.status || (meta.aborted ? "aborted" : "ok");
     return {
       result,
       traces: [
@@ -118,11 +109,12 @@ export class OpenClawAdapter {
           action: `openclaw agent --agent ${this.cli.agent || "main"} --json`,
           character_state: "executing",
           payload: {
-            run_id: payload.runId,
-            status: payload.status,
-            provider: payload.result?.meta?.agentMeta?.provider,
-            model: payload.result?.meta?.agentMeta?.model,
-            usage: payload.result?.meta?.agentMeta?.usage,
+            run_id: runId,
+            status,
+            session_key: sessionKey,
+            provider: agentMeta.provider,
+            model: agentMeta.model,
+            usage: agentMeta.usage,
           },
         },
       ],
@@ -130,11 +122,13 @@ export class OpenClawAdapter {
       used_openclaw_cli: true,
       used_llm: true,
       raw: {
-        run_id: payload.runId,
-        status: payload.status,
-        summary: payload.summary,
-        provider: payload.result?.meta?.agentMeta?.provider,
-        model: payload.result?.meta?.agentMeta?.model,
+        run_id: runId,
+        status,
+        summary: payload.summary || meta.summary || null,
+        provider: agentMeta.provider,
+        model: agentMeta.model,
+        session_key: sessionKey,
+        transport: payload.result ? "nested_result" : "top_level",
       },
     };
   }
@@ -146,6 +140,7 @@ export function createOpenClawAdapter(config) {
 
 function fallbackExecution(task, subtask, skill) {
   return {
+    fallback_used: true,
     result: fallbackResult(task, subtask, skill),
     traces: [
       {
@@ -184,11 +179,38 @@ function buildOpenClawPrompt({ task, subtask, skill }) {
   ].join("\n");
 }
 
-function extractOpenClawCliText(payload) {
-  const payloadTexts = payload.result?.payloads?.map((item) => item.text).filter(Boolean) || [];
+function buildScopedSessionKey({ baseSessionKey, taskId, subtaskId }) {
+  const scope = [taskId, subtaskId]
+    .map(safeSessionSegment)
+    .filter(Boolean)
+    .join(":");
+  return scope ? `${baseSessionKey}:${scope}` : baseSessionKey;
+}
+
+function safeSessionSegment(value) {
+  return String(value || "")
+    .trim()
+    .replace(/[^a-zA-Z0-9_.-]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 80);
+}
+
+function effectiveCliTimeoutSeconds(value) {
+  const seconds = Number(value);
+  return Number.isFinite(seconds) && seconds >= 0 ? seconds : 0;
+}
+
+function timeoutSignal(timeoutMs) {
+  const ms = Number(timeoutMs);
+  return Number.isFinite(ms) && ms > 0 ? AbortSignal.timeout(ms) : undefined;
+}
+
+export function extractOpenClawCliText(payload) {
+  const resultEnvelope = payload.result || payload;
+  const payloadTexts = resultEnvelope?.payloads?.map((item) => item.text).filter(Boolean) || [];
   if (payloadTexts.length) return payloadTexts.join("\n");
-  return payload.result?.meta?.finalAssistantVisibleText
-    || payload.result?.meta?.finalAssistantRawText
+  return resultEnvelope?.meta?.finalAssistantVisibleText
+    || resultEnvelope?.meta?.finalAssistantRawText
     || payload.finalAssistantVisibleText
     || "";
 }

@@ -8,8 +8,8 @@ export class TaskController {
     this.eventBus = eventBus;
   }
 
-  createTask = ({ res, body }) => {
-    sendJson(res, this.sessionService.createTask(requireQuestion(body)), 201);
+  createTask = async ({ res, body }) => {
+    sendJson(res, await this.sessionService.createTask(requireQuestion(body)), 201);
   };
 
   getTask = ({ res, params }) => {
@@ -58,6 +58,7 @@ export class TaskController {
       }
     };
     this.eventBus.on(channel, write);
+    this.replayExecutionState(params.executionId, write);
     res.on("close", () => this.eventBus.off(channel, write));
   };
 
@@ -105,6 +106,20 @@ export class TaskController {
     res.end(body);
   };
 }
+
+TaskController.prototype.replayExecutionState = function replayExecutionState(executionId, write) {
+  const repo = this.sessionService?.repo;
+  if (!repo) return;
+  const execution = repo.get("executions", executionId);
+  if (!execution) return;
+  for (const traceId of execution.trace_ids || []) {
+    const trace = repo.get("traces", traceId);
+    if (trace) write({ event: "trace", data: trace });
+  }
+  if (execution.status !== "running") {
+    write({ event: "execution_complete", data: execution });
+  }
+};
 
 function contentDisposition(disposition, filename) {
   const fallback = String(filename || "openclaw-generated.pptx").replace(/[^\x20-\x7E]/g, "_").replace(/["\\]/g, "_");

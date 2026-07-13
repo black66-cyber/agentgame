@@ -1,0 +1,115 @@
+{
+  "benchmark": "CL-bench Life",
+  "source_dataset": "tencent/CL-bench-Life",
+  "source_sha256": "4a10701a74bc9e53a84136e1ab0c5aa06989bbaf04a03ca6db6f6b3f17eaac34",
+  "selection_seed": "skill-evolution-clbench-life-eval-v1",
+  "selection_policy": "For each preregistered subcategory, keep contexts <= max_chars, sort by SHA-256(seed:task_id), and select the first N.",
+  "subcategories": [
+    "Group Conversations & Meeting Transcripts",
+    "Personal Information Fragments",
+    "Self-Tracking Trajectories"
+  ],
+  "per_subcategory": 4,
+  "max_context_chars": 60000,
+  "total": 12,
+  "evaluation_only": true,
+  "license_guard": "CL-bench Life rows and rubric feedback must not be used to train, distill, calibrate, adapt, or update model parameters/Skill content without separate permission from the dataset owner.",
+  "tasks": [
+    {
+      "task_id": "9e8b1fcb-bf96-245c-230e-5ba74cda2af9",
+      "context_category": "Communication & Social Interactions",
+      "context_subcategory": "Group Conversations & Meeting Transcripts",
+      "context_chars": 27354,
+      "rubric_count": 6,
+      "selection_rank_hash": "07eeaac7c3226c7b16b2e7427779c34f3ab493413a2b54bc646eef62ac8a64eb"
+    },
+    {
+      "task_id": "8bdd47f7-2808-c219-26cc-fff8c655ee3d",
+      "context_category": "Communication & Social Interactions",
+      "context_subcategory": "Group Conversations & Meeting Transcripts",
+      "context_chars": 28723,
+      "rubric_count": 13,
+      "selection_rank_hash": "0ced7a344572226fac09671f89f34af6963b63366bf306808652738f56e343f4"
+    },
+    {
+      "task_id": "391c8c48-fdf3-c5f7-62ae-9d50fbdec8dc",
+      "context_category": "Communication & Social Interactions",
+      "context_subcategory": "Group Conversations & Meeting Transcripts",
+      "context_chars": 29102,
+      "rubric_count": 8,
+      "selection_rank_hash": "11a6afe8b55afc576e535a9c7b2ed0bcb43f6e1dc4cd8e55945ad05bfb9f3936"
+    },
+    {
+      "task_id": "3404ad36-7aec-e632-6b1b-81bc92562f59",
+      "context_category": "Communication & Social Interactions",
+      "context_subcategory": "Group Conversations & Meeting Transcripts",
+      "context_chars": 26597,
+      "rubric_count": 18,
+      "selection_rank_hash": "151a2330844c36612a2e24830118ed22115c21e389ec6477ecf2a17b8d7763c8"
+    },
+    {
+      "task_id": "2e47306c-84be-47be-8876-9207e1a3bcae",
+      "context_category": "Fragmented Information & Revisions",
+      "context_subcategory": "Personal Information Fragments",
+      "context_chars": 42007,
+      "rubric_count": 18,
+      "selection_rank_hash": "03890f683b4cc4969ea33d41e44a95a7d040b553e2c3132bd486ecc2c04a4e42"
+    },
+    {
+      "task_id": "c9b188ae-16f3-44a9-4575-dc8fbe53fc24",
+      "context_category": "Fragmented Information & Revisions",
+      "context_subcategory": "Personal Information Fragments",
+      "context_chars": 24606,
+      "rubric_count": 7,
+      "selection_rank_hash": "1e0e9a22089a95da3382a28402951e355e674247757186a3b9268e0e7dae96c7"
+    },
+    {
+      "task_id": "42c1e715-05ab-75e5-16a0-d84e408f4371",
+      "context_category": "Fragmented Information & Revisions",
+      "context_subcategory": "Personal Information Fragments",
+      "context_chars": 30517,
+      "rubric_count": 11,
+      "selection_rank_hash": "1e73bf1bd912cf695d6f03101d0d7fe7b3ac266a16175fabb624e15ab6638b95"
+    },
+    {
+      "task_id": "87ed152a-d468-2646-b007-66b920ed9e82",
+      "context_category": "Fragmented Information & Revisions",
+      "context_subcategory": "Personal Information Fragments",
+      "context_chars": 27528,
+      "rubric_count": 14,
+      "selection_rank_hash": "1ed32bb0acae421bde52798ca2156df4fe80a3054ac5614b878b282fa612a954"
+    },
+    {
+      "task_id": "3479142e-8571-8681-f238-c3c8f54cdc6b",
+      "context_category": "Behavioral Records & Activity Trails",
+      "context_subcategory": "Self-Tracking Trajectories",
+      "context_chars": 32120,
+      "rubric_count": 13,
+      "selection_rank_hash": "02a5faf1620ba0c6535e0e22b06073e2ad29f9c5b31a10a8a6c833cd07526663"
+    },
+    {
+      "task_id": "ccdec302-9ab8-0545-690a-1c19d7221743",
+      "context_category": "Behavioral Records & Activity Trails",
+      "context_subcategory": "Self-Tracking Trajectories",
+      "context_chars": 53660,
+      "rubric_count": 10,
+      "selection_rank_hash": "095ba066dd460cd433ab981ea3952843859e4c1e9ba6d6791f6512daa5bc7983"
+    },
+    {
+      "task_id": "75090e7d-2f71-65de-c6b9-72edc035c50b",
+      "context_category": "Behavioral Records & Activity Trails",
+      "context_subcategory": "Self-Tracking Trajectories",
+      "context_chars": 53520,
+      "rubric_count": 9,
+      "selection_rank_hash": "0f5d6f75c84b7eb2337dcc69775b0cd30069fb040340ac251a95fb01011b24fe"
+    },
+    {
+      "task_id": "450aed63-f41d-10c3-3947-02d71e5a4b74",
+      "context_category": "Behavioral Records & Activity Trails",
+      "context_subcategory": "Self-Tracking Trajectories",
+      "context_chars": 45941,
+      "rubric_count": 13,
+      "selection_rank_hash": "165455a0a8d99976f51b2d6f80ecf13fe01474c734ead3ddbc6710881efff568"
+    }
+  ]
+}

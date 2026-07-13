@@ -1,0 +1,179 @@
+{
+  "source": "/Users/brq/Documents/openclaw开发/experiments/skill-evolution/benchmark/clbench-life/CL-bench-Life.jsonl",
+  "output": "/Users/brq/Documents/openclaw开发/experiments/skill-evolution/benchmark/clbench-life/clbench-life-10pct-per-category.jsonl",
+  "seed": "clbench-life-10pct-per-category-v1",
+  "percent": 0.1,
+  "source_rows": 405,
+  "selected_rows": 42,
+  "category_targets": {
+    "Behavioral Records & Activity Trails": 14,
+    "Fragmented Information & Revisions": 14,
+    "Communication & Social Interactions": 14
+  },
+  "category_counts": {
+    "Behavioral Records & Activity Trails": 14,
+    "Fragmented Information & Revisions": 14,
+    "Communication & Social Interactions": 14
+  },
+  "subcategory_counts": [
+    {
+      "category": "Behavioral Records & Activity Trails",
+      "subcategory": "Digital Footprints & Daily-Life Records",
+      "available": 45,
+      "selected": 5,
+      "task_ids": [
+        "3cd2d0d6-42e4-1e09-8bbf-f0c32915a48f",
+        "8196a2ff-1863-efbc-808f-c92f0bf448fb",
+        "b949b7d3-a0d0-0c0a-2cac-54fcdcd0dbcd",
+        "cf895416-8e4d-b4c4-fb93-3069fff0ae91",
+        "c53c1fdc-99a4-286c-14c6-f560ba8fe803"
+      ]
+    },
+    {
+      "category": "Behavioral Records & Activity Trails",
+      "subcategory": "Game Logs",
+      "available": 45,
+      "selected": 5,
+      "task_ids": [
+        "9b36922d-92a2-4bd2-f666-a38f6de07611",
+        "08225dc1-ca10-54d3-639c-e8dcfd9f6623",
+        "188de592-c833-c3ee-2251-b6687361ca62",
+        "68a5fb7f-df97-142c-5e9e-eab6a2307210",
+        "be52f53b-94e3-3cf0-8f21-af284fa4ae15"
+      ]
+    },
+    {
+      "category": "Behavioral Records & Activity Trails",
+      "subcategory": "Self-Tracking Trajectories",
+      "available": 45,
+      "selected": 4,
+      "task_ids": [
+        "3ed06783-b4bc-22ba-3ba8-3c9f265b530b",
+        "3c716963-e797-ddca-1168-bb78e05289f4",
+        "93532325-09fd-4757-9646-4a249748cb1e",
+        "c37164a9-614e-daf4-cbe4-6773ea56a78d"
+      ]
+    },
+    {
+      "category": "Communication & Social Interactions",
+      "subcategory": "Community Interactions",
+      "available": 45,
+      "selected": 5,
+      "task_ids": [
+        "c412aecc-cfc9-a548-f395-14b2721af4a8",
+        "8f141dfd-53e0-a3ca-eb26-92664071790c",
+        "7cd4a10c-016a-cea1-be82-1b476eccdafd",
+        "c688166a-4eff-3396-cc8d-1c0def7a7ac9",
+        "d9b40adb-6f54-235f-5be3-7f81b337d4e5"
+      ]
+    },
+    {
+      "category": "Communication & Social Interactions",
+      "subcategory": "Group Conversations & Meeting Transcripts",
+      "available": 45,
+      "selected": 5,
+      "task_ids": [
+        "cd93f646-2d69-f1b4-2889-f1cdee62379f",
+        "9e8b1fcb-bf96-245c-230e-5ba74cda2af9",
+        "a91db6c5-3b1e-14b1-13c8-a1f06d0aa667",
+        "0e65a5a8-f0f6-00a3-48eb-39c53c6e55dd",
+        "ac2cf7dc-2643-23e6-9543-e3f87a7a5964"
+      ]
+    },
+    {
+      "category": "Communication & Social Interactions",
+      "subcategory": "Private Conversations",
+      "available": 45,
+      "selected": 4,
+      "task_ids": [
+        "ffd4a277-fcbd-ee5c-1b34-9183176751bb",
+        "77d1d533-d9a1-a1ef-0508-fb93d6fe2627",
+        "8fca253f-68d7-24f3-71ad-07b11762c5e9",
+        "67c3a8db-4ea4-2990-b921-b4815de4e984"
+      ]
+    },
+    {
+      "category": "Fragmented Information & Revisions",
+      "subcategory": "Creation & Revision Histories",
+      "available": 45,
+      "selected": 5,
+      "task_ids": [
+        "ec9c9d15-37b4-2d77-e078-0eb5c4256969",
+        "08a91104-bdd5-f20a-6f94-593b96cdbef0",
+        "970f4d88-c73e-0d51-a2dc-a16c56f9b973",
+        "02c9c5f9-c1a2-fee8-2913-d22283f01c56",
+        "1f39247e-03f8-2c50-668b-125a3e578cb8"
+      ]
+    },
+    {
+      "category": "Fragmented Information & Revisions",
+      "subcategory": "Personal Information Fragments",
+      "available": 45,
+      "selected": 5,
+      "task_ids": [
+        "2417c898-c5c6-3749-37e2-574950c06994",
+        "61ff36e5-664a-340c-7e08-a6d48ec86183",
+        "498ef42b-4ec8-732c-3720-6c19ccc00482",
+        "6891be6c-e3db-0be3-78f2-d714ceabf324",
+        "34d1b85c-45d1-6503-dd42-58cfbca4aff8"
+      ]
+    },
+    {
+      "category": "Fragmented Information & Revisions",
+      "subcategory": "Public Information Fragments",
+      "available": 45,
+      "selected": 4,
+      "task_ids": [
+        "9ca41622-88f3-a693-efa3-bed2d849d976",
+        "c98f8847-5a19-505e-7bc9-2bc4679ab009",
+        "962ba64f-573f-cc3b-adf6-f9ae367e3bb4",
+        "81ee2d80-9a25-5cb8-3387-03c80a703184"
+      ]
+    }
+  ],
+  "selected_task_ids": [
+    "3ed06783-b4bc-22ba-3ba8-3c9f265b530b",
+    "3cd2d0d6-42e4-1e09-8bbf-f0c32915a48f",
+    "8196a2ff-1863-efbc-808f-c92f0bf448fb",
+    "9b36922d-92a2-4bd2-f666-a38f6de07611",
+    "2417c898-c5c6-3749-37e2-574950c06994",
+    "ffd4a277-fcbd-ee5c-1b34-9183176751bb",
+    "61ff36e5-664a-340c-7e08-a6d48ec86183",
+    "08225dc1-ca10-54d3-639c-e8dcfd9f6623",
+    "c412aecc-cfc9-a548-f395-14b2721af4a8",
+    "b949b7d3-a0d0-0c0a-2cac-54fcdcd0dbcd",
+    "ec9c9d15-37b4-2d77-e078-0eb5c4256969",
+    "3c716963-e797-ddca-1168-bb78e05289f4",
+    "cf895416-8e4d-b4c4-fb93-3069fff0ae91",
+    "8f141dfd-53e0-a3ca-eb26-92664071790c",
+    "9ca41622-88f3-a693-efa3-bed2d849d976",
+    "7cd4a10c-016a-cea1-be82-1b476eccdafd",
+    "c98f8847-5a19-505e-7bc9-2bc4679ab009",
+    "188de592-c833-c3ee-2251-b6687361ca62",
+    "08a91104-bdd5-f20a-6f94-593b96cdbef0",
+    "93532325-09fd-4757-9646-4a249748cb1e",
+    "498ef42b-4ec8-732c-3720-6c19ccc00482",
+    "cd93f646-2d69-f1b4-2889-f1cdee62379f",
+    "c37164a9-614e-daf4-cbe4-6773ea56a78d",
+    "962ba64f-573f-cc3b-adf6-f9ae367e3bb4",
+    "77d1d533-d9a1-a1ef-0508-fb93d6fe2627",
+    "9e8b1fcb-bf96-245c-230e-5ba74cda2af9",
+    "8fca253f-68d7-24f3-71ad-07b11762c5e9",
+    "970f4d88-c73e-0d51-a2dc-a16c56f9b973",
+    "6891be6c-e3db-0be3-78f2-d714ceabf324",
+    "34d1b85c-45d1-6503-dd42-58cfbca4aff8",
+    "c53c1fdc-99a4-286c-14c6-f560ba8fe803",
+    "81ee2d80-9a25-5cb8-3387-03c80a703184",
+    "67c3a8db-4ea4-2990-b921-b4815de4e984",
+    "a91db6c5-3b1e-14b1-13c8-a1f06d0aa667",
+    "68a5fb7f-df97-142c-5e9e-eab6a2307210",
+    "0e65a5a8-f0f6-00a3-48eb-39c53c6e55dd",
+    "02c9c5f9-c1a2-fee8-2913-d22283f01c56",
+    "ac2cf7dc-2643-23e6-9543-e3f87a7a5964",
+    "c688166a-4eff-3396-cc8d-1c0def7a7ac9",
+    "be52f53b-94e3-3cf0-8f21-af284fa4ae15",
+    "d9b40adb-6f54-235f-5be3-7f81b337d4e5",
+    "1f39247e-03f8-2c50-668b-125a3e578cb8"
+  ],
+  "sha256": "e682c4b6a35c4947f736cf0cd75bd42b02c024403f58972838ca228ef4eb5273"
+}

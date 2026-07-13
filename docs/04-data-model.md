@@ -111,6 +111,8 @@ Task Planner 拆出来的子任务。
 - `status`: `pending | skill_selection | running | waiting_feedback | completed | failed`
 - `candidate_skill_ids`
 - `selected_skill_id`
+- `selected_skill_version`: 选择发生时的 skill 版本，供进化实验回放
+- `skill_selection_log`: 每次选择时固化的推荐排名、Top-1、用户选择、rank、版本与时间；实验结束后不能用新推荐器重算
 - `skill_usage_policy`: 用户指定某个 skill 必须先用时写这里
 - `execution_id`
 - `result`
@@ -139,6 +141,10 @@ Task Planner 拆出来的子任务。
 - `task_id`
 - `subtask_id`
 - `skill_id`
+- `skill_version`: execution 开始时固化的版本
+- `recommended_skill_ids`
+- `system_top1_skill_id`
+- `selected_skill_rank`
 - `actor`: 默认 `openclaw-agent`
 - `status`: `running | completed | failed`
 - `trace_ids`
@@ -146,6 +152,10 @@ Task Planner 拆出来的子任务。
 - `ended_at`
 - `result`
 - `error`
+- `execution_success`: 有有效结果、无 fatal adapter error 且未走 fallback 才为 true
+- `result_valid`
+- `fallback_used`
+- `execution_mode`: `http_executor | cli | llm | fallback`
 - `repair_log`
 
 关系：
@@ -200,6 +210,11 @@ Execution 内每一轮可流式展示的思考-动作记录。
 - `accepted`: 是否等价于 $$y_t^{(k)}=1$$
 - `repair_round`: 当前 Subtask 已进入第几轮修复
 - `value_gate`: 保存 $$V, \delta, M, E, C, pass$$ 等 Value Gate 结果
+- `evaluation_only`: held-out 测评反馈为 true 时不允许修改 skill
+- `evolution_applied`: 本条反馈是否实际触发了 skill 更新
+- `satisfaction_score`: persona 或真实用户给出的 1–5 分满意度
+- `grader_score`: 官方 grader 的 0–1 总分；不能用 Value Gate 分数冒充
+- `persona_decision`: persona 阈值、硬约束判断和最低分 criterion 的审计记录
 - `created_at`
 
 关系：

@@ -7,6 +7,7 @@ const NO_SKILL_ID = "__no_skill__";
 const LAST_TASK_ID_KEY = "openclaw_last_task_id";
 const AUTO_EXECUTE_DELAY_MS = 100000;
 const AUTO_ACCEPT_DELAY_MS = 300000;
+const LONG_EXECUTION_STATUS_SYNC_MS = 0;
 
 const state = {
   detail: null,
@@ -103,7 +104,14 @@ function render() {
   $("finalBtn").disabled = detail.task.status !== "awaiting_final_evaluation";
   $("finalRejectBtn").disabled = detail.task.status !== "awaiting_final_evaluation";
   $("terminateBtn").disabled = !state.detail?.task || ["completed", "terminated"].includes(detail.task.status);
-  if (state.current.user_answer || state.current.result) $("answer").textContent = state.current.user_answer || state.current.result;
+  const answerText = state.current.user_answer || state.current.result || "";
+  if (answerText) {
+    $("answer").textContent = answerText;
+  } else if (["waiting_feedback", "completed", "failed"].includes(state.current.status)) {
+    $("answer").textContent = "本次执行没有返回有效结果；请 Reject 该结果，或重新执行当前子任务。";
+  } else if (!state.executing) {
+    $("answer").textContent = "暂无";
+  }
   state.artifacts = detail.artifacts || state.artifacts || [];
   renderArtifacts(state.artifacts);
   renderValueAnimator(currentAnimatorValue(), state.current.status === "running");
@@ -181,6 +189,11 @@ async function executeCurrent(options = {}) {
 function streamExecution(executionId) {
   const source = new EventSource(`${API_BASE}/api/executions/${executionId}/stream`);
   state.eventSource = source;
+  let settled = false;
+  const watchdog = LONG_EXECUTION_STATUS_SYNC_MS > 0 ? window.setTimeout(() => {
+    if (settled) return;
+    pollTaskUntilExecutionSettles("任务执行时间较长，正在同步后端状态；不会自动终止。");
+  }, LONG_EXECUTION_STATUS_SYNC_MS) : null;
   source.addEventListener("trace", (event) => {
     const trace = JSON.parse(event.data);
     $("trace").insertAdjacentHTML("beforeend", `<article class="trace-card">
@@ -192,6 +205,8 @@ function streamExecution(executionId) {
     </article>`);
   });
   source.addEventListener("execution_complete", async () => {
+    settled = true;
+    if (watchdog) window.clearTimeout(watchdog);
     source.close();
     state.eventSource = null;
     state.executing = false;
@@ -203,13 +218,43 @@ function streamExecution(executionId) {
     setStatus("waiting_feedback");
   });
   source.onerror = () => {
+    settled = true;
+    if (watchdog) window.clearTimeout(watchdog);
     source.close();
     state.eventSource = null;
-    state.executing = false;
-    setStatus("stream failed");
-    setFeedbackStatus("执行流中断，请刷新任务状态");
-    renderValueAnimator(currentAnimatorValue(), false);
+    pollTaskUntilExecutionSettles("执行流中断，正在主动拉取后端状态...");
   };
+}
+
+async function pollTaskUntilExecutionSettles(message, attempts = 24) {
+  if (!state.detail?.task?.id) return;
+  setFeedbackStatus(message);
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    const detail = await api(`/api/tasks/${state.detail.task.id}`).catch(showError);
+    if (!detail) break;
+    state.detail = detail;
+    rememberTask();
+    const currentId = state.current?.id;
+    const current = detail.subtasks?.find((item) => item.id === currentId)
+      || detail.subtasks?.[detail.task.current_subtask_index || 0];
+    const stillRunning = current?.status === "running";
+    state.executing = stillRunning;
+    render();
+    if (!stillRunning) {
+      await loadArtifactsForCurrentTask({ silent: true });
+      setFeedbackStatus(current?.status === "waiting_feedback" ? "等待 Accept / Reject" : `当前状态：${current?.status || detail.task.status}`);
+      return;
+    }
+    await delay(5000);
+  }
+  state.executing = false;
+  setStatus("execution unknown");
+  setFeedbackStatus("后端仍显示执行中；请终止任务或检查 OpenClaw 日志。");
+  renderValueAnimator(currentAnimatorValue(), false);
+}
+
+function delay(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
 }
 
 async function terminateTask() {

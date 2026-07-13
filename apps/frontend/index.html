@@ -50,27 +50,9 @@
             </div>
           </div>
 
-          <div id="interactionPanel" class="interaction-panel hidden">
-            <div>
-              <h3 id="interactionTitle">自动继续窗口</h3>
-              <p id="interactionHint">用户可在窗口期修改选择。</p>
-            </div>
-            <div class="interaction-actions">
-              <span id="interactionCountdown">--</span>
-              <button id="pauseAutoBtn">暂停</button>
-              <button id="continueNowBtn">立即继续</button>
-            </div>
-          </div>
-
           <div>
             <h3>Top-3 Skill Cards</h3>
             <div id="skillCards" class="skill-grid"></div>
-          </div>
-
-          <div id="skillUsagePanel" class="usage-panel hidden">
-            <h3>Edit Skill Usage</h3>
-            <textarea id="skillUsageInstructions" rows="2" placeholder="说明这个 skill 必须先怎么用，可留空"></textarea>
-            <button id="saveSkillUsageBtn" disabled>设为必须先用</button>
           </div>
 
           <div class="stream-section">
@@ -119,31 +101,6 @@
           </div>
         </section>
 
-        <aside class="panel character-panel">
-          <div class="panel-head">
-            <h2>Character</h2>
-            <span id="characterState">idle</span>
-          </div>
-          <div class="character-stage">
-            <div id="character" class="character idle">
-              <div class="head"></div>
-              <div class="body"></div>
-              <div class="arm left"></div>
-              <div class="arm right"></div>
-              <div class="leg left"></div>
-              <div class="leg right"></div>
-            </div>
-          </div>
-          <div class="upgrade-box">
-            <h3>Skill Upgrade</h3>
-            <ol id="upgradeTags"></ol>
-            <div id="upgradeDetail" class="upgrade-detail"></div>
-          </div>
-          <div class="unity-box">
-            <h3>Unity State API</h3>
-            <code id="unityUrl">等待任务创建</code>
-          </div>
-        </aside>
       </section>
 
       <section class="panel skill-library">

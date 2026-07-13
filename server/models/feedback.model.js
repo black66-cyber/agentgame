@@ -17,6 +17,14 @@ export function createFeedback({
   accepted = false,
   repairRound = 0,
   valueGate = {},
+  evaluationOnly = false,
+  evolutionApplied = true,
+  satisfactionScore = null,
+  graderScore = null,
+  personaDecision = null,
+  feedbackType = null,
+  preferenceSlot = null,
+  evolutionContext = null,
 }) {
   return {
     id: newId("feedback"),
@@ -36,6 +44,14 @@ export function createFeedback({
     accepted,
     repair_round: repairRound,
     value_gate: valueGate,
+    evaluation_only: evaluationOnly,
+    evolution_applied: evolutionApplied,
+    satisfaction_score: satisfactionScore,
+    grader_score: graderScore,
+    persona_decision: personaDecision,
+    feedback_type: feedbackType,
+    preference_slot: preferenceSlot,
+    evolution_context: evolutionContext,
     created_at: nowIso(),
   };
 }

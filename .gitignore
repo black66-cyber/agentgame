@@ -2,9 +2,16 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+logs/
 apps/backend/data/*.json
 server/data/*.json
 server/artifacts/
 cache/tasks/
 skills/seedskill_*.SKILL.md
 tmp/
+experiments/**/.venv/
+experiments/**/runs/
+experiments/**/results/
+experiments/**/cache/
+experiments/swebench-verified-skill-evolution/*.json
+gold.*.json

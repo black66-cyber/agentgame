@@ -5,25 +5,14 @@ const state = {
   selectedSkillId: null,
   selectedRating: null,
   checkpointStatus: "ready",
-  lastUpgradeTags: [],
-  latestUpgrade: null,
   skillLibrary: null,
   skillLibraryCategory: "your_skill",
   selectedLibrarySkillId: null,
-  auto: {
-    mode: "idle",
-    remaining: 0,
-    paused: false,
-    timerId: null,
-    callback: null,
-  },
 };
 
 const apiBaseFromUrl = new URLSearchParams(window.location.search).get("api");
 if (apiBaseFromUrl) localStorage.setItem("openclaw_api_base", apiBaseFromUrl);
 const API_BASE = apiBaseFromUrl || localStorage.getItem("openclaw_api_base") || (window.location.protocol === "file:" ? "http://127.0.0.1:8787" : "");
-const AUTO_SKILL_SECONDS = 6;
-const AUTO_FEEDBACK_SECONDS = 10;
 
 const checkpointReasonOptions = [
   "Does not match the subtask goal",
@@ -50,12 +39,9 @@ window.addEventListener("DOMContentLoaded", () => {
   $("executeBtn").addEventListener("click", executeCurrentSubtask);
   $("submitFeedbackBtn").addEventListener("click", submitFeedback);
   $("submitFinalBtn").addEventListener("click", submitFinalEvaluation);
-  $("pauseAutoBtn").addEventListener("click", toggleAutoPause);
-  $("continueNowBtn").addEventListener("click", continueNow);
   $("editPlanBtn").addEventListener("click", openPlanEditor);
   $("savePlanBtn").addEventListener("click", savePlanRevision);
   $("cancelPlanBtn").addEventListener("click", closePlanEditor);
-  $("saveSkillUsageBtn").addEventListener("click", saveSkillUsage);
   document.querySelectorAll("[data-rating]").forEach((button) => {
     button.addEventListener("click", () => selectRating(button.dataset.rating));
   });
@@ -93,10 +79,6 @@ async function submitTask() {
     });
     state.taskId = detail.task.id;
     state.taskDetail = detail;
-    state.lastUpgradeTags = [];
-    state.latestUpgrade = null;
-    clearAutoWindow();
-    $("unityUrl").textContent = `/api/unity/state/${state.taskId}`;
     renderTask();
     await loadSkillLibrary();
   } catch (error) {
@@ -109,7 +91,6 @@ async function submitTask() {
 function renderTask() {
   const detail = state.taskDetail;
   if (!detail) return;
-  clearAutoWindow();
   $("taskStatus").textContent = detail.task.status;
   $("editPlanBtn").disabled = !state.taskId;
   const subtasks = detail.subtasks;
@@ -136,7 +117,6 @@ function renderSubtasks(subtasks, currentIndex) {
 function renderCurrentSubtask() {
   const subtask = state.currentSubtask;
   $("traceList").innerHTML = "";
-  renderUpgrade(state.lastUpgradeTags);
   $("summaryPanel").classList.add("hidden");
   $("finalPanel").classList.add("hidden");
   state.selectedRating = null;
@@ -152,7 +132,6 @@ function renderCurrentSubtask() {
   $("currentSubtaskTitle").textContent = `Subtask ${subtask.index}: ${subtask.goal}`;
   state.selectedSkillId = subtask.selected_skill_id || subtask.candidate_skill_ids?.[0] || null;
   renderSkillCards(subtask.candidate_skills || []);
-  renderSkillUsagePolicy(subtask);
   $("executeBtn").disabled = !state.selectedSkillId || ["running", "waiting_feedback", "completed"].includes(subtask.status);
 
   if (subtask.status === "waiting_feedback" || subtask.status === "completed") {
@@ -161,15 +140,8 @@ function renderCurrentSubtask() {
   if (state.taskDetail.task.status === "awaiting_final_evaluation" || state.taskDetail.task.status === "completed") {
     $("finalPanel").classList.remove("hidden");
     $("finalResult").textContent = state.taskDetail.task.final_result || collectFinalResult(state.taskDetail.subtasks || []);
-    clearAutoWindow();
     $("taskStatus").textContent = "等待最终反馈";
     return;
-  }
-  if (subtask.status === "skill_selection" && state.selectedSkillId) {
-    startSkillSelectionWindow();
-  }
-  if (subtask.status === "waiting_feedback") {
-    startFeedbackWindow();
   }
 }
 
@@ -188,19 +160,11 @@ function renderSkillCards(skills) {
           <span>M=${escapeHtml(value.M ?? "-")} · E=${escapeHtml(value.E ?? "-")} · C=${escapeHtml(value.C ?? "-")}</span>
         </div>
         <div class="tags">${tags}</div>
-        <button class="use-first-btn" data-use-first="${skill.id}">必须先用</button>
       </article>`;
     })
     .join("");
   document.querySelectorAll("[data-skill-id]").forEach((card) => {
     card.addEventListener("click", () => selectSkill(card.dataset.skillId));
-  });
-  document.querySelectorAll("[data-use-first]").forEach((button) => {
-    button.addEventListener("click", (event) => {
-      event.stopPropagation();
-      selectSkill(button.dataset.useFirst);
-      $("skillUsageInstructions").focus();
-    });
   });
 }
 
@@ -212,17 +176,14 @@ async function selectSkill(skillId) {
     body: JSON.stringify({ skill_id: skillId }),
   });
   $("executeBtn").disabled = false;
-  $("saveSkillUsageBtn").disabled = false;
 }
 
 async function executeCurrentSubtask() {
   const subtask = state.currentSubtask;
   if (!subtask || !state.selectedSkillId) return;
-  clearAutoWindow();
   $("executeBtn").disabled = true;
   $("traceList").innerHTML = "";
   $("summaryPanel").classList.add("hidden");
-  setCharacterState("thinking_to_selecting");
   const result = await api(`/api/subtasks/${subtask.id}/execute`, {
       method: "POST",
       body: JSON.stringify({ skill_id: state.selectedSkillId }),
@@ -239,20 +200,16 @@ function streamExecution(executionId) {
   source.addEventListener("trace", (event) => {
     const trace = JSON.parse(event.data);
     appendTrace(trace);
-    setCharacterState(trace.character_state);
   });
   source.addEventListener("execution_complete", async () => {
     source.close();
-    setCharacterState("reviewing_to_done");
     state.taskDetail = await api(`/api/tasks/${state.taskId}`);
     state.currentSubtask = state.taskDetail.subtasks.find((item) => item.id === state.currentSubtask.id);
     renderSubtasks(state.taskDetail.subtasks, state.taskDetail.task.current_subtask_index || 0);
     renderSummary(state.currentSubtask);
-    startFeedbackWindow();
   });
   source.onerror = () => {
     source.close();
-    setCharacterState("idle");
     $("taskStatus").textContent = "执行流连接失败";
   };
 }
@@ -285,7 +242,6 @@ function renderSummary(subtask) {
 }
 
 function selectRating(rating) {
-  pauseAutoWindow();
   state.selectedRating = rating;
   document.querySelectorAll("[data-rating]").forEach((button) => {
     button.classList.toggle("selected", button.dataset.rating === rating);
@@ -295,7 +251,6 @@ function selectRating(rating) {
 }
 
 function selectCheckpoint(status) {
-  pauseAutoWindow();
   state.checkpointStatus = status;
   renderCheckpointSelection();
   if (status !== "ready") {
@@ -336,7 +291,6 @@ function renderCheckpointSelection() {
 
 async function submitFeedback() {
   if (!state.currentSubtask) return;
-  clearAutoWindow();
   const checkpointReasons = Array.from($("checkpointReasons").querySelectorAll("input:checked")).map((item) => item.value);
   const rating = state.checkpointStatus === "ready" ? state.selectedRating : "bad";
   if (!rating) return;
@@ -359,37 +313,11 @@ async function submitFeedback() {
     return null;
   });
   if (!result) return;
-  state.lastUpgradeTags = result.skill_update?.enhancement_tags || [];
-  state.latestUpgrade = result.skill_upgrade || null;
   state.taskDetail = await api(`/api/tasks/${state.taskId}`);
   $("feedbackComment").value = "";
   $("refinementInstructions").value = "";
-  renderUpgradeDetail(state.latestUpgrade);
   renderTask();
   await loadSkillLibrary();
-}
-
-function renderUpgrade(tags) {
-  $("upgradeTags").innerHTML = tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("");
-  renderUpgradeDetail(state.latestUpgrade);
-}
-
-function renderUpgradeDetail(upgrade) {
-  if (!upgrade) {
-    $("upgradeDetail").innerHTML = "";
-    return;
-  }
-  const sourceFeedback = upgrade.source_feedback || {};
-  $("upgradeDetail").innerHTML = `<article>
-    <strong>升级前</strong>
-    <p>${escapeHtml(upgrade.before_summary || "无")}</p>
-    <strong>升级后</strong>
-    <p>${escapeHtml(upgrade.after_summary || "无")}</p>
-    <strong>为什么升级</strong>
-    <p>${escapeHtml(upgrade.reason || "来自用户反馈或 trace 蒸馏")}</p>
-    <strong>来自哪条 feedback</strong>
-    <p>${escapeHtml(upgrade.feedback_id)} · ${escapeHtml(sourceFeedback.rating || "")} · ${escapeHtml((sourceFeedback.reasons || sourceFeedback.checkpoint_reasons || []).join(", "))}</p>
-  </article>`;
 }
 
 async function submitFinalEvaluation() {
@@ -411,20 +339,8 @@ async function submitFinalEvaluation() {
   $("taskStatus").textContent = result.task.status;
 }
 
-function startSkillSelectionWindow() {
-  scheduleAutoWindow({
-    mode: "skill",
-    seconds: AUTO_SKILL_SECONDS,
-    title: "Skill 选择窗口",
-    hint: "可选择任意 skill；不操作将使用 Top-1 自动执行。",
-    actionText: "后自动执行",
-    callback: () => executeCurrentSubtask(),
-  });
-}
-
 function openPlanEditor() {
   if (!state.taskDetail) return;
-  pauseAutoWindow();
   const latestRevision = (state.taskDetail.plan_revisions || []).at(-1);
   const planText = latestRevision?.plan_text || (state.taskDetail.subtasks || [])
     .map((subtask) => `${subtask.index}. ${subtask.goal}`)
@@ -439,7 +355,6 @@ function closePlanEditor() {
 
 async function savePlanRevision() {
   if (!state.taskId) return;
-  clearAutoWindow();
   const result = await api(`/api/tasks/${state.taskId}/plan`, {
     method: "POST",
     body: JSON.stringify({ plan_text: $("planEditorInput").value }),
@@ -449,140 +364,7 @@ async function savePlanRevision() {
   });
   if (!result) return;
   state.taskDetail = result;
-  state.lastUpgradeTags = [];
-  state.latestUpgrade = null;
   closePlanEditor();
-  renderTask();
-  await loadSkillLibrary();
-}
-
-function renderSkillUsagePolicy(subtask) {
-  $("skillUsagePanel").classList.toggle("hidden", !subtask);
-  $("saveSkillUsageBtn").disabled = !state.selectedSkillId;
-  const policy = subtask?.skill_usage_policy || {};
-  $("skillUsageInstructions").value = policy.instructions || "";
-}
-
-async function saveSkillUsage() {
-  if (!state.currentSubtask || !state.selectedSkillId) return;
-  pauseAutoWindow();
-  const result = await api(`/api/subtasks/${state.currentSubtask.id}/skill-usage`, {
-    method: "POST",
-    body: JSON.stringify({
-      skill_id: state.selectedSkillId,
-      must_use_first: true,
-      instructions: $("skillUsageInstructions").value.trim(),
-    }),
-  }).catch((error) => {
-    showError(error);
-    return null;
-  });
-  if (!result) return;
-  state.currentSubtask = { ...state.currentSubtask, ...result.subtask };
-  $("taskStatus").textContent = "已设置 skill 必须先用";
-}
-
-function startFeedbackWindow() {
-  if (!state.currentSubtask || state.currentSubtask.status !== "waiting_feedback") return;
-  scheduleAutoWindow({
-    mode: "feedback",
-    seconds: AUTO_FEEDBACK_SECONDS,
-    title: "Subtask 反馈窗口",
-    hint: "可评价本步结果；不操作将按 Normal 自动继续下一个子任务。",
-    actionText: "后默认继续",
-    callback: () => submitDefaultFeedback(),
-  });
-}
-
-function scheduleAutoWindow({ mode, seconds, title, hint, actionText, callback }) {
-  clearAutoWindow();
-  state.auto.mode = mode;
-  state.auto.remaining = seconds;
-  state.auto.paused = false;
-  state.auto.callback = callback;
-  $("interactionTitle").textContent = title;
-  $("interactionHint").textContent = hint;
-  $("pauseAutoBtn").textContent = "暂停";
-  $("continueNowBtn").textContent = "立即继续";
-  $("interactionPanel").classList.remove("hidden");
-  updateAutoCountdown(actionText);
-  state.auto.timerId = window.setInterval(() => {
-    if (state.auto.paused) return;
-    state.auto.remaining -= 1;
-    updateAutoCountdown(actionText);
-    if (state.auto.remaining <= 0) {
-      const next = state.auto.callback;
-      clearAutoWindow();
-      if (next) next();
-    }
-  }, 1000);
-}
-
-function updateAutoCountdown(actionText = "后继续") {
-  $("interactionCountdown").textContent = `${Math.max(state.auto.remaining, 0)}s ${actionText}`;
-}
-
-function toggleAutoPause() {
-  if (state.auto.mode === "idle") return;
-  state.auto.paused = !state.auto.paused;
-  $("pauseAutoBtn").textContent = state.auto.paused ? "恢复" : "暂停";
-  if (state.auto.paused) {
-    $("interactionCountdown").textContent = "已暂停";
-  } else {
-    updateAutoCountdown(state.auto.mode === "skill" ? "后自动执行" : "后默认继续");
-  }
-}
-
-function pauseAutoWindow() {
-  if (state.auto.mode === "idle") return;
-  state.auto.paused = true;
-  $("pauseAutoBtn").textContent = "恢复";
-  $("interactionCountdown").textContent = "已暂停";
-}
-
-function continueNow() {
-  if (state.auto.mode === "idle") return;
-  const next = state.auto.callback;
-  clearAutoWindow();
-  if (next) next();
-}
-
-function clearAutoWindow() {
-  if (state.auto.timerId) {
-    window.clearInterval(state.auto.timerId);
-  }
-  state.auto = {
-    mode: "idle",
-    remaining: 0,
-    paused: false,
-    timerId: null,
-    callback: null,
-  };
-  $("interactionPanel").classList.add("hidden");
-}
-
-async function submitDefaultFeedback() {
-  if (!state.currentSubtask) return;
-  const result = await api(`/api/subtasks/${state.currentSubtask.id}/feedback`, {
-    method: "POST",
-    body: JSON.stringify({
-      rating: "normal",
-      reasons: [],
-      comment: "Auto-continued because the user did not provide subtask feedback within the interaction window.",
-      source: "system_default",
-      is_explicit: false,
-      checkpoint_status: "ready",
-      checkpoint_reasons: [],
-      refinement_instructions: "",
-    }),
-  }).catch((error) => {
-    showError(error);
-    return null;
-  });
-  if (!result) return;
-  state.lastUpgradeTags = result.skill_update?.enhancement_tags || [];
-  state.latestUpgrade = result.skill_upgrade || null;
-  state.taskDetail = await api(`/api/tasks/${state.taskId}`);
   renderTask();
   await loadSkillLibrary();
 }
@@ -647,11 +429,6 @@ function renderSkillLibraryDetail(skill) {
       <div class="metric"><span>Avg. Runtime</span><strong>${metrics.avg_runtime ?? 0}s</strong></div>
       <div class="metric"><span>Usage</span><strong>${metrics.usage_count ?? 0}</strong></div>
     </div>`;
-}
-
-function setCharacterState(value) {
-  $("characterState").textContent = value;
-  $("character").className = `character ${value || "idle"}`;
 }
 
 function escapeHtml(value) {

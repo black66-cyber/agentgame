@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node index.js",
     "start": "node index.js",
-    "check": "node --check index.js"
+    "check": "node --check index.js",
+    "test:experiment": "node --test ../experiments/skill-evolution/tests/*.test.mjs"
   }
 }
-

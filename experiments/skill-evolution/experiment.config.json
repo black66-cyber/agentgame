@@ -1,0 +1,41 @@
+{
+  "experiment_id": "productivity-flow-skill-evolution-v1",
+  "benchmark_manifest": "benchmark/productivity_flow.json",
+  "rounds": 6,
+  "tasks_per_round": 10,
+  "replicates": 3,
+  "recommended_replicates_for_publication": 5,
+  "arms": {
+    "evolution": {
+      "skill_evolution_enabled": true
+    },
+    "frozen": {
+      "skill_evolution_enabled": false
+    }
+  },
+  "splits": ["online_seen", "heldout_transfer"],
+  "max_repairs_per_subtask": 3,
+  "acceptance_thresholds_by_persona": {
+    "strict_researcher": 0.9,
+    "data_curator": 0.9,
+    "operations_manager": 0.85,
+    "web_archivist": 0.88,
+    "vision_organizer": 0.9
+  },
+  "random_seeds": [20260628, 20260629, 20260630, 20260701, 20260702],
+  "time_noninferiority_ratio": 1.2,
+  "plateau_thresholds": {
+    "tsr_exec_absolute": 0.02,
+    "ar_final_absolute": 0.02,
+    "rpr_all_absolute": 0.1,
+    "consecutive_rounds": 2
+  },
+  "required_controls": [
+    "same model and decoding parameters",
+    "same tool and network configuration",
+    "same initial skill content hash",
+    "paired task order within replicate",
+    "isolated data, skills, cache, and artifact directories"
+  ]
+}
+

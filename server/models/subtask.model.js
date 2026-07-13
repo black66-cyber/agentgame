@@ -10,6 +10,8 @@ export function createSubtask({ taskId, index, goal, planRevisionId, status = "p
     status,
     candidate_skill_ids: [],
     selected_skill_id: null,
+    selected_skill_version: null,
+    skill_selection_log: [],
     skill_usage_policy: {},
     execution_id: null,
     result: null,

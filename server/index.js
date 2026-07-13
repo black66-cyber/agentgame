@@ -41,7 +41,7 @@ const openClawAdapter = createOpenClawAdapter({
   },
 });
 
-const plannerService = new PlannerService();
+const plannerService = new PlannerService({ llmAdapter });
 const planRevisionService = new PlanRevisionService(repo);
 const recommendService = new RecommendService({
   repo,
@@ -51,7 +51,13 @@ const recommendService = new RecommendService({
 });
 recommendService.syncSeedSkills();
 
-const traceService = new TraceService({ repo, recommendService, valueGate: env.valueGate, llmAdapter });
+const traceService = new TraceService({
+  repo,
+  recommendService,
+  valueGate: env.valueGate,
+  llmAdapter,
+  evolutionEnabled: env.skillEvolutionEnabled,
+});
 const artifactService = new ArtifactService({ repo, artifactsDir: env.artifactsDir });
 const executeService = new ExecuteService({ repo, eventBus, openClawAdapter, artifactService, recommendService });
 const skillUsageService = new SkillUsageService(repo);

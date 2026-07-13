@@ -75,6 +75,16 @@ Expected executor response:
 
 Restart the server after editing `.env`. The lab page shows the current local model/proxy status in the top-right pill.
 
+For isolated skill-evolution experiments, these optional environment variables keep arms and replicates from sharing state:
+
+```bash
+DATA_DIR=/absolute/run/data
+SKILLS_DIR=/absolute/run/skills
+CACHE_DIR=/absolute/run/cache
+ARTIFACTS_DIR=/absolute/run/artifacts
+SKILL_EVOLUTION_ENABLED=true   # false for the frozen control arm
+```
+
 The current MVP uses a dependency-free Node.js server and browser-native JavaScript. Data is stored as JSON files in `server/data/`.
 
 Skills are task-scoped at execution time. Global `skills/*.SKILL.md` files are seed templates; each Task gets task-level skill copies in `cache/tasks/{task_id}/skills/`, and feedback updates those task-level skills first.
@@ -107,3 +117,6 @@ skills/                    Source SKILL.md files used by the engine
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [04 Data Model](docs/04-data-model.md)
+- [Skill Evolution Validation](experiments/skill-evolution/README.md)
+- [ver5 Skill Matching and Evolution](docs/ver5-skill-matching-evolution.md)
+- [CL-bench Life Evaluation Runbook](experiments/skill-evolution/clbench-life-runbook.md)

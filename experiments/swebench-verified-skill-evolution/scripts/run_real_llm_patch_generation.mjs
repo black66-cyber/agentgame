@@ -1,0 +1,1282 @@
+#!/usr/bin/env node
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve("experiments/swebench-verified-skill-evolution");
+const VENV_PY = path.join(ROOT, ".venv", "bin", "python");
+const INSTANCE_COUNT = Number(arg("--instance-count") || 10);
+const INSTANCE_IDS = (arg("--instance-ids") || "").split(",").map((item) => item.trim()).filter(Boolean);
+const ROUNDS = Number(arg("--rounds") || 5);
+const PATCH_GATE_MAX_ATTEMPTS = Number(arg("--patch-gate-max-attempts") || process.env.PATCH_GATE_MAX_ATTEMPTS || 1);
+const VALUE_GATE_MAX_ATTEMPTS = Number(arg("--value-gate-max-attempts") || process.env.VALUE_GATE_MAX_ATTEMPTS || 1);
+const AGENT_TIMEOUT_SECONDS = Number(arg("--agent-timeout") || process.env.SWEBENCH_AGENT_TIMEOUT_SECONDS || 0);
+const ARM = normalizeArm(arg("--arm") || process.env.SWEBENCH_SKILL_ARM || "evolving_skill");
+const RUN_ID = arg("--run-id") || `real_llm_10task_${timestamp()}`;
+const RUN_DIR = path.join(ROOT, "runs", RUN_ID);
+const MODEL_NAME = "openclaw-real-llm-patch-generation";
+const OPENCLAW = process.env.OPENCLAW_CLI_PATH || "openclaw";
+const DOCKER_BIN = "/Applications/Docker.app/Contents/Resources/bin";
+
+fs.mkdirSync(path.join(RUN_DIR, "skills"), { recursive: true });
+fs.mkdirSync(path.join(RUN_DIR, "predictions"), { recursive: true });
+fs.mkdirSync(path.join(RUN_DIR, "llm_outputs"), { recursive: true });
+fs.mkdirSync(path.join(RUN_DIR, "reports"), { recursive: true });
+fs.mkdirSync(path.join(RUN_DIR, "patch_checks"), { recursive: true });
+
+const instances = loadInstances(INSTANCE_COUNT, INSTANCE_IDS);
+const manifest = {
+  benchmark: "SWE-bench Verified",
+  run_id: RUN_ID,
+  arm: ARM,
+  instance_count: INSTANCE_COUNT,
+  rounds: ROUNDS,
+  retry_policy: {
+    patch_gate_max_attempts: PATCH_GATE_MAX_ATTEMPTS,
+    patch_gate_attempts_count_toward_value_gate: false,
+    value_gate_max_attempts: VALUE_GATE_MAX_ATTEMPTS,
+    agent_timeout_seconds: AGENT_TIMEOUT_SECONDS,
+    value_gate_failure_policy: "Evaluate one candidate by default. If it fails PatchGate or ValueGate, keep the previous accepted round result and stable skill for this round; pass the failure analysis into the next round so it can generate a fresh candidate patch.",
+  },
+  skill_patch_operations: {
+    append: "Append new rules, workflow steps, or notes to the end of the skill document.",
+    insert_after: "Insert new content after an explicit target text, heading, or existing rule in the skill document.",
+    replace: "Replace an existing skill text span with a new text span.",
+    delete: "Delete an existing skill text span from the skill document.",
+  },
+  arms: {
+    no_skill: "Only a neutral no-skill placeholder is supplied; no repair guidance and no skill evolution are performed. This measures repeated LLM sampling plus verifier feedback without a skill scaffold.",
+    frozen_skill: "The initial skill is supplied every round but never updated. This measures repeated LLM sampling plus a static skill scaffold.",
+    evolving_skill: "Accepted traces update the skill with reusable efficient-trace rules; rejected traces roll back to the previous stable skill.",
+  },
+  q_definition: "Q = 1 if official SWE-bench instance report has resolved=true else 0",
+  value_gate_definition: "DeltaV > 0 after candidate execution; Q is binary resolved, time/token are agent execution only.",
+  accounting: {
+    agent_execution_time_seconds: "OpenClaw agent call wall time for retrieving/using the current skill and producing the task patch.",
+    agent_execution_token_count: "OpenClaw agentMeta.usage for the task-execution patch generation call only.",
+    verifier_harness_seconds: "Official SWE-bench Docker verifier wall time; logged separately and excluded from value gate.",
+    excluded: "Trace analysis, feedback analysis, skill patch generation, candidate patch selection, internal repair decisions, safety/generalization checks, value comparison, and verifier execution are excluded from agent execution cost.",
+  },
+  instances: instances.map((item) => ({
+    instance_id: item.instance_id,
+    repo: item.repo,
+    difficulty: item.difficulty,
+    patch_chars_gold: item.patch?.length || 0,
+  })),
+};
+fs.writeFileSync(path.join(RUN_DIR, "manifest.json"), JSON.stringify(manifest, null, 2));
+
+const allRows = [];
+for (const instance of instances) {
+  console.log(`\n=== Instance ${instance.instance_id} (${instance.repo}) ===`);
+  const seedSkill = ARM === "no_skill" ? emptySkill(instance) : initialSkill(instance);
+  let skill = seedSkill;
+  let executionFeedback = [
+    `Initial attempt. Generate a minimal production-code patch for ${instance.instance_id}.`,
+    "Use official verifier feedback after each round to repair the patch.",
+  ].join("\n");
+  let baselineValueGate = null;
+  let previousValueGate = null;
+  let previousAcceptedRow = null;
+
+  for (let round = 1; round <= ROUNDS; round += 1) {
+    const skillPath = path.join(RUN_DIR, "skills", `${instance.instance_id}__round_${pad(round)}.SKILL.md`);
+    fs.writeFileSync(skillPath, skill);
+
+    const roundResult = runRoundWithRetries({
+      instance,
+      round,
+      skill,
+      skillPath,
+      executionFeedback,
+      baselineValueGate,
+      previousValueGate,
+      previousAcceptedRow,
+    });
+    const row = roundResult.row;
+    row.arm = ARM;
+    skill = roundResult.skill;
+    executionFeedback = roundResult.executionFeedback;
+    baselineValueGate = roundResult.baselineValueGate;
+    previousValueGate = roundResult.previousValueGate;
+    previousAcceptedRow = roundResult.previousAcceptedRow;
+    allRows.push(row);
+    appendJsonl(path.join(RUN_DIR, "rounds.jsonl"), row);
+    console.log(
+      `round=${round} Q=${row.Q} resolved=${row.resolved} patch_gate=${row.patch_format_gate?.status ?? "carry_forward"} agent=${row.agent_execution_time_seconds}s verifier=${row.verifier_harness_seconds}s tokens=${row.agent_execution_token_count} deltaV=${row.value_comparison?.delta_v ?? "n/a"} final=${row.final_decision}`,
+    );
+  }
+}
+
+const summary = summarize(allRows);
+fs.writeFileSync(path.join(RUN_DIR, "summary.json"), JSON.stringify(summary, null, 2));
+fs.writeFileSync(path.join(RUN_DIR, "report.md"), renderReport(summary), "utf8");
+console.log(`\nWrote ${path.join(RUN_DIR, "summary.json")}`);
+console.log(`Wrote ${path.join(RUN_DIR, "report.md")}`);
+
+function arg(name) {
+  const idx = process.argv.indexOf(name);
+  return idx >= 0 ? process.argv[idx + 1] : null;
+}
+
+function normalizeArm(value) {
+  const arm = String(value || "").trim().replace(/-/g, "_");
+  const aliases = {
+    empty: "no_skill",
+    noskill: "no_skill",
+    no_skill_empty: "no_skill",
+    static_skill: "frozen_skill",
+    frozen: "frozen_skill",
+    skill_frozen: "frozen_skill",
+    evolving: "evolving_skill",
+    skill_evolution: "evolving_skill",
+  };
+  const normalized = aliases[arm] || arm;
+  if (!["no_skill", "frozen_skill", "evolving_skill"].includes(normalized)) {
+    throw new Error(`Unknown --arm "${value}". Use one of: no_skill, frozen_skill, evolving_skill.`);
+  }
+  return normalized;
+}
+
+function timestamp() {
+  const d = new Date();
+  const z = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`;
+}
+
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
+
+function run(cmd, args, options = {}) {
+  const result = spawnSync(cmd, args, {
+    encoding: "utf8",
+    maxBuffer: 1024 * 1024 * 100,
+    ...options,
+  });
+  if (result.error) throw result.error;
+  return result;
+}
+
+function loadInstances(count, instanceIds = []) {
+  const idsJson = JSON.stringify(instanceIds);
+  const script = `
+from datasets import load_dataset
+import json
+ds = load_dataset("SWE-bench/SWE-bench_Verified", split="test")
+target_ids = set(${idsJson})
+items = []
+for ex in ds:
+    patch = ex.get("patch") or ""
+    if target_ids and ex["instance_id"] not in target_ids:
+        continue
+    if target_ids or len(patch) <= 1200:
+        items.append({
+            "instance_id": ex["instance_id"],
+            "repo": ex["repo"],
+            "base_commit": ex["base_commit"],
+            "difficulty": ex.get("difficulty"),
+            "problem_statement": ex["problem_statement"],
+            "patch": patch,
+            "FAIL_TO_PASS": ex.get("FAIL_TO_PASS"),
+            "PASS_TO_PASS": ex.get("PASS_TO_PASS"),
+        })
+items = sorted(items, key=lambda x: (x.get("difficulty") or "", len(x["patch"]), x["instance_id"]))
+if target_ids:
+    found = {x["instance_id"] for x in items}
+    missing = sorted(target_ids - found)
+    if missing:
+        raise SystemExit("Missing SWE-bench instance ids: " + ",".join(missing))
+else:
+    items = items[:${count}]
+print(json.dumps(items, ensure_ascii=False))
+`;
+  const result = run(VENV_PY, ["-c", script], {
+    cwd: path.resolve("."),
+    env: hfOfflineEnv(),
+  });
+  if (result.status !== 0) throw new Error(`load instances failed:\n${result.stderr}\n${result.stdout}`);
+  return JSON.parse(result.stdout.slice(result.stdout.indexOf("[")));
+}
+
+function initialSkill(instance) {
+  return `# SWE-bench Verified Code Repair
+
+id: swebench_verified_code_repair
+name: SWE-bench Verified Code Repair
+tags: swebench, code-repair, verifier
+skill_type: user_task
+recommended_for_user_tasks: true
+activation_condition: Use when a future task requires generating a minimal patch for a SWE-bench Verified issue.
+location: ${RUN_DIR}/skills/<instance>__round_<round>.SKILL.md
+
+## Purpose
+
+- Generate minimal production-code patches for real GitHub issues and use official SWE-bench verifier feedback to repair them.
+
+## When To Use
+
+- Use for patch-based software repair tasks with an issue statement, repository metadata, and verifier tests.
+- Do not use for non-code tasks or tasks without a patch verifier.
+
+## Inputs
+
+- Instance id: ${instance.instance_id}
+- Repository: ${instance.repo}
+- Issue statement, current skill, prior verifier feedback, FAIL_TO_PASS and PASS_TO_PASS names.
+
+## Pre-Checks
+
+- Return a valid unified diff only.
+- Prefer production-code changes over test-only changes.
+- Keep the patch minimal and scoped to the issue.
+
+## Steps
+
+- Identify the expected behavior from the issue.
+- Locate the likely implementation hook or dispatch table.
+- Produce a minimal unified diff.
+- After verifier failure, use failing FAIL_TO_PASS tests to repair the next patch.
+
+## Execution Rules
+
+- Do not include markdown fences around the patch.
+- Do not modify tests in the model prediction.
+- Preserve PASS_TO_PASS behavior.
+
+## Pitfalls
+
+- Empty patches are counted as unresolved.
+- Prose-only answers are invalid.
+- A patch that applies cleanly can still fail if exact output strings are wrong.
+
+## Output Contract
+
+- Output only a unified diff beginning with "diff --git".
+
+## Verification
+
+- Official SWE-bench Docker verifier decides Q.
+
+## Trace Basis
+
+- Trace summary evidence: initial real-LLM SWE-bench repair skill.
+- Output evidence: pending real LLM patch.
+- Feedback evidence: none yet.
+- Acceptance/value evidence: accepted=false, value_gate=pending.
+`;
+}
+
+function emptySkill(instance) {
+  return `No reusable skill is supplied for this control arm (${instance.instance_id}).`;
+}
+
+function runRoundWithRetries({
+  instance,
+  round,
+  skill,
+  skillPath,
+  executionFeedback,
+  baselineValueGate,
+  previousValueGate,
+  previousAcceptedRow,
+}) {
+  let valueFeedback = executionFeedback;
+  const rejectedValueAttempts = [];
+  for (let valueAttempt = 1; valueAttempt <= VALUE_GATE_MAX_ATTEMPTS; valueAttempt += 1) {
+    const candidate = runCandidateWithPatchGateRetries({
+      instance,
+      round,
+      skill,
+      skillPath,
+      executionFeedback: valueFeedback,
+      valueAttempt,
+    });
+    for (const attempt of candidate.patchAttempts) appendJsonl(path.join(RUN_DIR, "attempts.jsonl"), attempt);
+
+    if (!candidate.row) {
+      const carried = carryForwardOrFailure({
+        instance,
+        round,
+        previousAcceptedRow,
+        reason: `patch_gate_exhausted_after_${PATCH_GATE_MAX_ATTEMPTS}_attempts`,
+        attempts: candidate.patchAttempts,
+      });
+      return {
+        row: carried,
+        skill,
+        executionFeedback: patchGateFeedback(candidate.lastPatchGate, PATCH_GATE_MAX_ATTEMPTS),
+        baselineValueGate,
+        previousValueGate,
+        previousAcceptedRow,
+      };
+    }
+
+    const row = candidate.row;
+    row.value_gate = computeRoundValueGate({
+      Q: row.Q,
+      agentExecutionSeconds: row.agent_execution_time_seconds,
+      agentExecutionTokens: row.agent_execution_token_count,
+      baselineValueGate,
+    });
+    const nextBaselineValueGate = baselineValueGate || row.value_gate;
+    row.value_comparison = previousValueGate
+      ? compareRoundValue({ before: previousValueGate, after: row.value_gate })
+      : null;
+    const valueDecision = decideValueGatePass({ previousValueGate, currentRow: row });
+    row.value_gate_candidate_pass = valueDecision.pass;
+    row.value_gate_decision_reason = valueDecision.reason;
+    row.value_attempt = valueAttempt;
+    row.patch_gate_attempts_used = candidate.patchAttempts.length;
+
+    const baselineRound = !previousValueGate;
+    if (baselineRound || row.value_gate_candidate_pass === true) {
+      const verifierFeedback = feedbackFromVerifier(row);
+      const skillEvolution = ARM === "evolving_skill"
+        ? evolveSkillDeterministically({ previousSkill: skill, row, feedback: verifierFeedback, previousAcceptedRow })
+        : {
+          skill,
+          operations: [],
+          committed: false,
+          policy: `${ARM} control arm: keep the skill fixed; do not distill accepted traces into the skill.`,
+        };
+      row.skill_update_committed = skillEvolution.committed;
+      row.skill_update_policy = skillEvolution.policy;
+      row.skill_patch_operations = skillEvolution.operations || [];
+      row.final_decision = baselineRound ? "accepted_as_baseline" : "accepted_value_gate_passed";
+      return {
+        row,
+        skill: skillEvolution.skill,
+        executionFeedback: verifierFeedback,
+        baselineValueGate: nextBaselineValueGate,
+        previousValueGate: row.value_gate,
+        previousAcceptedRow: row,
+      };
+    }
+
+    row.skill_update_committed = false;
+    row.skill_update_policy = "DeltaV<=0, candidate rejected; keep the previous stable skill for this round. The next round receives the failure analysis and generates a fresh candidate patch.";
+    row.skill_patch_operations = [];
+    row.final_decision = "rejected_value_gate_failed";
+    rejectedValueAttempts.push(row);
+    appendJsonl(path.join(RUN_DIR, "attempts.jsonl"), {
+      ...row,
+      record_type: "value_gate_rejected_candidate",
+    });
+    valueFeedback = valueGateRetryFeedback(row, valueAttempt);
+  }
+
+  return {
+    row: carryForwardOrFailure({
+      instance,
+      round,
+      previousAcceptedRow,
+      reason: `value_gate_failed_after_${VALUE_GATE_MAX_ATTEMPTS}_attempts`,
+      attempts: rejectedValueAttempts,
+    }),
+    skill,
+    executionFeedback: valueFeedback,
+    baselineValueGate,
+    previousValueGate,
+    previousAcceptedRow,
+  };
+}
+
+function runCandidateWithPatchGateRetries({ instance, round, skill, skillPath, executionFeedback, valueAttempt }) {
+  let feedback = executionFeedback;
+  const patchAttempts = [];
+  let lastPatchGate = null;
+  for (let patchAttempt = 1; patchAttempt <= PATCH_GATE_MAX_ATTEMPTS; patchAttempt += 1) {
+    const attemptLabel = `r${pad(round)}_v${pad(valueAttempt)}_p${pad(patchAttempt)}`;
+    const candidate = materializeCandidate({
+      instance,
+      round,
+      skill,
+      skillPath,
+      feedback,
+      valueAttempt,
+      patchAttempt,
+      attemptLabel,
+    });
+    const attemptRecord = {
+      ...candidate.row,
+      record_type: candidate.patchGate.should_run_verifier ? "patch_gate_passed_candidate" : "patch_gate_failed_candidate",
+      value_attempt: valueAttempt,
+      patch_attempt: patchAttempt,
+      final_decision: candidate.patchGate.should_run_verifier ? "sent_to_verifier" : "retry_patch_generation",
+    };
+    patchAttempts.push(attemptRecord);
+    lastPatchGate = candidate.patchGate;
+    if (candidate.patchGate.should_run_verifier) {
+      return { row: candidate.row, patchAttempts, lastPatchGate };
+    }
+    feedback = patchGateFeedback(candidate.patchGate, patchAttempt);
+  }
+  return { row: null, patchAttempts, lastPatchGate };
+}
+
+function materializeCandidate({ instance, round, skill, skillPath, feedback, valueAttempt, patchAttempt, attemptLabel }) {
+  const llm = generatePatchWithOpenClaw({ instance, skill, previousFeedback: feedback, round, valueAttempt, patchAttempt, attemptLabel });
+  const patch = normalizePatch(llm.text);
+  const predPath = path.join(RUN_DIR, "predictions", `${instance.instance_id}__${attemptLabel}.jsonl`);
+  fs.writeFileSync(
+    predPath,
+    JSON.stringify({
+      instance_id: instance.instance_id,
+      model_name_or_path: `${MODEL_NAME}-${attemptLabel}`,
+      model_patch: patch,
+    }) + "\n",
+  );
+  fs.writeFileSync(
+    path.join(RUN_DIR, "llm_outputs", `${instance.instance_id}__${attemptLabel}.json`),
+    JSON.stringify({ ...llm, normalized_patch: patch, value_attempt: valueAttempt, patch_attempt: patchAttempt }, null, 2),
+  );
+
+  const patchGate = runPatchFormatGate({ instance, round, patch, attemptLabel });
+  const verifier = patchGate.should_run_verifier
+    ? runVerifier({ instanceId: instance.instance_id, predictionPath: predPath, round, attemptLabel })
+    : skippedVerifier(patchGate);
+  const row = summarizeRound({
+    instance,
+    round,
+    skillPath,
+    predPath,
+    patch,
+    llm,
+    verifier,
+    patchGate,
+    valueAttempt,
+    patchAttempt,
+    attemptLabel,
+  });
+  return { row, patchGate };
+}
+
+function generatePatchWithOpenClaw({ instance, skill, previousFeedback, round, valueAttempt = 1, patchAttempt = 1, attemptLabel = "" }) {
+  const prompt = [
+    "You are a software repair agent participating in SWE-bench Verified.",
+    "Generate a minimal unified diff patch that resolves the issue.",
+    "Output ONLY the unified diff. No markdown fences, no commentary.",
+    "The output must be accepted by a strict patch-format gate before official verification.",
+    "Do not include markers such as *** Begin Patch or *** End Patch.",
+    "Make hunk headers match the exact number of added/removed/context lines.",
+    "",
+    `Instance: ${instance.instance_id}`,
+    `Repository: ${instance.repo}`,
+    `Difficulty: ${instance.difficulty || "unknown"}`,
+    `FAIL_TO_PASS: ${instance.FAIL_TO_PASS}`,
+    `PASS_TO_PASS: ${instance.PASS_TO_PASS}`,
+    "",
+    "Issue statement:",
+    instance.problem_statement,
+    "",
+    "Current skill:",
+    skill,
+    "",
+    "Verifier/user feedback from previous round:",
+    previousFeedback,
+    "",
+    `Round: ${round}`,
+    `ValueGate attempt: ${valueAttempt}/${VALUE_GATE_MAX_ATTEMPTS}`,
+    `PatchGate attempt: ${patchAttempt}/${PATCH_GATE_MAX_ATTEMPTS}`,
+  ].join("\n");
+  const sessionKey = `agent:main:swebench-real-llm:${RUN_ID}:${instance.instance_id}:${attemptLabel || `round-${round}`}`;
+  const start = Date.now();
+  const result = run(
+    OPENCLAW,
+    ["agent", "--session-key", sessionKey, "--message", prompt, "--json", "--timeout", String(AGENT_TIMEOUT_SECONDS)],
+    { cwd: path.resolve("."), env: process.env },
+  );
+  const seconds = round2((Date.now() - start) / 1000);
+  const combined = `${result.stdout || ""}\n${result.stderr || ""}`;
+  if (result.status !== 0) {
+    return {
+      ok: false,
+      text: "",
+      error: combined.slice(0, 8000),
+      llm_patch_seconds: seconds,
+      usage: { input: 0, output: 0, total: 0 },
+      raw: combined,
+    };
+  }
+  const payload = parseOpenClawJson(combined);
+  const resultEnvelope = payload?.result || payload || {};
+  const text = resultEnvelope?.payloads?.map((p) => p.text || "").join("\n").trim()
+    || resultEnvelope?.meta?.finalAssistantVisibleText
+    || resultEnvelope?.meta?.finalAssistantRawText
+    || payload?.finalAssistantVisibleText
+    || "";
+  const usage = resultEnvelope?.meta?.agentMeta?.usage || resultEnvelope?.meta?.agentMeta?.lastCallUsage || {};
+  return {
+    ok: true,
+    text,
+    llm_patch_seconds: seconds,
+    usage: {
+      input: Number(usage.input || usage.prompt_tokens || 0),
+      output: Number(usage.output || usage.completion_tokens || 0),
+      total: Number(usage.total || 0),
+    },
+    raw: combined,
+    session_key: sessionKey,
+    session_id: resultEnvelope?.meta?.agentMeta?.sessionId || payload?.meta?.sessionId || null,
+  };
+}
+
+function parseOpenClawJson(text) {
+  const trimmed = String(text || "").trim();
+  if (trimmed.startsWith("{")) return JSON.parse(firstBalancedJson(trimmed));
+  const idx = text.indexOf('{\n  "payloads"');
+  if (idx < 0) {
+    const alt = text.indexOf('{"payloads"');
+    if (alt < 0) {
+      const any = text.indexOf("{");
+      return any >= 0 ? JSON.parse(firstBalancedJson(text.slice(any))) : null;
+    }
+    return JSON.parse(firstBalancedJson(text.slice(alt)));
+  }
+  return JSON.parse(firstBalancedJson(text.slice(idx)));
+}
+
+function firstBalancedJson(text) {
+  let depth = 0;
+  let inString = false;
+  let escape = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inString) {
+      if (escape) {
+        escape = false;
+      } else if (ch === "\\") {
+        escape = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (ch === '"') inString = true;
+    if (ch === "{") depth += 1;
+    if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) return text.slice(0, i + 1);
+    }
+  }
+  return text;
+}
+
+function normalizePatch(text) {
+  const clean = String(text || "").trim().replace(/^```(?:diff|patch)?\s*/i, "").replace(/```$/i, "").trim();
+  const idx = clean.indexOf("diff --git ");
+  if (idx >= 0) return clean.slice(idx).trim() + "\n";
+  return clean.startsWith("--- ") ? clean + "\n" : "";
+}
+
+function summarizePatch(patch) {
+  const files = [];
+  let currentFile = null;
+  let hunks = 0;
+  let added = 0;
+  let removed = 0;
+  for (const line of String(patch || "").split(/\r?\n/)) {
+    const diff = line.match(/^diff --git a\/(.+?) b\/(.+)$/);
+    if (diff) {
+      currentFile = diff[2];
+      if (!files.includes(currentFile)) files.push(currentFile);
+      continue;
+    }
+    const plusFile = line.match(/^\+\+\+\s+b\/(.+)$/);
+    if (plusFile && !currentFile) {
+      currentFile = plusFile[1];
+      if (!files.includes(currentFile)) files.push(currentFile);
+      continue;
+    }
+    if (line.startsWith("@@ ")) hunks += 1;
+    if (line.startsWith("+") && !line.startsWith("+++")) added += 1;
+    if (line.startsWith("-") && !line.startsWith("---")) removed += 1;
+  }
+  return {
+    files,
+    file_count: files.length,
+    hunks,
+    added_lines: added,
+    removed_lines: removed,
+    total_changed_lines: added + removed,
+  };
+}
+
+function runPatchFormatGate({ instance, round, patch, attemptLabel = `round_${pad(round)}` }) {
+  const patchPath = path.join(RUN_DIR, "patch_checks", `${instance.instance_id}__${attemptLabel}.diff`);
+  fs.writeFileSync(patchPath, patch || "", "utf8");
+  const syntax = validateUnifiedDiff(patch);
+  const worktree = findPatchCheckWorktree(instance);
+  if (!syntax.ok) {
+    return {
+      status: "failed_syntax",
+      should_run_verifier: false,
+      patch_apply_success: false,
+      patch_check_tool: "unified_diff_parser",
+      patch_check_file: path.relative(RUN_DIR, patchPath),
+      worktree: worktree ? path.relative(path.resolve("."), worktree) : null,
+      diagnostics: syntax.diagnostics,
+    };
+  }
+  if (!worktree) {
+    return {
+      status: "skipped_no_worktree",
+      should_run_verifier: true,
+      patch_apply_success: null,
+      patch_check_tool: "git apply --check",
+      patch_check_file: path.relative(RUN_DIR, patchPath),
+      worktree: null,
+      diagnostics: ["No local repository worktree configured; official SWE-bench verifier will perform the authoritative apply/test step."],
+    };
+  }
+  const gitCheck = run("git", ["apply", "--check", patchPath], { cwd: worktree });
+  if (gitCheck.status === 0) {
+    return {
+      status: "passed_git_apply_check",
+      should_run_verifier: true,
+      patch_apply_success: true,
+      patch_check_tool: "git apply --check",
+      patch_check_file: path.relative(RUN_DIR, patchPath),
+      worktree: path.relative(path.resolve("."), worktree),
+      diagnostics: [],
+    };
+  }
+  const dryRun = run("patch", ["--dry-run", "-p1"], { cwd: worktree, input: patch });
+  return {
+    status: dryRun.status === 0 ? "passed_patch_dry_run" : "failed_apply_check",
+    should_run_verifier: dryRun.status === 0,
+    patch_apply_success: dryRun.status === 0,
+    patch_check_tool: dryRun.status === 0 ? "patch --dry-run -p1" : "git apply --check / patch --dry-run -p1",
+    patch_check_file: path.relative(RUN_DIR, patchPath),
+    worktree: path.relative(path.resolve("."), worktree),
+    diagnostics: [
+      gitCheck.stderr || gitCheck.stdout || "git apply --check failed.",
+      dryRun.status === 0 ? "patch --dry-run fallback passed." : (dryRun.stderr || dryRun.stdout || "patch --dry-run failed."),
+    ].filter(Boolean).map((item) => String(item).slice(0, 2000)),
+  };
+}
+
+function validateUnifiedDiff(patch) {
+  const text = String(patch || "");
+  const diagnostics = [];
+  if (!text.trim()) diagnostics.push("empty_patch");
+  if (!text.includes("diff --git ") && !text.startsWith("--- ")) diagnostics.push("missing_diff_header");
+  if (!/^---\s+/m.test(text) || !/^\+\+\+\s+/m.test(text)) diagnostics.push("missing_file_headers");
+  if (!/^@@\s+-\d+(?:,\d+)?\s+\+\d+(?:,\d+)?\s+@@/m.test(text)) diagnostics.push("missing_hunk_header");
+  const hunkDiagnostics = validateHunkLineCounts(text);
+  diagnostics.push(...hunkDiagnostics);
+  return { ok: diagnostics.length === 0, diagnostics };
+}
+
+function validateHunkLineCounts(text) {
+  const lines = String(text || "").replace(/\r?\n$/, "").split(/\r?\n/);
+  const diagnostics = [];
+  let current = null;
+  const finish = () => {
+    if (!current) return;
+    if (current.oldSeen !== current.oldExpected || current.newSeen !== current.newExpected) {
+      diagnostics.push(
+        `hunk_line_count_mismatch:${current.header}:expected_old=${current.oldExpected},seen_old=${current.oldSeen},expected_new=${current.newExpected},seen_new=${current.newSeen}`,
+      );
+    }
+  };
+  for (const line of lines) {
+    const header = line.match(/^@@\s+-(\d+)(?:,(\d+))?\s+\+(\d+)(?:,(\d+))?\s+@@/);
+    if (header) {
+      finish();
+      current = {
+        header: line,
+        oldExpected: Number(header[2] || 1),
+        newExpected: Number(header[4] || 1),
+        oldSeen: 0,
+        newSeen: 0,
+      };
+      continue;
+    }
+    if (!current) continue;
+    if (line.startsWith("diff --git ") || line.startsWith("--- ") || line.startsWith("+++ ")) {
+      finish();
+      current = null;
+      continue;
+    }
+    if (line.startsWith("\\ No newline")) continue;
+    if (line.startsWith(" ")) {
+      current.oldSeen += 1;
+      current.newSeen += 1;
+    } else if (line.startsWith("-")) {
+      current.oldSeen += 1;
+    } else if (line.startsWith("+")) {
+      current.newSeen += 1;
+    } else if (line === "") {
+      current.oldSeen += 1;
+      current.newSeen += 1;
+    } else if (line.trim()) {
+      diagnostics.push(`invalid_hunk_line:${line.slice(0, 120)}`);
+    }
+  }
+  finish();
+  return diagnostics;
+}
+
+function findPatchCheckWorktree(instance) {
+  const configured = arg("--worktree-root") || process.env.SWEBENCH_WORKTREE_ROOT || "";
+  if (!configured) return null;
+  const root = path.resolve(configured);
+  const repoName = String(instance.repo || "").split("/").pop();
+  const candidates = [
+    path.join(root, instance.instance_id),
+    path.join(root, instance.repo.replace("/", "__")),
+    path.join(root, repoName),
+    root,
+  ];
+  return candidates.find((dir) => fs.existsSync(path.join(dir, ".git"))) || null;
+}
+
+function skippedVerifier(patchGate) {
+  return {
+    status: 0,
+    verifier_harness_seconds: 0,
+    stdout: "",
+    stderr: `Verifier skipped by patch-format gate: ${patchGate.status}`,
+    run_id: `${RUN_ID}_patch_gate_skipped`,
+    skipped: true,
+  };
+}
+
+function runVerifier({ instanceId, predictionPath, round, attemptLabel = `r${pad(round)}` }) {
+  const runId = `${RUN_ID}_${attemptLabel}_${instanceId}`;
+  const start = Date.now();
+  const result = run(
+    VENV_PY,
+    [
+      "-m",
+      "swebench.harness.run_evaluation",
+      "--dataset_name",
+      "SWE-bench/SWE-bench_Verified",
+      "--predictions_path",
+      path.relative(ROOT, predictionPath),
+      "--instance_ids",
+      instanceId,
+      "--max_workers",
+      "1",
+      "--timeout",
+      "900",
+      "--cache_level",
+      "env",
+      "--run_id",
+      runId,
+      "--namespace",
+      "none",
+      "--report_dir",
+      path.relative(ROOT, path.join(RUN_DIR, "reports", `round_${pad(round)}`)),
+    ],
+    {
+      cwd: ROOT,
+      env: {
+        ...hfOfflineEnv(),
+        PATH: `${DOCKER_BIN}:${process.env.PATH}`,
+      },
+    },
+  );
+  const seconds = round2((Date.now() - start) / 1000);
+  return {
+    status: result.status,
+    verifier_harness_seconds: seconds,
+    stdout: result.stdout,
+    stderr: result.stderr,
+    run_id: runId,
+  };
+}
+
+function summarizeRound({ instance, round, skillPath, predPath, patch, llm, verifier, patchGate, valueAttempt = 1, patchAttempt = 1, attemptLabel = "" }) {
+  const summaryFiles = [
+    path.join(ROOT, `${MODEL_NAME}-${attemptLabel}.${verifier.run_id}.json`),
+    path.join(ROOT, `${MODEL_NAME}-round-${round}.${verifier.run_id}.json`),
+  ];
+  let resolved = false;
+  let emptyPatch = patch.trim().length === 0;
+  let report = null;
+  let reportSummary = null;
+  const summaryFile = summaryFiles.find((file) => fs.existsSync(file));
+  if (summaryFile) {
+    report = JSON.parse(fs.readFileSync(summaryFile, "utf8"));
+    reportSummary = report;
+    resolved = Number(report.resolved_instances || 0) > 0;
+    emptyPatch = Number(report.empty_patch_instances || 0) > 0;
+    fs.copyFileSync(summaryFile, path.join(RUN_DIR, "reports", path.basename(summaryFile)));
+  }
+  const instanceReport = findInstanceReport(verifier.run_id, instance.instance_id);
+  if (instanceReport?.resolved === true) resolved = true;
+  if (instanceReport?.patch_is_None === true || instanceReport?.patch_exists === false) emptyPatch = true;
+  const logPatchApplySuccess = inferPatchApplySuccessFromLogs(verifier.run_id, instance.instance_id);
+  const failToPassSuccess = instanceReport?.tests_status?.FAIL_TO_PASS?.success || [];
+  const failToPassFailure = instanceReport?.tests_status?.FAIL_TO_PASS?.failure || [];
+  const passToPassFailure = instanceReport?.tests_status?.PASS_TO_PASS?.failure || [];
+  const patchApplySuccess = patchGate.patch_apply_success === false
+    ? false
+    : logPatchApplySuccess != null
+      ? logPatchApplySuccess
+      : patchGate.patch_apply_success;
+  return {
+    arm: ARM,
+    instance_id: instance.instance_id,
+    repo: instance.repo,
+    round,
+    value_attempt: valueAttempt,
+    patch_attempt: patchAttempt,
+    attempt_label: attemptLabel,
+    Q: resolved ? 1 : 0,
+    resolved,
+    empty_patch: emptyPatch,
+    patch_format_gate: patchGate,
+    patch_apply_success: patchApplySuccess,
+    llm_patch_seconds: llm.llm_patch_seconds,
+    agent_execution_time_seconds: llm.llm_patch_seconds,
+    verifier_harness_seconds: verifier.verifier_harness_seconds,
+    task_time_seconds_deprecated: round2(llm.llm_patch_seconds + verifier.verifier_harness_seconds),
+    token_input: llm.usage.input,
+    token_output: llm.usage.output,
+    token_total: llm.usage.total,
+    agent_execution_token_count: llm.usage.total,
+    token_source: "OpenClaw agentMeta.usage for task-execution patch-generation call only",
+    skill_file: path.relative(RUN_DIR, skillPath),
+    prediction_file: path.relative(RUN_DIR, predPath),
+    patch_chars: patch.length,
+    patch_summary: summarizePatch(patch),
+    verifier_status: verifier.status,
+    verifier_skipped_by_patch_gate: Boolean(verifier.skipped),
+    verifier_summary: reportSummary ? {
+      completed_instances: reportSummary.completed_instances ?? null,
+      resolved_instances: reportSummary.resolved_instances ?? null,
+      unresolved_instances: reportSummary.unresolved_instances ?? null,
+      error_instances: reportSummary.error_instances ?? null,
+      empty_patch_instances: reportSummary.empty_patch_instances ?? null,
+    } : null,
+    fail_to_pass_success: failToPassSuccess,
+    fail_to_pass_failure: failToPassFailure,
+    fail_to_pass_passed_count: failToPassSuccess.length,
+    fail_to_pass_failed_count: failToPassFailure.length,
+    pass_to_pass_failure: passToPassFailure,
+    pass_to_pass_regression_count: passToPassFailure.length,
+  };
+}
+
+function findInstanceReport(runId, instanceId) {
+  const base = path.join(ROOT, "logs", "run_evaluation", runId);
+  if (!fs.existsSync(base)) return null;
+  const stack = [base];
+  while (stack.length) {
+    const dir = stack.pop();
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, entry.name);
+      if (entry.isDirectory()) stack.push(p);
+      if (entry.isFile() && entry.name === "report.json" && p.includes(instanceId)) {
+        return JSON.parse(fs.readFileSync(p, "utf8"))[instanceId] || null;
+      }
+    }
+  }
+  return null;
+}
+
+function inferPatchApplySuccessFromLogs(runId, instanceId) {
+  const base = path.join(ROOT, "logs", "run_evaluation", runId);
+  if (!fs.existsSync(base)) return null;
+  const stack = [base];
+  while (stack.length) {
+    const dir = stack.pop();
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, entry.name);
+      if (entry.isDirectory()) stack.push(p);
+      if (entry.isFile() && entry.name === "run_instance.log" && p.includes(instanceId)) {
+        const text = fs.readFileSync(p, "utf8");
+        if (/Patch Apply Failed|malformed patch|patch:\s+\*\*\*\*/i.test(text)) return false;
+        if (/Applied patch|Running evaluation|Test output/i.test(text)) return true;
+      }
+    }
+  }
+  return null;
+}
+
+function feedbackFromVerifier(row) {
+  if (row.resolved) {
+    return "Approving behavior: official SWE-bench verifier resolved the instance. Preserve the successful patch strategy and avoid speculative changes.";
+  }
+  if (row.patch_apply_success === false) {
+    return [
+      "Correcting mistake: the previous patch failed the patch-format/apply gate before it could be evaluated.",
+      `Patch gate status: ${row.patch_format_gate?.status}.`,
+      `Diagnostics: ${(row.patch_format_gate?.diagnostics || []).join(" | ") || "patch did not apply cleanly"}.`,
+      "Regenerate a syntactically valid unified diff against the exact base commit; output only the diff.",
+    ].join(" ");
+  }
+  if (row.empty_patch) {
+    return "Correcting mistake: the previous attempt produced an empty or invalid patch. Generate a real unified diff against production code.";
+  }
+  const failing = row.fail_to_pass_failure?.length ? row.fail_to_pass_failure.join(", ") : "the remaining FAIL_TO_PASS target";
+  const passed = row.fail_to_pass_success?.length ? row.fail_to_pass_success.join(", ") : "none";
+  const regressions = row.pass_to_pass_failure?.length ? row.pass_to_pass_failure.join(", ") : "";
+  return [
+    `Correcting mistake: official verifier did not resolve the instance.`,
+    `FAIL_TO_PASS passed: ${passed}.`,
+    `FAIL_TO_PASS still failing: ${failing}.`,
+    regressions
+      ? `PASS_TO_PASS regression detected (${row.pass_to_pass_regression_count}): ${regressions}. Use a minimal patch and preserve existing behavior.`
+      : "No PASS_TO_PASS regression was reported; keep the next patch minimal and targeted.",
+  ].join(" ");
+}
+
+function evolveSkillDeterministically({ previousSkill, row, feedback, previousAcceptedRow = null }) {
+  if (row.value_gate_candidate_pass === false) {
+    return {
+      skill: previousSkill,
+      operations: [],
+      committed: false,
+      policy: "DeltaV<=0, reject candidate skill update and keep the previous stable skill; feedback is still passed to the next task-execution prompt.",
+    };
+  }
+  const skillPatch = updateSkillWithReusableRules(previousSkill, row, feedback, previousAcceptedRow);
+  return {
+    skill: skillPatch.skill,
+    operations: skillPatch.operations,
+    committed: true,
+    policy: row.value_gate_candidate_pass === null
+      ? "Baseline/no prior DeltaV yet; commit reusable and task-local efficient-trace rules, not full round logs."
+      : "DeltaV>0, commit reusable and task-local efficient-trace rules, not full round logs.",
+  };
+}
+
+function updateSkillWithReusableRules(previousSkill, row, feedback, previousAcceptedRow = null) {
+  const operations = [];
+  let nextSkill = previousSkill;
+  const pushOperation = (operation) => {
+    operations.push(operation);
+    nextSkill = applySkillPatchOperation(nextSkill, operation);
+  };
+
+  if (row.resolved && nextSkill.includes("- Output evidence: pending real LLM patch.")) {
+    pushOperation({
+      op: "replace",
+      target: "- Output evidence: pending real LLM patch.",
+      text: "- Output evidence: latest accepted verifier-resolved patch.",
+      reason: "Replace stale initial trace evidence after an accepted verifier-resolved candidate.",
+    });
+  }
+  if (row.resolved && nextSkill.includes("- Feedback evidence: none yet.")) {
+    pushOperation({
+      op: "delete",
+      target: "- Feedback evidence: none yet.\n",
+      reason: "Delete stale no-feedback placeholder once verifier feedback exists.",
+    });
+  }
+
+  const rules = [];
+  if (row.resolved) {
+    rules.push("For future SWE-bench repairs, keep the patch minimal once the verifier target is resolved; avoid speculative edits after a successful verifier signal.");
+  }
+  if (row.patch_apply_success === true) {
+    rules.push("Before returning a patch, ensure it is a clean unified diff with valid file headers and internally consistent hunk line counts.");
+  }
+  if (row.pass_to_pass_regression_count > 0) {
+    rules.push("If PASS_TO_PASS regressions appear, reduce the patch scope and preserve existing behavior outside the failing target.");
+  }
+  const efficientRules = distillEfficientTraceRules(row, previousAcceptedRow);
+  pushBulletPatchOperation({ skill: nextSkill, heading: "## Execution Rules", rules, pushOperation });
+  pushBulletPatchOperation({ skill: nextSkill, heading: "## Efficient Trace Rules", rules: efficientRules, pushOperation });
+  const localRules = distillTaskLocalTraceRules(row);
+  pushBulletPatchOperation({ skill: nextSkill, heading: "## Task-Local Efficient Trace", rules: localRules, pushOperation });
+  return { skill: nextSkill, operations };
+}
+
+function pushBulletPatchOperation({ skill, heading, rules, pushOperation }) {
+  const uniqueRules = rules.filter((rule) => rule && !skill.includes(rule));
+  if (!uniqueRules.length) return;
+  const text = uniqueRules.map((rule) => `- ${rule}`).join("\n");
+  const marker = `${heading}\n\n`;
+  if (skill.includes(marker)) {
+    pushOperation({
+      op: "insert_after",
+      target: marker,
+      text: `${text}\n`,
+      reason: `Insert distilled rule(s) under existing ${heading}.`,
+    });
+    return;
+  }
+  pushOperation({
+    op: "append",
+    text: `${heading}\n\n${text}\n`,
+    reason: `Append new ${heading} section because no matching heading exists.`,
+  });
+}
+
+function applySkillPatchOperation(content, operation) {
+  const text = String(content || "");
+  const op = operation?.op;
+  if (op === "append") {
+    return `${text.trimEnd()}\n\n${String(operation.text || "").trimEnd()}\n`;
+  }
+  if (op === "insert_after") {
+    const target = String(operation.target || "");
+    const idx = text.indexOf(target);
+    if (idx < 0) return text;
+    const insertAt = idx + target.length;
+    return `${text.slice(0, insertAt)}${operation.text || ""}${text.slice(insertAt)}`;
+  }
+  if (op === "replace") {
+    const target = String(operation.target || "");
+    if (!target || !text.includes(target)) return text;
+    return text.replace(target, operation.text || "");
+  }
+  if (op === "delete") {
+    const target = String(operation.target || "");
+    if (!target || !text.includes(target)) return text;
+    return text.replace(target, "");
+  }
+  return text;
+}
+
+function distillEfficientTraceRules(row, previousAcceptedRow = null) {
+  const rules = [];
+  const summary = row.patch_summary || {};
+  const comparison = row.value_comparison || {};
+  const qualityPreserved = row.resolved && Number(comparison.quality_delta ?? 0) >= 0;
+  const timeImproved = Number(comparison.time_delta ?? 0) > 0;
+  const tokenImproved = Number(comparison.token_delta ?? 0) > 0;
+  if (qualityPreserved && (timeImproved || tokenImproved)) {
+    rules.push("When a candidate preserves verifier correctness while reducing agent time or token cost, distill the execution path: start from the failing test and issue keywords, locate the narrow production hook first, and avoid broad repository or web exploration unless the local search is insufficient.");
+  }
+  if (row.resolved && summary.file_count === 1 && summary.hunks <= 1) {
+    rules.push("Prefer a one-file, one-hunk production patch when the failing behavior has a single implementation hook; stop after the smallest verifier-satisfying diff.");
+  }
+  if (previousAcceptedRow && row.resolved && previousAcceptedRow.resolved && row.patch_chars <= previousAcceptedRow.patch_chars) {
+    rules.push("After a resolved round, reproduce the same minimal fix shape before trying alternative patches; optimize by reducing exploration, not by changing unrelated code.");
+  }
+  if (row.patch_apply_success === true && summary.total_changed_lines > 0 && summary.total_changed_lines <= 6) {
+    rules.push("For small verifier-targeted repairs, return the compact diff directly once the implementation hook is identified; do not add explanatory prose or test-only changes.");
+  }
+  return rules;
+}
+
+function distillTaskLocalTraceRules(row) {
+  if (!row.resolved) return [];
+  const summary = row.patch_summary || {};
+  const files = Array.isArray(summary.files) ? summary.files : [];
+  const rules = [];
+  if (files.length) {
+    rules.push(`For this instance, the accepted efficient trace touched only: ${files.join(", ")}.`);
+  }
+  if (summary.hunks) {
+    rules.push(`For this instance, preserve the accepted patch shape: ${summary.file_count || files.length} file(s), ${summary.hunks} hunk(s), ${summary.added_lines || 0} added line(s), ${summary.removed_lines || 0} removed line(s).`);
+  }
+  if (row.fail_to_pass_success?.length) {
+    rules.push(`For this instance, the accepted trace resolves FAIL_TO_PASS: ${row.fail_to_pass_success.join("; ")}.`);
+  }
+  return rules;
+}
+
+function patchGateFeedback(patchGate = null, attemptNumber = 0) {
+  return [
+    "Correcting mistake: patch-format gate rejected the previous candidate before official verification.",
+    `PatchGate attempt: ${attemptNumber}/${PATCH_GATE_MAX_ATTEMPTS}.`,
+    `Status: ${patchGate?.status || "unknown"}.`,
+    `Diagnostics: ${(patchGate?.diagnostics || []).join(" | ") || "unknown patch-format failure"}.`,
+    "Regenerate a fresh unified diff only. Do not include *** Begin Patch, *** End Patch, markdown fences, prose, or stale hunk counts.",
+    "Make each @@ hunk header line count exactly match the following context/add/delete lines.",
+  ].join(" ");
+}
+
+function valueGateRetryFeedback(row, valueAttempt) {
+  return [
+    "Correcting mistake: candidate patch passed patch-format/verifier execution but failed the result value gate.",
+    `ValueGate attempt: ${valueAttempt}/${VALUE_GATE_MAX_ATTEMPTS}.`,
+    `DeltaV=${row.value_comparison?.delta_v}; Q=${row.value_gate?.Q}; agent_time=${row.value_gate?.c_time}; agent_token=${row.value_gate?.c_token}.`,
+    row.value_comparison?.quality_delta < 0 ? "Q regressed; restore task correctness." : null,
+    row.value_comparison?.time_delta < 0 ? "Agent execution time increased; simplify the strategy and patch." : null,
+    row.value_comparison?.token_delta < 0 ? "Agent token cost increased; reduce unnecessary context and produce a smaller diff." : null,
+    "Regenerate a candidate that improves DeltaV while preserving verifier correctness.",
+  ].filter(Boolean).join(" ");
+}
+
+function carryForwardOrFailure({ instance, round, previousAcceptedRow, reason, attempts = [] }) {
+  if (previousAcceptedRow) {
+    return {
+      ...previousAcceptedRow,
+      round,
+      carried_forward: true,
+      carried_forward_from_round: previousAcceptedRow.round,
+      final_decision: "carried_forward_previous_result",
+      carry_forward_reason: reason,
+      rejected_attempt_count: attempts.length,
+      rejected_attempt_labels: attempts.map((attempt) => attempt.attempt_label).filter(Boolean),
+      skill_patch_operations: [],
+      value_attempt: null,
+      patch_attempt: null,
+    };
+  }
+  return {
+    arm: ARM,
+    instance_id: instance.instance_id,
+    repo: instance.repo,
+    round,
+    Q: 0,
+    resolved: false,
+    carried_forward: false,
+    final_decision: "failed_no_previous_result",
+    carry_forward_reason: reason,
+    rejected_attempt_count: attempts.length,
+    rejected_attempt_labels: attempts.map((attempt) => attempt.attempt_label).filter(Boolean),
+    skill_patch_operations: [],
+    patch_apply_success: false,
+    agent_execution_time_seconds: 0,
+    verifier_harness_seconds: 0,
+    agent_execution_token_count: 0,
+    fail_to_pass_passed_count: 0,
+    fail_to_pass_failed_count: 0,
+    pass_to_pass_regression_count: 0,
+    value_gate_candidate_pass: false,
+  };
+}
+
+function computeRoundValueGate({ Q, agentExecutionSeconds, agentExecutionTokens, baselineValueGate = null }) {
+  const alpha = Number(process.env.VALUE_ALPHA || 1);
+  const epsilon = Number(process.env.VALUE_EPSILON || 1e-6);
+  const cTime = nonNegative(agentExecutionSeconds);
+  const cToken = nonNegative(agentExecutionTokens);
+  const baseTime = nonNegative(baselineValueGate?.c_time_base ?? baselineValueGate?.c_time ?? cTime);
+  const baseToken = nonNegative(baselineValueGate?.c_token_base ?? baselineValueGate?.c_token ?? cToken);
+  const timeTerm = Math.log((baseTime + epsilon) / (cTime + epsilon));
+  const tokenTerm = Math.log((baseToken + epsilon) / (cToken + epsilon));
+  return {
+    formula: "V=alpha*Q+log((c_time(base)+epsilon)/(c_time(k)+epsilon))+log((c_token(base)+epsilon)/(c_token(k)+epsilon))",
+    alpha,
+    epsilon,
+    Q,
+    c_time_base: round4(baseTime),
+    c_time: round4(cTime),
+    c_token_base: round4(baseToken),
+    c_token: round4(cToken),
+    time_term: round4(timeTerm),
+    token_term: round4(tokenTerm),
+    V: round4(alpha * Number(Q || 0) + timeTerm + tokenTerm),
+    cost_scope: "agent_execution_only",
+  };
+}
+
+function compareRoundValue({ before, after }) {
+  const alpha = Number(after?.alpha ?? before?.alpha ?? 1);
+  const epsilon = Number(after?.epsilon ?? before?.epsilon ?? 1e-6);
+  const qualityDelta = alpha * (Number(after?.Q ?? 0) - Number(before?.Q ?? 0));
+  const timeDelta = Math.log((nonNegative(before?.c_time) + epsilon) / (nonNegative(after?.c_time) + epsilon));
+  const tokenDelta = Math.log((nonNegative(before?.c_token) + epsilon) / (nonNegative(after?.c_token) + epsilon));
+  const deltaV = qualityDelta + timeDelta + tokenDelta;
+  return {
+    formula: "DeltaV=alpha*(Q(k+1)-Q(k))+log((time(k)+epsilon)/(time(k+1)+epsilon))+log((token(k)+epsilon)/(token(k+1)+epsilon))",
+    quality_delta: round4(qualityDelta),
+    time_delta: round4(timeDelta),
+    token_delta: round4(tokenDelta),
+    delta_v: round4(deltaV),
+    improved: deltaV > 0,
+    decision_rule: "candidate passes only when DeltaV > 0",
+  };
+}
+
+function decideValueGatePass({ previousValueGate = null, currentRow }) {
+  if (!previousValueGate) {
+    return {
+      pass: null,
+      reason: "baseline_round_no_previous_value_gate",
+    };
+  }
+  const deltaV = Number(currentRow?.value_comparison?.delta_v ?? 0);
+  return {
+    pass: deltaV > 0,
+    reason: deltaV > 0 ? "delta_v_positive" : "delta_v_not_positive",
+  };
+}
+
+function appendJsonl(file, value) {
+  fs.appendFileSync(file, `${JSON.stringify(value)}\n`);
+}
+
+function summarize(rows) {
+  const byRound = [];
+  for (let round = 1; round <= ROUNDS; round += 1) {
+    const group = rows.filter((r) => r.round === round);
+    byRound.push({
+      round,
+      n: group.length,
+      Q_mean: mean(group.map((r) => r.Q)),
+      Q_std: std(group.map((r) => r.Q)),
+      pass_rate: mean(group.map((r) => r.Q)),
+      fail_rate: 1 - mean(group.map((r) => r.Q)),
+      agent_execution_time_mean: mean(group.map((r) => r.agent_execution_time_seconds)),
+      agent_execution_time_std: std(group.map((r) => r.agent_execution_time_seconds)),
+      verifier_harness_seconds_mean: mean(group.map((r) => r.verifier_harness_seconds)),
+      agent_execution_token_mean: mean(group.map((r) => r.agent_execution_token_count)),
+      agent_execution_token_std: std(group.map((r) => r.agent_execution_token_count)),
+      patch_apply_success_rate: mean(group.map((r) => r.patch_apply_success === true ? 1 : r.patch_apply_success === false ? 0 : null)),
+      fail_to_pass_passed_mean: mean(group.map((r) => r.fail_to_pass_passed_count)),
+      pass_to_pass_regression_mean: mean(group.map((r) => r.pass_to_pass_regression_count)),
+    });
+  }
+  return {
+    benchmark: "SWE-bench Verified",
+    run_id: RUN_ID,
+    accounting: manifest.accounting,
+    rows,
+    by_round: byRound,
+  };
+}
+
+function mean(values) {
+  const xs = values.filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v))).map(Number);
+  return xs.length ? round4(xs.reduce((a, b) => a + b, 0) / xs.length) : null;
+}
+
+function std(values) {
+  const xs = values.filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v))).map(Number);
+  if (xs.length <= 1) return 0;
+  const m = xs.reduce((a, b) => a + b, 0) / xs.length;
+  return round4(Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / (xs.length - 1)));
+}
+
+function round2(n) {
+  return Math.round(Number(n) * 100) / 100;
+}
+
+function round4(n) {
+  return Math.round(Number(n) * 10000) / 10000;
+}
+
+function nonNegative(value) {
+  const number = Number(value);
+  return Number.isFinite(number) && number >= 0 ? number : 0;
+}
+
+function hfOfflineEnv() {
+  return {
+    ...process.env,
+    HF_HOME: path.join(path.resolve(ROOT), "cache", "hf"),
+    HF_HUB_OFFLINE: process.env.HF_HUB_OFFLINE || "1",
+    HF_DATASETS_OFFLINE: process.env.HF_DATASETS_OFFLINE || "1",
+  };
+}
+
+function renderReport(summary) {
+  const lines = [
+    "# Real LLM SWE-bench Verified Patch Generation",
+    "",
+    `- Run: \`${RUN_ID}\``,
+    "- Q: `1 if official SWE-bench resolved=true else 0`",
+    "- Agent execution time/token exclude trace analysis, feedback analysis, skill patch generation, candidate selection, value comparison, and verifier time.",
+    "",
+    "| Round | N | Q mean | Q std | Pass rate | Fail rate | Agent time mean | Agent time std | Agent token mean | Agent token std | Patch apply rate | FTP passed mean | PTP regression mean |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+  ];
+  for (const row of summary.by_round) {
+    lines.push(
+      `| ${row.round} | ${row.n} | ${row.Q_mean} | ${row.Q_std} | ${row.pass_rate} | ${row.fail_rate} | ${row.agent_execution_time_mean} | ${row.agent_execution_time_std} | ${row.agent_execution_token_mean} | ${row.agent_execution_token_std} | ${row.patch_apply_success_rate} | ${row.fail_to_pass_passed_mean} | ${row.pass_to_pass_regression_mean} |`,
+    );
+  }
+  return `${lines.join("\n")}\n`;
+}

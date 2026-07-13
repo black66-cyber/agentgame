@@ -16,12 +16,12 @@ export class SessionService {
     this.artifactService = artifactService;
   }
 
-  createTask(question) {
+  async createTask(question) {
     const clean = question.trim();
     if (!clean) throw new Error("question is required");
     const task = this.repo.upsert("tasks", createTask(clean));
     this.recommendService.prepareTaskWorkspace(task.id, clean);
-    const goals = this.plannerService.plan(clean);
+    const goals = await this.plannerService.plan(clean);
     const revision = this.planRevisionService.create({ taskId: task.id, source: "planner", goals });
     const subtasks = this.createSubtasksForPlan(task.id, revision.id, goals);
     this.repo.update("tasks", task.id, {
@@ -110,7 +110,29 @@ export class SessionService {
       skillId: selected,
       recommendationScore: selectedRecommendation?.recommendation_score ?? null,
     });
-    return this.repo.update("subtasks", subtaskId, { selected_skill_id: selected, status: "skill_selection", updated_at: nowIso() });
+    const selectedSkill = selected === "__no_skill__" ? null : this.repo.get("skills", selected);
+    const recommendedSkillIds = recommendations.map((skill) => skill.id);
+    const selectedRank = recommendedSkillIds.indexOf(selected) + 1;
+    const selectedAt = nowIso();
+    const selectionLog = [
+      ...(subtask.skill_selection_log || []),
+      {
+        selection_index: (subtask.skill_selection_log || []).length + 1,
+        selected_at: selectedAt,
+        recommended_skill_ids: recommendedSkillIds,
+        system_top1_skill_id: recommendedSkillIds[0] || null,
+        selected_skill_id: selected === "__no_skill__" ? null : selected,
+        selected_skill_rank: selectedRank > 0 ? selectedRank : null,
+        skill_version: selectedSkill?.version || null,
+      },
+    ];
+    return this.repo.update("subtasks", subtaskId, {
+      selected_skill_id: selected === "__no_skill__" ? null : selected,
+      selected_skill_version: selectedSkill?.version || null,
+      skill_selection_log: selectionLog,
+      status: "skill_selection",
+      updated_at: selectedAt,
+    });
   }
 
   updateSkillUsage(subtaskId, payload) {
@@ -193,6 +215,8 @@ export class SessionService {
         status: index === 0 ? "skill_selection" : "pending",
         candidate_skill_ids: recommendations.map((skill) => skill.id),
         selected_skill_id: null,
+        selected_skill_version: null,
+        skill_selection_log: [],
         execution_id: null,
         result: null,
         user_answer: null,

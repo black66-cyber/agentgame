@@ -6,9 +6,8 @@ export class ChatController {
     this.sessionService = sessionService;
   }
 
-  submitQuestion = ({ res, body }) => {
+  submitQuestion = async ({ res, body }) => {
     const question = requireQuestion(body);
-    sendJson(res, this.sessionService.createTask(question), 201);
+    sendJson(res, await this.sessionService.createTask(question), 201);
   };
 }
-
