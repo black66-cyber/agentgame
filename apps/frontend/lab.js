@@ -63,7 +63,6 @@ async function startTask() {
   $("skillUpdate").textContent = "Accept：如果本轮没有使用 skill，则从 trace 蒸馏新 skill。Reject：用反馈修复当前 skill 或生成修复草稿。";
   $("valueGate").textContent = "等待反馈后显示";
   setFeedbackStatus("等待反馈");
-  renderValueAnimator(null, false);
   render();
 }
 
@@ -114,7 +113,6 @@ function render() {
   }
   state.artifacts = detail.artifacts || state.artifacts || [];
   renderArtifacts(state.artifacts);
-  renderValueAnimator(currentAnimatorValue(), state.current.status === "running");
   const latestGate = latestValueGateForCurrentSubtask();
   if (latestGate) renderValueGate(latestGate);
   else if (!state.executing) $("valueGate").textContent = "等待反馈后显示";
@@ -155,7 +153,6 @@ async function selectSkill(skillId) {
   clearAutoTimer();
   state.selectedSkillId = skillId;
   renderSkills(state.current.candidate_skills || []);
-  renderValueAnimator(currentAnimatorValue(), false);
   await api(`/api/subtasks/${state.current.id}/select-skill`, {
     method: "POST",
     body: JSON.stringify({ skill_id: skillId }),
@@ -174,7 +171,6 @@ async function executeCurrent(options = {}) {
   $("executeBtn").disabled = true;
   $("acceptBtn").disabled = true;
   $("rejectBtn").disabled = true;
-  renderValueAnimator(currentAnimatorValue(), true);
   const result = await api(`/api/subtasks/${state.current.id}/execute`, {
     method: "POST",
     body: JSON.stringify({ skill_id: state.selectedSkillId }),
@@ -250,7 +246,6 @@ async function pollTaskUntilExecutionSettles(message, attempts = 24) {
   state.executing = false;
   setStatus("execution unknown");
   setFeedbackStatus("后端仍显示执行中；请终止任务或检查 OpenClaw 日志。");
-  renderValueAnimator(currentAnimatorValue(), false);
 }
 
 function delay(ms) {
@@ -713,47 +708,6 @@ function skillNameForId(skillId) {
   return skillId;
 }
 
-function renderValueAnimator(value, active) {
-  if (!value) {
-    $("valueAnimator").className = "value-animator idle";
-    $("valueAnimator").textContent = "等待选择 skill";
-    return;
-  }
-  const phi = Number(value.phi ?? value.Phi ?? 0);
-  const label = value.label || (typeof value.Phi !== "undefined" ? "本轮执行 Φ" : "Skill 预估 Φ");
-  const size = Math.round(12 + Math.max(0, Math.min(1, phi)) * 28);
-  const squares = Array.from({ length: 8 }, (_, index) => {
-    const scale = Math.max(0.55, 1 - Math.abs(index - 3) * 0.08);
-    const itemSize = Math.round(size * scale);
-    return `<span class="value-square" style="width:${itemSize}px;height:${itemSize}px"></span>`;
-  }).join("");
-  $("valueAnimator").className = `value-animator ${active ? "active" : ""}`;
-  $("valueAnimator").innerHTML = `<div class="value-meta">
-      <strong>${escapeHtml(label)}=${escapeHtml(phi || "-")}</strong>
-      <span>M=${escapeHtml(value.M ?? "-")} · E=${escapeHtml(value.E ?? "-")} · C=${escapeHtml(value.C ?? "-")}</span>
-      ${value.source ? `<span>${escapeHtml(value.source)}</span>` : ""}
-    </div>
-    <div class="square-track">${squares}</div>`;
-}
-
-function currentAnimatorValue() {
-  const gate = latestValueGateForCurrentSubtask();
-  if (gate) {
-    return {
-      ...gate,
-      label: "本轮执行 Φ",
-      source: "来自当前子任务最近一次 feedback 的 Value Gate",
-    };
-  }
-  const skillValue = selectedSkillValue();
-  if (!skillValue) return null;
-  return {
-    ...skillValue,
-    label: "Skill 预估 Φ",
-    source: "来自 skill 推荐阶段的历史指标预估，可能和执行后 Value Gate 不同",
-  };
-}
-
 function latestValueGateForCurrentSubtask() {
   if (!state.current?.id) return null;
   const feedback = (state.detail?.feedback || [])
@@ -761,11 +715,6 @@ function latestValueGateForCurrentSubtask() {
     .sort((a, b) => String(a.created_at || "").localeCompare(String(b.created_at || "")))
     .at(-1);
   return feedback?.value_gate || null;
-}
-
-function selectedSkillValue() {
-  const skill = (state.current?.candidate_skills || []).find((item) => item.id === state.selectedSkillId);
-  return skill?.skill_value || null;
 }
 
 function similarityFromScore(score) {
