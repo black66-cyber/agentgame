@@ -1,0 +1,53 @@
+2026-07-26 19:34:41,547 - INFO - Building image sweb.eval.x86_64.django__django-10914:latest
+Using dockerfile:
+FROM --platform=linux/x86_64 sweb.env.py.x86_64.2baaea72acc974f6c02079:latest
+
+COPY ./setup_repo.sh /root/
+RUN sed -i -e 's/\r$//' /root/setup_repo.sh
+RUN /bin/bash /root/setup_repo.sh
+
+WORKDIR /testbed/
+
+Adding (1) setup scripts to image build repo
+2026-07-26 19:34:41,547 - INFO - [SETUP SCRIPT] setup_repo.sh:
+#!/bin/bash
+set -euxo pipefail
+git clone -o origin  --single-branch https://github.com/django/django /testbed
+chmod -R 777 /testbed
+cd /testbed
+git reset --hard e7fd69d051eaa67cb17f172a39b57253e9cb831a
+git remote remove origin
+TARGET_TIMESTAMP=$(git show -s --format=%ci e7fd69d051eaa67cb17f172a39b57253e9cb831a)
+git tag -l | while read tag; do TAG_COMMIT=$(git rev-list -n 1 "$tag"); TAG_TIME=$(git show -s --format=%ci "$TAG_COMMIT"); if [[ "$TAG_TIME" > "$TARGET_TIMESTAMP" ]]; then git tag -d "$tag"; fi; done
+git reflog expire --expire=now --all
+git gc --prune=now --aggressive
+AFTER_TIMESTAMP=$(date -d "$TARGET_TIMESTAMP + 1 second" '+%Y-%m-%d %H:%M:%S')
+COMMIT_COUNT=$(git log --oneline --all --since="$AFTER_TIMESTAMP" | wc -l)
+[ "$COMMIT_COUNT" -eq 0 ] || exit 1
+source /opt/miniconda3/bin/activate
+conda activate testbed
+echo "Current environment: $CONDA_DEFAULT_ENV"
+python -m pip install -e .
+git config --global user.email setup@swebench.config
+git config --global user.name SWE-bench
+git commit --allow-empty -am SWE-bench
+
+2026-07-26 19:34:41,547 - INFO - Building docker image sweb.eval.x86_64.django__django-10914:latest in logs/build_images/instances/sweb.eval.x86_64.django__django-10914__latest with platform linux/x86_64
+2026-07-26 19:34:41,863 - INFO - Step 1/5 : FROM --platform=linux/x86_64 sweb.env.py.x86_64.2baaea72acc974f6c02079:latest
+2026-07-26 19:34:41,863 - INFO - 
+2026-07-26 19:34:41,876 - INFO - ---> 7f795ea6c948
+2026-07-26 19:34:41,876 - INFO - Step 2/5 : COPY ./setup_repo.sh /root/
+2026-07-26 19:34:41,876 - INFO - 
+2026-07-26 19:34:45,195 - INFO - ---> 28a531474f39
+2026-07-26 19:34:45,196 - INFO - Step 3/5 : RUN sed -i -e 's/\r$//' /root/setup_repo.sh
+2026-07-26 19:34:45,196 - INFO - 
+2026-07-26 19:34:45,260 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-26 19:34:45,260 - INFO - ---> Running in 96574b5cd865
+2026-07-26 19:34:47,914 - INFO - ---> Removed intermediate container 96574b5cd865
+2026-07-26 19:34:47,914 - INFO - ---> 64d1f59fb29b
+2026-07-26 19:34:47,914 - INFO - Step 4/5 : RUN /bin/bash /root/setup_repo.sh
+2026-07-26 19:34:47,914 - INFO - 
+2026-07-26 19:34:47,948 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-26 19:34:47,948 - INFO - ---> Running in c827aa353e62
+2026-07-26 19:34:48,048 - INFO - + git clone -o origin --single-branch https://github.com/django/django /testbed
+2026-07-26 19:34:48,066 - INFO - Cloning into '/testbed'...

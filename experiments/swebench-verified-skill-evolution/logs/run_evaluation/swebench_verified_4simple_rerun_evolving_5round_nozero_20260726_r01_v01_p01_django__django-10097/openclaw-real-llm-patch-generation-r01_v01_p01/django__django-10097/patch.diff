@@ -1,0 +1,13 @@
+diff --git a/django/core/validators.py b/django/core/validators.py
+index 4cc2bb4f5a..ef1d7f6b7e 100644
+--- a/django/core/validators.py
++++ b/django/core/validators.py
+@@ -100,7 +100,7 @@ class URLValidator(RegexValidator):
+         # scheme is validated separately.
+         regex = _lazy_re_compile(
+             r'^(?:[a-z0-9\.\-\+]*)://'
+-            r'(?:\S+(?::\S*)?@)?'
++            r'(?:[^:/@\s]+(?::[^:/@\s]*)?@)?'
+             r'(?:localhost|(?:(?:[a-z0-9'
+             r'(?:[a-z0-9\-]{0,61}[a-z0-9])?\.)+'
+             r'(?:[a-z]{2,}\.?|xn--[a-z0-9]+(?:-[a-z0-9]+)*\.?))|'

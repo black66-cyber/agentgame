@@ -1,0 +1,51 @@
+2026-07-26 18:53:16,421 - INFO - Environment image sweb.env.py.x86_64.2baaea72acc974f6c02079:latest found for django__django-10999
+Building instance image sweb.eval.x86_64.django__django-10999:latest for django__django-10999
+2026-07-26 18:54:52,877 - INFO - Creating container for django__django-10999...
+2026-07-26 18:54:52,918 - INFO - Container for django__django-10999 created: cab2285ec6bc8e841166e6d042a5c67922a5c28a2c48036bbe2d89e518f11430
+2026-07-26 18:54:52,999 - INFO - Container for django__django-10999 started: cab2285ec6bc8e841166e6d042a5c67922a5c28a2c48036bbe2d89e518f11430
+2026-07-26 18:54:53,000 - INFO - Intermediate patch for django__django-10999 written to logs/run_evaluation/swebench_verified_4simple_rerun_evolving_5round_nozero_20260726_r03_v01_p01_django__django-10999/openclaw-real-llm-patch-generation-r03_v01_p01/django__django-10999/patch.diff, now applying to container...
+2026-07-26 18:54:53,133 - INFO - Failed to apply patch to container: git apply --verbose
+2026-07-26 18:54:53,179 - INFO - Failed to apply patch to container: git apply --verbose --reject
+2026-07-26 18:54:53,233 - INFO - >>>>> Applied Patch:
+patching file django/utils/dateparse.py
+Hunk #1 succeeded at 30 with fuzz 1 (offset 13 lines).
+
+2026-07-26 18:54:53,624 - INFO - Git diff before:
+diff --git a/django/utils/dateparse.py b/django/utils/dateparse.py
+index 8d08b7d1d3..a037758784 100644
+--- a/django/utils/dateparse.py
++++ b/django/utils/dateparse.py
+@@ -29,7 +29,7 @@ datetime_re = re.compile(
+ standard_duration_re = re.compile(
+     r'^'
+     r'(?:(?P<days>-?\d+) (days?, )?)?'
+-    r'((?:(?P<hours>-?\d+):)(?=\d+:\d+))?'
++    r'((?:(?P<hours>-?\d+):)(?=-?\d+:-?\d+))?'
+     r'(?:(?P<minutes>-?\d+):)?'
+     r'(?P<seconds>-?\d+)'
+     r'(?:\.(?P<microseconds>\d{1,6})\d{0,6})?'
+2026-07-26 18:54:53,625 - INFO - Eval script for django__django-10999 written to logs/run_evaluation/swebench_verified_4simple_rerun_evolving_5round_nozero_20260726_r03_v01_p01_django__django-10999/openclaw-real-llm-patch-generation-r03_v01_p01/django__django-10999/eval.sh; copying to container...
+2026-07-26 18:55:03,023 - INFO - Test runtime: 9.34 seconds
+2026-07-26 18:55:03,024 - INFO - Test output for django__django-10999 written to logs/run_evaluation/swebench_verified_4simple_rerun_evolving_5round_nozero_20260726_r03_v01_p01_django__django-10999/openclaw-real-llm-patch-generation-r03_v01_p01/django__django-10999/test_output.txt
+2026-07-26 18:55:03,127 - INFO - Git diff after:
+diff --git a/django/utils/dateparse.py b/django/utils/dateparse.py
+index 8d08b7d1d3..a037758784 100644
+--- a/django/utils/dateparse.py
++++ b/django/utils/dateparse.py
+@@ -29,7 +29,7 @@ datetime_re = re.compile(
+ standard_duration_re = re.compile(
+     r'^'
+     r'(?:(?P<days>-?\d+) (days?, )?)?'
+-    r'((?:(?P<hours>-?\d+):)(?=\d+:\d+))?'
++    r'((?:(?P<hours>-?\d+):)(?=-?\d+:-?\d+))?'
+     r'(?:(?P<minutes>-?\d+):)?'
+     r'(?P<seconds>-?\d+)'
+     r'(?:\.(?P<microseconds>\d{1,6})\d{0,6})?'
+2026-07-26 18:55:03,127 - INFO - Grading answer for django__django-10999...
+2026-07-26 18:55:03,129 - INFO - report: {'django__django-10999': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_negative (utils_tests.test_dateparse.DurationParseTests)', 'test_parse_postgresql_format (utils_tests.test_dateparse.DurationParseTests)']}, 'PASS_TO_PASS': {'success': ['test_parse_date (utils_tests.test_dateparse.DateParseTests)', 'test_parse_datetime (utils_tests.test_dateparse.DateParseTests)', 'test_parse_time (utils_tests.test_dateparse.DateParseTests)', 'test_days (utils_tests.test_dateparse.DurationParseTests)', 'test_fractions_of_seconds (utils_tests.test_dateparse.DurationParseTests)', 'test_hours_minutes_seconds (utils_tests.test_dateparse.DurationParseTests)', 'test_iso_8601 (utils_tests.test_dateparse.DurationParseTests)', 'test_minutes_seconds (utils_tests.test_dateparse.DurationParseTests)', 'test_parse_python_format (utils_tests.test_dateparse.DurationParseTests)', 'test_seconds (utils_tests.test_dateparse.DurationParseTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-10999: resolved: False
+2026-07-26 18:55:03,129 - INFO - Attempting to stop container sweb.eval.django__django-10999.swebench_verified_4simple_rerun_evolving_5round_nozero_20260726_r03_v01_p01_django__django-10999...
+2026-07-26 18:55:18,262 - INFO - Attempting to remove container sweb.eval.django__django-10999.swebench_verified_4simple_rerun_evolving_5round_nozero_20260726_r03_v01_p01_django__django-10999...
+2026-07-26 18:55:18,280 - INFO - Container sweb.eval.django__django-10999.swebench_verified_4simple_rerun_evolving_5round_nozero_20260726_r03_v01_p01_django__django-10999 removed.
+2026-07-26 18:55:18,280 - INFO - Attempting to remove image sweb.eval.x86_64.django__django-10999:latest...
+2026-07-26 18:55:18,396 - INFO - Image sweb.eval.x86_64.django__django-10999:latest removed.
