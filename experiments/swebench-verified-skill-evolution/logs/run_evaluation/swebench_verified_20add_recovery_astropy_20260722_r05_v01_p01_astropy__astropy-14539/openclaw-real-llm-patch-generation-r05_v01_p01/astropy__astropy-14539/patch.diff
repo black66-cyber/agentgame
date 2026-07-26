@@ -1,0 +1,32 @@
+diff --git a/astropy/io/fits/diff.py b/astropy/io/fits/diff.py
+index 9b0e8a4b6e..d63a7f1d8a 100644
+--- a/astropy/io/fits/diff.py
++++ b/astropy/io/fits/diff.py
+@@ -1892,6 +1892,24 @@ def _where_not_allclose(a, b, rtol=0.0, atol=0.0):
+     that are not close (as defined by `numpy.allclose`).
+     """
+ 
++    if a.dtype == object or b.dtype == object:
++        if a.shape != b.shape:
++            return np.where(np.ones(a.shape, dtype=bool))
++
++        not_close = np.zeros(a.shape, dtype=bool)
++
++        for idx in np.ndindex(a.shape):
++            aval = a[idx]
++            bval = b[idx]
++
++            if isinstance(aval, np.ndarray) or isinstance(bval, np.ndarray):
++                aval = np.asarray(aval)
++                bval = np.asarray(bval)
++                not_close[idx] = aval.shape != bval.shape or bool(
++                    _where_not_allclose(aval, bval, rtol=rtol, atol=atol)[0].size
++                )
++            else:
++                not_close[idx] = aval != bval
++
++        return np.where(not_close)
++
+     if rtol > 0.0 or atol > 0.0:
+         diff = np.where(np.abs(a - b) > (atol + rtol * np.abs(b)))
+     else:

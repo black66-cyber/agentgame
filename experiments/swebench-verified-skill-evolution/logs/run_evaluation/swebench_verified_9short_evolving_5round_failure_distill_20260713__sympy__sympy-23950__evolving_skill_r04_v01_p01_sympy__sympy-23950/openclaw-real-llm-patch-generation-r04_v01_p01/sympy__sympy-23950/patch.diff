@@ -1,0 +1,16 @@
+diff --git a/sympy/sets/contains.py b/sympy/sets/contains.py
+index 51bfc4994b..b4abf6cbb7 100644
+--- a/sympy/sets/contains.py
++++ b/sympy/sets/contains.py
+@@ -66,6 +66,11 @@ def _eval_binary_symbols(self):
+     def binary_symbols(self):
+         return set().union(*[i.binary_symbols for i in self.args])
+ 
++    def as_set(self):
++        from sympy.sets.conditionset import ConditionSet
++        from sympy.sets.sets import S
++        return ConditionSet(self.args[0], self, S.UniversalSet)
++
+     @property
+     def set(self):
+         return self.args[1]

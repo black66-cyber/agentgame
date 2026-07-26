@@ -1,0 +1,14 @@
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -813,7 +813,9 @@ def dataset_merge_method(
+     This drops a duplicated coordinates from `other` if `other` is not an
+     xarray.Dataset, e.g., if it's a dict with DataArray values (GH2068, GH2180).
+     """
+-    if not isinstance(other, Dataset):
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
++    elif not isinstance(other, Dataset):
+         other = dict(other)
+         for key, value in other.items():
+             if isinstance(value, DataArray):

@@ -1,0 +1,11 @@
+diff --git a/sympy/core/sympify.py b/sympy/core/sympify.py
+--- a/sympy/core/sympify.py
++++ b/sympy/core/sympify.py
+@@ -536,6 +536,7 @@ def kernS(s):
+     from sympy.core.symbol import uniquely_named_symbol
+ 
+     hit = False
++    kern = '_kern'
+     quoted = '"' in s or "'" in s
+     if '(' in s and not quoted:
+         if s.count('(') != s.count(')'):

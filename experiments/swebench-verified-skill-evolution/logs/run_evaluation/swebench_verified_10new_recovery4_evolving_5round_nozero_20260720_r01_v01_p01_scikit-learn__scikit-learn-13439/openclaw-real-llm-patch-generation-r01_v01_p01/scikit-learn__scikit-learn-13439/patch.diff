@@ -1,0 +1,13 @@
+diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py
+--- a/sklearn/pipeline.py
++++ b/sklearn/pipeline.py
+@@ -169,6 +169,9 @@ class Pipeline(_BaseComposition):
+     def _iter(self, with_final=True, filter_passthrough=True):
+         return _iter(self.steps, with_final=with_final,
+                      filter_passthrough=filter_passthrough)
++
++    def __len__(self):
++        return len(self.steps)
+ 
+     def __getitem__(self, ind):
+         """Returns a sub-pipeline or a single esimtator in the pipeline

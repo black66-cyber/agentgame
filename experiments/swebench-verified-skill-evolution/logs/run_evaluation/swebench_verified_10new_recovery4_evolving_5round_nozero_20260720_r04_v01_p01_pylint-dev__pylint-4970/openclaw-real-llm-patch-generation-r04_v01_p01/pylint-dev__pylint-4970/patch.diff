@@ -1,0 +1,12 @@
+diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py
+index 4e6f0f0f0..6c3d8b6d9 100644
+--- a/pylint/checkers/symilar.py
++++ b/pylint/checkers/symilar.py
+@@ -531,6 +531,8 @@ def find_common(
+     lineset2: LineSet, min_lines: int = DEFAULT_MIN_SIMILARITY_LINE
+ ) -> Generator[Commonality, None, None]:
+     """Find similarities in the two given linesets."""
++    if min_lines <= 0:
++        return
+     hash_to_index_1 = hash_lineset(lineset1, min_lines)
+     hash_to_index_2 = hash_lineset(lineset2, min_lines)

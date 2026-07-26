@@ -1,0 +1,13 @@
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index 0baefe0c1f..7cbe70c70f 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -322,7 +322,7 @@ def _print_Mul(self, expr):
+         a = a or [S.One]
+ 
+         a_str = [self.parenthesize(x, prec, strict=False) for x in a]
+-        b_str = [self.parenthesize(x, prec, strict=False) for x in b]
++        b_str = [self.parenthesize(x, prec, strict=(len(b) == 1)) for x in b]
+ 
+         if len(b) == 0:
+             return sign + '*'.join(a_str)

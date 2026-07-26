@@ -1,0 +1,17 @@
+diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py
+index 7bd975e5c..d5d65d5c7 100644
+--- a/src/_pytest/skipping.py
++++ b/src/_pytest/skipping.py
+@@ -254,7 +254,11 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]):
+         rep.outcome = "failed"
+         rep.longrepr = str(excinfo.value)
+         return
+-    elif item.config.option.runxfail:
++    elif (
++        item.config.option.runxfail
++        and call.excinfo
++        and not isinstance(call.excinfo.value, skip.Exception)
++    ):
+         return
+ 
+     if call.excinfo and isinstance(call.excinfo.value, skip.Exception):

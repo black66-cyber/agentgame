@@ -1,0 +1,11 @@
+diff --git a/sympy/core/sympify.py b/sympy/core/sympify.py
+--- a/sympy/core/sympify.py
++++ b/sympy/core/sympify.py
+@@ -541,6 +541,7 @@ def kernS(s):
+     import string
+     from random import choice
+     hit = False
++    kern = '_'
+     quoted = '"' in s or "'" in s
+     if quoted:
+         kern = ''.join(choice(string.ascii_letters) for i in range(5))

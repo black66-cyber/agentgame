@@ -1,0 +1,11 @@
+diff --git a/sympy/polys/polytools.py b/sympy/polys/polytools.py
+--- a/sympy/polys/polytools.py
++++ b/sympy/polys/polytools.py
+@@ -59,6 +59,7 @@ class Poly(PolyOptions, Basic):
+     """Generic class for representing polynomial expressions. """
+ 
+     is_commutative = True
++    _op_priority = 11.0
+ 
+     def __new__(cls, rep, *gens, **args):
+         """Create a new polynomial instance out of something useful. """

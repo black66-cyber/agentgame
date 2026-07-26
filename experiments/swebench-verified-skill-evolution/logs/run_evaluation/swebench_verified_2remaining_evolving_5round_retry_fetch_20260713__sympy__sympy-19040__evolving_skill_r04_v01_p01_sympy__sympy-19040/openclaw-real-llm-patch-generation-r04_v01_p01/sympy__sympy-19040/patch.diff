@@ -1,0 +1,14 @@
+diff --git a/sympy/polys/polytools.py b/sympy/polys/polytools.py
+index 8f84bb7b37..5c4b6e3e4e 100644
+--- a/sympy/polys/polytools.py
++++ b/sympy/polys/polytools.py
+@@ -6531,6 +6531,9 @@ def _generic_factor_list(expr, gens, args, method):
+     opt = options.build_options(gens, args)
+     opt['fraction'] = fraction
+ 
++    if opt.extension is not None and not gens:
++        opt['gens'] = tuple(_analyze_gens(expr, opt))
++
+     if opt.domain is not None:
+         opt['domain'] = opt.domain
+     elif opt.extension is True:

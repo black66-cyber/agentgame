@@ -1,0 +1,6 @@
+diff --git a/src/_pytest/python.py b/src/_pytest/python.py
+--- a/src/_pytest/python.py
++++ b/src/_pytest/python.py
+@@ -305 +305 @@
+-        return s.replace(".[", "[")
++        return s

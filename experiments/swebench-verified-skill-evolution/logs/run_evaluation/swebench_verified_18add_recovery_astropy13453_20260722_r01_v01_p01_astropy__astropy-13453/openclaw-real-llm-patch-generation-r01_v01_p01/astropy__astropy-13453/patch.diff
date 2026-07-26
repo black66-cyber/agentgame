@@ -1,0 +1,11 @@
+diff --git a/astropy/io/ascii/html.py b/astropy/io/ascii/html.py
+--- a/astropy/io/ascii/html.py
++++ b/astropy/io/ascii/html.py
+@@ -389,6 +389,7 @@ class HTMLData(core.BaseData):
+ 
+         cols = self.cols
+         self._set_fill_values(cols)
++        self._set_col_formats()
+ 
+         for row in zip(*[col.info.iter_str_vals() for col in cols]):
+             lines.append("  <tr>")

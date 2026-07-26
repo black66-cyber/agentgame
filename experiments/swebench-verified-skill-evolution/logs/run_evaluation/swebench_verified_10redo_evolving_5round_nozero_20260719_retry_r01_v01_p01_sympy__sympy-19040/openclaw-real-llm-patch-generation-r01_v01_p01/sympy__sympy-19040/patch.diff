@@ -1,0 +1,15 @@
+diff --git a/sympy/polys/factortools.py b/sympy/polys/factortools.py
+--- a/sympy/polys/factortools.py
++++ b/sympy/polys/factortools.py
+@@ -1328,6 +1328,13 @@ def dmp_ext_factor(f, u, K):
+ 
+     coeff, factors = dup_ext_factor(f, K)
+ 
++    if not dmp_one_p(cont, u - 1, K):
++        cont_coeff, cont_factors = dmp_ext_factor(cont, u - 1, K)
++        coeff *= cont_coeff
++
++        for factor, k in cont_factors:
++            factors.append(([factor], k))
++
+     return coeff, factors

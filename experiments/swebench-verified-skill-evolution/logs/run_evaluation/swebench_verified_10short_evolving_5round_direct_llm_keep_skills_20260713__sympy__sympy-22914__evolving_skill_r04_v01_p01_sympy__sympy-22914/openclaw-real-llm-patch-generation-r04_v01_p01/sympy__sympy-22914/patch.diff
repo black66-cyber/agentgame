@@ -1,0 +1,16 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -330,6 +330,12 @@ class PythonCodePrinter(AbstractPythonCodePrinter):
+     printmethod = "_pythoncode"
+     language = "Python"
+ 
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
++
+     def __init__(self, settings=None):
+         super().__init__(settings)
+         self.known_functions = dict(self._kf, **(settings or {}).get( "user_functions", {}))

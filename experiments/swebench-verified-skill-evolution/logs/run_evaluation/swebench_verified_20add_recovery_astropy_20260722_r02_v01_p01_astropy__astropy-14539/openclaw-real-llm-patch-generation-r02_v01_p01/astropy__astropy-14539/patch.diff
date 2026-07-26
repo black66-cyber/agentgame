@@ -1,0 +1,27 @@
+diff --git a/astropy/io/fits/diff.py b/astropy/io/fits/diff.py
+index 252c3d3c65..61e1e7e0b1 100644
+--- a/astropy/io/fits/diff.py
++++ b/astropy/io/fits/diff.py
+@@ -1331,8 +1331,21 @@ class TableDataDiff(_BaseDiff):
+ 
+             if np.issubdtype(arra.dtype, np.number):
+                 diffs = where_not_allclose(arra, arrb, rtol=self.rtol, atol=self.atol)
++            elif arra.dtype == np.dtype("O"):
++                diff_rows = []
++                for idx, (elema, elemb) in enumerate(zip(arra, arrb)):
++                    try:
++                        different = not np.allclose(
++                            elema, elemb, rtol=self.rtol, atol=self.atol
++                        )
++                    except (TypeError, ValueError):
++                        different = not np.array_equal(elema, elemb)
++
++                    if different:
++                        diff_rows.append(idx)
++
++                diffs = (np.array(diff_rows),)
+             else:
+                 diffs = np.where(arra != arrb)
+ 
+             if len(diffs[0]) > 0:
+                 self.diff_values.append((field, diffs))

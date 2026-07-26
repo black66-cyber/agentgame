@@ -1,0 +1,17 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 9470809..097d973 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -532,6 +532,12 @@ class PythonCodePrinter(AbstractPythonCodePrinter):
+         return "%s(%s)" % (self._module_format('math.fsum'), self._print(expr.args))
+ 
+ 
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
++
+     def _print_Symbol(self, expr):
+         name = super(PythonCodePrinter, self)._print_Symbol(expr)
+         if name in self.reserved_words:

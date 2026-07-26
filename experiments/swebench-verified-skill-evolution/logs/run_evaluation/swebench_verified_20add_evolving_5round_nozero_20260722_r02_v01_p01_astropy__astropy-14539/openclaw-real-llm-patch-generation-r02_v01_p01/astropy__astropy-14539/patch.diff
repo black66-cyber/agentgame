@@ -1,0 +1,16 @@
+diff --git a/astropy/utils/diff.py b/astropy/utils/diff.py
+--- a/astropy/utils/diff.py
++++ b/astropy/utils/diff.py
+@@ -187,7 +187,14 @@ def where_not_allclose(a, b, rtol=1.0e-5, atol=1.0e-8):
+     a = np.asanyarray(a)
+     b = np.asanyarray(b)
+ 
+-    return np.where(~np.isclose(a, b, rtol=rtol, atol=atol))
++    if a.dtype.kind == "O" or b.dtype.kind == "O":
++        different = np.empty(a.shape, dtype=bool)
++        for i, (ai, bi) in enumerate(zip(a.flat, b.flat)):
++            different.flat[i] = not np.array_equal(np.asarray(ai), np.asarray(bi))
++
++        return np.where(different)
++
++    return np.where(~np.isclose(a, b, rtol=rtol, atol=atol))

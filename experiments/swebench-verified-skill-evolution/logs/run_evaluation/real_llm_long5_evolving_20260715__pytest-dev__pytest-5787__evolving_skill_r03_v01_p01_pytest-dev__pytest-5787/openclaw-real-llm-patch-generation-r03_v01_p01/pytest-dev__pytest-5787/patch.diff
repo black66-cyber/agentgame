@@ -1,0 +1,69 @@
+diff --git a/src/_pytest/reports.py b/src/_pytest/reports.py
+index 4682d5b3d..c4f2b0d0c 100644
+--- a/src/_pytest/reports.py
++++ b/src/_pytest/reports.py
+@@ -13,5 +13,6 @@ import six
+ 
+ from _pytest._code.code import ExceptionInfo
++from _pytest._code.code import ExceptionChainRepr
+ from _pytest._code.code import ReprEntry
+ from _pytest._code.code import ReprEntryNative
+ from _pytest._code.code import ReprExceptionInfo
+@@ -204,4 +205,5 @@ def _report_kwargs_from_json(reportdict):
+         if isinstance(reportdict["longrepr"], dict):
+             if (
+-                "reprcrash" in reportdict["longrepr"]
++                "chain" in reportdict["longrepr"]
++                or "reprcrash" in reportdict["longrepr"]
+                 and "reprtraceback" in reportdict["longrepr"]
+@@ -280,5 +282,6 @@ def _report_to_json(report):
+     if hasattr(report.longrepr, "toterminal"):
+-        if hasattr(report.longrepr, "reprtraceback") and hasattr(
+-            report.longrepr, "reprcrash"
+-        ):
++        if isinstance(report.longrepr, ExceptionChainRepr) or (
++            hasattr(report.longrepr, "reprtraceback")
++            and hasattr(report.longrepr, "reprcrash")
++        ):
+             result["longrepr"] = serialize_exception_longrepr(report.longrepr)
+@@ -343,6 +346,19 @@ def _report_to_json(report):
+ 
+ 
+ def serialize_exception_longrepr(rep):
++    def serialize_chain(chain):
++        return [
++            (
++                serialize_repr_traceback(reprtraceback),
++                serialize_repr_crash(reprcrash) if reprcrash is not None else None,
++                description,
++            )
++            for reprtraceback, reprcrash, description in chain
++        ]
++
++    if isinstance(rep, ExceptionChainRepr):
++        return {"chain": serialize_chain(rep.chain), "sections": rep.sections}
++
+     result = {
+         "reprcrash": serialize_repr_crash(rep.reprcrash),
+         "reprtraceback": serialize_repr_traceback(rep.reprtraceback),
+@@ -379,6 +395,20 @@ def deserialize_repr_crash(repr_crash_dict):
+ 
+ 
+ def deserialize_exception_longrepr(rep):
++    if "chain" in rep:
++        chain = []
++        for reprtraceback, reprcrash, description in rep["chain"]:
++            chain.append(
++                (
++                    deserialize_repr_traceback(reprtraceback),
++                    deserialize_repr_crash(reprcrash) if reprcrash is not None else None,
++                    description,
++                )
++            )
++        exception_info = ExceptionChainRepr(chain)
++        exception_info.sections = rep["sections"]
++        return exception_info
++
+     reprtraceback = deserialize_repr_traceback(rep["reprtraceback"])
+     reprcrash = deserialize_repr_crash(rep["reprcrash"])
+     exception_info = ReprExceptionInfo(reprtraceback, reprcrash)

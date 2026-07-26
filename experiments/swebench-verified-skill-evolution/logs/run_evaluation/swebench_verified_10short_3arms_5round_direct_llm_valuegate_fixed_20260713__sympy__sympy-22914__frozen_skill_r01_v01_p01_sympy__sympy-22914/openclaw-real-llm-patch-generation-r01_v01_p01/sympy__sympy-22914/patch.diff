@@ -1,0 +1,17 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 1b4f8f3c29..f12666570e 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -526,6 +526,12 @@ class PythonCodePrinter(AbstractPythonCodePrinter):
+     def _print_Not(self, expr):
+         return 'not {}'.format(self.parenthesize(expr.args[0], PRECEDENCE["Relational"]))
+ 
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
++
+     def _print_Piecewise(self, expr):
+         result = []
+         i = 0

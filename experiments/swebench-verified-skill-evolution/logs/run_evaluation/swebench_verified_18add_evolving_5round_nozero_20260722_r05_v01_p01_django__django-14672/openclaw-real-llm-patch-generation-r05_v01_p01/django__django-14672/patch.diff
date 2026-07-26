@@ -1,0 +1,13 @@
+diff --git a/django/db/models/fields/reverse_related.py b/django/db/models/fields/reverse_related.py
+index 4d39120f75..26953ca3bc 100644
+--- a/django/db/models/fields/reverse_related.py
++++ b/django/db/models/fields/reverse_related.py
+@@ -311,7 +311,7 @@ class ManyToManyRel(ForeignObjectRel):
+ 			self.symmetrical,
+ 			self.multiple,
+ 			self.through,
+-			self.through_fields,
++			make_hashable(self.through_fields),
+ 			self.db_constraint,
+ 		)
+ 		return self.identity

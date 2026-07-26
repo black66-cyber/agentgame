@@ -1,0 +1,21 @@
+diff --git a/pylint/lint/pylinter.py b/pylint/lint/pylinter.py
+--- a/pylint/lint/pylinter.py
++++ b/pylint/lint/pylinter.py
+@@ -590,7 +590,7 @@ class PyLinter(
+                 skip_subtrees.append(root)
+                 continue
+ 
+-            if _is_ignored_file(
++            if _is_ignored_file(
+                 root,
+                 self.config.ignore,
+                 self.config.ignore_patterns,
+@@ -610,6 +610,8 @@ class PyLinter(
+                     filepath = os.path.join(root, file)
+                     if _is_ignored_file(
+                         filepath,
++                        self.config.ignore,
++                        self.config.ignore_patterns,
+                         self.config.ignore_paths,
+                     ):
+                         continue

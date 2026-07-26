@@ -1,0 +1,12 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -6713,7 +6713,7 @@ class Axes(_AxesBase):
+         # If bins are not specified either explicitly or via range,
+         # we need to figure out the range required for all datasets, and then
+         # use that range to generate the bins.
+-        if not input_empty and len(x) > 1:
++        if not input_empty and (len(x) > 1 or density):
+             if weights is not None:
+                 _w = np.concatenate(w)
+             else:

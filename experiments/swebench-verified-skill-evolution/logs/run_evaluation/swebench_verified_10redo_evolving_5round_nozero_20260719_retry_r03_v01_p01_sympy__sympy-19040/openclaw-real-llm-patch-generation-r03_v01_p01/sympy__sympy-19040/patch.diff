@@ -1,0 +1,26 @@
+diff --git a/sympy/polys/factortools.py b/sympy/polys/factortools.py
+index 1bb57b8b4d..63c0ef41a1 100644
+--- a/sympy/polys/factortools.py
++++ b/sympy/polys/factortools.py
+@@ -1211,11 +1211,20 @@ def dmp_ext_factor(f, u, K):
+     if not u:
+         return dup_ext_factor(f, K)
+ 
++    cont, f = dmp_primitive(f, u, K)
++
+     lc = dmp_ground_LC(f, u, K)
+     f = dmp_ground_monic(f, u, K)
+ 
+     f, F = dmp_sqf_part(f, u, K), []
+ 
++    if not dmp_one_p(cont, u - 1, K):
++        cont, factors = dmp_ext_factor(cont, u - 1, K)
++
++        lc *= cont
++
++        for factor, k in factors:
++            F.append(([factor], k))
++
+     s, g, r = dmp_sqf_norm(f, u, K)
+ 
+     factors = dmp_factor_list(g, u, K.dom)

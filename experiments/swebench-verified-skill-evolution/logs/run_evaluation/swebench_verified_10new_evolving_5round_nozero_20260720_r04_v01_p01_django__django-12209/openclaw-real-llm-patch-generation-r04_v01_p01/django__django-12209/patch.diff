@@ -1,0 +1,21 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 6c9e9d3707..ea212d9b80 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -929,6 +929,7 @@ class Model:
+         meta = cls._meta
+         pk_val = self._get_pk_val(meta)
+         if pk_val is None:
++            pk_set = False
+             pk_val = meta.pk.get_pk_value_on_save(self)
+             setattr(self, meta.pk.attname, pk_val)
+         pk_set = pk_val is not None
+@@ -944,7 +945,7 @@ class Model:
+         # Skip an UPDATE when adding an instance and primary key has a default.
+         if (
+             not raw and
+-            not force_insert and
++            not force_insert and not pk_set and
+             self._state.adding and
+             meta.pk.default and
+             not meta.pk.remote_field

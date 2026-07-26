@@ -1,0 +1,30 @@
+diff --git a/sympy/core/add.py b/sympy/core/add.py
+--- a/sympy/core/add.py
++++ b/sympy/core/add.py
+@@ -559,7 +559,7 @@ def _eval_is_zero(self):
+         nz = []
+         z = 0
+         im_or_z = False
+-        im = False
++        im = []
+         for a in self.args:
+             if a.is_real:
+                 if a.is_zero:
+@@ -571,7 +571,7 @@ def _eval_is_zero(self):
+                 else:
+                     return
+             elif a.is_imaginary:
+-                im = True
++                im.append(a)
+             elif (S.ImaginaryUnit*a).is_real:
+                 im_or_z = True
+             else:
+@@ -582,7 +582,7 @@ def _eval_is_zero(self):
+             return False
+         b = self.func(*nz)
+         if b.is_zero:
+-            if not im_or_z and im:
++            if not im_or_z and len(im) == 1 and im[0].is_zero is False:
+                 return False
+             return
+         if b.is_nonzero:

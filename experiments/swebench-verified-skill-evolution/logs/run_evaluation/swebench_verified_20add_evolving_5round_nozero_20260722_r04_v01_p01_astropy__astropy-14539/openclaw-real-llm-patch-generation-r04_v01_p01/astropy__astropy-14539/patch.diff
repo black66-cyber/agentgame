@@ -1,0 +1,12 @@
+diff --git a/astropy/io/fits/diff.py b/astropy/io/fits/diff.py
+--- a/astropy/io/fits/diff.py
++++ b/astropy/io/fits/diff.py
+@@ -1688,7 +1688,7 @@ class TableDataDiff(_BaseDiff):
+ 
+             # If either column is a variable-length array, compare rows
+             # individually since numpy cannot reliably compare object arrays.
+-            if "P" in self.a.columns[field].format:
++            if "P" in self.a.columns[field].format or "Q" in self.a.columns[field].format:
+                 diffs = []
+                 for idx, (a, b) in enumerate(zip(fielda, fieldb)):
+                     if len(a) != len(b) or np.any(a != b):

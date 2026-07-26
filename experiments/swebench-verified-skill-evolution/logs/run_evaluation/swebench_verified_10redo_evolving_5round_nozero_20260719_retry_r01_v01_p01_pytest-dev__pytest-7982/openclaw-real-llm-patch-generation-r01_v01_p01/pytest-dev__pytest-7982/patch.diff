@@ -1,0 +1,13 @@
+diff --git a/src/_pytest/main.py b/src/_pytest/main.py
+index 9d55a94a4..c475141c9 100644
+--- a/src/_pytest/main.py
++++ b/src/_pytest/main.py
+@@ -623,7 +623,7 @@ class Session(nodes.FSCollector):
+                 handle_dupes=False,
+             )
+ 
+-        for direntry in visit(str(argpath), self._recurse, followlinks=False):
++        for direntry in visit(str(argpath), self._recurse):
+             path = py.path.local(direntry.path)
+             if direntry.is_file():
+                 yield from self._collectfile(path, handle_dupes=False)

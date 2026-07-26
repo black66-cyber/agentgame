@@ -1,0 +1,49 @@
+2026-07-21 03:36:00,575 - INFO - Environment image sweb.env.py.x86_64.acfa5e4e0617f8ce3b06fd:latest found for pylint-dev__pylint-4970
+Building instance image sweb.eval.x86_64.pylint-dev__pylint-4970:latest for pylint-dev__pylint-4970
+2026-07-21 03:37:10,580 - INFO - Creating container for pylint-dev__pylint-4970...
+2026-07-21 03:37:10,618 - INFO - Container for pylint-dev__pylint-4970 created: d130e9ab2cc9f26b26b0eae08786b439a39363627cd7d6cec5a6ac52919fe932
+2026-07-21 03:37:10,710 - INFO - Container for pylint-dev__pylint-4970 started: d130e9ab2cc9f26b26b0eae08786b439a39363627cd7d6cec5a6ac52919fe932
+2026-07-21 03:37:10,710 - INFO - Intermediate patch for pylint-dev__pylint-4970 written to logs/run_evaluation/swebench_verified_10new_recovery4_evolving_5round_nozero_20260720_r02_v01_p01_pylint-dev__pylint-4970/openclaw-real-llm-patch-generation-r02_v01_p01/pylint-dev__pylint-4970/patch.diff, now applying to container...
+2026-07-21 03:37:10,825 - INFO - Failed to apply patch to container: git apply --verbose
+2026-07-21 03:37:10,873 - INFO - Failed to apply patch to container: git apply --verbose --reject
+2026-07-21 03:37:10,925 - INFO - >>>>> Applied Patch:
+patching file pylint/checkers/similar.py
+Hunk #1 succeeded at 524 with fuzz 3.
+
+2026-07-21 03:37:11,041 - INFO - Git diff before:
+diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py
+index c65b1c89..da665d0f 100644
+--- a/pylint/checkers/similar.py
++++ b/pylint/checkers/similar.py
+@@ -524,6 +524,8 @@ class Similar:
+                 lineset1, start_index_1, lineset2, start_index_2, nb_common_lines
+             )
+ 
++        if self.min_lines <= 0:
++            return
+             if eff_cmn_nb > self.min_lines:
+                 yield com
+2026-07-21 03:37:11,042 - INFO - Eval script for pylint-dev__pylint-4970 written to logs/run_evaluation/swebench_verified_10new_recovery4_evolving_5round_nozero_20260720_r02_v01_p01_pylint-dev__pylint-4970/openclaw-real-llm-patch-generation-r02_v01_p01/pylint-dev__pylint-4970/eval.sh; copying to container...
+2026-07-21 03:37:15,225 - INFO - Test runtime: 4.12 seconds
+2026-07-21 03:37:15,226 - INFO - Test output for pylint-dev__pylint-4970 written to logs/run_evaluation/swebench_verified_10new_recovery4_evolving_5round_nozero_20260720_r02_v01_p01_pylint-dev__pylint-4970/openclaw-real-llm-patch-generation-r02_v01_p01/pylint-dev__pylint-4970/test_output.txt
+2026-07-21 03:37:15,298 - INFO - Git diff after:
+diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py
+index c65b1c89..da665d0f 100644
+--- a/pylint/checkers/similar.py
++++ b/pylint/checkers/similar.py
+@@ -524,6 +524,8 @@ class Similar:
+                 lineset1, start_index_1, lineset2, start_index_2, nb_common_lines
+             )
+ 
++        if self.min_lines <= 0:
++            return
+             if eff_cmn_nb > self.min_lines:
+                 yield com
+2026-07-21 03:37:15,298 - INFO - Grading answer for pylint-dev__pylint-4970...
+2026-07-21 03:37:15,302 - INFO - report: {'pylint-dev__pylint-4970': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/checkers/unittest_similar.py::test_set_duplicate_lines_to_zero']}, 'PASS_TO_PASS': {'success': ['tests/checkers/unittest_similar.py::test_ignore_imports', 'tests/checkers/unittest_similar.py::test_ignore_multiline_imports', 'tests/checkers/unittest_similar.py::test_ignore_signatures_pass', 'tests/checkers/unittest_similar.py::test_ignore_signatures_class_methods_pass', 'tests/checkers/unittest_similar.py::test_ignore_signatures_empty_functions_pass', 'tests/checkers/unittest_similar.py::test_help', 'tests/checkers/unittest_similar.py::test_no_args', 'tests/checkers/unittest_similar.py::test_get_map_data'], 'failure': ['tests/checkers/unittest_similar.py::test_ignore_comments', 'tests/checkers/unittest_similar.py::test_ignore_docstrings', 'tests/checkers/unittest_similar.py::test_multiline_imports', 'tests/checkers/unittest_similar.py::test_ignore_signatures_fail', 'tests/checkers/unittest_similar.py::test_ignore_signatures_class_methods_fail', 'tests/checkers/unittest_similar.py::test_ignore_signatures_empty_functions_fail', 'tests/checkers/unittest_similar.py::test_no_hide_code_with_imports', 'tests/checkers/unittest_similar.py::test_ignore_nothing', 'tests/checkers/unittest_similar.py::test_lines_without_meaningful_content_do_not_trigger_similarity']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pylint-dev__pylint-4970: resolved: False
+2026-07-21 03:37:15,302 - INFO - Attempting to stop container sweb.eval.pylint-dev__pylint-4970.swebench_verified_10new_recovery4_evolving_5round_nozero_20260720_r02_v01_p01_pylint-dev__pylint-4970...
+2026-07-21 03:37:30,440 - INFO - Attempting to remove container sweb.eval.pylint-dev__pylint-4970.swebench_verified_10new_recovery4_evolving_5round_nozero_20260720_r02_v01_p01_pylint-dev__pylint-4970...
+2026-07-21 03:37:30,464 - INFO - Container sweb.eval.pylint-dev__pylint-4970.swebench_verified_10new_recovery4_evolving_5round_nozero_20260720_r02_v01_p01_pylint-dev__pylint-4970 removed.
+2026-07-21 03:37:30,464 - INFO - Attempting to remove image sweb.eval.x86_64.pylint-dev__pylint-4970:latest...
+2026-07-21 03:37:30,533 - INFO - Image sweb.eval.x86_64.pylint-dev__pylint-4970:latest removed.

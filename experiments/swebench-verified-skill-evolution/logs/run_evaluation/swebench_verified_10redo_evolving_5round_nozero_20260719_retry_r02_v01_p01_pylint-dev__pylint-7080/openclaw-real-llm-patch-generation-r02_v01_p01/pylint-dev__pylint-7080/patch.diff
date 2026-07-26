@@ -1,0 +1,10 @@
+diff --git a/pylint/lint/expand_modules.py b/pylint/lint/expand_modules.py
+index e63bcfb01..8e8b2e19a 100644
+--- a/pylint/lint/expand_modules.py
++++ b/pylint/lint/expand_modules.py
+@@ -55,6 +55,7 @@ def _is_ignored_file(
+         basename in ignore_list
+         or _is_in_ignore_list_re(basename, ignore_list_re)
+         or _is_in_ignore_list_re(element, ignore_list_paths_re)
++        or _is_in_ignore_list_re(os.path.normpath(element), ignore_list_paths_re)
+     )

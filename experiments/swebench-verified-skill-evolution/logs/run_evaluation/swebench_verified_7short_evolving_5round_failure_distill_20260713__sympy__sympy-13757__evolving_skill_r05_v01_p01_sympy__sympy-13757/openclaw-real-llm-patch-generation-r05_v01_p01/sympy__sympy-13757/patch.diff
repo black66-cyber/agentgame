@@ -1,0 +1,12 @@
+diff --git a/sympy/polys/polytools.py b/sympy/polys/polytools.py
+index 1b1bff4..f7f4b83 100644
+--- a/sympy/polys/polytools.py
++++ b/sympy/polys/polytools.py
+@@ -70,6 +70,7 @@ class Poly(Expr):
+ 
+     is_commutative = True
+     is_Poly = True
++    _op_priority = 11.0
+ 
+     __slots__ = ['rep', 'gens']
+     _hashable_content = None

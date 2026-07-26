@@ -1,0 +1,19 @@
+diff --git a/sympy/polys/densetools.py b/sympy/polys/densetools.py
+index 92e2f3f8d5..15eeea875e 100644
+--- a/sympy/polys/densetools.py
++++ b/sympy/polys/densetools.py
+@@ -1299,10 +1299,12 @@ def dup_clear_denoms(f, K0, K1=None, convert=False):
+     for c in f:
+         common = K0.lcm(common, K0.denom(c))
+ 
++    f = dup_strip(dup_mul_ground(f, common, K0))
++
+     if not convert:
+-        return common, dup_mul_ground(f, common, K0)
++        return common, f
+     else:
+-        return common, dup_convert(dup_mul_ground(f, common, K0), K0, K1)
++        return common, dup_convert(f, K0, K1)
+ 
+ 
+ def dmp_clear_denoms(f, u, K0, K1=None, convert=False):

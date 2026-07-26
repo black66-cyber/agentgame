@@ -1,0 +1,12 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -6605,7 +6605,7 @@ def hist(self, x, bins=None, range=None, density=None, weights=None,
+         # this will automatically overwrite bins,
+         # so that each histogram uses the same bins
+         m, bins = np.histogram(x[i], bins, weights=w[i], **hist_kwargs)
+-        tops.append(m)
++        tops.append(m.astype(float))
+ 
+     tops = np.array(tops, float)  # causes problems later if it's an int
+     bins = np.array(bins, float)

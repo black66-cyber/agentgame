@@ -1,0 +1,14 @@
+diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py
+--- a/sklearn/pipeline.py
++++ b/sklearn/pipeline.py
+@@ -143,6 +143,9 @@ class _BaseComposition(BaseEstimator):
+     def __getitem__(self, ind):
+         if isinstance(ind, slice):
+             return self.__class__(self.steps[ind])
+         return self.steps[ind][1]
++
++    def __len__(self):
++        return len(self.steps)
+ 
+     def _validate_steps(self):
+         names, estimators = zip(*self.steps)

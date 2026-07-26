@@ -1,0 +1,438 @@
+2026-07-12 20:44:47,275 - INFO - Building image sweb.env.py.x86_64.a18371b03f944585b4f08c:latest
+Using dockerfile:
+FROM --platform=linux/x86_64 sweb.base.py.x86_64:latest
+
+COPY ./setup_env.sh /root/
+RUN sed -i -e 's/\r$//' /root/setup_env.sh
+RUN chmod +x /root/setup_env.sh
+RUN /bin/bash -c "source ~/.bashrc && /root/setup_env.sh"
+
+WORKDIR /testbed/
+
+# Automatically activate the testbed environment
+RUN echo "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed" > /root/.bashrc
+
+Adding (1) setup scripts to image build repo
+2026-07-12 20:44:47,276 - INFO - [SETUP SCRIPT] setup_env.sh:
+#!/bin/bash
+set -euxo pipefail
+source /opt/miniconda3/bin/activate
+conda create -n testbed python=3.6 -y
+cat <<'EOF_59812759871' > $HOME/requirements.txt
+asgiref >= 3.2
+argon2-cffi >= 16.1.0
+bcrypt
+docutils
+geoip2
+jinja2 >= 2.9.2
+numpy
+Pillow >= 6.2.0
+pylibmc; sys.platform != 'win32'
+python-memcached >= 1.59
+pytz
+pywatchman; sys.platform != 'win32'
+PyYAML
+selenium
+sqlparse >= 0.2.2
+tblib >= 1.5.0
+
+EOF_59812759871
+conda activate testbed && python -m pip install -r $HOME/requirements.txt
+rm $HOME/requirements.txt
+conda activate testbed
+
+2026-07-12 20:44:47,277 - INFO - Building docker image sweb.env.py.x86_64.a18371b03f944585b4f08c:latest in logs/build_images/env/sweb.env.py.x86_64.a18371b03f944585b4f08c__latest with platform linux/x86_64
+2026-07-12 20:44:47,678 - INFO - Step 1/7 : FROM --platform=linux/x86_64 sweb.base.py.x86_64:latest
+2026-07-12 20:44:47,678 - INFO - 
+2026-07-12 20:44:47,684 - INFO - ---> c67d9ece123a
+2026-07-12 20:44:47,684 - INFO - Step 2/7 : COPY ./setup_env.sh /root/
+2026-07-12 20:44:47,684 - INFO - 
+2026-07-12 20:44:51,150 - INFO - ---> 15d3c27e9c91
+2026-07-12 20:44:51,150 - INFO - Step 3/7 : RUN sed -i -e 's/\r$//' /root/setup_env.sh
+2026-07-12 20:44:51,150 - INFO - 
+2026-07-12 20:44:51,169 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-12 20:44:51,169 - INFO - ---> Running in da673443f1e7
+2026-07-12 20:44:52,629 - INFO - ---> Removed intermediate container da673443f1e7
+2026-07-12 20:44:52,630 - INFO - ---> c1ce7820f82b
+2026-07-12 20:44:52,630 - INFO - Step 4/7 : RUN chmod +x /root/setup_env.sh
+2026-07-12 20:44:52,630 - INFO - 
+2026-07-12 20:44:52,645 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-12 20:44:52,645 - INFO - ---> Running in 623f1a82269f
+2026-07-12 20:44:53,753 - INFO - ---> Removed intermediate container 623f1a82269f
+2026-07-12 20:44:53,753 - INFO - ---> 8d11fb830f4d
+2026-07-12 20:44:53,753 - INFO - Step 5/7 : RUN /bin/bash -c "source ~/.bashrc && /root/setup_env.sh"
+2026-07-12 20:44:53,753 - INFO - 
+2026-07-12 20:44:53,768 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-12 20:44:53,768 - INFO - ---> Running in 6974de3d044a
+2026-07-12 20:44:53,870 - INFO - + source /opt/miniconda3/bin/activate
+2026-07-12 20:44:53,871 - INFO - ++ _CONDA_ROOT=/opt/miniconda3
+2026-07-12 20:44:53,871 - INFO - ++ . /opt/miniconda3/etc/profile.d/conda.sh
+2026-07-12 20:44:53,871 - INFO - +++ export CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-12 20:44:53,871 - INFO - +++ CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-12 20:44:53,871 - INFO - +++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
+2026-07-12 20:44:53,871 - INFO - +++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+2026-07-12 20:44:53,874 - INFO - +++ '[' -z '' ']'
+2026-07-12 20:44:53,874 - INFO - +++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
+2026-07-12 20:44:53,874 - INFO - +++ '[' -n '' ']'
+2026-07-12 20:44:53,875 - INFO - +++++ dirname /opt/miniconda3/bin/conda
+2026-07-12 20:44:53,885 - INFO - ++++ dirname /opt/miniconda3/bin
+2026-07-12 20:44:53,894 - INFO - +++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
+2026-07-12 20:44:53,895 - INFO - +++ '[' -z '' ']'
++++ PS1=
+2026-07-12 20:44:53,895 - INFO - ++ conda activate
+2026-07-12 20:44:53,895 - INFO - ++ local cmd=activate
+2026-07-12 20:44:53,896 - INFO - ++ case "$cmd" in
+2026-07-12 20:44:53,896 - INFO - ++ __conda_activate activate
+2026-07-12 20:44:53,896 - INFO - ++ '[' -n '' ']'
+++ local ask_conda
+2026-07-12 20:44:53,897 - INFO - +++ PS1=
++++ __conda_exe shell.posix activate
+2026-07-12 20:44:53,897 - INFO - +++ /opt/miniconda3/bin/conda shell.posix activate
+2026-07-12 20:44:54,035 - INFO - ++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+2026-07-12 20:44:54,035 - INFO - +++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-07-12 20:44:54,035 - INFO - +++ export CONDA_PREFIX=/opt/miniconda3
+2026-07-12 20:44:54,035 - INFO - +++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+2026-07-12 20:44:54,035 - INFO - ++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+2026-07-12 20:44:54,035 - INFO - + conda create -n testbed python=3.6 -y
++ local cmd=create
++ case "$cmd" in
++ __conda_exe create -n testbed python=3.6 -y
+2026-07-12 20:44:54,036 - INFO - + /opt/miniconda3/bin/conda create -n testbed python=3.6 -y
+2026-07-12 20:44:54,552 - INFO - Channels:
+ - defaults
+ - conda-forge
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working...
+2026-07-12 20:46:10,754 - INFO - done
+Solving environment: ...working...
+2026-07-12 20:46:11,668 - INFO - done
+2026-07-12 20:46:36,364 - INFO - ## Package Plan ##
+
+  environment location: /opt/miniconda3/envs/testbed
+
+  added / updated specs:
+    - python=3.6
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    _openmp_mutex-5.1          |           52_gnu           7 KB
+    ca-certificates-2026.5.14  |       h06a4308_0         107 KB
+    certifi-2021.5.30          |   py36h06a4308_0         139 KB
+    ld_impl_linux-64-2.44      |       h9e0c5a2_3         725 KB
+    libffi-3.3                 |       he6710b0_2          50 KB
+    libgcc-15.2.0              |       h69a1729_8         803 KB
+    libgcc-ng-15.2.0           |       h166f726_8          28 KB
+    libstdcxx-15.2.0           |       h39759b7_8         3.7 MB
+    libstdcxx-ng-15.2.0        |       hc03a8fd_8          28 KB
+    libxcb-1.17.0              |       h9b100fa_0         430 KB
+    libzlib-1.3.2              |       h47b2149_0          60 KB
+    ncurses-6.5                |       h7934f7d_0         1.1 MB
+    openssl-1.1.1w             |       h7f8727e_0         3.7 MB
+    pip-21.2.2                 |   py36h06a4308_0         1.8 MB
+    pthread-stubs-0.3          |       h0ce48e5_1           5 KB
+    python-3.6.13              |       h12debd9_1        32.5 MB
+    readline-8.3               |       hc2a1206_0         471 KB
+    setuptools-58.0.4          |   py36h06a4308_0         788 KB
+    sqlite-3.53.2              |       h795bf6d_0         1.2 MB
+    tk-8.6.15                  |       h54e0aa7_0         3.4 MB
+    wheel-0.37.1               |     pyhd3eb1b0_0          33 KB
+    xorg-libx11-1.8.12         |       h9b100fa_1         895 KB
+    xorg-libxau-1.0.12         |       h9b100fa_0          13 KB
+    xorg-libxdmcp-1.1.5        |       h9b100fa_0          19 KB
+    xorg-xorgproto-2024.1      |       h47b2149_2         550 KB
+    xz-5.8.2                   |       h448239c_0         621 KB
+    zlib-1.3.2                 |       h47b2149_0          92 KB
+    ------------------------------------------------------------
+                                           Total:        53.3 MB
+
+The following NEW packages will be INSTALLED:
+
+  _libgcc_mutex      pkgs/main/linux-64::_libgcc_mutex-0.1-main 
+  _openmp_mutex      pkgs/main/linux-64::_openmp_mutex-5.1-52_gnu 
+  ca-certificates    pkgs/main/linux-64::ca-certificates-2026.5.14-h06a4308_0 
+  certifi            pkgs/main/linux-64::certifi-2021.5.30-py36h06a4308_0 
+  ld_impl_linux-64   pkgs/main/linux-64::ld_impl_linux-64-2.44-h9e0c5a2_3 
+  libffi             pkgs/main/linux-64::libffi-3.3-he6710b0_2 
+  libgcc             pkgs/main/linux-64::libgcc-15.2.0-h69a1729_8 
+  libgcc-ng          pkgs/main/linux-64::libgcc-ng-15.2.0-h166f726_8 
+  libstdcxx          pkgs/main/linux-64::libstdcxx-15.2.0-h39759b7_8 
+  libstdcxx-ng       pkgs/main/linux-64::libstdcxx-ng-15.2.0-hc03a8fd_8 
+  libxcb             pkgs/main/linux-64::libxcb-1.17.0-h9b100fa_0 
+  libzlib            pkgs/main/linux-64::libzlib-1.3.2-h47b2149_0 
+  ncurses            pkgs/main/linux-64::ncurses-6.5-h7934f7d_0 
+  openssl            pkgs/main/linux-64::openssl-1.1.1w-h7f8727e_0 
+  pip                pkgs/main/linux-64::pip-21.2.2-py36h06a4308_0 
+  pthread-stubs      pkgs/main/linux-64::pthread-stubs-0.3-h0ce48e5_1 
+  python             pkgs/main/linux-64::python-3.6.13-h12debd9_1 
+  readline           pkgs/main/linux-64::readline-8.3-hc2a1206_0 
+  setuptools         pkgs/main/linux-64::setuptools-58.0.4-py36h06a4308_0 
+  sqlite             pkgs/main/linux-64::sqlite-3.53.2-h795bf6d_0 
+  tk                 pkgs/main/linux-64::tk-8.6.15-h54e0aa7_0 
+  wheel              pkgs/main/noarch::wheel-0.37.1-pyhd3eb1b0_0 
+  xorg-libx11        pkgs/main/linux-64::xorg-libx11-1.8.12-h9b100fa_1 
+  xorg-libxau        pkgs/main/linux-64::xorg-libxau-1.0.12-h9b100fa_0 
+  xorg-libxdmcp      pkgs/main/linux-64::xorg-libxdmcp-1.1.5-h9b100fa_0 
+  xorg-xorgproto     pkgs/main/linux-64::xorg-xorgproto-2024.1-h47b2149_2 
+  xz                 pkgs/main/linux-64::xz-5.8.2-h448239c_0 
+  zlib               pkgs/main/linux-64::zlib-1.3.2-h47b2149_0 
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: ...working...
+2026-07-12 20:46:36,490 - INFO - done
+Verifying transaction: ...working...
+2026-07-12 20:46:36,952 - INFO - done
+2026-07-12 20:46:36,953 - INFO - Executing transaction: ...working...
+2026-07-12 20:46:37,775 - INFO - done
+2026-07-12 20:46:37,784 - INFO - #
+# To activate this environment, use
+#
+#     $ conda activate testbed
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+2026-07-12 20:46:37,840 - INFO - + cat
+2026-07-12 20:46:37,855 - INFO - + conda activate testbed
+2026-07-12 20:46:37,855 - INFO - + local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
+2026-07-12 20:46:37,855 - INFO - + '[' -n '' ']'
++ local ask_conda
+2026-07-12 20:46:37,855 - INFO - ++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+2026-07-12 20:46:37,856 - INFO - ++ /opt/miniconda3/bin/conda shell.posix activate testbed
+2026-07-12 20:46:37,989 - INFO - + ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-07-12 20:46:37,989 - INFO - ++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+2026-07-12 20:46:37,989 - INFO - ++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+2026-07-12 20:46:37,989 - INFO - ++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
+2026-07-12 20:46:37,989 - INFO - + '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
+2026-07-12 20:46:37,989 - INFO - + python -m pip install -r /root/requirements.txt
+2026-07-12 20:46:39,642 - INFO - Collecting asgiref>=3.2
+2026-07-12 20:46:40,699 - INFO - Downloading asgiref-3.4.1-py3-none-any.whl (25 kB)
+2026-07-12 20:46:41,261 - INFO - Collecting argon2-cffi>=16.1.0
+2026-07-12 20:46:41,565 - INFO - Downloading argon2_cffi-21.3.0-py3-none-any.whl (14 kB)
+2026-07-12 20:46:42,099 - INFO - Collecting bcrypt
+2026-07-12 20:46:42,417 - INFO - Downloading bcrypt-4.0.1-cp36-abi3-manylinux_2_28_x86_64.whl (593 kB)
+2026-07-12 20:46:42,948 - INFO - Collecting docutils
+2026-07-12 20:46:43,268 - INFO - Downloading docutils-0.18.1-py2.py3-none-any.whl (570 kB)
+2026-07-12 20:46:44,330 - INFO - Collecting geoip2
+2026-07-12 20:46:44,649 - INFO - Downloading geoip2-4.6.0-py2.py3-none-any.whl (26 kB)
+2026-07-12 20:46:45,013 - INFO - Collecting jinja2>=2.9.2
+2026-07-12 20:46:45,323 - INFO - Downloading Jinja2-3.0.3-py3-none-any.whl (133 kB)
+2026-07-12 20:46:47,327 - INFO - Collecting numpy
+2026-07-12 20:46:47,635 - INFO - Downloading numpy-1.19.5-cp36-cp36m-manylinux2010_x86_64.whl (14.8 MB)
+2026-07-12 20:47:12,204 - INFO - Collecting Pillow>=6.2.0
+2026-07-12 20:47:13,769 - INFO - Downloading Pillow-8.4.0-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+2026-07-12 20:47:16,616 - INFO - Collecting pylibmc
+2026-07-12 20:47:16,919 - INFO - Downloading pylibmc-1.6.3-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.2 MB)
+2026-07-12 20:47:18,492 - INFO - Collecting python-memcached>=1.59
+2026-07-12 20:47:18,796 - INFO - Downloading python_memcached-1.62-py2.py3-none-any.whl (15 kB)
+2026-07-12 20:47:19,253 - INFO - Collecting pytz
+2026-07-12 20:47:19,577 - INFO - Downloading pytz-2026.2-py2.py3-none-any.whl (510 kB)
+2026-07-12 20:47:20,486 - INFO - Collecting pywatchman
+2026-07-12 20:47:20,795 - INFO - Downloading pywatchman-1.4.1.tar.gz (29 kB)
+2026-07-12 20:47:21,723 - INFO - Collecting PyYAML
+2026-07-12 20:47:22,028 - INFO - Downloading PyYAML-6.0.1-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (677 kB)
+2026-07-12 20:47:23,138 - INFO - Collecting selenium
+2026-07-12 20:47:23,445 - INFO - Downloading selenium-3.141.0-py2.py3-none-any.whl (904 kB)
+2026-07-12 20:47:24,659 - INFO - Collecting sqlparse>=0.2.2
+2026-07-12 20:47:24,970 - INFO - Downloading sqlparse-0.4.4-py3-none-any.whl (41 kB)
+2026-07-12 20:47:25,365 - INFO - Collecting tblib>=1.5.0
+2026-07-12 20:47:25,681 - INFO - Downloading tblib-1.7.0-py2.py3-none-any.whl (12 kB)
+2026-07-12 20:47:26,399 - INFO - Collecting typing-extensions
+2026-07-12 20:47:26,706 - INFO - Downloading typing_extensions-4.1.1-py3-none-any.whl (26 kB)
+2026-07-12 20:47:27,235 - INFO - Collecting argon2-cffi-bindings
+2026-07-12 20:47:27,540 - INFO - Downloading argon2_cffi_bindings-21.2.0-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (86 kB)
+2026-07-12 20:47:27,961 - INFO - Collecting dataclasses
+2026-07-12 20:47:28,280 - INFO - Downloading dataclasses-0.8-py3-none-any.whl (19 kB)
+2026-07-12 20:47:28,811 - INFO - Collecting urllib3<2.0.0,>=1.25.2
+2026-07-12 20:47:29,122 - INFO - Downloading urllib3-1.26.20-py2.py3-none-any.whl (144 kB)
+2026-07-12 20:47:30,068 - INFO - Collecting maxminddb<3.0.0,>=2.2.0
+2026-07-12 20:47:30,372 - INFO - Downloading maxminddb-2.2.0.tar.gz (330 kB)
+2026-07-12 20:47:34,103 - INFO - Collecting aiohttp<4.0.0,>=3.6.2
+2026-07-12 20:47:34,405 - INFO - Downloading aiohttp-3.8.6-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (985 kB)
+2026-07-12 20:47:36,855 - INFO - Collecting requests<3.0.0,>=2.24.0
+2026-07-12 20:47:37,161 - INFO - Downloading requests-2.27.1-py2.py3-none-any.whl (63 kB)
+2026-07-12 20:47:37,794 - INFO - Collecting MarkupSafe>=2.0
+2026-07-12 20:47:38,104 - INFO - Downloading MarkupSafe-2.0.1-cp36-cp36m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl (30 kB)
+2026-07-12 20:47:38,714 - INFO - Collecting attrs>=17.3.0
+2026-07-12 20:47:39,016 - INFO - Downloading attrs-22.2.0-py3-none-any.whl (60 kB)
+2026-07-12 20:47:41,225 - INFO - Collecting yarl<2.0,>=1.0
+2026-07-12 20:47:41,535 - INFO - Downloading yarl-1.7.2-cp36-cp36m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl (270 kB)
+2026-07-12 20:47:42,211 - INFO - Collecting idna-ssl>=1.0
+2026-07-12 20:47:42,519 - INFO - Downloading idna-ssl-1.1.0.tar.gz (3.4 kB)
+2026-07-12 20:47:43,121 - INFO - Collecting asynctest==0.13.0
+2026-07-12 20:47:43,429 - INFO - Downloading asynctest-0.13.0-py3-none-any.whl (26 kB)
+2026-07-12 20:47:43,795 - INFO - Collecting async-timeout<5.0,>=4.0.0a3
+2026-07-12 20:47:44,102 - INFO - Downloading async_timeout-4.0.2-py3-none-any.whl (5.8 kB)
+2026-07-12 20:47:45,276 - INFO - Collecting charset-normalizer<4.0,>=2.0
+2026-07-12 20:47:45,611 - INFO - Downloading charset_normalizer-3.0.1-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (162 kB)
+2026-07-12 20:47:46,249 - INFO - Collecting aiosignal>=1.1.2
+2026-07-12 20:47:46,557 - INFO - Downloading aiosignal-1.2.0-py3-none-any.whl (8.2 kB)
+2026-07-12 20:47:48,136 - INFO - Collecting multidict<7.0,>=4.5
+2026-07-12 20:47:48,462 - INFO - Downloading multidict-5.2.0-cp36-cp36m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl (159 kB)
+2026-07-12 20:47:50,143 - INFO - Collecting frozenlist>=1.1.1
+2026-07-12 20:47:50,498 - INFO - Downloading frozenlist-1.2.0-cp36-cp36m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl (191 kB)
+2026-07-12 20:47:51,205 - INFO - Collecting idna>=2.0
+2026-07-12 20:47:51,504 - INFO - Downloading idna-3.10-py3-none-any.whl (70 kB)
+2026-07-12 20:47:51,630 - INFO - Collecting charset-normalizer<4.0,>=2.0
+2026-07-12 20:47:51,957 - INFO - Downloading charset_normalizer-2.0.12-py3-none-any.whl (39 kB)
+2026-07-12 20:47:52,137 - INFO - Requirement already satisfied: certifi>=2017.4.17 in /opt/miniconda3/envs/testbed/lib/python3.6/site-packages (from requests<3.0.0,>=2.24.0->geoip2->-r /root/requirements.txt (line 5)) (2021.5.30)
+2026-07-12 20:47:53,275 - INFO - Collecting cffi>=1.0.1
+2026-07-12 20:47:53,671 - INFO - Downloading cffi-1.15.1-cp36-cp36m-manylinux_2_5_x86_64.manylinux1_x86_64.whl (402 kB)
+2026-07-12 20:47:54,743 - INFO - Collecting pycparser
+2026-07-12 20:47:55,047 - INFO - Downloading pycparser-2.21-py2.py3-none-any.whl (118 kB)
+2026-07-12 20:47:55,285 - INFO - Building wheels for collected packages: pywatchman, idna-ssl, maxminddb
+2026-07-12 20:47:55,307 - INFO - Building wheel for pywatchman (setup.py): started
+2026-07-12 20:47:56,261 - INFO - Building wheel for pywatchman (setup.py): finished with status 'done'
+2026-07-12 20:47:56,261 - INFO - Created wheel for pywatchman: filename=pywatchman-1.4.1-cp36-cp36m-linux_x86_64.whl size=62456 sha256=ed935b58acbcf734b9218f7510c5366219d440db98ff69f21c715073134d872a
+2026-07-12 20:47:56,262 - INFO - Stored in directory: /root/.cache/pip/wheels/8d/98/a9/f03130b4b0b1798a35f4572d60e096bebc8201267eaddf7874
+2026-07-12 20:47:56,265 - INFO - Building wheel for idna-ssl (setup.py): started
+2026-07-12 20:47:56,791 - INFO - Building wheel for idna-ssl (setup.py): finished with status 'done'
+2026-07-12 20:47:56,792 - INFO - Created wheel for idna-ssl: filename=idna_ssl-1.1.0-py3-none-any.whl size=3178 sha256=ac795399886103ffef66baad4feb10038413a2b572e6b5d7cc8ae89a5df0b30a
+2026-07-12 20:47:56,792 - INFO - Stored in directory: /root/.cache/pip/wheels/6a/f5/9c/f8331a854f7a8739cf0e74c13854e4dd7b1af11b04fe1dde13
+2026-07-12 20:47:56,798 - INFO - Building wheel for maxminddb (setup.py): started
+2026-07-12 20:47:57,480 - INFO - Building wheel for maxminddb (setup.py): finished with status 'done'
+2026-07-12 20:47:57,480 - INFO - Created wheel for maxminddb: filename=maxminddb-2.2.0-py2.py3-none-any.whl size=16356 sha256=bf677a57bb602181f77db0c7666d10ed34f33d9d52bf5f390d58ee1f68df21ad
+2026-07-12 20:47:57,481 - INFO - Stored in directory: /root/.cache/pip/wheels/4a/01/2e/0219dd35e909a917dea3da2113250fa684693406bbcfd64dbe
+2026-07-12 20:47:57,483 - INFO - Successfully built pywatchman idna-ssl maxminddb
+2026-07-12 20:47:57,632 - INFO - Installing collected packages: typing-extensions, pycparser, multidict, idna, frozenlist, yarl, urllib3, idna-ssl, charset-normalizer, cffi, attrs, asynctest, async-timeout, aiosignal, requests, maxminddb, MarkupSafe, dataclasses, argon2-cffi-bindings, aiohttp, tblib, sqlparse, selenium, PyYAML, pywatchman, pytz, python-memcached, pylibmc, Pillow, numpy, jinja2, geoip2, docutils, bcrypt, asgiref, argon2-cffi
+2026-07-12 20:47:59,330 - INFO - Successfully installed MarkupSafe-2.0.1 Pillow-8.4.0 PyYAML-6.0.1 aiohttp-3.8.6 aiosignal-1.2.0 argon2-cffi-21.3.0 argon2-cffi-bindings-21.2.0 asgiref-3.4.1 async-timeout-4.0.2 asynctest-0.13.0 attrs-22.2.0 bcrypt-4.0.1 cffi-1.15.1 charset-normalizer-2.0.12 dataclasses-0.8 docutils-0.18.1 frozenlist-1.2.0 geoip2-4.6.0 idna-3.10 idna-ssl-1.1.0 jinja2-3.0.3 maxminddb-2.2.0 multidict-5.2.0 numpy-1.19.5 pycparser-2.21 pylibmc-1.6.3 python-memcached-1.62 pytz-2026.2 pywatchman-1.4.1 requests-2.27.1 selenium-3.141.0 sqlparse-0.4.4 tblib-1.7.0 typing-extensions-4.1.1 urllib3-1.26.20 yarl-1.7.2
+2026-07-12 20:47:59,331 - INFO - WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+2026-07-12 20:48:00,705 - INFO - + rm /root/requirements.txt
+2026-07-12 20:48:00,715 - INFO - + conda activate testbed
+2026-07-12 20:48:00,715 - INFO - + local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
+2026-07-12 20:48:00,715 - INFO - + '[' -n '' ']'
++ local ask_conda
+2026-07-12 20:48:00,716 - INFO - ++ PS1='(testbed) '
+++ __conda_exe shell.posix activate testbed
+2026-07-12 20:48:00,717 - INFO - ++ /opt/miniconda3/bin/conda shell.posix activate testbed
+2026-07-12 20:48:00,854 - INFO - + ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
++ __conda_hashr
+2026-07-12 20:48:00,855 - INFO - + '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
+2026-07-12 20:48:23,121 - INFO - ---> Removed intermediate container 6974de3d044a
+2026-07-12 20:48:23,122 - INFO - ---> 7b88ec1ab4f0
+2026-07-12 20:48:23,122 - INFO - Step 6/7 : WORKDIR /testbed/
+2026-07-12 20:48:23,122 - INFO - 
+2026-07-12 20:48:23,559 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-12 20:48:23,560 - INFO - ---> Running in e04fdce93436
+2026-07-12 20:48:25,742 - INFO - ---> Removed intermediate container e04fdce93436
+2026-07-12 20:48:25,742 - INFO - ---> f186de9ddee7
+2026-07-12 20:48:25,742 - INFO - Step 7/7 : RUN echo "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed" > /root/.bashrc
+2026-07-12 20:48:25,742 - INFO - 
+2026-07-12 20:48:25,768 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-12 20:48:25,769 - INFO - ---> Running in 6d8d55f316c9
+2026-07-12 20:48:27,593 - INFO - ---> Removed intermediate container 6d8d55f316c9
+2026-07-12 20:48:27,593 - INFO - ---> e35b67b47567
+2026-07-12 20:48:27,596 - INFO - Successfully built e35b67b47567
+2026-07-12 20:48:27,599 - INFO - Successfully tagged sweb.env.py.x86_64.a18371b03f944585b4f08c:latest
+2026-07-12 20:48:27,600 - INFO - Image built successfully!

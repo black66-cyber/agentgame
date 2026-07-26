@@ -1,0 +1,18 @@
+diff --git a/sympy/polys/factortools.py b/sympy/polys/factortools.py
+--- a/sympy/polys/factortools.py
++++ b/sympy/polys/factortools.py
+@@ -1441,6 +1441,14 @@ def dmp_ext_factor(f, u, K):
+     if not u:
+         return dup_ext_factor(f, K)
+ 
++    cont, prim = dmp_primitive(f, u, K)
++
++    if not dmp_ground_p(cont, u - 1):
++        coeff, factors = dmp_ext_factor(prim, u, K)
++        cont_coeff, cont_factors = dmp_ext_factor(cont, u - 1, K)
++        factors += [([g], k) for g, k in cont_factors]
++        return coeff*cont_coeff, _sort_factors(factors)
++
+     ground, f = dmp_ground_primitive(f, u, K)
+ 
+     f, F = dmp_sqf_part(f, u, K), []

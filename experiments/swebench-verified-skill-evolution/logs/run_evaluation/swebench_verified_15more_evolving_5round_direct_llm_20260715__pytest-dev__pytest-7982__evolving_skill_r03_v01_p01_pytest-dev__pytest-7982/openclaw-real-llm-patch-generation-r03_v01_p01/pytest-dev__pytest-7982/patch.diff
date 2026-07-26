@@ -1,0 +1,12 @@
+diff --git a/src/_pytest/pathlib.py b/src/_pytest/pathlib.py
+--- a/src/_pytest/pathlib.py
++++ b/src/_pytest/pathlib.py
+@@ -737,7 +737,7 @@ def visit(
+     """Walk a directory recursively, in breadth-first order."""
+     entries = sorted(os.scandir(path), key=lambda entry: entry.name)
+     for entry in entries:
+-        if entry.is_dir(follow_symlinks=False):
++        if entry.is_dir():
+             path = Path(entry.path)
+             if recurse(path):
+                 yield from visit(path, recurse)

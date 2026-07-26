@@ -1,0 +1,8 @@
+diff --git a/src/_pytest/pathlib.py b/src/_pytest/pathlib.py
+--- a/src/_pytest/pathlib.py
++++ b/src/_pytest/pathlib.py
+@@ -632,3 +632,3 @@ def visit(path: Path, recurse: Callable[[Path], bool]) -> Iterator[Path]:
+     entries = sorted(os.scandir(path), key=lambda entry: entry.name)
+     for entry in entries:
+-        if entry.is_dir(follow_symlinks=False):
++        if entry.is_dir():

@@ -1,0 +1,13 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 5289ef34a0..e8b7c64287 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -178,7 +178,7 @@ def floatformat(text, arg=-1):
+     except ValueError:
+         return input_val
+ 
+-    input_val = repr(text)
++    input_val = str(text)
+     try:
+         d = Decimal(input_val)
+     except InvalidOperation:

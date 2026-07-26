@@ -1,0 +1,14 @@
+diff --git a/astropy/io/ascii/html.py b/astropy/io/ascii/html.py
+index 8c9c5d1f1f..8d7d6f0e3a 100644
+--- a/astropy/io/ascii/html.py
++++ b/astropy/io/ascii/html.py
+@@ -271,7 +271,8 @@ class HTML(core.BaseReader):
+         html.append("  </thead>")
+ 
+         # Write table rows.
+-        for row in zip(*cols):
++        cols_str = [list(col.info.iter_str_vals()) for col in cols]
++        for row in zip(*cols_str):
+             html.append("  <tr>")
+             for val in row:
+                 html.append(f"   <td>{html_escape(val)}</td>")

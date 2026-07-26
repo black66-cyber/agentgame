@@ -1,0 +1,14 @@
+diff --git a/django/utils/timesince.py b/django/utils/timesince.py
+index e4919dcd35..36de8b7779 100644
+--- a/django/utils/timesince.py
++++ b/django/utils/timesince.py
+@@ -96,7 +96,7 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
+     # Calculate the number of months.
+     total_months = (now.year - d.year) * 12 + (now.month - d.month)
+     if d.day > now.day or (d.day == now.day and d.time() > now.time()):
+         total_months -= 1
+-    pivot = datetime.datetime((d.year + total_months // 12), (d.month + total_months % 12), 1)
++    pivot = datetime.datetime((d.year + total_months // 12), (d.month + total_months % 12), 1, tzinfo=d.tzinfo)
+     remaining_time = now - pivot
+     years, months = divmod(total_months, 12)
+     days = remaining_time.days

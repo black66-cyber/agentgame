@@ -1,0 +1,12 @@
+diff --git a/src/_pytest/pathlib.py b/src/_pytest/pathlib.py
+--- a/src/_pytest/pathlib.py
++++ b/src/_pytest/pathlib.py
+@@ -631,7 +631,7 @@ def visit(
+     for entry in entries:
+         if entry.is_file():
+             files.append(entry)
+-        elif entry.is_dir(follow_symlinks=False):
++        elif entry.is_dir():
+             dirs.append(entry)
+     yield from files
+     for entry in dirs:

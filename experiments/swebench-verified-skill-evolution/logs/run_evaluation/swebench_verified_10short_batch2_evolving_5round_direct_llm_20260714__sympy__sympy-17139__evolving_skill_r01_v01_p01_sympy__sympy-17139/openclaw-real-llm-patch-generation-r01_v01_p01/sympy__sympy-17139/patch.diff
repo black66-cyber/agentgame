@@ -1,0 +1,12 @@
+diff --git a/sympy/simplify/fu.py b/sympy/simplify/fu.py
+--- a/sympy/simplify/fu.py
++++ b/sympy/simplify/fu.py
+@@ -501,7 +501,7 @@ def _f(rv):
+             if rv.base.func == f:
+                 if rv.exp == 2:
+                     return h(g(rv.base.args[0])**2)
+-                if (rv.exp < 0) == True:
++                if (rv.exp.is_real and (rv.exp < 0)) == True:
+                     return rv
+         return rv
+     return bottom_up(rv, _f)

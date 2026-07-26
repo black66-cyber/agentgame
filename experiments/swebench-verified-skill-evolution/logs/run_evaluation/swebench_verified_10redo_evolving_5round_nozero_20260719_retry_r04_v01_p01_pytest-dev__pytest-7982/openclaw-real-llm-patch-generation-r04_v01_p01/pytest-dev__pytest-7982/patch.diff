@@ -1,0 +1,12 @@
+diff --git a/src/_pytest/pathlib.py b/src/_pytest/pathlib.py
+--- a/src/_pytest/pathlib.py
++++ b/src/_pytest/pathlib.py
+@@ -601,7 +601,7 @@ def visit(
+     entries = sorted(os.scandir(str(path)), key=lambda entry: entry.name)
+     for entry in entries:
+         entry_path = py.path.local(entry.path)
+-        if entry.is_dir(follow_symlinks=False):
++        if entry.is_dir():
+             if recurse(entry_path):
+                 yield from visit(entry_path, recurse)
+         else:

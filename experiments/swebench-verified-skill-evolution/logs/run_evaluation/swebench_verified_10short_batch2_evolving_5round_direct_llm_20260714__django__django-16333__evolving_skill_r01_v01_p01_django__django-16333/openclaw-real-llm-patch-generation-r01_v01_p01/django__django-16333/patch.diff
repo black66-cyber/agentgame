@@ -1,0 +1,13 @@
+diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py
+index 5f708be6c9..edb1a8ab3b 100644
+--- a/django/contrib/auth/forms.py
++++ b/django/contrib/auth/forms.py
+@@ -264,6 +264,8 @@ class BaseUserCreationForm(SetPasswordMixin, forms.ModelForm):
+     def save(self, commit=True):
+         user = super().save(commit=False)
+         user = self.set_password_and_save(user, commit=commit)
++        if commit and hasattr(self, "save_m2m"):
++            self.save_m2m()
+         return user
+ 
+ }{@final

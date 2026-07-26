@@ -1,0 +1,13 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 67a1338b3d..ad45ca694d 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -17,6 +17,8 @@ _kw = {
+ 
+ _known_functions = {
+     'Abs': 'abs',
++    'Min': 'min',
++    'Max': 'max',
+ }
+ _known_functions_math = {
+     'acos': 'acos',

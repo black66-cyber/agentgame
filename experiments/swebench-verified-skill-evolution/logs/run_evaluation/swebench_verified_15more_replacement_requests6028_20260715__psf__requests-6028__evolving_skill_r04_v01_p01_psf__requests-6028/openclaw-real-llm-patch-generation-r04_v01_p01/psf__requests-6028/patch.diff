@@ -1,0 +1,13 @@
+diff --git a/requests/utils.py b/requests/utils.py
+index 5117b6b..b7f2f1f 100644
+--- a/requests/utils.py
++++ b/requests/utils.py
+@@ -995,6 +995,8 @@ def prepend_scheme_if_needed(url, new_scheme):
+     netloc = host
+     if port:
+         netloc += ":" + str(port)
++    if auth:
++        netloc = auth + "@" + netloc
+ 
+     if scheme:
+         scheme = scheme

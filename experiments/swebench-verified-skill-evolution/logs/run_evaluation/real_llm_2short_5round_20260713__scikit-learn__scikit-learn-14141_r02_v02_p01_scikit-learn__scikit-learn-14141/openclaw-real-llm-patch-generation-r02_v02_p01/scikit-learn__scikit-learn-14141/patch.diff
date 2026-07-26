@@ -1,0 +1,12 @@
+diff --git a/sklearn/utils/_show_versions.py b/sklearn/utils/_show_versions.py
+index e5d3141d5..c5bcb1f73 100644
+--- a/sklearn/utils/_show_versions.py
++++ b/sklearn/utils/_show_versions.py
+@@ -34,6 +34,7 @@ def _get_deps_info():
+         "setuptools",
+         "sklearn",
+         "numpy",
++        "joblib",
+         "scipy",
+         "Cython",
+         "pandas",

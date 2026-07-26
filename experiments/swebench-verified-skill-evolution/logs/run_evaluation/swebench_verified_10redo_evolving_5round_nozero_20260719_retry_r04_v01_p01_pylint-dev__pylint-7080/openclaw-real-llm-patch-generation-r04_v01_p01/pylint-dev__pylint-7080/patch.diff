@@ -1,0 +1,27 @@
+diff --git a/pylint/lint/pylinter.py b/pylint/lint/pylinter.py
+index 3e289ab1a..f80b0be97 100644
+--- a/pylint/lint/pylinter.py
++++ b/pylint/lint/pylinter.py
+@@ -607,6 +607,13 @@ class PyLinter(
+             if not os.path.isdir(something):
+                 yield something
+             else:
++                if os.path.normpath(something) == ".":
++                    root_path = os.curdir
++                else:
++                    root_path = something
++                if _is_ignored_file(root_path, self.config.ignore, self.config.ignore_patterns, self.config.ignore_paths):
++                    continue
++
+                 skip_subtrees: list[str] = []
+                 for root, _, files in os.walk(something):
+                     if any(root.startswith(s) for s in skip_subtrees):
+@@ -617,7 +624,7 @@ class PyLinter(
+                         skip_subtrees.append(root)
+                         continue
+ 
+-                    if _is_ignored_file(root, self.config.ignore, self.config.ignore_patterns, self.config.ignore_paths):
++                    if _is_ignored_file(os.path.normpath(root), self.config.ignore, self.config.ignore_patterns, self.config.ignore_paths):
+                         skip_subtrees.append(root)
+                         continue
+                     for file in files:

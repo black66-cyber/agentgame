@@ -1,0 +1,12 @@
+diff --git a/src/_pytest/python.py b/src/_pytest/python.py
+--- a/src/_pytest/python.py
++++ b/src/_pytest/python.py
+@@ -289,7 +289,7 @@ class PyobjMixin(object):
+                 s = s.replace(".()",
+                               "()")
+             parts = parts[1:]
+-        return s.replace(".[", "[")
++        return s
+     def reportinfo(self):
+         # XXX caching?
+         obj = self.obj

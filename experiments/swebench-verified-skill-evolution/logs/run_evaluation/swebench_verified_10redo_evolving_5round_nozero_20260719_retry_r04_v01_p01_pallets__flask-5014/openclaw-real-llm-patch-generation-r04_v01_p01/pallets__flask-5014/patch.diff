@@ -1,0 +1,13 @@
+diff --git a/src/flask/sansio/blueprints.py b/src/flask/sansio/blueprints.py
+index 5f4a5f1..c5e0b85 100644
+--- a/src/flask/sansio/blueprints.py
++++ b/src/flask/sansio/blueprints.py
+@@ -190,6 +190,9 @@ class Blueprint(Scaffold):
+             root_path=root_path,
+         )
+ 
++        if not name:
++            raise ValueError("'name' may not be empty.")
++
+         if "." in name:
+             raise ValueError("'name' may not contain a dot '.' character.")

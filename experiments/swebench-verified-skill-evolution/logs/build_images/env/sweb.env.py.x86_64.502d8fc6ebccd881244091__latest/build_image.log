@@ -1,0 +1,623 @@
+2026-07-15 02:23:23,959 - INFO - Building image sweb.env.py.x86_64.502d8fc6ebccd881244091:latest
+Using dockerfile:
+FROM --platform=linux/x86_64 sweb.base.py.x86_64:latest
+
+COPY ./setup_env.sh /root/
+RUN sed -i -e 's/\r$//' /root/setup_env.sh
+RUN chmod +x /root/setup_env.sh
+RUN /bin/bash -c "source ~/.bashrc && /root/setup_env.sh"
+
+WORKDIR /testbed/
+
+# Automatically activate the testbed environment
+RUN echo "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed" > /root/.bashrc
+
+Adding (1) setup scripts to image build repo
+2026-07-15 02:23:23,959 - INFO - [SETUP SCRIPT] setup_env.sh:
+#!/bin/bash
+set -euxo pipefail
+source /opt/miniconda3/bin/activate
+cat <<'EOF_59812759871' > environment.yml
+name: testbed
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - aiobotocore
+  - boto3
+  - bottleneck
+  - cartopy
+  - cdms2
+  - cfgrib
+  - cftime
+  - dask
+  - distributed
+  - h5netcdf
+  - h5py
+  - hdf5
+  - hypothesis
+  - iris
+  - lxml    # Optional dep of pydap
+  - matplotlib-base
+  - nc-time-axis
+  - netcdf4
+  - numba
+  - numexpr
+  - numpy
+  - pandas
+  - pint
+  - pip
+  - pooch
+  - pre-commit
+  - pseudonetcdf
+  - pydap
+  # - pynio: not compatible with netCDF4>1.5.3; only tested in py37-bare-minimum
+  - pytest
+  - pytest-cov
+  - pytest-env
+  - pytest-xdist
+  - rasterio
+  - scipy
+  - seaborn
+  - setuptools
+  - sparse
+  - toolz
+  - zarr
+  - pip:
+    - numbagg
+
+EOF_59812759871
+conda create -c conda-forge -n testbed python=3.10 -y
+conda env update -f environment.yml
+rm environment.yml
+conda activate testbed
+python -m pip install numpy==1.23.0 packaging==23.1 pandas==1.5.3 pytest==7.4.0 python-dateutil==2.8.2 pytz==2023.3 six==1.16.0 scipy==1.11.1 setuptools==68.0.0 dask==2022.8.1
+
+2026-07-15 02:23:23,960 - INFO - Building docker image sweb.env.py.x86_64.502d8fc6ebccd881244091:latest in logs/build_images/env/sweb.env.py.x86_64.502d8fc6ebccd881244091__latest with platform linux/x86_64
+2026-07-15 02:23:24,347 - INFO - Step 1/7 : FROM --platform=linux/x86_64 sweb.base.py.x86_64:latest
+2026-07-15 02:23:24,348 - INFO - 
+2026-07-15 02:23:24,354 - INFO - ---> c67d9ece123a
+2026-07-15 02:23:24,354 - INFO - Step 2/7 : COPY ./setup_env.sh /root/
+2026-07-15 02:23:24,354 - INFO - 
+2026-07-15 02:23:26,245 - INFO - ---> 12942bb04ba7
+2026-07-15 02:23:26,245 - INFO - Step 3/7 : RUN sed -i -e 's/\r$//' /root/setup_env.sh
+2026-07-15 02:23:26,246 - INFO - 
+2026-07-15 02:23:26,278 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-15 02:23:26,278 - INFO - ---> Running in 567a8e4baa22
+2026-07-15 02:23:27,576 - INFO - ---> Removed intermediate container 567a8e4baa22
+2026-07-15 02:23:27,577 - INFO - ---> 68a8deca71d4
+2026-07-15 02:23:27,577 - INFO - Step 4/7 : RUN chmod +x /root/setup_env.sh
+2026-07-15 02:23:27,577 - INFO - 
+2026-07-15 02:23:27,606 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-15 02:23:27,606 - INFO - ---> Running in 511633c83e2b
+2026-07-15 02:23:28,856 - INFO - ---> Removed intermediate container 511633c83e2b
+2026-07-15 02:23:28,856 - INFO - ---> bef71961df35
+2026-07-15 02:23:28,856 - INFO - Step 5/7 : RUN /bin/bash -c "source ~/.bashrc && /root/setup_env.sh"
+2026-07-15 02:23:28,856 - INFO - 
+2026-07-15 02:23:28,888 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-15 02:23:28,888 - INFO - ---> Running in b088c979668e
+2026-07-15 02:23:28,998 - INFO - + source /opt/miniconda3/bin/activate
+2026-07-15 02:23:28,999 - INFO - ++ _CONDA_ROOT=/opt/miniconda3
+2026-07-15 02:23:28,999 - INFO - ++ . /opt/miniconda3/etc/profile.d/conda.sh
+2026-07-15 02:23:29,000 - INFO - +++ export CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-15 02:23:29,000 - INFO - +++ CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-15 02:23:29,000 - INFO - +++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+2026-07-15 02:23:29,002 - INFO - +++ '[' -z '' ']'
+2026-07-15 02:23:29,003 - INFO - +++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
+2026-07-15 02:23:29,003 - INFO - +++ '[' -n '' ']'
+2026-07-15 02:23:29,005 - INFO - +++++ dirname /opt/miniconda3/bin/conda
+2026-07-15 02:23:29,015 - INFO - ++++ dirname /opt/miniconda3/bin
+2026-07-15 02:23:29,026 - INFO - +++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
+2026-07-15 02:23:29,026 - INFO - +++ '[' -z '' ']'
++++ PS1=
+2026-07-15 02:23:29,026 - INFO - ++ conda activate
+2026-07-15 02:23:29,026 - INFO - ++ local cmd=activate
+2026-07-15 02:23:29,027 - INFO - ++ case "$cmd" in
+2026-07-15 02:23:29,027 - INFO - ++ __conda_activate activate
+2026-07-15 02:23:29,027 - INFO - ++ '[' -n '' ']'
+++ local ask_conda
+2026-07-15 02:23:29,028 - INFO - +++ PS1=
++++ __conda_exe shell.posix activate
+2026-07-15 02:23:29,029 - INFO - +++ /opt/miniconda3/bin/conda shell.posix activate
+2026-07-15 02:23:29,211 - INFO - ++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+2026-07-15 02:23:29,211 - INFO - +++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
+2026-07-15 02:23:29,211 - INFO - +++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+2026-07-15 02:23:29,211 - INFO - ++ '[' -n '' ']'
+2026-07-15 02:23:29,211 - INFO - ++ '[' -n '' ']'
+++ hash -r
+2026-07-15 02:23:29,212 - INFO - + cat
+2026-07-15 02:23:29,224 - INFO - + conda create -c conda-forge -n testbed python=3.10 -y
++ local cmd=create
++ case "$cmd" in
++ __conda_exe create -c conda-forge -n testbed python=3.10 -y
+2026-07-15 02:23:29,224 - INFO - + /opt/miniconda3/bin/conda create -c conda-forge -n testbed python=3.10 -y
+2026-07-15 02:23:29,887 - INFO - Channels:
+ - conda-forge
+ - defaults
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working...
+2026-07-15 02:25:35,087 - INFO - done
+Solving environment: ...working...
+2026-07-15 02:25:36,025 - INFO - done
+2026-07-15 02:26:21,866 - INFO - ## Package Plan ##
+
+  environment location: /opt/miniconda3/envs/testbed
+
+  added / updated specs:
+    - python=3.10
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    _openmp_mutex-4.5          |           20_gnu          28 KB  conda-forge
+    bzip2-1.0.8                |       hda65f42_9         254 KB  conda-forge
+    ca-certificates-2026.6.17  |       hbd8a1cb_0         126 KB  conda-forge
+    ld_impl_linux-64-2.45.1    |default_hbd61a6d_102         711 KB  conda-forge
+    libexpat-2.8.1             |       hecca717_1          76 KB  conda-forge
+    libffi-3.7.0               |       h3435931_0          66 KB  conda-forge
+    libgcc-15.2.0              |      he0feb66_19        1017 KB  conda-forge
+    libgcc-ng-15.2.0           |      h69a702a_19          27 KB  conda-forge
+    libgomp-15.2.0             |      he0feb66_19         590 KB  conda-forge
+    liblzma-5.8.3              |       hb03c661_0         111 KB  conda-forge
+    libnsl-2.0.1               |       hb9d3cd8_1          33 KB  conda-forge
+    libsqlite-3.53.3           |       h0c1763c_0         940 KB  conda-forge
+    libuuid-2.42.2             |       h5347b49_0          39 KB  conda-forge
+    libxcrypt-4.4.36           |       hd590300_1          98 KB  conda-forge
+    libzlib-1.3.2              |       h25fd6f3_2          62 KB  conda-forge
+    ncurses-6.6                |       hdb14827_0         897 KB  conda-forge
+    openssl-3.6.3              |       h35e630c_0         3.0 MB  conda-forge
+    packaging-26.2             |     pyhc364b38_0          89 KB  conda-forge
+    pip-26.1.2                 |     pyh8b19718_0         1.1 MB  conda-forge
+    python-3.10.20             |h267e890_1_cpython        24.2 MB  conda-forge
+    readline-8.3               |       h853b02a_0         337 KB  conda-forge
+    setuptools-83.0.0          |     pyh332efcf_0         627 KB  conda-forge
+    tk-8.6.13                  |noxft_h366c992_103         3.1 MB  conda-forge
+    tzdata-2025c               |       hc9c84f9_1         116 KB  conda-forge
+    wheel-0.47.0               |     pyhd8ed1ab_0          33 KB  conda-forge
+    zstd-1.5.7                 |       hb78ec9c_6         587 KB  conda-forge
+    ------------------------------------------------------------
+                                           Total:        38.2 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-20_gnu 
+  bzip2              conda-forge/linux-64::bzip2-1.0.8-hda65f42_9 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.6.17-hbd8a1cb_0 
+  ld_impl_linux-64   conda-forge/linux-64::ld_impl_linux-64-2.45.1-default_hbd61a6d_102 
+  libexpat           conda-forge/linux-64::libexpat-2.8.1-hecca717_1 
+  libffi             conda-forge/linux-64::libffi-3.7.0-h3435931_0 
+  libgcc             conda-forge/linux-64::libgcc-15.2.0-he0feb66_19 
+  libgcc-ng          conda-forge/linux-64::libgcc-ng-15.2.0-h69a702a_19 
+  libgomp            conda-forge/linux-64::libgomp-15.2.0-he0feb66_19 
+  liblzma            conda-forge/linux-64::liblzma-5.8.3-hb03c661_0 
+  libnsl             conda-forge/linux-64::libnsl-2.0.1-hb9d3cd8_1 
+  libsqlite          conda-forge/linux-64::libsqlite-3.53.3-h0c1763c_0 
+  libuuid            conda-forge/linux-64::libuuid-2.42.2-h5347b49_0 
+  libxcrypt          conda-forge/linux-64::libxcrypt-4.4.36-hd590300_1 
+  libzlib            conda-forge/linux-64::libzlib-1.3.2-h25fd6f3_2 
+  ncurses            conda-forge/linux-64::ncurses-6.6-hdb14827_0 
+  openssl            conda-forge/linux-64::openssl-3.6.3-h35e630c_0 
+  packaging          conda-forge/noarch::packaging-26.2-pyhc364b38_0 
+  pip                conda-forge/noarch::pip-26.1.2-pyh8b19718_0 
+  python             conda-forge/linux-64::python-3.10.20-h267e890_1_cpython 
+  readline           conda-forge/linux-64::readline-8.3-h853b02a_0 
+  setuptools         conda-forge/noarch::setuptools-83.0.0-pyh332efcf_0 
+  tk                 conda-forge/linux-64::tk-8.6.13-noxft_h366c992_103 
+  tzdata             conda-forge/noarch::tzdata-2025c-hc9c84f9_1 
+  wheel              conda-forge/noarch::wheel-0.47.0-pyhd8ed1ab_0 
+  zstd               conda-forge/linux-64::zstd-1.5.7-hb78ec9c_6 
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: ...working...
+2026-07-15 02:26:21,981 - INFO - done
+2026-07-15 02:26:21,981 - INFO - Verifying transaction: ...working...
+2026-07-15 02:26:22,685 - INFO - done
+2026-07-15 02:26:22,686 - INFO - Executing transaction: ...working...
+2026-07-15 02:26:24,367 - INFO - done
+2026-07-15 02:26:24,381 - INFO - #
+# To activate this environment, use
+#
+#     $ conda activate testbed
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+2026-07-15 02:26:24,529 - INFO - + conda env update -f environment.yml
+2026-07-15 02:26:24,529 - INFO - + local cmd=env
+2026-07-15 02:26:24,530 - INFO - + case "$cmd" in
+2026-07-15 02:26:24,530 - INFO - + __conda_exe env update -f environment.yml
+2026-07-15 02:26:24,535 - INFO - + /opt/miniconda3/bin/conda env update -f environment.yml
+2026-07-15 02:26:25,452 - INFO - Channels:
+ - conda-forge
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working...
+2026-07-15 02:26:34,529 - INFO - done
+2026-07-15 02:26:34,529 - INFO - Solving environment: ...working...
+2026-07-15 02:27:36,808 - INFO - done
+2026-07-15 02:30:08,782 - INFO - Downloading and Extracting Packages: ...working... done
+Preparing transaction: ...working...
+2026-07-15 02:30:10,060 - INFO - done
+2026-07-15 02:30:10,060 - INFO - Verifying transaction: ...working...
+2026-07-15 02:30:13,476 - INFO - done
+2026-07-15 02:30:13,491 - INFO - Executing transaction: ...working...
+2026-07-15 02:30:21,400 - INFO - done
+2026-07-15 02:30:21,532 - INFO - Installing pip dependencies: ...working...
+2026-07-15 02:30:26,366 - INFO - Ran pip subprocess with arguments:
+['/opt/miniconda3/envs/testbed/bin/python', '-m', 'pip', 'install', '-U', '-r', '/condaenv.7qysjfrc.requirements.txt', '--exists-action=b']
+Pip subprocess output:
+Collecting numbagg (from -r /condaenv.7qysjfrc.requirements.txt (line 1))
+  Downloading numbagg-0.9.4-py3-none-any.whl.metadata (51 kB)
+Requirement already satisfied: numpy in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from numbagg->-r /condaenv.7qysjfrc.requirements.txt (line 1)) (2.2.6)
+Requirement already satisfied: numba in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from numbagg->-r /condaenv.7qysjfrc.requirements.txt (line 1)) (0.65.1)
+Requirement already satisfied: llvmlite<0.48,>=0.47.0dev0 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from numba->numbagg->-r /condaenv.7qysjfrc.requirements.txt (line 1)) (0.47.0)
+Downloading numbagg-0.9.4-py3-none-any.whl (77 kB)
+Installing collected packages: numbagg
+Successfully installed numbagg-0.9.4
+
+done
+2026-07-15 02:30:26,369 - INFO - #
+# To activate this environment, use
+#
+#     $ conda activate testbed
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+2026-07-15 02:30:26,645 - INFO - + rm environment.yml
+2026-07-15 02:30:26,664 - INFO - + conda activate testbed
++ local cmd=activate
+2026-07-15 02:30:26,664 - INFO - + case "$cmd" in
++ __conda_activate activate testbed
+2026-07-15 02:30:26,664 - INFO - + '[' -n '' ']'
++ local ask_conda
+2026-07-15 02:30:26,665 - INFO - ++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+2026-07-15 02:30:26,667 - INFO - ++ /opt/miniconda3/bin/conda shell.posix activate testbed
+2026-07-15 02:30:26,848 - INFO - + ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\''
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/esmf-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/esmpy-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/gdal-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/geotiff-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/libarrow_activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/libxml2_activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/proj4-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/udunits2-activate.sh"'
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\''
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/esmf-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/esmpy-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/gdal-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/geotiff-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/libarrow_activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/libxml2_activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/proj4-activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/udunits2-activate.sh"'
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-07-15 02:30:26,849 - INFO - ++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/esmf-activate.sh
+2026-07-15 02:30:26,850 - INFO - +++ '[' -n '' ']'
+2026-07-15 02:30:26,850 - INFO - +++ '[' -f /opt/miniconda3/envs/testbed/lib/esmf.mk ']'
+2026-07-15 02:30:26,850 - INFO - +++ export ESMFMKFILE=/opt/miniconda3/envs/testbed/lib/esmf.mk
++++ ESMFMKFILE=/opt/miniconda3/envs/testbed/lib/esmf.mk
+++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/esmpy-activate.sh
+2026-07-15 02:30:26,850 - INFO - +++ '[' -n /opt/miniconda3/envs/testbed/lib/esmf.mk ']'
++++ export _CONDA_SET_ESMFMKFILE=/opt/miniconda3/envs/testbed/lib/esmf.mk
++++ _CONDA_SET_ESMFMKFILE=/opt/miniconda3/envs/testbed/lib/esmf.mk
++++ '[' -f /opt/miniconda3/envs/testbed/lib/esmf.mk ']'
++++ export ESMFMKFILE=/opt/miniconda3/envs/testbed/lib/esmf.mk
++++ ESMFMKFILE=/opt/miniconda3/envs/testbed/lib/esmf.mk
+++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/gdal-activate.sh
++++ '[' -n '' ']'
++++ '[' -n '' ']'
+2026-07-15 02:30:26,850 - INFO - +++ '[' -d /opt/miniconda3/envs/testbed/share/gdal ']'
++++ export GDAL_DATA=/opt/miniconda3/envs/testbed/share/gdal
++++ GDAL_DATA=/opt/miniconda3/envs/testbed/share/gdal
++++ export GDAL_DRIVER_PATH=/opt/miniconda3/envs/testbed/lib/gdalplugins
++++ GDAL_DRIVER_PATH=/opt/miniconda3/envs/testbed/lib/gdalplugins
++++ '[' '!' -d /opt/miniconda3/envs/testbed/lib/gdalplugins ']'
+2026-07-15 02:30:26,850 - INFO - +++ export CPL_ZIP_ENCODING=UTF-8
++++ CPL_ZIP_ENCODING=UTF-8
++++ '[' -n '5.1.16(1)-release' ']'
++++ '[' -f /opt/miniconda3/envs/testbed/share/bash-completion/completions/gdalinfo ']'
++++ source /opt/miniconda3/envs/testbed/share/bash-completion/completions/gdalinfo
+2026-07-15 02:30:26,850 - INFO - ++++ function_exists _get_comp_words_by_ref
+2026-07-15 02:30:26,850 - INFO - ++++ declare -f -F _get_comp_words_by_ref
+2026-07-15 02:30:26,852 - INFO - ++++ return 1
+2026-07-15 02:30:26,852 - INFO - ++++ return 0
+++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/geotiff-activate.sh
+2026-07-15 02:30:26,852 - INFO - +++ '[' -n '' ']'
++++ '[' -d /opt/miniconda3/envs/testbed/share/epsg_csv ']'
++++ '[' -d /opt/miniconda3/envs/testbed/Library/share/epsg_csv ']'
+2026-07-15 02:30:26,852 - INFO - ++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/libarrow_activate.sh
+2026-07-15 02:30:26,852 - INFO - +++ '[' -n '' ']'
++++ _la_log 'Beginning libarrow activation.'
++++ '[' '' = 1 ']'
+2026-07-15 02:30:26,852 - INFO - +++ _la_gdb_prefix=/opt/miniconda3/envs/testbed/share/gdb/auto-load
+2026-07-15 02:30:26,852 - INFO - +++ '[' '!' -w /opt/miniconda3/envs/testbed/share/gdb/auto-load ']'
+2026-07-15 02:30:26,853 - INFO - +++ _la_placeholder=replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX
++++ _la_symlink_dir=/opt/miniconda3/envs/testbed/share/gdb/auto-load//opt/miniconda3/envs/testbed/lib
+2026-07-15 02:30:26,853 - INFO - +++ _la_orig_install_dir=/opt/miniconda3/envs/testbed/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib
++++ _la_log '          _la_gdb_prefix: /opt/miniconda3/envs/testbed/share/gdb/auto-load'
+2026-07-15 02:30:26,853 - INFO - +++ '[' '' = 1 ']'
++++ _la_log '         _la_placeholder: replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX'
++++ '[' '' = 1 ']'
++++ _la_log '         _la_symlink_dir: /opt/miniconda3/envs/testbed/share/gdb/auto-load//opt/miniconda3/envs/testbed/lib'
++++ '[' '' = 1 ']'
+2026-07-15 02:30:26,853 - INFO - +++ _la_log '    _la_orig_install_dir: /opt/miniconda3/envs/testbed/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib'
++++ '[' '' = 1 ']'
++++ _la_log '  content of that folder:'
++++ '[' '' = 1 ']'
+2026-07-15 02:30:26,857 - INFO - ++++ ls -al /opt/miniconda3/envs/testbed/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib
+2026-07-15 02:30:26,859 - INFO - ++++ sed 's/^/      /'
+2026-07-15 02:30:26,883 - INFO - +++ _la_log '      total 12
+      drwxr-xr-x 2 root root 4096 Jul 14 18:30 .
+      drwxr-xr-x 3 root root 4096 Jul 14 18:30 ..
+      -rw-r--r-- 1 root root  971 Jul 14 18:30 libarrow.so.2100.0.0-gdb.py'
++++ '[' '' = 1 ']'
+2026-07-15 02:30:26,884 - INFO - +++ for _la_target in "$_la_orig_install_dir/"*.py
++++ '[' '!' -e /opt/miniconda3/envs/testbed/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2100.0.0-gdb.py ']'
+2026-07-15 02:30:26,885 - INFO - ++++ basename /opt/miniconda3/envs/testbed/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2100.0.0-gdb.py
+2026-07-15 02:30:26,898 - INFO - +++ _la_symlink=/opt/miniconda3/envs/testbed/share/gdb/auto-load//opt/miniconda3/envs/testbed/lib/libarrow.so.2100.0.0-gdb.py
++++ _la_log '   _la_target: /opt/miniconda3/envs/testbed/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2100.0.0-gdb.py'
++++ '[' '' = 1 ']'
+2026-07-15 02:30:26,898 - INFO - +++ _la_log '  _la_symlink: /opt/miniconda3/envs/testbed/share/gdb/auto-load//opt/miniconda3/envs/testbed/lib/libarrow.so.2100.0.0-gdb.py'
++++ '[' '' = 1 ']'
+2026-07-15 02:30:26,898 - INFO - +++ '[' -L /opt/miniconda3/envs/testbed/share/gdb/auto-load//opt/miniconda3/envs/testbed/lib/libarrow.so.2100.0.0-gdb.py ']'
+2026-07-15 02:30:26,899 - INFO - ++++ readlink /opt/miniconda3/envs/testbed/share/gdb/auto-load//opt/miniconda3/envs/testbed/lib/libarrow.so.2100.0.0-gdb.py
+2026-07-15 02:30:26,910 - INFO - +++ '[' /opt/miniconda3/envs/testbed/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2100.0.0-gdb.py = /opt/miniconda3/envs/testbed/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2100.0.0-gdb.py ']'
++++ _la_log 'symlink $_la_symlink already exists and points to $_la_target, skipping.'
++++ '[' '' = 1 ']'
++++ continue
+2026-07-15 02:30:26,910 - INFO - +++ _la_log 'Libarrow activation complete.'
++++ '[' '' = 1 ']'
+2026-07-15 02:30:26,910 - INFO - +++ unset _la_gdb_prefix
+2026-07-15 02:30:26,911 - INFO - +++ unset _la_log
++++ unset _la_orig_install_dir
++++ unset _la_placeholder
++++ unset _la_symlink
++++ unset _la_symlink_dir
++++ unset _la_target
+2026-07-15 02:30:26,911 - INFO - ++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/libxml2_activate.sh
++++ test -n ''
++++ xml_catalog_files_libxml2=
++++ XML_CATALOG_FILES=
++++ conda_catalog_files=
++++ ifs_libxml2=' 	
+'
++++ IFS=' '
++++ rem=/opt/miniconda3/envs/testbed
+2026-07-15 02:30:26,911 - INFO - +++ for pre in ${rem}
+2026-07-15 02:30:26,911 - INFO - +++ test '' = /opt/miniconda3/envs/testbed
++++ conda_catalog_files=/opt/miniconda3/envs/testbed
+2026-07-15 02:30:26,911 - INFO - +++ rem=
++++ IFS=' 	
+'
+2026-07-15 02:30:26,912 - INFO - +++ conda_catalog_files='file:///opt/miniconda3/envs/testbed/etc/xml/catalog file:///etc/xml/catalog'
++++ export 'XML_CATALOG_FILES=file:///opt/miniconda3/envs/testbed/etc/xml/catalog file:///etc/xml/catalog'
++++ XML_CATALOG_FILES='file:///opt/miniconda3/envs/testbed/etc/xml/catalog file:///etc/xml/catalog'
++++ unset conda_catalog_files ifs_libxml2 rem
+++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/proj4-activate.sh
++++ '[' -n '' ']'
++++ '[' -d /opt/miniconda3/envs/testbed/share/proj ']'
++++ export PROJ_DATA=/opt/miniconda3/envs/testbed/share/proj
++++ PROJ_DATA=/opt/miniconda3/envs/testbed/share/proj
+2026-07-15 02:30:26,912 - INFO - +++ '[' -f /opt/miniconda3/envs/testbed/share/proj/copyright_and_licenses.csv ']'
++++ export PROJ_NETWORK=ON
++++ PROJ_NETWORK=ON
+++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/udunits2-activate.sh
++++ '[' -n '' ']'
++++ '[' -d /opt/miniconda3/envs/testbed/share/udunits ']'
++++ export UDUNITS2_XML_PATH=/opt/miniconda3/envs/testbed/share/udunits/udunits2.xml
++++ UDUNITS2_XML_PATH=/opt/miniconda3/envs/testbed/share/udunits/udunits2.xml
++ __conda_hashr
++ '[' -n '' ']'
+2026-07-15 02:30:26,912 - INFO - + '[' -n '' ']'
+2026-07-15 02:30:26,912 - INFO - + hash -r
++ python -m pip install numpy==1.23.0 packaging==23.1 pandas==1.5.3 pytest==7.4.0 python-dateutil==2.8.2 pytz==2023.3 six==1.16.0 scipy==1.11.1 setuptools==68.0.0 dask==2022.8.1
+2026-07-15 02:30:29,146 - INFO - Collecting numpy==1.23.0
+2026-07-15 02:30:30,690 - INFO - Downloading numpy-1.23.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.2 kB)
+2026-07-15 02:30:31,689 - INFO - Collecting packaging==23.1
+2026-07-15 02:30:32,101 - INFO - Downloading packaging-23.1-py3-none-any.whl.metadata (3.1 kB)
+2026-07-15 02:30:35,646 - INFO - Collecting pandas==1.5.3
+2026-07-15 02:30:35,986 - INFO - Downloading pandas-1.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+2026-07-15 02:30:36,905 - INFO - Collecting pytest==7.4.0
+2026-07-15 02:30:43,664 - INFO - Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+2026-07-15 02:30:47,859 - INFO - Collecting python-dateutil==2.8.2
+2026-07-15 02:30:49,862 - INFO - Downloading python_dateutil-2.8.2-py2.py3-none-any.whl.metadata (8.2 kB)
+2026-07-15 02:30:52,017 - INFO - Collecting pytz==2023.3
+2026-07-15 02:30:54,030 - INFO - Downloading pytz-2023.3-py2.py3-none-any.whl.metadata (22 kB)
+2026-07-15 02:30:56,108 - INFO - Collecting six==1.16.0
+2026-07-15 02:30:57,829 - INFO - Downloading six-1.16.0-py2.py3-none-any.whl.metadata (1.8 kB)
+2026-07-15 02:31:00,006 - INFO - Collecting scipy==1.11.1
+2026-07-15 02:31:01,813 - INFO - Downloading scipy-1.11.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (59 kB)
+2026-07-15 02:31:04,122 - INFO - Collecting setuptools==68.0.0
+2026-07-15 02:31:06,073 - INFO - Downloading setuptools-68.0.0-py3-none-any.whl.metadata (6.4 kB)
+2026-07-15 02:31:08,115 - INFO - Collecting dask==2022.8.1
+2026-07-15 02:31:10,750 - INFO - Downloading dask-2022.8.1-py3-none-any.whl.metadata (3.5 kB)
+2026-07-15 02:31:10,770 - INFO - Requirement already satisfied: iniconfig in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from pytest==7.4.0) (2.3.0)
+2026-07-15 02:31:10,771 - INFO - Requirement already satisfied: pluggy<2.0,>=0.12 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from pytest==7.4.0) (1.6.0)
+2026-07-15 02:31:10,771 - INFO - Requirement already satisfied: exceptiongroup>=1.0.0rc8 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from pytest==7.4.0) (1.3.1)
+2026-07-15 02:31:10,772 - INFO - Requirement already satisfied: tomli>=1.0.0 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from pytest==7.4.0) (2.4.1)
+2026-07-15 02:31:10,776 - INFO - Requirement already satisfied: cloudpickle>=1.1.1 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from dask==2022.8.1) (3.1.2)
+2026-07-15 02:31:10,777 - INFO - Requirement already satisfied: fsspec>=0.6.0 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from dask==2022.8.1) (2026.6.0)
+2026-07-15 02:31:10,778 - INFO - Requirement already satisfied: partd>=0.3.10 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from dask==2022.8.1) (1.4.2)
+2026-07-15 02:31:10,778 - INFO - Requirement already satisfied: pyyaml>=5.3.1 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from dask==2022.8.1) (6.0.3)
+2026-07-15 02:31:10,779 - INFO - Requirement already satisfied: toolz>=0.8.2 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from dask==2022.8.1) (1.1.0)
+2026-07-15 02:31:10,782 - INFO - Requirement already satisfied: typing-extensions>=4.6.0 in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0) (4.16.0)
+2026-07-15 02:31:10,802 - INFO - Requirement already satisfied: locket in ./opt/miniconda3/envs/testbed/lib/python3.10/site-packages (from partd>=0.3.10->dask==2022.8.1) (1.0.0)
+2026-07-15 02:31:13,059 - INFO - Downloading numpy-1.23.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.0 MB)
+2026-07-15 02:31:26,983 - INFO - ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.0/17.0 MB 1.2 MB/s  0:00:13
+2026-07-15 02:31:27,893 - INFO - Downloading packaging-23.1-py3-none-any.whl (48 kB)
+2026-07-15 02:31:29,063 - INFO - Downloading pandas-1.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.1 MB)
+2026-07-15 02:31:37,134 - INFO - ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 1.5 MB/s  0:00:08
+2026-07-15 02:31:37,138 - INFO - 
+2026-07-15 02:31:39,357 - INFO - Downloading pytest-7.4.0-py3-none-any.whl (323 kB)
+2026-07-15 02:31:41,353 - INFO - Downloading python_dateutil-2.8.2-py2.py3-none-any.whl (247 kB)
+2026-07-15 02:31:43,177 - INFO - Downloading pytz-2023.3-py2.py3-none-any.whl (502 kB)
+2026-07-15 02:31:45,114 - INFO - Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+2026-07-15 02:31:47,113 - INFO - Downloading scipy-1.11.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (36.3 MB)
+2026-07-15 02:32:19,452 - INFO - ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.3/36.3 MB 1.1 MB/s  0:00:32
+2026-07-15 02:32:21,127 - INFO - Downloading setuptools-68.0.0-py3-none-any.whl (804 kB)
+2026-07-15 02:32:22,077 - INFO - ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 804.0/804.0 kB 602.5 kB/s  0:00:00
+2026-07-15 02:32:22,077 - INFO - 
+2026-07-15 02:32:25,161 - INFO - Downloading dask-2022.8.1-py3-none-any.whl (1.1 MB)
+2026-07-15 02:32:26,254 - INFO - ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 802.9 kB/s  0:00:01
+2026-07-15 02:32:26,254 - INFO - 
+2026-07-15 02:32:26,613 - INFO - Installing collected packages: pytz, six, setuptools, packaging, numpy, scipy, python-dateutil, pytest, dask, pandas
+2026-07-15 02:32:26,614 - INFO - Attempting uninstall: pytz
+2026-07-15 02:32:26,614 - INFO - Found existing installation: pytz 2026.2
+2026-07-15 02:32:26,640 - INFO - Uninstalling pytz-2026.2:
+2026-07-15 02:32:26,642 - INFO - Successfully uninstalled pytz-2026.2
+2026-07-15 02:32:26,711 - INFO - Attempting uninstall: six
+2026-07-15 02:32:26,711 - INFO - Found existing installation: six 1.17.0
+2026-07-15 02:32:26,713 - INFO - Uninstalling six-1.17.0:
+2026-07-15 02:32:26,836 - INFO - Successfully uninstalled six-1.17.0
+2026-07-15 02:32:26,849 - INFO - Attempting uninstall: setuptools
+2026-07-15 02:32:26,849 - INFO - Found existing installation: setuptools 83.0.0
+2026-07-15 02:32:26,851 - INFO - Uninstalling setuptools-83.0.0:
+2026-07-15 02:32:26,926 - INFO - Successfully uninstalled setuptools-83.0.0
+2026-07-15 02:32:27,174 - INFO - Attempting uninstall: packaging
+2026-07-15 02:32:27,175 - INFO - Found existing installation: packaging 26.2
+2026-07-15 02:32:27,177 - INFO - Uninstalling packaging-26.2:
+2026-07-15 02:32:27,178 - INFO - Successfully uninstalled packaging-26.2
+2026-07-15 02:32:27,194 - INFO - Attempting uninstall: numpy
+2026-07-15 02:32:27,194 - INFO - Found existing installation: numpy 2.2.6
+2026-07-15 02:32:27,245 - INFO - Uninstalling numpy-2.2.6:
+2026-07-15 02:32:27,252 - INFO - Successfully uninstalled numpy-2.2.6
+2026-07-15 02:32:28,248 - INFO - Attempting uninstall: scipy
+2026-07-15 02:32:28,249 - INFO - Found existing installation: scipy 1.15.2
+2026-07-15 02:32:28,285 - INFO - Uninstalling scipy-1.15.2:
+2026-07-15 02:32:28,296 - INFO - Successfully uninstalled scipy-1.15.2
+2026-07-15 02:32:29,897 - INFO - Attempting uninstall: python-dateutil
+2026-07-15 02:32:29,898 - INFO - Found existing installation: python-dateutil 2.9.0.post0
+2026-07-15 02:32:29,900 - INFO - Uninstalling python-dateutil-2.9.0.post0:
+2026-07-15 02:32:29,900 - INFO - Successfully uninstalled python-dateutil-2.9.0.post0
+2026-07-15 02:32:29,927 - INFO - Attempting uninstall: pytest
+2026-07-15 02:32:29,927 - INFO - Found existing installation: pytest 9.1.1
+2026-07-15 02:32:29,931 - INFO - Uninstalling pytest-9.1.1:
+2026-07-15 02:32:30,010 - INFO - Successfully uninstalled pytest-9.1.1
+2026-07-15 02:32:30,118 - INFO - Attempting uninstall: dask
+2026-07-15 02:32:30,118 - INFO - Found existing installation: dask 2026.7.0
+2026-07-15 02:32:30,135 - INFO - Uninstalling dask-2026.7.0:
+2026-07-15 02:32:30,139 - INFO - Successfully uninstalled dask-2026.7.0
+2026-07-15 02:32:30,654 - INFO - Attempting uninstall: pandas
+2026-07-15 02:32:30,655 - INFO - Found existing installation: pandas 2.3.3
+2026-07-15 02:32:30,726 - INFO - Uninstalling pandas-2.3.3:
+2026-07-15 02:32:30,735 - INFO - Successfully uninstalled pandas-2.3.3
+2026-07-15 02:32:32,592 - INFO - 
+2026-07-15 02:32:32,601 - INFO - ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+distributed 2026.7.0 requires dask<2026.7.1,>=2026.7.0, but you have dask 2022.8.1 which is incompatible.
+pytest-env 1.6.0 requires pytest>=9.0.2, but you have pytest 7.4.0 which is incompatible.
+rasterio 1.4.3 requires numpy>=1.24, but you have numpy 1.23.0 which is incompatible.
+scitools-iris 3.11.0 requires dask[array]!=2024.8.0,>=2022.9.0, but you have dask 2022.8.1 which is incompatible.
+scitools-iris 3.11.0 requires numpy!=1.24.3,>=1.24, but you have numpy 1.23.0 which is incompatible.
+wheel 0.47.0 requires packaging>=24.0, but you have packaging 23.1 which is incompatible.
+xarray 2025.6.1 requires numpy>=1.24, but you have numpy 1.23.0 which is incompatible.
+xarray 2025.6.1 requires packaging>=23.2, but you have packaging 23.1 which is incompatible.
+xarray 2025.6.1 requires pandas>=2.1, but you have pandas 1.5.3 which is incompatible.
+zarr 2.18.3 requires numpy>=1.24, but you have numpy 1.23.0 which is incompatible.
+2026-07-15 02:32:32,601 - INFO - Successfully installed dask-2022.8.1 numpy-1.23.0 packaging-23.1 pandas-1.5.3 pytest-7.4.0 python-dateutil-2.8.2 pytz-2023.3 scipy-1.11.1 setuptools-68.0.0 six-1.16.0
+2026-07-15 02:32:32,601 - INFO - WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-07-15 02:34:04,016 - INFO - ---> Removed intermediate container b088c979668e
+2026-07-15 02:34:04,019 - INFO - ---> 88a29830ba18
+2026-07-15 02:34:04,019 - INFO - Step 6/7 : WORKDIR /testbed/
+2026-07-15 02:34:04,019 - INFO - 
+2026-07-15 02:34:04,694 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-15 02:34:04,695 - INFO - ---> Running in 7f9ad15d1fd0
+2026-07-15 02:34:11,486 - INFO - ---> Removed intermediate container 7f9ad15d1fd0
+2026-07-15 02:34:11,487 - INFO - ---> f4a30f2a380a
+2026-07-15 02:34:11,487 - INFO - Step 7/7 : RUN echo "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed" > /root/.bashrc
+2026-07-15 02:34:11,487 - INFO - 
+2026-07-15 02:34:11,517 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-15 02:34:11,517 - INFO - ---> Running in 186ac8131bb5
+2026-07-15 02:34:18,270 - INFO - ---> Removed intermediate container 186ac8131bb5
+2026-07-15 02:34:18,271 - INFO - ---> 7daa69c51357
+2026-07-15 02:34:18,275 - INFO - Successfully built 7daa69c51357
+2026-07-15 02:34:18,282 - INFO - Successfully tagged sweb.env.py.x86_64.502d8fc6ebccd881244091:latest
+2026-07-15 02:34:18,284 - INFO - Image built successfully!

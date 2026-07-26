@@ -1,0 +1,12 @@
+diff --git a/sympy/polys/polyclasses.py b/sympy/polys/polyclasses.py
+index 855c54a78f..f293155c87 100644
+--- a/sympy/polys/polyclasses.py
++++ b/sympy/polys/polyclasses.py
+@@ -712,6 +712,7 @@ def clear_denoms(f, convert=False):
+             return dom.one, f
+ 
+         coeff, F = dmp_clear_denoms(f.rep, f.lev, f.dom, convert=convert)
++        F = dmp_strip(F, f.lev)
+ 
+         if not convert:
+             return coeff, f.per(F)

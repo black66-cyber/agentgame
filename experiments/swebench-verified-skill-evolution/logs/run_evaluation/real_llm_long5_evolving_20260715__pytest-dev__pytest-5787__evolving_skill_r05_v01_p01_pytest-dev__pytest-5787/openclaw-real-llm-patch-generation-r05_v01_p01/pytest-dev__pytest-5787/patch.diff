@@ -1,0 +1,43 @@
+diff --git a/src/_pytest/reports.py b/src/_pytest/reports.py
+--- a/src/_pytest/reports.py
++++ b/src/_pytest/reports.py
+@@ -371,10 +371,20 @@ def _report_to_json(report):
+     if longrepr is not None:
+         if hasattr(longrepr, "reprtraceback") and hasattr(longrepr, "reprcrash"):
+-            result["longrepr"] = {
++            result_longrepr = {
+                 "reprcrash": serialize_repr_crash(longrepr.reprcrash),
+                 "reprtraceback": serialize_repr_traceback(longrepr.reprtraceback),
+                 "sections": longrepr.sections,
+             }
++            if hasattr(longrepr, "chain"):
++                result_longrepr["chain"] = [
++                    (
++                        serialize_repr_traceback(reprtraceback),
++                        serialize_repr_crash(reprcrash),
++                        description,
++                    )
++                    for reprtraceback, reprcrash, description in longrepr.chain
++                ]
++            result["longrepr"] = result_longrepr
+         else:
+             result["longrepr"] = six.text_type(longrepr)
+     return result
+@@ -480,6 +490,17 @@ def _report_kwargs_from_json(reportdict):
+             reprcrash=deserialize_repr_crash(reportdict["longrepr"]["reprcrash"]),
+         )
+         exception_info.sections = reportdict["longrepr"]["sections"]
++        if "chain" in reportdict["longrepr"]:
++            exception_info.chain = [
++                (
++                    deserialize_repr_traceback(reprtraceback),
++                    deserialize_repr_crash(reprcrash),
++                    description,
++                )
++                for reprtraceback, reprcrash, description in reportdict["longrepr"][
++                    "chain"
++                ]
++            ]
+         reportdict["longrepr"] = exception_info
+     else:
+         reportdict["longrepr"] = tuple(reportdict["longrepr"])

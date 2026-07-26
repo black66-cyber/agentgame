@@ -1,0 +1,32 @@
+diff --git a/astropy/io/fits/diff.py b/astropy/io/fits/diff.py
+--- a/astropy/io/fits/diff.py
++++ b/astropy/io/fits/diff.py
+@@ -132,6 +132,27 @@ def where_not_allclose(a, b, rtol=0.0, atol=0.0):
+     Unlike np.allclose this handles NaNs as equal.
+     """
+ 
++    if a.dtype.kind == "O" or b.dtype.kind == "O":
++        diffs = np.zeros(a.shape, dtype=bool)
++
++        for idx in np.ndindex(a.shape):
++            left = a[idx]
++            right = b[idx]
++
++            if isinstance(left, np.ndarray) or isinstance(right, np.ndarray):
++                if np.shape(left) != np.shape(right):
++                    diffs[idx] = True
++                    continue
++
++                try:
++                    diffs[idx] = not np.allclose(
++                        left, right, rtol=rtol, atol=atol, equal_nan=True
++                    )
++                except TypeError:
++                    diffs[idx] = not np.array_equal(left, right)
++            else:
++                diffs[idx] = left != right
++
++        return np.where(diffs)
++
+     if not np.issubdtype(a.dtype, np.inexact):
+         return np.where(a != b)

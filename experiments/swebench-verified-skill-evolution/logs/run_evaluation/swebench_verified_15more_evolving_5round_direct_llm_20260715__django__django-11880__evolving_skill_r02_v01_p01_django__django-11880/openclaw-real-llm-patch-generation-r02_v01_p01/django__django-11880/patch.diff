@@ -1,0 +1,12 @@
+diff --git a/django/forms/fields.py b/django/forms/fields.py
+index 0d8df8f9bd..e120924938 100644
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -197,6 +197,7 @@ class Field:
+         memo[id(self)] = result
+         result.widget = copy.deepcopy(self.widget, memo)
+         result.validators = self.validators[:]
++        result.error_messages = copy.deepcopy(self.error_messages, memo)
+         return result
+ 
+     def __repr__(self):

@@ -1,0 +1,49 @@
+2026-07-14 14:43:14,012 - INFO - Environment image sweb.env.py.x86_64.a18371b03f944585b4f08c:latest found for django__django-12419
+Building instance image sweb.eval.x86_64.django__django-12419:latest for django__django-12419
+2026-07-14 14:54:36,487 - INFO - Creating container for django__django-12419...
+2026-07-14 14:54:36,559 - INFO - Container for django__django-12419 created: 5718974065b74a364650d7f011455bba6564f0f833dc77a5e0b094f26ebd1d32
+2026-07-14 14:54:36,646 - INFO - Container for django__django-12419 started: 5718974065b74a364650d7f011455bba6564f0f833dc77a5e0b094f26ebd1d32
+2026-07-14 14:54:36,647 - INFO - Intermediate patch for django__django-12419 written to logs/run_evaluation/swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__django__django-12419__evolving_skill_r01_v01_p01_django__django-12419/openclaw-real-llm-patch-generation-r01_v01_p01/django__django-12419/patch.diff, now applying to container...
+2026-07-14 14:54:36,803 - INFO - Failed to apply patch to container: git apply --verbose
+2026-07-14 14:54:36,873 - INFO - Failed to apply patch to container: git apply --verbose --reject
+2026-07-14 14:54:36,919 - INFO - >>>>> Applied Patch:
+patching file django/conf/global_settings.py
+Hunk #1 succeeded at 637 with fuzz 3 (offset 285 lines).
+
+2026-07-14 14:54:37,419 - INFO - Git diff before:
+diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py
+index 09c9b95d26..5e30e02773 100644
+--- a/django/conf/global_settings.py
++++ b/django/conf/global_settings.py
+@@ -637,6 +637,6 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+ SECURE_HSTS_PRELOAD = False
+ SECURE_HSTS_SECONDS = 0
+ SECURE_REDIRECT_EXEMPT = []
+-SECURE_REFERRER_POLICY = None
++SECURE_REFERRER_POLICY = "same-origin"
+ SECURE_SSL_HOST = None
+ SECURE_SSL_REDIRECT = False
+2026-07-14 14:54:37,420 - INFO - Eval script for django__django-12419 written to logs/run_evaluation/swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__django__django-12419__evolving_skill_r01_v01_p01_django__django-12419/openclaw-real-llm-patch-generation-r01_v01_p01/django__django-12419/eval.sh; copying to container...
+2026-07-14 14:54:46,916 - INFO - Test runtime: 9.43 seconds
+2026-07-14 14:54:46,917 - INFO - Test output for django__django-12419 written to logs/run_evaluation/swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__django__django-12419__evolving_skill_r01_v01_p01_django__django-12419/openclaw-real-llm-patch-generation-r01_v01_p01/django__django-12419/test_output.txt
+2026-07-14 14:54:47,010 - INFO - Git diff after:
+diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py
+index 09c9b95d26..5e30e02773 100644
+--- a/django/conf/global_settings.py
++++ b/django/conf/global_settings.py
+@@ -637,6 +637,6 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+ SECURE_HSTS_PRELOAD = False
+ SECURE_HSTS_SECONDS = 0
+ SECURE_REDIRECT_EXEMPT = []
+-SECURE_REFERRER_POLICY = None
++SECURE_REFERRER_POLICY = "same-origin"
+ SECURE_SSL_HOST = None
+ SECURE_SSL_REDIRECT = False
+2026-07-14 14:54:47,010 - INFO - Grading answer for django__django-12419...
+2026-07-14 14:54:47,013 - INFO - report: {'django__django-12419': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_middleware_headers (project_template.test_settings.TestStartProjectSettings)'], 'failure': []}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12419: resolved: True
+2026-07-14 14:54:47,013 - INFO - Attempting to stop container sweb.eval.django__django-12419.swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__django__django-12419__evolving_skill_r01_v01_p01_django__django-12419...
+2026-07-14 14:55:02,172 - INFO - Attempting to remove container sweb.eval.django__django-12419.swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__django__django-12419__evolving_skill_r01_v01_p01_django__django-12419...
+2026-07-14 14:55:02,188 - INFO - Container sweb.eval.django__django-12419.swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__django__django-12419__evolving_skill_r01_v01_p01_django__django-12419 removed.
+2026-07-14 14:55:02,188 - INFO - Attempting to remove image sweb.eval.x86_64.django__django-12419:latest...
+2026-07-14 14:55:02,298 - INFO - Image sweb.eval.x86_64.django__django-12419:latest removed.

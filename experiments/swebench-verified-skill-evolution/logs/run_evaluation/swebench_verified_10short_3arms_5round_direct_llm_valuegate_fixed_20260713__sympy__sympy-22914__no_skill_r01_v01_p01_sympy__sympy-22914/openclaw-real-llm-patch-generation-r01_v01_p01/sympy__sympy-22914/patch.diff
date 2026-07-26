@@ -1,0 +1,16 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -399,6 +399,12 @@ def _print_Symbol(self, expr):
+             return name
+         return StrPrinter._print_Symbol(self, expr)
+ 
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
++
+     def _print_Relational(self, expr):
+         "Relational printer for Equality and Unequality"
+         op = expr.rel_op

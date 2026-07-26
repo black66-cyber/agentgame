@@ -1,0 +1,47 @@
+2026-07-12 13:24:36,395 - INFO - Environment image sweb.env.py.x86_64.c795f4b88616b8462021ed:latest found for sympy__sympy-22914
+Building instance image sweb.eval.x86_64.sympy__sympy-22914:latest for sympy__sympy-22914
+2026-07-12 13:26:34,512 - INFO - Creating container for sympy__sympy-22914...
+2026-07-12 13:26:34,538 - INFO - Container for sympy__sympy-22914 created: 4ff03b624a3afbf4182137a757e9177487e035e4bd0cd96d6120a4cea12306e3
+2026-07-12 13:26:34,606 - INFO - Container for sympy__sympy-22914 started: 4ff03b624a3afbf4182137a757e9177487e035e4bd0cd96d6120a4cea12306e3
+2026-07-12 13:26:34,606 - INFO - Intermediate patch for sympy__sympy-22914 written to logs/run_evaluation/sympy_22914_round_02/openclaw-skill-evolution-swebench-smoke-round-2/sympy__sympy-22914/patch.diff, now applying to container...
+2026-07-12 13:26:34,715 - INFO - >>>>> Applied Patch:
+Checking patch sympy/printing/pycode.py...
+Applied patch sympy/printing/pycode.py cleanly.
+
+2026-07-12 13:26:35,013 - INFO - Git diff before:
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 3a72ab606c..4678eb2f80 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -18,6 +18,7 @@
+ 
+ _known_functions = {
+     'Abs': 'abs',
++    'Min': 'min',
+ }
+ _known_functions_math = {
+     'acos': 'acos',
+2026-07-12 13:26:35,014 - INFO - Eval script for sympy__sympy-22914 written to logs/run_evaluation/sympy_22914_round_02/openclaw-skill-evolution-swebench-smoke-round-2/sympy__sympy-22914/eval.sh; copying to container...
+2026-07-12 13:26:39,987 - INFO - Test runtime: 4.92 seconds
+2026-07-12 13:26:39,987 - INFO - Test output for sympy__sympy-22914 written to logs/run_evaluation/sympy_22914_round_02/openclaw-skill-evolution-swebench-smoke-round-2/sympy__sympy-22914/test_output.txt
+2026-07-12 13:26:40,058 - INFO - Git diff after:
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 3a72ab606c..4678eb2f80 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -18,6 +18,7 @@
+ 
+ _known_functions = {
+     'Abs': 'abs',
++    'Min': 'min',
+ }
+ _known_functions_math = {
+     'acos': 'acos',
+2026-07-12 13:26:40,058 - INFO - Grading answer for sympy__sympy-22914...
+2026-07-12 13:26:40,059 - INFO - report: {'sympy__sympy-22914': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_PythonCodePrinter']}, 'PASS_TO_PASS': {'success': ['test_PythonCodePrinter_standard', 'test_MpmathPrinter', 'test_NumPyPrinter', 'test_SciPyPrinter', 'test_pycode_reserved_words', 'test_sqrt', 'test_frac', 'test_printmethod', 'test_codegen_ast_nodes', 'test_issue_14283', 'test_NumPyPrinter_print_seq', 'test_issue_16535_16536', 'test_Integral', 'test_fresnel_integrals', 'test_beta', 'test_airy', 'test_airy_prime'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-22914: resolved: False
+2026-07-12 13:26:40,059 - INFO - Attempting to stop container sweb.eval.sympy__sympy-22914.sympy_22914_round_02...
+2026-07-12 13:26:55,192 - INFO - Attempting to remove container sweb.eval.sympy__sympy-22914.sympy_22914_round_02...
+2026-07-12 13:26:55,209 - INFO - Container sweb.eval.sympy__sympy-22914.sympy_22914_round_02 removed.
+2026-07-12 13:26:55,209 - INFO - Attempting to remove image sweb.eval.x86_64.sympy__sympy-22914:latest...
+2026-07-12 13:26:55,285 - INFO - Image sweb.eval.x86_64.sympy__sympy-22914:latest removed.

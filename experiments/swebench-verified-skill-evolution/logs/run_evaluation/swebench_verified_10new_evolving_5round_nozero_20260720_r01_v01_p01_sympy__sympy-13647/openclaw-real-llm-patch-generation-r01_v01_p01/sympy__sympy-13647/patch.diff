@@ -1,0 +1,11 @@
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -310,7 +310,7 @@ def entry(i, j):
+             elif j < pos + other.cols:
+                 return other[i, j - pos]
+             else:
+-                return self[i - pos, j - other.cols]
++                return self[i, j - other.cols]
+ 
+         return self._new(self.rows, self.cols + other.cols, entry)

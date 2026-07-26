@@ -1,0 +1,39 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 0f3a4aa4db..1316ff0a0d 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -470,6 +470,7 @@ class Model(metaclass=ModelBase):
+         if opts.db_table is None:
+             opts.db_table = "%s_%s" % (self._meta.app_label, self._meta.model_name)
+         pre_init.send(sender=cls, args=args, kwargs=kwargs)
++        self._state = ModelState()
+         # Set up the storage for instance state
+         self._state = ModelState()
+ 
+@@ -511,6 +512,8 @@ class Model(metaclass=ModelBase):
+             if kwargs:
+                 try:
+                     val = kwargs.pop(field.attname)
++                    if field.primary_key:
++                        self._state.pk_set = True
+                 except KeyError:
+                     # This is done with an exception rather than the
+                     # default argument on pop because we don't want
+@@ -527,6 +530,8 @@ class Model(metaclass=ModelBase):
+             if kwargs:
+                 try:
+                     val = kwargs.pop(field.name)
++                    if field.primary_key:
++                        self._state.pk_set = True
+                 except KeyError:
+                     val = field.get_default()
+             else:
+@@ -892,7 +897,7 @@ class Model(metaclass=ModelBase):
+         # Skip an UPDATE when adding an instance and primary key has a default.
+         if (
+             not raw and not force_insert and self._state.adding and
+-            meta.pk.default and meta.pk.default is not NOT_PROVIDED
++            not getattr(self._state, 'pk_set', False) and meta.pk.default and meta.pk.default is not NOT_PROVIDED
+         ):
+             force_insert = True
+         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.

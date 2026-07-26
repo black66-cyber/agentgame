@@ -1,0 +1,1364 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sympy/printing/str.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	sympy/printing/str.py.orig
+	sympy/printing/str.py.rej
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 7c8308764647a808ef5be3b413dd721aa91c09ae
+Author: SWE-bench <setup@swebench.config>
+Date:   Wed Jul 22 13:00:22 2026 +0000
+
+    SWE-bench
++ git -c core.fileMode=false diff b4777fdcef467b7132c055f8ac2c9a5059e6a145
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index c3fdcdd435..790c221136 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -286,7 +286,12 @@ def _print_Mul(self, expr):
+                 pre = []
+             dfactors = pre + [self.parenthesize(a, prec, strict=False)
+                 for a in d]
+-
++        for i, item in enumerate(b):
++            if (item.is_Pow and item.exp.is_Rational and
++                    item.exp.is_negative):
++                b_str[i] = "(%s)" % b_str[i]
++            elif item.is_Rational and item.q != 1:
++                b_str[i] = "(%s)" % b_str[i]
+             n = '*'.join(nfactors)
+             d = '*'.join(dfactors)
+             if len(dfactors) > 1:
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''3'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_PREFIX_2='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''3'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_PREFIX_2='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''4'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_3='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''4'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_3='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: mpmath>=0.19 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from sympy==1.9.dev0) (1.3.0)
+Building wheels for collected packages: sympy
+  Building editable for sympy (pyproject.toml): started
+  Building editable for sympy (pyproject.toml): finished with status 'done'
+  Created wheel for sympy: filename=sympy-1.9.dev0-0.editable-py3-none-any.whl size=27926 sha256=fa9ea0281644ea39c39d8f4cda51fb570cc5f9301ecbea5642ca5e6ac5afc54c
+  Stored in directory: /tmp/pip-ephem-wheel-cache-4wgmgj7d/wheels/7d/66/67/70d1ee2124ccf21d601c352e25cdca10f611f7c8b3f9ffb9e4
+Successfully built sympy
+Installing collected packages: sympy
+  Attempting uninstall: sympy
+    Found existing installation: sympy 1.9.dev0
+    Uninstalling sympy-1.9.dev0:
+      Successfully uninstalled sympy-1.9.dev0
+Successfully installed sympy-1.9.dev0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout b4777fdcef467b7132c055f8ac2c9a5059e6a145 sympy/printing/tests/test_str.py
+Updated 0 paths from 5de537ff25
++ git apply -v -
+Checking patch sympy/printing/tests/test_str.py...
+Applied patch sympy/printing/tests/test_str.py cleanly.
++ : '>>>>> Start Test Output'
++ PYTHONWARNINGS=ignore::UserWarning,ignore::SyntaxWarning
++ bin/test -C --verbose sympy/printing/tests/test_str.py
+============================= test process starts ==============================
+executable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.25-final-0) [CPython]
+architecture:       64-bit
+cache:              no
+ground types:       python 
+numpy:              None
+random seed:        20285972
+hash randomization: on (PYTHONHASHSEED=4118469309)
+
+sympy/printing/tests/test_str.py[100] 
+test_printmethod ok
+test_Abs ok
+test_Add E
+test_Catalan ok
+test_ComplexInfinity ok
+test_Derivative E
+test_dict E
+test_Dict E
+test_Dummy ok
+test_EulerGamma ok
+test_Exp ok
+test_factorial E
+test_Function ok
+test_Geometry ok
+test_GoldenRatio ok
+test_TribonacciConstant ok
+test_ImaginaryUnit ok
+test_Infinity E
+test_Integer ok
+test_Integral ok
+test_Interval ok
+test_AccumBounds ok
+test_Lambda ok
+test_Limit E
+test_list E
+test_Matrix_str ok
+test_Mul E
+test_NaN ok
+test_NegativeInfinity ok
+test_Order E
+test_Permutation_Cycle ok
+test_Pi ok
+test_Poly E
+test_PolyRing ok
+test_FracField ok
+test_PolyElement ok
+test_FracElement ok
+test_GaussianInteger E
+test_GaussianRational E
+test_Pow ok
+test_sqrt E
+test_Rational E
+test_Float ok
+test_Relational ok
+test_AppliedBinaryRelation ok
+test_CRootOf E
+test_RootSum E
+test_GroebnerBasis E
+test_set ok
+test_SparseMatrix ok
+test_Sum E
+test_Symbol ok
+test_tuple ok
+test_Series_str E
+test_TransferFunction_str E
+test_Parallel_str E
+test_Feedback_str E
+test_Quaternion_str_printer E
+test_Quantity_str ok
+test_wild_str E
+test_wild_matchpy ok
+test_zeta ok
+test_issue_3101 E
+test_issue_3103 E
+test_issue_4021 ok
+test_sstrrepr ok
+test_infinity E
+test_full_prec E
+test_noncommutative E
+test_empty_printer E
+test_settings ok
+test_RandomDomain ok
+test_FiniteSet ok
+test_UniversalSet ok
+test_PrettyPoly E
+test_categories ok
+test_Tr E
+test_issue_6387 E
+test_MatMul_MatAdd E
+test_MatrixSlice ok
+test_true_false ok
+test_Equivalent ok
+test_Xor ok
+test_Complement ok
+test_SymmetricDifference ok
+test_UnevaluatedExpr E
+test_MatrixElement_printing E
+test_MatrixSymbol_printing ok
+test_MatrixExpressions ok
+test_Subs_printing ok
+test_issue_15716 ok
+test_str_special_matrices ok
+test_issue_14567 ok
+test_issue_21119_21460 E
+test_Str ok
+test_diffgeom ok
+test_NDimArray ok
+test_Predicate ok
+test_AppliedPredicate ok
+test_printing_str_array_expressions E                                     [FAIL]
+
+
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Add ___________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 53, in test_Add
+    assert str(1.0*x) == "1.0*x"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_Derivative _______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 77, in test_Derivative
+    assert str(Derivative(
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 117, in _print_Derivative
+    return 'Derivative(%s)' % ", ".join(map(lambda arg: self._print(arg), [dexpr] + dvars))
+  File "/testbed/sympy/printing/str.py", line 117, in <lambda>
+    return 'Derivative(%s)' % ", ".join(map(lambda arg: self._print(arg), [dexpr] + dvars))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_dict __________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 83, in test_dict
+    assert str({1: x**2, 2: y*x}) in ("{1: x**2, 2: x*y}", "{2: x*y, 1: x**2}")
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Dict __________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 89, in test_Dict
+    assert str(Dict({1: x**2, 2: y*x})) in (
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 130, in _print_Dict
+    return self._print_dict(expr)
+  File "/testbed/sympy/printing/str.py", line 124, in _print_dict
+    item = "%s: %s" % (self._print(key), self._print(d[key]))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_factorial ________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 115, in test_factorial
+    assert str(factorial(2*n)) == "factorial(2*n)"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 154, in _print_Function
+    return expr.func.__name__ + "(%s)" % self.stringify(expr.args, ", ")
+  File "/testbed/sympy/printing/str.py", line 39, in stringify
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 39, in <listcomp>
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 36, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_Infinity ________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 162, in test_Infinity
+    assert str(oo*I) == "oo*I"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_________________ sympy/printing/tests/test_str.py:test_Limit __________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 204, in test_Limit
+    assert str(Limit(sin(x)/x, x, y)) == "Limit(sin(x)/x, x, y)"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 217, in _print_Limit
+    return "Limit(%s, %s, %s)" % tuple(map(self._print, (e, z, z0)))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_list __________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 212, in test_list
+    assert str([x**2, x*y + 1]) == sstr([x**2, x*y + 1]) == "[x**2, x*y + 1]"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Mul ___________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 231, in test_Mul
+    assert str(x/y) == "x/y"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_________________ sympy/printing/tests/test_str.py:test_Order __________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 284, in test_Order
+    assert str(O(x*y)) == "O(x*y, x, y)"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 404, in _print_Order
+    return 'O(%s)' % self.stringify((expr.expr,) + expr.variables, ', ', 0)
+  File "/testbed/sympy/printing/str.py", line 39, in stringify
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 39, in <listcomp>
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 36, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Poly __________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 387, in test_Poly
+    assert str(Poly(x**2 - I*x, x)) == "Poly(x**2 - I*x, x, domain='ZZ_I')"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 550, in _print_Poly
+    s_coeff = self._print(coeff)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+____________ sympy/printing/tests/test_str.py:test_GaussianInteger _____________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 467, in test_GaussianInteger
+    assert str(ZZ_I(0, -1)) == "-I"
+  File "/testbed/sympy/polys/domains/gaussiandomains.py", line 61, in __str__
+    return str(self._parent.to_sympy(self))
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+____________ sympy/printing/tests/test_str.py:test_GaussianRational ____________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 478, in test_GaussianRational
+    assert str(QQ_I(0, QQ(2, 3))) == "2*I/3"
+  File "/testbed/sympy/polys/domains/gaussiandomains.py", line 61, in __str__
+    return str(self._parent.to_sympy(self))
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_sqrt __________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 504, in test_sqrt
+    assert str(y/sqrt(x)) == "y/sqrt(x)"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_Rational ________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 555, in test_Rational
+    assert str(sqrt(-4)) == str(2*I)
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_CRootOf _________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 598, in test_CRootOf
+    assert str(rootof(x**5 + 2*x - 1, 0)) == "CRootOf(x**5 + 2*x - 1, 0)"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 771, in _print_ComplexRootOf
+    return "CRootOf(%s, %d)" % (self._print_Add(expr.expr,  order='lex'),
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_RootSum _________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 604, in test_RootSum
+    assert str(
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 775, in _print_RootSum
+    args = [self._print_Add(expr.expr, order='lex')]
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_str.py:test_GroebnerBasis ______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 616, in test_GroebnerBasis
+    assert str(groebner(F, order='grlex')) == \
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 785, in _print_GroebnerBasis
+    exprs = [self._print_Add(arg, order=basis.order) for arg in basis.exprs]
+  File "/testbed/sympy/printing/str.py", line 785, in <listcomp>
+    exprs = [self._print_Add(arg, order=basis.order) for arg in basis.exprs]
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Sum ___________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 643, in test_Sum
+    assert str(summation(cos(3*z), (z, x, y))) == "Sum(cos(3*z), (z, x, y))"
+  File "/testbed/sympy/concrete/summations.py", line 910, in summation
+    return Sum(f, *symbols, **kwargs).doit(deep=False)
+  File "/testbed/sympy/concrete/summations.py", line 241, in doit
+    newf = eval_sum(f, (i, a, b))
+  File "/testbed/sympy/concrete/summations.py", line 1026, in eval_sum
+    value = eval_sum_symbolic(f.expand(), (i, a, b))
+  File "/testbed/sympy/concrete/summations.py", line 1230, in eval_sum_symbolic
+    factored = f_orig.factor()
+  File "/testbed/sympy/core/expr.py", line 3710, in factor
+    return factor(self, *gens, **args)
+  File "/testbed/sympy/polys/polytools.py", line 6384, in factor
+    return _generic_factor(f, gens, args, method='factor')
+  File "/testbed/sympy/polys/polytools.py", line 6062, in _generic_factor
+    return _symbolic_factor(sympify(expr), opt, method)
+  File "/testbed/sympy/polys/polytools.py", line 6002, in _symbolic_factor
+    coeff, factors = _symbolic_factor_list(together(expr, fraction=opt['fraction']), opt, method)
+  File "/testbed/sympy/polys/polytools.py", line 5961, in _symbolic_factor_list
+    poly, _ = _poly_from_expr(base, opt)
+  File "/testbed/sympy/polys/polytools.py", line 4315, in _poly_from_expr
+    rep, opt = _dict_from_expr(expr, opt)
+  File "/testbed/sympy/polys/polyutils.py", line 370, in _dict_from_expr
+    rep, gens = _dict_from_expr_no_gens(expr, opt)
+  File "/testbed/sympy/polys/polyutils.py", line 313, in _dict_from_expr_no_gens
+    (poly,), gens = _parallel_dict_from_expr_no_gens((expr,), opt)
+  File "/testbed/sympy/polys/polyutils.py", line 276, in _parallel_dict_from_expr_no_gens
+    gens = _sort_gens(gens, opt=opt)
+  File "/testbed/sympy/polys/polyutils.py", line 102, in _sort_gens
+    gens = sorted(gens, key=order_key)
+  File "/testbed/sympy/polys/polyutils.py", line 74, in order_key
+    gen = str(gen)
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 154, in _print_Function
+    return expr.func.__name__ + "(%s)" % self.stringify(expr.args, ", ")
+  File "/testbed/sympy/printing/str.py", line 39, in stringify
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 39, in <listcomp>
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 36, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_Series_str _______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 666, in test_Series_str
+    assert str(Series(tf1, tf2)) == \
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 93, in _print_Basic
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/str.py", line 93, in <listcomp>
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 93, in _print_Basic
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/str.py", line 93, in <listcomp>
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+__________ sympy/printing/tests/test_str.py:test_TransferFunction_str __________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 678, in test_TransferFunction_str
+    assert str(tf2) == "TransferFunction(x + 1, 2 - y, x)"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 93, in _print_Basic
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/str.py", line 93, in <listcomp>
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+______________ sympy/printing/tests/test_str.py:test_Parallel_str ______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 687, in test_Parallel_str
+    assert str(Parallel(tf1, tf2)) == \
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 93, in _print_Basic
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/str.py", line 93, in <listcomp>
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 93, in _print_Basic
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/str.py", line 93, in <listcomp>
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+______________ sympy/printing/tests/test_str.py:test_Feedback_str ______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 699, in test_Feedback_str
+    assert str(Feedback(tf1*tf2, tf3)) == \
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 93, in _print_Basic
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/str.py", line 93, in <listcomp>
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 93, in _print_Basic
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/str.py", line 93, in <listcomp>
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 93, in _print_Basic
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/str.py", line 93, in <listcomp>
+    l = [self._print(o) for o in expr.args]
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_________ sympy/printing/tests/test_str.py:test_Quaternion_str_printer _________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 709, in test_Quaternion_str_printer
+    assert str(q) == "x + y*i + z*j + t*x*k"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 859, in _print_Quaternion
+    s = [self.parenthesize(i, PRECEDENCE["Mul"], strict=True) for i in expr.args]
+  File "/testbed/sympy/printing/str.py", line 859, in <listcomp>
+    s = [self.parenthesize(i, PRECEDENCE["Mul"], strict=True) for i in expr.args]
+  File "/testbed/sympy/printing/str.py", line 36, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_wild_str ________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 726, in test_wild_str
+    assert str(3*w + 1) == '3*x_ + 1'
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_issue_3101 _______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 758, in test_issue_3101
+    a = str(e)
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_issue_3103 _______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 765, in test_issue_3103
+    assert str(e) not in ["(-2)*x**1/2(-1/2)*x**(-1/2)*y",
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_infinity ________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 785, in test_infinity
+    assert sstr(oo*I) == "oo*I"
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_full_prec ________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 792, in test_full_prec
+    assert sstr(S("0.3")*x, full_prec=True) in [
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_str.py:test_noncommutative _____________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 809, in test_noncommutative
+    assert sstr(A*B*C**-1) == "A*B*C**(-1)"
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_str.py:test_empty_printer ______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 819, in test_empty_printer
+    assert str_printer.emptyPrinter(x*y) == "x*y"
+  File "/testbed/sympy/printing/str.py", line 45, in emptyPrinter
+    return repr(expr)
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_PrettyPoly _______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 857, in test_PrettyPoly
+    assert sstr(F.convert(x/(x + y))) == sstr(x/(x + y))
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+___________________ sympy/printing/tests/test_str.py:test_Tr ___________________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 883, in test_Tr
+    assert str(t) == 'Tr(A*B)'
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 942, in _print_Tr
+    return "%s(%s)" % ("Tr", self._print(expr.args[0]))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_issue_6387 _______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 887, in test_issue_6387
+    assert str(factor(-3.0*z + 3)) == '-3.0*(1.0*z - 1.0)'
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_str.py:test_MatMul_MatAdd ______________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 899, in test_MatMul_MatAdd
+    assert str(-(1 + I)*X) == '(-1 - I)*X'
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 384, in _print_MatMul
+    [self.parenthesize(arg, precedence(expr)) for arg in expr.args]
+  File "/testbed/sympy/printing/str.py", line 384, in <listcomp>
+    [self.parenthesize(arg, precedence(expr)) for arg in expr.args]
+  File "/testbed/sympy/printing/str.py", line 34, in parenthesize
+    return "(%s)" % self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+____________ sympy/printing/tests/test_str.py:test_UnevaluatedExpr _____________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 953, in test_UnevaluatedExpr
+    assert str(expr1) == "2*(a + b)"
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_________ sympy/printing/tests/test_str.py:test_MatrixElement_printing _________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 963, in test_MatrixElement_printing
+    assert(str(3 * A[0, 0]) == "3*A[0, 0]")
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+___________ sympy/printing/tests/test_str.py:test_issue_21119_21460 ____________
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 1018, in test_issue_21119_21460
+    assert ss('4/2') == '4/2'
+  File "/testbed/sympy/printing/tests/test_str.py", line 1017, in <lambda>
+    ss = lambda x: str(S(x, evaluate=False))
+  File "/testbed/sympy/core/_print_helpers.py", line 29, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+________________________________________________________________________________
+_____ sympy/printing/tests/test_str.py:test_printing_str_array_expressions _____
+Traceback (most recent call last):
+  File "/testbed/sympy/printing/tests/test_str.py", line 1062, in test_printing_str_array_expressions
+    assert sstr(ArrayElement("A", (2, 1/(1-x), 0))) == "A[2, 1/(1 - x), 0]"
+  File "/testbed/sympy/printing/printer.py", line 373, in __call__
+    return self.__wrapped__(*args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 973, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 291, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 483, in _print_ArrayElement
+    return "%s[%s]" % (expr.name, ", ".join([self._print(i) for i in expr.indices]))
+  File "/testbed/sympy/printing/str.py", line 483, in <listcomp>
+    return "%s[%s]" % (expr.name, ", ".join([self._print(i) for i in expr.indices]))
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 646, in _print_Pow
+    self.parenthesize(expr.base, PREC, strict=False))
+  File "/testbed/sympy/printing/str.py", line 34, in parenthesize
+    return "(%s)" % self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 55, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 329, in _print
+    return getattr(self, printmethod)(expr, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 289, in _print_Mul
+    for i, item in enumerate(b):
+UnboundLocalError: local variable 'b' referenced before assignment
+
+========== tests finished: 61 passed, 39 exceptions, in 0.59 seconds ===========
+DO *NOT* COMMIT!
++ : '>>>>> End Test Output'
++ git checkout b4777fdcef467b7132c055f8ac2c9a5059e6a145 sympy/printing/tests/test_str.py
+Updated 1 path from 5de537ff25

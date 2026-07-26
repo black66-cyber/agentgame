@@ -1,0 +1,12 @@
+diff --git a/sympy/core/assumptions.py b/sympy/core/assumptions.py
+index 0f3d8c7..f2c8f4a 100644
+--- a/sympy/core/assumptions.py
++++ b/sympy/core/assumptions.py
+@@ -163,6 +163,7 @@ _assume_rules = FactRules([
+     'integer        ->  rational',
+     'rational       ->  algebraic',
+     'algebraic      ->  complex',
++    'even           ->  finite',
+     'odd            ->  integer',
+     'even           ->  integer',
+     'prime          ->  integer & positive',

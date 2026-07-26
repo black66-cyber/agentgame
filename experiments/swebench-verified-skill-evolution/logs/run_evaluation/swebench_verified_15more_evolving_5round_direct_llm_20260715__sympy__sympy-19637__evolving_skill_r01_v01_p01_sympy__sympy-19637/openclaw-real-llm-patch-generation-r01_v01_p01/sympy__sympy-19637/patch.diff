@@ -1,0 +1,11 @@
+diff --git a/sympy/core/sympify.py b/sympy/core/sympify.py
+--- a/sympy/core/sympify.py
++++ b/sympy/core/sympify.py
+@@ -554,6 +554,7 @@ def kernS(s):
+     changes.
+ 
+     """
++    kern = '_kern'
+     hit = kern in s
+     quoted = '"' in s or "'" in s
+     if '(' in s and not quoted:

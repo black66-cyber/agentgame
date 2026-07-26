@@ -1,0 +1,19 @@
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+index efef3e0..248402c 100644
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -387,6 +387,14 @@ class BaseDatabaseSchemaEditor(object):
+     def _delete_composed_index(self, model, fields, constraint_kwargs, sql):
+         columns = [model._meta.get_field(field).column for field in fields]
+         constraint_names = self._constraint_names(model, columns, **constraint_kwargs)
++        if (
++            constraint_kwargs.get('index') is True and
++            constraint_kwargs.get('unique') is not True and
++            len(constraint_names) > 1
++        ):
++            default_name = self._create_index_name(model._meta.db_table, columns, suffix="_idx")
++            if default_name in constraint_names:
++                constraint_names = [default_name]
+         if len(constraint_names) != 1:
+             raise ValueError("Found wrong number (%s) of constraints for %s(%s)" % (
+                 len(constraint_names),

@@ -1,0 +1,21 @@
+diff --git a/astropy/io/ascii/html.py b/astropy/io/ascii/html.py
+index 4bf4b28e6..8c5f857d8 100644
+--- a/astropy/io/ascii/html.py
++++ b/astropy/io/ascii/html.py
+@@ -363,6 +363,7 @@ class HTML(core.BaseReader):
+ 
+         # Split input table into a list of cols and metadata.
+         self.header.cols = self.data.cols = list(table.columns.values())
++        self.data._set_col_formats()
+ 
+         if isinstance(table, Table):
+             self.meta = table.meta
+@@ -461,7 +462,7 @@ class HTML(core.BaseReader):
+             if new_cols_escaped:
+                 cols_escaped = new_cols_escaped
+ 
+-            for row in zip(*cols):
++            for row in zip(*(col.info.iter_str_vals() for col in cols)):
+                 with w.tag("tr"):
+                     for el, col_escaped in zip(row, cols_escaped):
+                         method = "escape_xml" if col_escaped else "bleach_clean"

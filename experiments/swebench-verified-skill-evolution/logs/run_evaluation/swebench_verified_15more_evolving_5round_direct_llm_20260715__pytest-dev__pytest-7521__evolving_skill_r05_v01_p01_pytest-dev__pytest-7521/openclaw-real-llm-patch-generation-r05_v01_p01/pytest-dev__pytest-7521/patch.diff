@@ -1,0 +1,14 @@
+diff --git a/src/_pytest/capture.py b/src/_pytest/capture.py
+--- a/src/_pytest/capture.py
++++ b/src/_pytest/capture.py
+@@ -462,9 +462,10 @@ class FDCaptureBinary:
+         else:
+             self.tmpfile = EncodedFile(
+                 TemporaryFile(buffering=0),
+                 encoding="UTF-8",
+                 errors="replace",
++                newline="",
+                 write_through=True,
+             )
+             if targetfd in patchsysdict:
+                 self.syscapture = SysCapture(targetfd, self.tmpfile)

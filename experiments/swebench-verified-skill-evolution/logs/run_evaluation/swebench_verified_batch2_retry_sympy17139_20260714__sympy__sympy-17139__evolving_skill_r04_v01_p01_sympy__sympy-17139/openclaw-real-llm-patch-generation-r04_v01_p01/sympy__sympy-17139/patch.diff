@@ -1,0 +1,13 @@
+diff --git a/sympy/simplify/fu.py b/sympy/simplify/fu.py
+index 9d939727c7..33237cf5d7 100644
+--- a/sympy/simplify/fu.py
++++ b/sympy/simplify/fu.py
+@@ -501,6 +501,8 @@ def _f(rv):
+             return rv
+         if rv.base.func != f:
+             return rv
++        if not rv.exp.is_real:
++            return rv
+         if (rv.exp < 0) == True:
+             return rv
+         if pow:

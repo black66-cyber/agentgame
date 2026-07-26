@@ -1,0 +1,12 @@
+diff --git a/astropy/io/ascii/html.py b/astropy/io/ascii/html.py
+--- a/astropy/io/ascii/html.py
++++ b/astropy/io/ascii/html.py
+@@ -452,7 +452,7 @@ class HTML(core.BaseReader):
+         col_str_iters = []
+         new_cols_escaped = []
+         for col in cols:
+-            col_str_iters.append(col.info.iter_str_vals())
++            col_str_iters.append(self.data.str_vals(col))
+             new_cols_escaped.append(xml_escape(col.info.name))
+ 
+         if multicol:

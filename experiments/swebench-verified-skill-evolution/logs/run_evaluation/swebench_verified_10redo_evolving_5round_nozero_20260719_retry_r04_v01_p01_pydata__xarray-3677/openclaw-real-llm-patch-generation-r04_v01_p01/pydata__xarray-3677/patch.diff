@@ -1,0 +1,13 @@
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -831,6 +831,8 @@ def dataset_merge_method(
+     compat: CompatOptions = "no_conflicts",
+     join: JoinOptions = "outer",
+     fill_value: object = dtypes.NA,
+ ):
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
+     return merge_core(
+         [dataset, other], compat=compat, join=join, priority_arg=1, fill_value=fill_value
+     )

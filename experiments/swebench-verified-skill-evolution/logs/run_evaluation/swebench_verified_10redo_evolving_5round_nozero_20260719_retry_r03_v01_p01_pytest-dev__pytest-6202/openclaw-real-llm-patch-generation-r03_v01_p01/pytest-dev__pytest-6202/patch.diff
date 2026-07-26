@@ -1,0 +1,10 @@
+diff --git a/src/_pytest/python.py b/src/_pytest/python.py
+index 6f0a3d2..f3d8a7c 100644
+--- a/src/_pytest/python.py
++++ b/src/_pytest/python.py
+@@ -304,4 +304,4 @@ class Function(PyobjMixin, nodes.Item):
+         modpath = self.getmodpath()
+         if modpath:
+             return modpath
+-        return s.replace(".[", "[")
++        return s

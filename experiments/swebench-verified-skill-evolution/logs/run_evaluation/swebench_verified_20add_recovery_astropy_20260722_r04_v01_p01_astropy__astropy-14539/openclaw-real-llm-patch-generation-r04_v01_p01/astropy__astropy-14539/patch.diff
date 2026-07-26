@@ -1,0 +1,39 @@
+diff --git a/astropy/io/fits/diff.py b/astropy/io/fits/diff.py
+index 100cdf9304..dcfa2ad691 100644
+--- a/astropy/io/fits/diff.py
++++ b/astropy/io/fits/diff.py
+@@ -72,6 +72,24 @@ def _nan_to_num(array):
+     return array
+ 
+ 
++def _not_equal(array_a, array_b):
++    """Element-wise inequality that handles object arrays containing arrays."""
++    if array_a.dtype != object and array_b.dtype != object:
++        return array_a != array_b
++
++    result = np.zeros(array_a.shape, dtype=bool)
++
++    for idx in np.ndindex(array_a.shape):
++        value_a = array_a[idx]
++        value_b = array_b[idx]
++
++        if isinstance(value_a, np.ndarray) or isinstance(value_b, np.ndarray):
++            result[idx] = not np.array_equal(value_a, value_b)
++        else:
++            result[idx] = value_a != value_b
++
++    return result
++
++
+ def where_not_allclose(a, b, rtol=0.0, atol=0.0):
+     """
+     Returns the indices of two arrays where the arrays are not equal within
+@@ -80,7 +98,7 @@ def where_not_allclose(a, b, rtol=0.0, atol=0.0):
+     """
+ 
+     if rtol == 0.0 and atol == 0.0:
+-        return np.where(a != b)
++        return np.where(_not_equal(a, b))
+ 
+     return np.where(
+         np.abs(_nan_to_num(a) - _nan_to_num(b)) > atol + rtol * np.abs(_nan_to_num(b))

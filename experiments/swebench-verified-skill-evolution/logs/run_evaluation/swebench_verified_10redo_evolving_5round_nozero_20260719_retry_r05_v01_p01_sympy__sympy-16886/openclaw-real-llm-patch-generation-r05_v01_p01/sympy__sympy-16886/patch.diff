@@ -1,0 +1,12 @@
+diff --git a/sympy/crypto/crypto.py b/sympy/crypto/crypto.py
+--- a/sympy/crypto/crypto.py
++++ b/sympy/crypto/crypto.py
+@@ -2107,7 +2107,7 @@ morse = {
+     "....-": "4",
+     "...--": "3",
+     "..---": "2",
+-    "----": "1",
++    ".----": "1",
+     "-----": "0",
+     "--..--": ",",
+     ".-.-.-": ".",

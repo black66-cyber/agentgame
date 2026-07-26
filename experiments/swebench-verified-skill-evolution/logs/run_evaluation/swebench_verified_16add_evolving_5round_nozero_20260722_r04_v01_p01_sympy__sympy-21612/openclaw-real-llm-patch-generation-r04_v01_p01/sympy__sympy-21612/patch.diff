@@ -1,0 +1,18 @@
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index 0d3227d72f..d503c3e3c8 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -284,7 +284,12 @@ def _print_Mul(self, expr):
+ 
+         a_str = [self.parenthesize(x, prec, strict=False) for x in a]
+         b_str = [self.parenthesize(x, prec, strict=False) for x in b]
+-
++        for i, item in enumerate(b):
++            if (item.is_Pow and item.exp.is_Rational and
++                    item.exp.is_negative):
++                b_str[i] = "(%s)" % b_str[i]
++            elif item.is_Rational and item.q != 1:
++                b_str[i] = "(%s)" % b_str[i]
+         if not b:
+             return sign + '*'.join(a_str)
+         elif len(b) == 1:

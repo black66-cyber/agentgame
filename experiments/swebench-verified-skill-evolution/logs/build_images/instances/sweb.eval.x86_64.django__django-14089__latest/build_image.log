@@ -1,0 +1,288 @@
+2026-07-20 01:11:37,917 - INFO - Building image sweb.eval.x86_64.django__django-14089:latest
+Using dockerfile:
+FROM --platform=linux/x86_64 sweb.env.py.x86_64.297af196949a2a635bce66:latest
+
+COPY ./setup_repo.sh /root/
+RUN sed -i -e 's/\r$//' /root/setup_repo.sh
+RUN /bin/bash /root/setup_repo.sh
+
+WORKDIR /testbed/
+
+Adding (1) setup scripts to image build repo
+2026-07-20 01:11:37,917 - INFO - [SETUP SCRIPT] setup_repo.sh:
+#!/bin/bash
+set -euxo pipefail
+git clone -o origin  --single-branch https://github.com/django/django /testbed
+chmod -R 777 /testbed
+cd /testbed
+git reset --hard d01709aae21de9cd2565b9c52f32732ea28a2d98
+git remote remove origin
+TARGET_TIMESTAMP=$(git show -s --format=%ci d01709aae21de9cd2565b9c52f32732ea28a2d98)
+git tag -l | while read tag; do TAG_COMMIT=$(git rev-list -n 1 "$tag"); TAG_TIME=$(git show -s --format=%ci "$TAG_COMMIT"); if [[ "$TAG_TIME" > "$TARGET_TIMESTAMP" ]]; then git tag -d "$tag"; fi; done
+git reflog expire --expire=now --all
+git gc --prune=now --aggressive
+AFTER_TIMESTAMP=$(date -d "$TARGET_TIMESTAMP + 1 second" '+%Y-%m-%d %H:%M:%S')
+COMMIT_COUNT=$(git log --oneline --all --since="$AFTER_TIMESTAMP" | wc -l)
+[ "$COMMIT_COUNT" -eq 0 ] || exit 1
+source /opt/miniconda3/bin/activate
+conda activate testbed
+echo "Current environment: $CONDA_DEFAULT_ENV"
+python -m pip install -e .
+git config --global user.email setup@swebench.config
+git config --global user.name SWE-bench
+git commit --allow-empty -am SWE-bench
+
+2026-07-20 01:11:37,919 - INFO - Building docker image sweb.eval.x86_64.django__django-14089:latest in logs/build_images/instances/sweb.eval.x86_64.django__django-14089__latest with platform linux/x86_64
+2026-07-20 01:11:38,322 - INFO - Step 1/5 : FROM --platform=linux/x86_64 sweb.env.py.x86_64.297af196949a2a635bce66:latest
+2026-07-20 01:11:38,322 - INFO - 
+2026-07-20 01:11:38,332 - INFO - ---> 4ac350f20911
+2026-07-20 01:11:38,332 - INFO - Step 2/5 : COPY ./setup_repo.sh /root/
+2026-07-20 01:11:38,332 - INFO - 
+2026-07-20 01:11:41,524 - INFO - ---> a4795ac9b250
+2026-07-20 01:11:41,524 - INFO - Step 3/5 : RUN sed -i -e 's/\r$//' /root/setup_repo.sh
+2026-07-20 01:11:41,524 - INFO - 
+2026-07-20 01:11:41,571 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-20 01:11:41,571 - INFO - ---> Running in 284b45b993c2
+2026-07-20 01:11:44,044 - INFO - ---> Removed intermediate container 284b45b993c2
+2026-07-20 01:11:44,044 - INFO - ---> 16dea4c3c9c0
+2026-07-20 01:11:44,044 - INFO - Step 4/5 : RUN /bin/bash /root/setup_repo.sh
+2026-07-20 01:11:44,044 - INFO - 
+2026-07-20 01:11:44,080 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-20 01:11:44,080 - INFO - ---> Running in 439f30a61e9a
+2026-07-20 01:11:44,206 - INFO - + git clone -o origin --single-branch https://github.com/django/django /testbed
+2026-07-20 01:11:44,232 - INFO - Cloning into '/testbed'...
+2026-07-20 01:15:59,878 - INFO - + chmod -R 777 /testbed
+2026-07-20 01:15:59,914 - INFO - + cd /testbed
+2026-07-20 01:15:59,914 - INFO - + git reset --hard d01709aae21de9cd2565b9c52f32732ea28a2d98
+2026-07-20 01:16:00,310 - INFO - HEAD is now at d01709aae2 Fixed #24141 -- Added QuerySet.contains().
+2026-07-20 01:16:00,312 - INFO - + git remote remove origin
+2026-07-20 01:16:00,342 - INFO - ++ git show -s --format=%ci d01709aae21de9cd2565b9c52f32732ea28a2d98
+2026-07-20 01:16:00,379 - INFO - + TARGET_TIMESTAMP='2021-03-06 20:40:29 +0100'
+2026-07-20 01:16:00,380 - INFO - + git tag -l
+2026-07-20 01:16:00,381 - INFO - + read tag
+2026-07-20 01:16:00,405 - INFO - ++ git rev-list -n 1 1.0
+2026-07-20 01:16:00,435 - INFO - + TAG_COMMIT=42ef6557a9b88cfc277eb79ddb980e1c62add144
+2026-07-20 01:16:00,436 - INFO - ++ git show -s --format=%ci 42ef6557a9b88cfc277eb79ddb980e1c62add144
+2026-07-20 01:16:00,471 - INFO - + TAG_TIME='2008-09-03 23:38:45 +0000'
+2026-07-20 01:16:00,472 - INFO - + [[ 2008-09-03 23:38:45 +0000 > 2021-03-06 20:40:29 +0100 ]]
+2026-07-20 01:16:00,472 - INFO - + read tag
+2026-07-20 01:16:00,473 - INFO - ++ git rev-list -n 1 1.1
+2026-07-20 01:16:00,503 - INFO - + TAG_COMMIT=27358368879cc7d56756f12155393d3277fc52aa
+2026-07-20 01:16:00,504 - INFO - ++ git show -s --format=%ci 27358368879cc7d56756f12155393d3277fc52aa
+2026-07-20 01:16:00,539 - INFO - + TAG_TIME='2009-07-29 05:51:03 +0000'
++ [[ 2009-07-29 05:51:03 +0000 > 2021-03-06 20:40:29 +0100 ]]
++ read tag
+2026-07-20 01:16:00,540 - INFO - ++ git rev-list -n 1 1.2
+2026-07-20 01:16:00,570 - INFO - + TAG_COMMIT=6276167b728256b59071781b2f40d3f48f85cbbe
+2026-07-20 01:16:00,570 - INFO - ++ git show -s --format=%ci 6276167b728256b59071781b2f40d3f48f85cbbe
+2026-07-20 01:16:00,605 - INFO - + TAG_TIME='2010-05-17 17:31:49 +0000'
++ [[ 2010-05-17 17:31:49 +0000 > 2021-03-06 20:40:29 +0100 ]]
++ read tag
+2026-07-20 01:16:00,606 - INFO - ++ git rev-list -n 1 1.2.1
+2026-07-20 01:16:00,636 - INFO - + TAG_COMMIT=6cffb9b8804278c4a617109e65493dc782ef2f7d
+2026-07-20 01:16:00,636 - INFO - ++ git show -s --format=%ci 6cffb9b8804278c4a617109e65493dc782ef2f7d
+2026-07-20 01:16:00,670 - INFO - + TAG_TIME='2010-05-24 19:10:30 +0000'
++ [[ 2010-05-24 19:10:30 +0000 > 2021-03-06 20:40:29 +0100 ]]
++ read tag
+2026-07-20 01:16:00,671 - INFO - ++ git rev-list -n 1 1.3
+2026-07-20 01:16:00,701 - INFO - + TAG_COMMIT=7c08f4c6351f7e53a01ff800d8a61f19ca961b29
+2026-07-20 01:16:00,701 - INFO - ++ git show -s --format=%ci 7c08f4c6351f7e53a01ff800d8a61f19ca961b29
+2026-07-20 01:16:00,735 - INFO - + TAG_TIME='2011-03-23 05:06:31 +0000'
++ [[ 2011-03-23 05:06:31 +0000 > 2021-03-06 20:40:29 +0100 ]]
++ read tag
+2026-07-20 01:16:00,736 - INFO - ++ git rev-list -n 1 1.4
+2026-07-20 01:16:00,768 - INFO - + TAG_COMMIT=2591fb8d4c0246f68b79554976c012039df75359
+2026-07-20 01:16:00,768 - INFO - ++ git show -s --format=%ci 2591fb8d4c0246f68b79554976c012039df75359
+2026-07-20 01:16:00,812 - INFO - + TAG_TIME='2012-03-23 16:53:23 +0000'
++ [[ 2012-03-23 16:53:23 +0000 > 2021-03-06 20:40:29 +0100 ]]
++ read tag
+2026-07-20 01:16:00,813 - INFO - ++ git rev-list -n 1 1.7a1
+2026-07-20 01:16:00,844 - INFO - + TAG_COMMIT=8be9a250c190d9dd8615da4616cdfe401ad6e0af
+2026-07-20 01:16:00,845 - INFO - ++ git show -s --format=%ci 8be9a250c190d9dd8615da4616cdfe401ad6e0af
+2026-07-20 01:16:00,880 - INFO - + TAG_TIME='2014-01-22 21:48:37 -0600'
++ [[ 2014-01-22 21:48:37 -0600 > 2021-03-06 20:40:29 +0100 ]]
++ read tag
+2026-07-20 01:16:00,881 - INFO - ++ git rev-list -n 1 1.7a2
+2026-07-20 01:16:00,912 - INFO - + TAG_COMMIT=43510cffcbf64e73232da1d6209151c7232fd2b6
+2026-07-20 01:16:00,912 - INFO - ++ git show -s --format=%ci 43510cffcbf64e73232da1d6209151c7232fd2b6
+2026-07-20 01:16:00,948 - INFO - + TAG_TIME='2014-02-06 15:54:27 -0600'
++ [[ 2014-02-06 15:54:27 -0600 > 2021-03-06 20:40:29 +0100 ]]
++ read tag
+2026-07-20 01:16:00,949 - INFO - + git reflog expire --expire=now --all
+2026-07-20 01:16:00,978 - INFO - + git gc --prune=now --aggressive
+2026-07-20 01:17:18,968 - INFO - ++ date -d '2021-03-06 20:40:29 +0100 + 1 second' '+%Y-%m-%d %H:%M:%S'
+2026-07-20 01:17:18,980 - INFO - + AFTER_TIMESTAMP='2021-03-06 19:40:30'
+2026-07-20 01:17:18,982 - INFO - ++ wc -l
+2026-07-20 01:17:18,982 - INFO - ++ git log --oneline --all '--since=2021-03-06 19:40:30'
+2026-07-20 01:17:19,020 - INFO - + COMMIT_COUNT=0
+2026-07-20 01:17:19,020 - INFO - + '[' 0 -eq 0 ']'
+2026-07-20 01:17:19,021 - INFO - + source /opt/miniconda3/bin/activate
+2026-07-20 01:17:19,022 - INFO - ++ _CONDA_ROOT=/opt/miniconda3
+2026-07-20 01:17:19,022 - INFO - ++ . /opt/miniconda3/etc/profile.d/conda.sh
+2026-07-20 01:17:19,022 - INFO - +++ export CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-20 01:17:19,022 - INFO - +++ CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-20 01:17:19,022 - INFO - +++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+2026-07-20 01:17:19,024 - INFO - +++ '[' -z '' ']'
+2026-07-20 01:17:19,025 - INFO - +++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
+2026-07-20 01:17:19,025 - INFO - +++ '[' -n '' ']'
+2026-07-20 01:17:19,026 - INFO - +++++ dirname /opt/miniconda3/bin/conda
+2026-07-20 01:17:19,035 - INFO - ++++ dirname /opt/miniconda3/bin
+2026-07-20 01:17:19,045 - INFO - +++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-07-20 01:17:19,045 - INFO - +++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+2026-07-20 01:17:19,045 - INFO - ++ conda activate
+2026-07-20 01:17:19,045 - INFO - ++ local cmd=activate
+2026-07-20 01:17:19,046 - INFO - ++ case "$cmd" in
+2026-07-20 01:17:19,046 - INFO - ++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
+2026-07-20 01:17:19,047 - INFO - +++ PS1=
++++ __conda_exe shell.posix activate
+2026-07-20 01:17:19,048 - INFO - +++ /opt/miniconda3/bin/conda shell.posix activate
+2026-07-20 01:17:19,207 - INFO - ++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+2026-07-20 01:17:19,207 - INFO - +++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-07-20 01:17:19,207 - INFO - +++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
+2026-07-20 01:17:19,207 - INFO - +++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+2026-07-20 01:17:19,207 - INFO - ++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+2026-07-20 01:17:19,207 - INFO - + conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+2026-07-20 01:17:19,208 - INFO - ++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+2026-07-20 01:17:19,209 - INFO - ++ /opt/miniconda3/bin/conda shell.posix activate testbed
+2026-07-20 01:17:19,359 - INFO - + ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-07-20 01:17:19,360 - INFO - ++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+2026-07-20 01:17:19,360 - INFO - ++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
+2026-07-20 01:17:19,360 - INFO - + '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ echo 'Current environment: testbed'
+2026-07-20 01:17:19,360 - INFO - + python -m pip install -e .
+2026-07-20 01:17:19,360 - INFO - Current environment: testbed
+2026-07-20 01:17:19,710 - INFO - Obtaining file:///testbed
+2026-07-20 01:17:19,714 - INFO - Installing build dependencies: started
+2026-07-20 01:17:21,863 - INFO - Installing build dependencies: finished with status 'done'
+2026-07-20 01:17:21,863 - INFO - Checking if build backend supports build_editable: started
+2026-07-20 01:17:22,020 - INFO - Checking if build backend supports build_editable: finished with status 'done'
+2026-07-20 01:17:22,021 - INFO - Getting requirements to build editable: started
+2026-07-20 01:17:22,396 - INFO - Getting requirements to build editable: finished with status 'done'
+2026-07-20 01:17:22,397 - INFO - Preparing editable metadata (pyproject.toml): started
+2026-07-20 01:17:22,739 - INFO - Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-07-20 01:17:22,745 - INFO - Requirement already satisfied: asgiref>=3.2.10 in /opt/miniconda3/envs/testbed/lib/python3.8/site-packages (from Django==4.0) (3.8.1)
+2026-07-20 01:17:22,745 - INFO - Requirement already satisfied: pytz in /opt/miniconda3/envs/testbed/lib/python3.8/site-packages (from Django==4.0) (2026.2)
+2026-07-20 01:17:22,745 - INFO - Requirement already satisfied: sqlparse>=0.2.2 in /opt/miniconda3/envs/testbed/lib/python3.8/site-packages (from Django==4.0) (0.5.5)
+2026-07-20 01:17:22,747 - INFO - Requirement already satisfied: typing-extensions>=4 in /opt/miniconda3/envs/testbed/lib/python3.8/site-packages (from asgiref>=3.2.10->Django==4.0) (4.13.2)
+2026-07-20 01:17:22,749 - INFO - Building wheels for collected packages: Django
+2026-07-20 01:17:22,749 - INFO - Building editable for Django (pyproject.toml): started
+2026-07-20 01:17:23,366 - INFO - Building editable for Django (pyproject.toml): finished with status 'done'
+2026-07-20 01:17:23,366 - INFO - Created wheel for Django: filename=django-4.0-0.editable-py3-none-any.whl size=25592 sha256=05dc769b80b0c08a438d62e1200a6eb0153e46c588d41ac7369b551ec478d18a
+2026-07-20 01:17:23,367 - INFO - Stored in directory: /tmp/pip-ephem-wheel-cache-k89e_h3c/wheels/b2/50/f1/218f2e9962a80d01a4b1297698978f9fb3b60056aa24343f24
+2026-07-20 01:17:23,370 - INFO - Successfully built Django
+2026-07-20 01:17:23,398 - INFO - Installing collected packages: Django
+2026-07-20 01:17:23,428 - INFO - Successfully installed Django-4.0
+2026-07-20 01:17:23,428 - INFO - WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-07-20 01:17:23,461 - INFO - + git config --global user.email setup@swebench.config
+2026-07-20 01:17:23,479 - INFO - + git config --global user.name SWE-bench
+2026-07-20 01:17:23,497 - INFO - + git commit --allow-empty -am SWE-bench
+2026-07-20 01:17:23,709 - INFO - [main
+2026-07-20 01:17:23,711 - INFO - 4603b466f1] SWE-bench
+2026-07-20 01:17:30,281 - INFO - ---> Removed intermediate container 439f30a61e9a
+2026-07-20 01:17:30,282 - INFO - ---> 78167387299b
+2026-07-20 01:17:30,282 - INFO - Step 5/5 : WORKDIR /testbed/
+2026-07-20 01:17:30,282 - INFO - 
+2026-07-20 01:17:30,603 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-20 01:17:30,603 - INFO - ---> Running in e156f0fc4eb5
+2026-07-20 01:17:33,073 - INFO - ---> Removed intermediate container e156f0fc4eb5
+2026-07-20 01:17:33,073 - INFO - ---> ab5d0550f634
+2026-07-20 01:17:33,076 - INFO - Successfully built ab5d0550f634
+2026-07-20 01:17:33,085 - INFO - Successfully tagged sweb.eval.x86_64.django__django-14089:latest
+2026-07-20 01:17:33,086 - INFO - Image built successfully!

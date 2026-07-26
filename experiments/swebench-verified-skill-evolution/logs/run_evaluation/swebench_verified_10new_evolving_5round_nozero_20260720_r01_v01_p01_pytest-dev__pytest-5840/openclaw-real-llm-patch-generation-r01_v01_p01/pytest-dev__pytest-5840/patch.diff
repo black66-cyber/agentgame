@@ -1,0 +1,15 @@
+diff --git a/src/_pytest/config/__init__.py b/src/_pytest/config/__init__.py
+index 0a2f5f2..8b9a3ad 100644
+--- a/src/_pytest/config/__init__.py
++++ b/src/_pytest/config/__init__.py
+@@ -436,8 +436,8 @@ class PytestPluginManager(PluginManager):
+         self._getconftestmodules(anchor)
+         # let's also consider test* subdirs
+         if anchor.check(dir=1):
+-            for x in anchor.listdir("test*"):
+-                if x.check(dir=1):
++            for x in anchor.listdir():
++                if x.check(dir=1) and x.basename.lower().startswith("test"):
+                     self._getconftestmodules(x)
+ 
+     def _loadconftestmodules(self, path):

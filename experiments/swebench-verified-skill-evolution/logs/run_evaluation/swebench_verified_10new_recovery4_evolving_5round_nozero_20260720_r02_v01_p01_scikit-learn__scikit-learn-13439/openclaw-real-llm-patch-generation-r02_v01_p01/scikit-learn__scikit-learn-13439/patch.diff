@@ -1,0 +1,14 @@
+diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py
+index 4e8e8f4..c7d0f2a 100644
+--- a/sklearn/pipeline.py
++++ b/sklearn/pipeline.py
+@@ -112,6 +112,9 @@ class Pipeline(_BaseComposition):
+         if isinstance(ind, slice):
+             return self.__class__(self.steps[ind])
+         return self.steps[ind][1]
++
++    def __len__(self):
++        return len(self.steps)
+ 
+     def _fit(self, X, y=None, **fit_params):
+         """Fit the model"""

@@ -1,0 +1,13 @@
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+index 0e92f0b..b830241 100644
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -825,6 +825,8 @@ def dataset_merge_method(
+     """
+     from .dataarray import DataArray
+ 
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
+     objs = [dataset, other]
+     if isinstance(other, Dataset):
+         priority_arg = 1

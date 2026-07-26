@@ -1,0 +1,39 @@
+diff --git a/sympy/matrices/expressions/blockmatrix.py b/sympy/matrices/expressions/blockmatrix.py
+--- a/sympy/matrices/expressions/blockmatrix.py
++++ b/sympy/matrices/expressions/blockmatrix.py
+@@ -84,17 +84,27 @@ class BlockMatrix(MatrixExpr):
+             and self.rowblocksizes == other.rowblocksizes
+             and self.colblocksizes == other.colblocksizes)
+ 
++    @staticmethod
++    def _matrix_zero_to_ZeroMatrix(blocks, rowblocksizes, colblocksizes):
++        def rep(i, j):
++            block = blocks[i, j]
++            if block == 0:
++                return ZeroMatrix(rowblocksizes[i], colblocksizes[j])
++            return block
++        return Matrix(blocks.rows, blocks.cols, rep)
++
+     def _blockmul(self, other):
+         if (isinstance(other, BlockMatrix) and
+                 self.colblocksizes == other.rowblocksizes):
+-            return BlockMatrix(self.blocks*other.blocks)
++            blocks = self.blocks*other.blocks
++            return BlockMatrix(self._matrix_zero_to_ZeroMatrix(
++                blocks, self.rowblocksizes, other.colblocksizes))
+ 
+         return self * other
+ 
+     def _blockadd(self, other):
+         if (isinstance(other, BlockMatrix)
+                 and self.structurally_equal(other)):
+-            return BlockMatrix(self.blocks + other.blocks)
++            blocks = self.blocks + other.blocks
++            return BlockMatrix(self._matrix_zero_to_ZeroMatrix(
++                blocks, self.rowblocksizes, self.colblocksizes))
+ 
+         return self + other
+-
+     def _eval_transpose(self):
+         # Flip all the individual matrices
+         matrices = [transpose(matrix) for matrix in self.blocks]

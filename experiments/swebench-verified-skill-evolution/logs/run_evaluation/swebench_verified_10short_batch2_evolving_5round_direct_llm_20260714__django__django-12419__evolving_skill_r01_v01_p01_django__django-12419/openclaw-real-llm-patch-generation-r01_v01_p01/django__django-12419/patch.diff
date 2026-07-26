@@ -1,0 +1,13 @@
+diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py
+index 4b3d7c2f6e..9f4c4e1f2c 100644
+--- a/django/conf/global_settings.py
++++ b/django/conf/global_settings.py
+@@ -352,7 +352,7 @@ SECURE_HSTS_PRELOAD = False
+ SECURE_HSTS_SECONDS = 0
+ SECURE_REDIRECT_EXEMPT = []
+ SECURE_SSL_HOST = None
+-SECURE_REFERRER_POLICY = None
++SECURE_REFERRER_POLICY = "same-origin"
+ SECURE_SSL_REDIRECT = False
+ 
+ USE_ETAGS = False

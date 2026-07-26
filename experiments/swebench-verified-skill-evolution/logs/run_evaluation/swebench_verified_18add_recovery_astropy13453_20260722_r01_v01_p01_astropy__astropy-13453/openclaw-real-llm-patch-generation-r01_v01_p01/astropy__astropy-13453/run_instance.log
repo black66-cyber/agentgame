@@ -1,0 +1,49 @@
+2026-07-22 20:00:43,314 - INFO - Environment image sweb.env.py.x86_64.428468730904ff6b4232aa:latest found for astropy__astropy-13453
+Building instance image sweb.eval.x86_64.astropy__astropy-13453:latest for astropy__astropy-13453
+2026-07-22 20:03:18,484 - INFO - Creating container for astropy__astropy-13453...
+2026-07-22 20:03:18,541 - INFO - Container for astropy__astropy-13453 created: c20d910f14ed2ff8ef7d1d53cc85d4229fb44141cafb76fa13b4ce2c717c8445
+2026-07-22 20:03:18,623 - INFO - Container for astropy__astropy-13453 started: c20d910f14ed2ff8ef7d1d53cc85d4229fb44141cafb76fa13b4ce2c717c8445
+2026-07-22 20:03:18,625 - INFO - Intermediate patch for astropy__astropy-13453 written to logs/run_evaluation/swebench_verified_18add_recovery_astropy13453_20260722_r01_v01_p01_astropy__astropy-13453/openclaw-real-llm-patch-generation-r01_v01_p01/astropy__astropy-13453/patch.diff, now applying to container...
+2026-07-22 20:03:18,753 - INFO - Failed to apply patch to container: git apply --verbose
+2026-07-22 20:03:18,816 - INFO - Failed to apply patch to container: git apply --verbose --reject
+2026-07-22 20:03:18,864 - INFO - >>>>> Applied Patch:
+patching file astropy/io/ascii/html.py
+Hunk #1 succeeded at 389 with fuzz 3.
+
+2026-07-22 20:03:19,171 - INFO - Git diff before:
+diff --git a/astropy/io/ascii/html.py b/astropy/io/ascii/html.py
+index 266cf229c..d7a94e690 100644
+--- a/astropy/io/ascii/html.py
++++ b/astropy/io/ascii/html.py
+@@ -389,6 +389,7 @@ class HTML(core.BaseReader):
+                         with w.tag('script', src=filename):
+                             w.data('')  # need this instead of pass to get <script></script>
+             with w.tag('body'):
++        self._set_col_formats()
+                 if 'js' in self.html:
+                     with w.xml_cleaning_method('none'):
+                         with w.tag('script'):
+2026-07-22 20:03:19,172 - INFO - Eval script for astropy__astropy-13453 written to logs/run_evaluation/swebench_verified_18add_recovery_astropy13453_20260722_r01_v01_p01_astropy__astropy-13453/openclaw-real-llm-patch-generation-r01_v01_p01/astropy__astropy-13453/eval.sh; copying to container...
+2026-07-22 20:04:45,651 - INFO - Test runtime: 86.43 seconds
+2026-07-22 20:04:45,653 - INFO - Test output for astropy__astropy-13453 written to logs/run_evaluation/swebench_verified_18add_recovery_astropy13453_20260722_r01_v01_p01_astropy__astropy-13453/openclaw-real-llm-patch-generation-r01_v01_p01/astropy__astropy-13453/test_output.txt
+2026-07-22 20:04:45,744 - INFO - Git diff after:
+diff --git a/astropy/io/ascii/html.py b/astropy/io/ascii/html.py
+index 266cf229c..d7a94e690 100644
+--- a/astropy/io/ascii/html.py
++++ b/astropy/io/ascii/html.py
+@@ -389,6 +389,7 @@ class HTML(core.BaseReader):
+                         with w.tag('script', src=filename):
+                             w.data('')  # need this instead of pass to get <script></script>
+             with w.tag('body'):
++        self._set_col_formats()
+                 if 'js' in self.html:
+                     with w.xml_cleaning_method('none'):
+                         with w.tag('script'):
+2026-07-22 20:04:45,744 - INFO - Grading answer for astropy__astropy-13453...
+2026-07-22 20:04:45,771 - INFO - report: {'astropy__astropy-13453': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['astropy/io/ascii/tests/test_html.py::test_write_table_formatted_columns']}, 'PASS_TO_PASS': {'success': [], 'failure': ['astropy/io/ascii/tests/test_html.py::test_listwriter', 'astropy/io/ascii/tests/test_html.py::test_htmlinputter_no_bs4', 'astropy/io/ascii/tests/test_html.py::test_multicolumn_write', 'astropy/io/ascii/tests/test_html.py::test_write_no_multicols', 'astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values', 'astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_optional_columns', 'astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_masked', 'astropy/io/ascii/tests/test_html.py::test_multicolumn_table_html_fill_values', 'astropy/io/ascii/tests/test_html.py::test_multi_column_write_table_html_fill_values_masked']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for astropy__astropy-13453: resolved: False
+2026-07-22 20:04:45,772 - INFO - Attempting to stop container sweb.eval.astropy__astropy-13453.swebench_verified_18add_recovery_astropy13453_20260722_r01_v01_p01_astropy__astropy-13453...
+2026-07-22 20:05:00,995 - INFO - Attempting to remove container sweb.eval.astropy__astropy-13453.swebench_verified_18add_recovery_astropy13453_20260722_r01_v01_p01_astropy__astropy-13453...
+2026-07-22 20:05:01,032 - INFO - Container sweb.eval.astropy__astropy-13453.swebench_verified_18add_recovery_astropy13453_20260722_r01_v01_p01_astropy__astropy-13453 removed.
+2026-07-22 20:05:01,034 - INFO - Attempting to remove image sweb.eval.x86_64.astropy__astropy-13453:latest...
+2026-07-22 20:05:01,160 - INFO - Image sweb.eval.x86_64.astropy__astropy-13453:latest removed.

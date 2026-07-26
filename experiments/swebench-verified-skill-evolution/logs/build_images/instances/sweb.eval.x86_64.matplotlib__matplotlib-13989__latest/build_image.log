@@ -1,0 +1,1987 @@
+2026-07-21 03:17:22,130 - INFO - Building image sweb.eval.x86_64.matplotlib__matplotlib-13989:latest
+Using dockerfile:
+FROM --platform=linux/x86_64 sweb.env.py.x86_64.89a9e6df7ab7bcb9e010c8:latest
+
+COPY ./setup_repo.sh /root/
+RUN sed -i -e 's/\r$//' /root/setup_repo.sh
+RUN /bin/bash /root/setup_repo.sh
+
+WORKDIR /testbed/
+
+Adding (1) setup scripts to image build repo
+2026-07-21 03:17:22,130 - INFO - [SETUP SCRIPT] setup_repo.sh:
+#!/bin/bash
+set -euxo pipefail
+git clone -o origin  --single-branch https://github.com/matplotlib/matplotlib /testbed
+chmod -R 777 /testbed
+cd /testbed
+git reset --hard a3e2897bfaf9eaac1d6649da535c4e721c89fa69
+git remote remove origin
+TARGET_TIMESTAMP=$(git show -s --format=%ci a3e2897bfaf9eaac1d6649da535c4e721c89fa69)
+git tag -l | while read tag; do TAG_COMMIT=$(git rev-list -n 1 "$tag"); TAG_TIME=$(git show -s --format=%ci "$TAG_COMMIT"); if [[ "$TAG_TIME" > "$TARGET_TIMESTAMP" ]]; then git tag -d "$tag"; fi; done
+git reflog expire --expire=now --all
+git gc --prune=now --aggressive
+AFTER_TIMESTAMP=$(date -d "$TARGET_TIMESTAMP + 1 second" '+%Y-%m-%d %H:%M:%S')
+COMMIT_COUNT=$(git log --oneline --all --since="$AFTER_TIMESTAMP" | wc -l)
+[ "$COMMIT_COUNT" -eq 0 ] || exit 1
+source /opt/miniconda3/bin/activate
+conda activate testbed
+echo "Current environment: $CONDA_DEFAULT_ENV"
+apt-get -y update && apt-get -y upgrade && apt-get install -y imagemagick ffmpeg libfreetype6-dev pkg-config
+QHULL_URL="http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz"
+QHULL_TAR="/tmp/qhull-2020-src-8.0.2.tgz"
+QHULL_BUILD_DIR="/testbed/build"
+wget -O "$QHULL_TAR" "$QHULL_URL"
+mkdir -p "$QHULL_BUILD_DIR"
+tar -xvzf "$QHULL_TAR" -C "$QHULL_BUILD_DIR"
+python -m pip install -e .
+git config --global user.email setup@swebench.config
+git config --global user.name SWE-bench
+git commit --allow-empty -am SWE-bench
+
+2026-07-21 03:17:22,131 - INFO - Building docker image sweb.eval.x86_64.matplotlib__matplotlib-13989:latest in logs/build_images/instances/sweb.eval.x86_64.matplotlib__matplotlib-13989__latest with platform linux/x86_64
+2026-07-21 03:17:22,501 - INFO - Step 1/5 : FROM --platform=linux/x86_64 sweb.env.py.x86_64.89a9e6df7ab7bcb9e010c8:latest
+2026-07-21 03:17:22,501 - INFO - 
+2026-07-21 03:17:22,509 - INFO - ---> a525270465ac
+2026-07-21 03:17:22,509 - INFO - Step 2/5 : COPY ./setup_repo.sh /root/
+2026-07-21 03:17:22,509 - INFO - 
+2026-07-21 03:17:25,010 - INFO - ---> c1f7ac17deca
+2026-07-21 03:17:25,011 - INFO - Step 3/5 : RUN sed -i -e 's/\r$//' /root/setup_repo.sh
+2026-07-21 03:17:25,011 - INFO - 
+2026-07-21 03:17:25,054 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-21 03:17:25,054 - INFO - ---> Running in 5a0b5eb83ead
+2026-07-21 03:17:26,840 - INFO - ---> Removed intermediate container 5a0b5eb83ead
+2026-07-21 03:17:26,840 - INFO - ---> 289c0259017b
+2026-07-21 03:17:26,840 - INFO - Step 4/5 : RUN /bin/bash /root/setup_repo.sh
+2026-07-21 03:17:26,840 - INFO - 
+2026-07-21 03:17:26,866 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-21 03:17:26,866 - INFO - ---> Running in 9085584e7869
+2026-07-21 03:17:27,051 - INFO - + git clone -o origin --single-branch https://github.com/matplotlib/matplotlib /testbed
+2026-07-21 03:17:27,069 - INFO - Cloning into '/testbed'...
+2026-07-21 03:25:25,933 - INFO - + chmod -R 777 /testbed
+2026-07-21 03:25:25,951 - INFO - + cd /testbed
+2026-07-21 03:25:25,951 - INFO - + git reset --hard a3e2897bfaf9eaac1d6649da535c4e721c89fa69
+2026-07-21 03:25:26,387 - INFO - HEAD is now at a3e2897bfa Merge pull request #13981 from anntzer/testclean
+2026-07-21 03:25:26,389 - INFO - + git remote remove origin
+2026-07-21 03:25:26,417 - INFO - ++ git show -s --format=%ci a3e2897bfaf9eaac1d6649da535c4e721c89fa69
+2026-07-21 03:25:26,451 - INFO - + TARGET_TIMESTAMP='2019-04-18 19:07:53 +0200'
+2026-07-21 03:25:26,452 - INFO - + git tag -l
+2026-07-21 03:25:26,453 - INFO - + read tag
+2026-07-21 03:25:26,474 - INFO - ++ git rev-list -n 1 v0.91.2
+2026-07-21 03:25:26,501 - INFO - + TAG_COMMIT=eb09eed0f9386609f2bd375ca57cac761b338f64
+2026-07-21 03:25:26,502 - INFO - ++ git show -s --format=%ci eb09eed0f9386609f2bd375ca57cac761b338f64
+2026-07-21 03:25:26,534 - INFO - + TAG_TIME='2008-01-06 18:28:17 +0000'
+2026-07-21 03:25:26,534 - INFO - + [[ 2008-01-06 18:28:17 +0000 > 2019-04-18 19:07:53 +0200 ]]
+2026-07-21 03:25:26,534 - INFO - + read tag
+2026-07-21 03:25:26,535 - INFO - ++ git rev-list -n 1 v0.91.3
+2026-07-21 03:25:26,562 - INFO - + TAG_COMMIT=562ec2c5fc1bde61e81d9f2cec0fe03c1058df00
+2026-07-21 03:25:26,562 - INFO - ++ git show -s --format=%ci 562ec2c5fc1bde61e81d9f2cec0fe03c1058df00
+2026-07-21 03:25:26,594 - INFO - + TAG_TIME='2008-05-30 03:07:39 +0000'
++ [[ 2008-05-30 03:07:39 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:26,595 - INFO - ++ git rev-list -n 1 v0.91.4
+2026-07-21 03:25:26,622 - INFO - + TAG_COMMIT=1ee56a8402a7573615b377126b5084adbbae9c0b
+2026-07-21 03:25:26,623 - INFO - ++ git show -s --format=%ci 1ee56a8402a7573615b377126b5084adbbae9c0b
+2026-07-21 03:25:26,655 - INFO - + TAG_TIME='2008-06-23 02:11:08 +0000'
++ [[ 2008-06-23 02:11:08 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:26,655 - INFO - ++ git rev-list -n 1 v0.98.0
+2026-07-21 03:25:26,682 - INFO - + TAG_COMMIT=f42da8a909d00343f99906e270dd9d64b27cb10e
+2026-07-21 03:25:26,682 - INFO - ++ git show -s --format=%ci f42da8a909d00343f99906e270dd9d64b27cb10e
+2026-07-21 03:25:26,714 - INFO - + TAG_TIME='2008-05-30 03:09:53 +0000'
++ [[ 2008-05-30 03:09:53 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:26,715 - INFO - ++ git rev-list -n 1 v0.98.1
+2026-07-21 03:25:26,742 - INFO - + TAG_COMMIT=a8386f8c4afb6aee6f28ab7c46b9592155eadf28
+2026-07-21 03:25:26,743 - INFO - ++ git show -s --format=%ci a8386f8c4afb6aee6f28ab7c46b9592155eadf28
+2026-07-21 03:25:26,775 - INFO - + TAG_TIME='2008-06-23 01:32:18 +0000'
++ [[ 2008-06-23 01:32:18 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:26,775 - INFO - ++ git rev-list -n 1 v0.98.2
+2026-07-21 03:25:26,802 - INFO - + TAG_COMMIT=ca27821ea5fcad5e5fdf3431fc96ea0037799945
+2026-07-21 03:25:26,802 - INFO - ++ git show -s --format=%ci ca27821ea5fcad5e5fdf3431fc96ea0037799945
+2026-07-21 03:25:26,834 - INFO - + TAG_TIME='2008-06-24 18:13:40 +0000'
++ [[ 2008-06-24 18:13:40 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:26,835 - INFO - ++ git rev-list -n 1 v0.98.3
+2026-07-21 03:25:26,861 - INFO - + TAG_COMMIT=cfadd363b1d9ad0a5975a29f4866c009f1a38b07
+2026-07-21 03:25:26,862 - INFO - ++ git show -s --format=%ci cfadd363b1d9ad0a5975a29f4866c009f1a38b07
+2026-07-21 03:25:26,894 - INFO - + TAG_TIME='2008-08-03 17:56:58 +0000'
++ [[ 2008-08-03 17:56:58 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:26,894 - INFO - ++ git rev-list -n 1 v0.99.0
+2026-07-21 03:25:26,956 - INFO - + TAG_COMMIT=3f1a8dd40ca750962c1ceebd891123da873ee79d
+2026-07-21 03:25:26,958 - INFO - ++ git show -s --format=%ci 3f1a8dd40ca750962c1ceebd891123da873ee79d
+2026-07-21 03:25:27,015 - INFO - + TAG_TIME='2009-08-06 12:02:33 +0000'
++ [[ 2009-08-06 12:02:33 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,016 - INFO - ++ git rev-list -n 1 v0.99.0.rc1
+2026-07-21 03:25:27,045 - INFO - + TAG_COMMIT=ac387d18b7b4aa1fbf3d2b4e1180a634281eb51a
+2026-07-21 03:25:27,045 - INFO - ++ git show -s --format=%ci ac387d18b7b4aa1fbf3d2b4e1180a634281eb51a
+2026-07-21 03:25:27,078 - INFO - + TAG_TIME='2009-07-31 13:33:06 +0000'
++ [[ 2009-07-31 13:33:06 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,079 - INFO - ++ git rev-list -n 1 v1.0.0
+2026-07-21 03:25:27,106 - INFO - + TAG_COMMIT=668a769fb6ef399476d573bf86cceb2fa9168495
+2026-07-21 03:25:27,107 - INFO - ++ git show -s --format=%ci 668a769fb6ef399476d573bf86cceb2fa9168495
+2026-07-21 03:25:27,140 - INFO - + TAG_TIME='2010-07-06 13:56:31 +0000'
++ [[ 2010-07-06 13:56:31 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,141 - INFO - ++ git rev-list -n 1 v1.0.1
+2026-07-21 03:25:27,168 - INFO - + TAG_COMMIT=a9f3f3a50745a1ca0e666bb1b6d0b9d782553dd9
+2026-07-21 03:25:27,169 - INFO - ++ git show -s --format=%ci a9f3f3a50745a1ca0e666bb1b6d0b9d782553dd9
+2026-07-21 03:25:27,200 - INFO - + TAG_TIME='2011-01-06 13:50:07 +0000'
++ [[ 2011-01-06 13:50:07 +0000 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,201 - INFO - ++ git rev-list -n 1 v1.1.0
+2026-07-21 03:25:27,228 - INFO - + TAG_COMMIT=0fc9830fe946f6221e9ceff2910cd0c2118b0965
+2026-07-21 03:25:27,229 - INFO - ++ git show -s --format=%ci 0fc9830fe946f6221e9ceff2910cd0c2118b0965
+2026-07-21 03:25:27,261 - INFO - + TAG_TIME='2011-10-06 11:55:41 -0400'
++ [[ 2011-10-06 11:55:41 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,262 - INFO - ++ git rev-list -n 1 v1.1.0-rc1
+2026-07-21 03:25:27,290 - INFO - + TAG_COMMIT=6ada57f7309121f16cf55ead0930e96966599b2f
+2026-07-21 03:25:27,291 - INFO - ++ git show -s --format=%ci 6ada57f7309121f16cf55ead0930e96966599b2f
+2026-07-21 03:25:27,322 - INFO - + TAG_TIME='2011-09-24 12:13:51 -0500'
++ [[ 2011-09-24 12:13:51 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,323 - INFO - ++ git rev-list -n 1 v1.1.1
+2026-07-21 03:25:27,358 - INFO - + TAG_COMMIT=7e47149a7b05f8e5cf1cc899a7e4e7c90dd4244f
+2026-07-21 03:25:27,361 - INFO - ++ git show -s --format=%ci 7e47149a7b05f8e5cf1cc899a7e4e7c90dd4244f
+2026-07-21 03:25:27,398 - INFO - + TAG_TIME='2012-06-30 12:33:22 -0700'
++ [[ 2012-06-30 12:33:22 -0700 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,399 - INFO - ++ git rev-list -n 1 v1.1.1-rc2
+2026-07-21 03:25:27,430 - INFO - + TAG_COMMIT=97f713098a71c70d70c46602794c2a0fd126b614
+2026-07-21 03:25:27,431 - INFO - ++ git show -s --format=%ci 97f713098a71c70d70c46602794c2a0fd126b614
+2026-07-21 03:25:27,465 - INFO - + TAG_TIME='2012-06-09 13:31:42 -0700'
++ [[ 2012-06-09 13:31:42 -0700 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,466 - INFO - ++ git rev-list -n 1 v1.2.0
+2026-07-21 03:25:27,495 - INFO - + TAG_COMMIT=85b020cfc259193eb9a25d5280e8f0c577fc22f1
+2026-07-21 03:25:27,496 - INFO - ++ git show -s --format=%ci 85b020cfc259193eb9a25d5280e8f0c577fc22f1
+2026-07-21 03:25:27,529 - INFO - + TAG_TIME='2012-11-08 11:38:38 -0500'
++ [[ 2012-11-08 11:38:38 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,530 - INFO - ++ git rev-list -n 1 v1.2.0rc1
+2026-07-21 03:25:27,558 - INFO - + TAG_COMMIT=bda6dd9feab86d437f5ade4cea089420160bd238
+2026-07-21 03:25:27,559 - INFO - ++ git show -s --format=%ci bda6dd9feab86d437f5ade4cea089420160bd238
+2026-07-21 03:25:27,592 - INFO - + TAG_TIME='2012-09-12 10:32:55 -0400'
++ [[ 2012-09-12 10:32:55 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,592 - INFO - ++ git rev-list -n 1 v1.2.0rc2
+2026-07-21 03:25:27,621 - INFO - + TAG_COMMIT=656c88f3e5467f087125efb2cbff65fa0332092e
+2026-07-21 03:25:27,622 - INFO - ++ git show -s --format=%ci 656c88f3e5467f087125efb2cbff65fa0332092e
+2026-07-21 03:25:27,654 - INFO - + TAG_TIME='2012-09-19 13:33:32 -0400'
++ [[ 2012-09-19 13:33:32 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,655 - INFO - ++ git rev-list -n 1 v1.2.0rc3
+2026-07-21 03:25:27,682 - INFO - + TAG_COMMIT=60ba70f9b50fa9d373e8857a01d07a55aaa36ba9
+2026-07-21 03:25:27,683 - INFO - ++ git show -s --format=%ci 60ba70f9b50fa9d373e8857a01d07a55aaa36ba9
+2026-07-21 03:25:27,715 - INFO - + TAG_TIME='2012-10-30 09:31:51 -0400'
++ [[ 2012-10-30 09:31:51 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,716 - INFO - ++ git rev-list -n 1 v1.2.1
+2026-07-21 03:25:27,743 - INFO - + TAG_COMMIT=8a17df09af8af05bde97532603fff9e6068e328e
+2026-07-21 03:25:27,744 - INFO - ++ git show -s --format=%ci 8a17df09af8af05bde97532603fff9e6068e328e
+2026-07-21 03:25:27,776 - INFO - + TAG_TIME='2013-03-26 10:21:49 -0400'
++ [[ 2013-03-26 10:21:49 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,777 - INFO - ++ git rev-list -n 1 v1.3.0
+2026-07-21 03:25:27,804 - INFO - + TAG_COMMIT=1614a0d392076296a8333bb89e9188c1a8ccae76
+2026-07-21 03:25:27,804 - INFO - ++ git show -s --format=%ci 1614a0d392076296a8333bb89e9188c1a8ccae76
+2026-07-21 03:25:27,836 - INFO - + TAG_TIME='2013-07-31 11:34:06 -0400'
++ [[ 2013-07-31 11:34:06 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,837 - INFO - ++ git rev-list -n 1 v1.3.0rc1
+2026-07-21 03:25:27,864 - INFO - + TAG_COMMIT=8a090dc86c6b4720ffe5b867c18b49fce760eb63
+2026-07-21 03:25:27,865 - INFO - ++ git show -s --format=%ci 8a090dc86c6b4720ffe5b867c18b49fce760eb63
+2026-07-21 03:25:27,897 - INFO - + TAG_TIME='2013-05-29 14:21:53 -0400'
++ [[ 2013-05-29 14:21:53 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,898 - INFO - ++ git rev-list -n 1 v1.3.0rc2
+2026-07-21 03:25:27,925 - INFO - + TAG_COMMIT=b43d5f512c22d37c0570d88b396ee51bedefa8b7
+2026-07-21 03:25:27,926 - INFO - ++ git show -s --format=%ci b43d5f512c22d37c0570d88b396ee51bedefa8b7
+2026-07-21 03:25:27,960 - INFO - + TAG_TIME='2013-05-29 15:59:12 -0400'
++ [[ 2013-05-29 15:59:12 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:27,961 - INFO - ++ git rev-list -n 1 v1.3.0rc3
+2026-07-21 03:25:27,990 - INFO - + TAG_COMMIT=c371e639489d55b8099fb05c381b62b859eb41d8
+2026-07-21 03:25:27,990 - INFO - ++ git show -s --format=%ci c371e639489d55b8099fb05c381b62b859eb41d8
+2026-07-21 03:25:28,023 - INFO - + TAG_TIME='2013-06-18 15:14:41 -0400'
++ [[ 2013-06-18 15:14:41 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,023 - INFO - ++ git rev-list -n 1 v1.3.0rc4
+2026-07-21 03:25:28,051 - INFO - + TAG_COMMIT=03e093686ecb4d74627ee49f5561b0d9c924bd4d
+2026-07-21 03:25:28,051 - INFO - ++ git show -s --format=%ci 03e093686ecb4d74627ee49f5561b0d9c924bd4d
+2026-07-21 03:25:28,083 - INFO - + TAG_TIME='2013-06-21 13:37:13 -0400'
++ [[ 2013-06-21 13:37:13 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,084 - INFO - ++ git rev-list -n 1 v1.3.0rc5
+2026-07-21 03:25:28,111 - INFO - + TAG_COMMIT=53e2237e865d7aab3986da466c223535df0e6dc7
+2026-07-21 03:25:28,112 - INFO - ++ git show -s --format=%ci 53e2237e865d7aab3986da466c223535df0e6dc7
+2026-07-21 03:25:28,144 - INFO - + TAG_TIME='2013-07-19 12:20:51 -0400'
++ [[ 2013-07-19 12:20:51 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,144 - INFO - ++ git rev-list -n 1 v1.3.1rc1
+2026-07-21 03:25:28,171 - INFO - + TAG_COMMIT=cb2e0b8ac1070780bbbafba005dd2e63002d9e05
+2026-07-21 03:25:28,172 - INFO - ++ git show -s --format=%ci cb2e0b8ac1070780bbbafba005dd2e63002d9e05
+2026-07-21 03:25:28,204 - INFO - + TAG_TIME='2013-09-27 13:02:39 -0400'
++ [[ 2013-09-27 13:02:39 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,204 - INFO - ++ git rev-list -n 1 v1.3.1rc2
+2026-07-21 03:25:28,231 - INFO - + TAG_COMMIT=498e249c025558d48ca88568ee10c8c1eafb9fb9
+2026-07-21 03:25:28,232 - INFO - ++ git show -s --format=%ci 498e249c025558d48ca88568ee10c8c1eafb9fb9
+2026-07-21 03:25:28,264 - INFO - + TAG_TIME='2013-09-30 10:27:22 -0400'
++ [[ 2013-09-30 10:27:22 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,265 - INFO - ++ git rev-list -n 1 v1.4.0
+2026-07-21 03:25:28,293 - INFO - + TAG_COMMIT=a451e2c3af6fb4fd0e707ad7bfc3bd59b1f2715f
+2026-07-21 03:25:28,297 - INFO - ++ git show -s --format=%ci a451e2c3af6fb4fd0e707ad7bfc3bd59b1f2715f
+2026-07-21 03:25:28,329 - INFO - + TAG_TIME='2014-08-25 22:24:27 -0400'
++ [[ 2014-08-25 22:24:27 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,329 - INFO - ++ git rev-list -n 1 v1.4.0rc1
+2026-07-21 03:25:28,357 - INFO - + TAG_COMMIT=047c60a123051eb0c3ed5290f0e105eadc58498f
+2026-07-21 03:25:28,357 - INFO - ++ git show -s --format=%ci 047c60a123051eb0c3ed5290f0e105eadc58498f
+2026-07-21 03:25:28,393 - INFO - + TAG_TIME='2014-07-13 00:34:39 -0400'
++ [[ 2014-07-13 00:34:39 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,394 - INFO - ++ git rev-list -n 1 v1.4.0rc2
+2026-07-21 03:25:28,421 - INFO - + TAG_COMMIT=cfb3db63e99fc401503173eac4b67c1cc8fc9339
+2026-07-21 03:25:28,422 - INFO - ++ git show -s --format=%ci cfb3db63e99fc401503173eac4b67c1cc8fc9339
+2026-07-21 03:25:28,454 - INFO - + TAG_TIME='2014-07-26 09:18:30 -0400'
++ [[ 2014-07-26 09:18:30 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,454 - INFO - ++ git rev-list -n 1 v1.4.0rc3
+2026-07-21 03:25:28,481 - INFO - + TAG_COMMIT=3cd34f68ce189eb5c401067f5ce40bafc3c600bd
+2026-07-21 03:25:28,482 - INFO - ++ git show -s --format=%ci 3cd34f68ce189eb5c401067f5ce40bafc3c600bd
+2026-07-21 03:25:28,514 - INFO - + TAG_TIME='2014-08-09 16:43:54 -0400'
++ [[ 2014-08-09 16:43:54 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,515 - INFO - ++ git rev-list -n 1 v1.4.0rc4
+2026-07-21 03:25:28,541 - INFO - + TAG_COMMIT=756ae996cdaeba23a3a04cd588da381ba43e18fa
+2026-07-21 03:25:28,542 - INFO - ++ git show -s --format=%ci 756ae996cdaeba23a3a04cd588da381ba43e18fa
+2026-07-21 03:25:28,574 - INFO - + TAG_TIME='2014-08-17 15:52:23 -0400'
++ [[ 2014-08-17 15:52:23 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,574 - INFO - ++ git rev-list -n 1 v1.4.1
+2026-07-21 03:25:28,601 - INFO - + TAG_COMMIT=809e627f55b83849982c7071891383c0c566c7f5
+2026-07-21 03:25:28,602 - INFO - ++ git show -s --format=%ci 809e627f55b83849982c7071891383c0c566c7f5
+2026-07-21 03:25:28,637 - INFO - + TAG_TIME='2014-10-18 14:26:22 -0400'
++ [[ 2014-10-18 14:26:22 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,637 - INFO - ++ git rev-list -n 1 v1.4.1rc1
+2026-07-21 03:25:28,664 - INFO - + TAG_COMMIT=477c492966adb80741deaec7a1e98e9ba90fcb14
+2026-07-21 03:25:28,665 - INFO - ++ git show -s --format=%ci 477c492966adb80741deaec7a1e98e9ba90fcb14
+2026-07-21 03:25:28,697 - INFO - + TAG_TIME='2014-10-14 11:47:16 -0400'
++ [[ 2014-10-14 11:47:16 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,698 - INFO - ++ git rev-list -n 1 v1.4.2
+2026-07-21 03:25:28,725 - INFO - + TAG_COMMIT=3a828ddb7df3bc597254f875cbbac6aadf48aee0
+2026-07-21 03:25:28,726 - INFO - ++ git show -s --format=%ci 3a828ddb7df3bc597254f875cbbac6aadf48aee0
+2026-07-21 03:25:28,758 - INFO - + TAG_TIME='2014-10-22 21:48:48 -0400'
++ [[ 2014-10-22 21:48:48 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,759 - INFO - ++ git rev-list -n 1 v1.4.3
+2026-07-21 03:25:28,786 - INFO - + TAG_COMMIT=21f46ff14ea65eeb725a4fd6c36642dddf3fea79
+2026-07-21 03:25:28,786 - INFO - ++ git show -s --format=%ci 21f46ff14ea65eeb725a4fd6c36642dddf3fea79
+2026-07-21 03:25:28,819 - INFO - + TAG_TIME='2015-02-15 22:50:55 -0500'
++ [[ 2015-02-15 22:50:55 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,819 - INFO - ++ git rev-list -n 1 v1.4.3rc1
+2026-07-21 03:25:28,846 - INFO - + TAG_COMMIT=7ef79196fb16e28a3cc91b63b8be832e4f22e9bb
+2026-07-21 03:25:28,847 - INFO - ++ git show -s --format=%ci 7ef79196fb16e28a3cc91b63b8be832e4f22e9bb
+2026-07-21 03:25:28,879 - INFO - + TAG_TIME='2015-02-01 23:41:29 -0500'
++ [[ 2015-02-01 23:41:29 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,879 - INFO - ++ git rev-list -n 1 v1.5.0
+2026-07-21 03:25:28,906 - INFO - + TAG_COMMIT=a64e2a0219cb5b4a8ed1476c523724d731c67cac
+2026-07-21 03:25:28,907 - INFO - ++ git show -s --format=%ci a64e2a0219cb5b4a8ed1476c523724d731c67cac
+2026-07-21 03:25:28,938 - INFO - + TAG_TIME='2015-10-29 17:35:37 -0400'
++ [[ 2015-10-29 17:35:37 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,939 - INFO - ++ git rev-list -n 1 v1.5.0rc1
+2026-07-21 03:25:28,966 - INFO - + TAG_COMMIT=ab00a04759f5460f4d2176430594ec194d6f624b
+2026-07-21 03:25:28,966 - INFO - ++ git show -s --format=%ci ab00a04759f5460f4d2176430594ec194d6f624b
+2026-07-21 03:25:28,998 - INFO - + TAG_TIME='2015-09-14 23:03:27 -0400'
++ [[ 2015-09-14 23:03:27 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:28,999 - INFO - ++ git rev-list -n 1 v1.5.0rc2
+2026-07-21 03:25:29,026 - INFO - + TAG_COMMIT=0bbff96d195000bc723192bedc3c3c23a98376f6
+2026-07-21 03:25:29,027 - INFO - ++ git show -s --format=%ci 0bbff96d195000bc723192bedc3c3c23a98376f6
+2026-07-21 03:25:29,058 - INFO - + TAG_TIME='2015-10-02 18:46:01 -0400'
++ [[ 2015-10-02 18:46:01 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,059 - INFO - ++ git rev-list -n 1 v1.5.0rc3
+2026-07-21 03:25:29,086 - INFO - + TAG_COMMIT=e7e08073eb5d6e19476293cbcb3e89831da1a81a
+2026-07-21 03:25:29,086 - INFO - ++ git show -s --format=%ci e7e08073eb5d6e19476293cbcb3e89831da1a81a
+2026-07-21 03:25:29,119 - INFO - + TAG_TIME='2015-10-22 09:53:58 -0400'
++ [[ 2015-10-22 09:53:58 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,119 - INFO - ++ git rev-list -n 1 v1.5.1
+2026-07-21 03:25:29,146 - INFO - + TAG_COMMIT=be91fac9fa2b7250080557e723af75124659da4e
+2026-07-21 03:25:29,147 - INFO - ++ git show -s --format=%ci be91fac9fa2b7250080557e723af75124659da4e
+2026-07-21 03:25:29,178 - INFO - + TAG_TIME='2016-01-10 17:20:20 -0500'
++ [[ 2016-01-10 17:20:20 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,178 - INFO - ++ git rev-list -n 1 v1.5.1rc1
+2026-07-21 03:25:29,205 - INFO - + TAG_COMMIT=9d76fd4e92f00d7a314b4d601a540a0e2513dab3
+2026-07-21 03:25:29,206 - INFO - ++ git show -s --format=%ci 9d76fd4e92f00d7a314b4d601a540a0e2513dab3
+2026-07-21 03:25:29,237 - INFO - + TAG_TIME='2016-01-02 16:38:46 -0500'
++ [[ 2016-01-02 16:38:46 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,237 - INFO - ++ git rev-list -n 1 v1.5.2
+2026-07-21 03:25:29,265 - INFO - + TAG_COMMIT=179de2b384956f8ffa9f073b5a126ff3cd2a9df8
+2026-07-21 03:25:29,266 - INFO - ++ git show -s --format=%ci 179de2b384956f8ffa9f073b5a126ff3cd2a9df8
+2026-07-21 03:25:29,297 - INFO - + TAG_TIME='2016-07-03 11:37:10 -0400'
++ [[ 2016-07-03 11:37:10 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,298 - INFO - ++ git rev-list -n 1 v1.5.2rc1
+2026-07-21 03:25:29,325 - INFO - + TAG_COMMIT=d78d6df942fc6af9c70df5216ade498764f769d0
+2026-07-21 03:25:29,325 - INFO - ++ git show -s --format=%ci d78d6df942fc6af9c70df5216ade498764f769d0
+2026-07-21 03:25:29,357 - INFO - + TAG_TIME='2016-05-22 18:29:06 -0400'
++ [[ 2016-05-22 18:29:06 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,357 - INFO - ++ git rev-list -n 1 v1.5.2rc2
+2026-07-21 03:25:29,384 - INFO - + TAG_COMMIT=b572f64641b7ab91d40e64b1841ce2381cbd2e05
+2026-07-21 03:25:29,385 - INFO - ++ git show -s --format=%ci b572f64641b7ab91d40e64b1841ce2381cbd2e05
+2026-07-21 03:25:29,416 - INFO - + TAG_TIME='2016-05-26 22:19:34 -0400'
++ [[ 2016-05-26 22:19:34 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,417 - INFO - ++ git rev-list -n 1 v1.5.3
+2026-07-21 03:25:29,444 - INFO - + TAG_COMMIT=26382a72ea234ee0efd40543c8ae4a30cffc4f0d
+2026-07-21 03:25:29,444 - INFO - ++ git show -s --format=%ci 26382a72ea234ee0efd40543c8ae4a30cffc4f0d
+2026-07-21 03:25:29,476 - INFO - + TAG_TIME='2016-09-08 22:50:50 -0400'
++ [[ 2016-09-08 22:50:50 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,477 - INFO - ++ git rev-list -n 1 v2.0.0
+2026-07-21 03:25:29,504 - INFO - + TAG_COMMIT=1bfc7551f32f7b42ba50620a837f03e51d5b7c77
+2026-07-21 03:25:29,505 - INFO - ++ git show -s --format=%ci 1bfc7551f32f7b42ba50620a837f03e51d5b7c77
+2026-07-21 03:25:29,536 - INFO - + TAG_TIME='2017-01-16 21:56:43 -0500'
++ [[ 2017-01-16 21:56:43 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,537 - INFO - ++ git rev-list -n 1 v2.0.0b1
+2026-07-21 03:25:29,564 - INFO - + TAG_COMMIT=06dad9b35022fa212eb2de13884fd8d6c37926fb
+2026-07-21 03:25:29,564 - INFO - ++ git show -s --format=%ci 06dad9b35022fa212eb2de13884fd8d6c37926fb
+2026-07-21 03:25:29,595 - INFO - + TAG_TIME='2016-05-30 22:12:52 -0400'
++ [[ 2016-05-30 22:12:52 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,596 - INFO - ++ git rev-list -n 1 v2.0.0b2
+2026-07-21 03:25:29,623 - INFO - + TAG_COMMIT=be2c5fd53598a83a1b0285f6ad5c54e826133745
+2026-07-21 03:25:29,624 - INFO - ++ git show -s --format=%ci be2c5fd53598a83a1b0285f6ad5c54e826133745
+2026-07-21 03:25:29,655 - INFO - + TAG_TIME='2016-07-13 01:14:37 -0500'
++ [[ 2016-07-13 01:14:37 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,656 - INFO - ++ git rev-list -n 1 v2.0.0b3
+2026-07-21 03:25:29,683 - INFO - + TAG_COMMIT=d42e3e9b41f41cabcfd6f88ac5956e2d029d58db
+2026-07-21 03:25:29,684 - INFO - ++ git show -s --format=%ci d42e3e9b41f41cabcfd6f88ac5956e2d029d58db
+2026-07-21 03:25:29,715 - INFO - + TAG_TIME='2016-07-16 18:04:11 -0500'
++ [[ 2016-07-16 18:04:11 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,716 - INFO - ++ git rev-list -n 1 v2.0.0b4
+2026-07-21 03:25:29,743 - INFO - + TAG_COMMIT=155f8db0d5fb3a39b7393b6ab255265be3874288
+2026-07-21 03:25:29,743 - INFO - ++ git show -s --format=%ci 155f8db0d5fb3a39b7393b6ab255265be3874288
+2026-07-21 03:25:29,774 - INFO - + TAG_TIME='2016-09-08 23:53:26 -0400'
++ [[ 2016-09-08 23:53:26 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,775 - INFO - ++ git rev-list -n 1 v2.0.0rc1
+2026-07-21 03:25:29,803 - INFO - + TAG_COMMIT=e283a712f418fca48c60fdd93c532168fa9c07b1
+2026-07-21 03:25:29,803 - INFO - ++ git show -s --format=%ci e283a712f418fca48c60fdd93c532168fa9c07b1
+2026-07-21 03:25:29,835 - INFO - + TAG_TIME='2016-12-04 22:59:41 -0500'
++ [[ 2016-12-04 22:59:41 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,836 - INFO - ++ git rev-list -n 1 v2.0.0rc2
+2026-07-21 03:25:29,863 - INFO - + TAG_COMMIT=3a7461e5f5b6fec9491df24bc82cb0a2e20d3f44
+2026-07-21 03:25:29,864 - INFO - ++ git show -s --format=%ci 3a7461e5f5b6fec9491df24bc82cb0a2e20d3f44
+2026-07-21 03:25:29,896 - INFO - + TAG_TIME='2016-12-18 14:40:53 -0500'
++ [[ 2016-12-18 14:40:53 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,896 - INFO - ++ git rev-list -n 1 v2.0.1
+2026-07-21 03:25:29,924 - INFO - + TAG_COMMIT=cef1be3e6e6cb9b0df403fa2869db4f9f75aff09
+2026-07-21 03:25:29,924 - INFO - ++ git show -s --format=%ci cef1be3e6e6cb9b0df403fa2869db4f9f75aff09
+2026-07-21 03:25:29,955 - INFO - + TAG_TIME='2017-05-01 21:56:14 -0400'
++ [[ 2017-05-01 21:56:14 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:29,956 - INFO - ++ git rev-list -n 1 v2.0.2
+2026-07-21 03:25:29,983 - INFO - + TAG_COMMIT=e175a41cb81880dbc553d9140e6ae5717457afa8
+2026-07-21 03:25:29,983 - INFO - ++ git show -s --format=%ci e175a41cb81880dbc553d9140e6ae5717457afa8
+2026-07-21 03:25:30,015 - INFO - + TAG_TIME='2017-05-09 22:03:30 -0400'
++ [[ 2017-05-09 22:03:30 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,015 - INFO - ++ git rev-list -n 1 v2.1.0
+2026-07-21 03:25:30,042 - INFO - + TAG_COMMIT=b392d46466e98cd6a437e16b52b3ed8de23b0b52
+2026-07-21 03:25:30,042 - INFO - ++ git show -s --format=%ci b392d46466e98cd6a437e16b52b3ed8de23b0b52
+2026-07-21 03:25:30,074 - INFO - + TAG_TIME='2017-10-02 23:50:44 -0700'
++ [[ 2017-10-02 23:50:44 -0700 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,075 - INFO - ++ git rev-list -n 1 v2.1.0rc1
+2026-07-21 03:25:30,102 - INFO - + TAG_COMMIT=f20f43d44185ccfcf6977a4126e1a32e11bd79ab
+2026-07-21 03:25:30,103 - INFO - ++ git show -s --format=%ci f20f43d44185ccfcf6977a4126e1a32e11bd79ab
+2026-07-21 03:25:30,134 - INFO - + TAG_TIME='2017-09-01 01:17:14 -0400'
++ [[ 2017-09-01 01:17:14 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,135 - INFO - ++ git rev-list -n 1 v2.1.1
+2026-07-21 03:25:30,162 - INFO - + TAG_COMMIT=be7e4e46dc010bc237485081b42e541190754285
+2026-07-21 03:25:30,163 - INFO - ++ git show -s --format=%ci be7e4e46dc010bc237485081b42e541190754285
+2026-07-21 03:25:30,195 - INFO - + TAG_TIME='2017-12-09 22:59:43 -0500'
++ [[ 2017-12-09 22:59:43 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,196 - INFO - ++ git rev-list -n 1 v2.1.2
+2026-07-21 03:25:30,223 - INFO - + TAG_COMMIT=24f0d9c47a00c2e58da421c0621eb2e90579e4c6
+2026-07-21 03:25:30,223 - INFO - ++ git show -s --format=%ci 24f0d9c47a00c2e58da421c0621eb2e90579e4c6
+2026-07-21 03:25:30,255 - INFO - + TAG_TIME='2018-01-17 23:21:34 -0500'
++ [[ 2018-01-17 23:21:34 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,255 - INFO - ++ git rev-list -n 1 v2.2.0
+2026-07-21 03:25:30,283 - INFO - + TAG_COMMIT=66e49f9a28f29b9a3a18cd4c6bfd5fdd1836eb0e
+2026-07-21 03:25:30,284 - INFO - ++ git show -s --format=%ci 66e49f9a28f29b9a3a18cd4c6bfd5fdd1836eb0e
+2026-07-21 03:25:30,315 - INFO - + TAG_TIME='2018-03-05 00:07:21 -0500'
++ [[ 2018-03-05 00:07:21 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,316 - INFO - ++ git rev-list -n 1 v2.2.0rc1
+2026-07-21 03:25:30,342 - INFO - + TAG_COMMIT=87871d4a181b6c0c4578b3f4cafb0cb849947842
+2026-07-21 03:25:30,343 - INFO - ++ git show -s --format=%ci 87871d4a181b6c0c4578b3f4cafb0cb849947842
+2026-07-21 03:25:30,375 - INFO - + TAG_TIME='2018-02-11 22:31:36 -0500'
++ [[ 2018-02-11 22:31:36 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,376 - INFO - ++ git rev-list -n 1 v2.2.1
+2026-07-21 03:25:30,403 - INFO - + TAG_COMMIT=1021510fb4bf09680294255527ff07ce7fa3c527
+2026-07-21 03:25:30,404 - INFO - ++ git show -s --format=%ci 1021510fb4bf09680294255527ff07ce7fa3c527
+2026-07-21 03:25:30,435 - INFO - + TAG_TIME='2018-03-16 17:48:59 -0400'
++ [[ 2018-03-16 17:48:59 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,437 - INFO - ++ git rev-list -n 1 v2.2.2
+2026-07-21 03:25:30,464 - INFO - + TAG_COMMIT=b471ee21cbe0d0fdd9cf5142d0a4be01517f4e68
+2026-07-21 03:25:30,464 - INFO - ++ git show -s --format=%ci b471ee21cbe0d0fdd9cf5142d0a4be01517f4e68
+2026-07-21 03:25:30,496 - INFO - + TAG_TIME='2018-03-16 22:56:24 -0400'
++ [[ 2018-03-16 22:56:24 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,497 - INFO - ++ git rev-list -n 1 v2.2.3
+2026-07-21 03:25:30,524 - INFO - + TAG_COMMIT=2e0eb748d3c1b808ed89e86e80a2d1565b4cd896
+2026-07-21 03:25:30,524 - INFO - ++ git show -s --format=%ci 2e0eb748d3c1b808ed89e86e80a2d1565b4cd896
+2026-07-21 03:25:30,556 - INFO - + TAG_TIME='2018-08-09 23:01:31 -0400'
++ [[ 2018-08-09 23:01:31 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,557 - INFO - ++ git rev-list -n 1 v3.0.0
+2026-07-21 03:25:30,584 - INFO - + TAG_COMMIT=0881b9c94f50cf2e81280d61e28bdf252c0f463d
+2026-07-21 03:25:30,584 - INFO - ++ git show -s --format=%ci 0881b9c94f50cf2e81280d61e28bdf252c0f463d
+2026-07-21 03:25:30,616 - INFO - + TAG_TIME='2018-09-17 23:17:52 -0400'
++ [[ 2018-09-17 23:17:52 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,616 - INFO - ++ git rev-list -n 1 v3.0.0rc1
+2026-07-21 03:25:30,644 - INFO - + TAG_COMMIT=df545a043386557f01fa75a1cd231b57688fa727
+2026-07-21 03:25:30,644 - INFO - ++ git show -s --format=%ci df545a043386557f01fa75a1cd231b57688fa727
+2026-07-21 03:25:30,676 - INFO - + TAG_TIME='2018-08-11 16:55:52 -0400'
++ [[ 2018-08-11 16:55:52 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,676 - INFO - ++ git rev-list -n 1 v3.0.0rc2
+2026-07-21 03:25:30,703 - INFO - + TAG_COMMIT=b6563c09ce8c22d013179a101fde8f9229d7f1fd
+2026-07-21 03:25:30,704 - INFO - ++ git show -s --format=%ci b6563c09ce8c22d013179a101fde8f9229d7f1fd
+2026-07-21 03:25:30,735 - INFO - + TAG_TIME='2018-08-27 21:27:18 -0400'
++ [[ 2018-08-27 21:27:18 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,736 - INFO - ++ git rev-list -n 1 v3.0.1
+2026-07-21 03:25:30,763 - INFO - + TAG_COMMIT=682e5195fae83393a75c71e84d1434cc9ff255fb
+2026-07-21 03:25:30,764 - INFO - ++ git show -s --format=%ci 682e5195fae83393a75c71e84d1434cc9ff255fb
+2026-07-21 03:25:30,795 - INFO - + TAG_TIME='2018-10-25 11:36:14 -0400'
++ [[ 2018-10-25 11:36:14 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,796 - INFO - ++ git rev-list -n 1 v3.0.2
+2026-07-21 03:25:30,823 - INFO - + TAG_COMMIT=8858a0d1bdd149a0897789e8503ac586be14676d
+2026-07-21 03:25:30,823 - INFO - ++ git show -s --format=%ci 8858a0d1bdd149a0897789e8503ac586be14676d
+2026-07-21 03:25:30,855 - INFO - + TAG_TIME='2018-11-09 20:06:33 -0500'
++ [[ 2018-11-09 20:06:33 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,856 - INFO - ++ git rev-list -n 1 v3.0.3
+2026-07-21 03:25:30,883 - INFO - + TAG_COMMIT=93990abc5c6917a6a82d966ce1a4380d30370b00
+2026-07-21 03:25:30,884 - INFO - ++ git show -s --format=%ci 93990abc5c6917a6a82d966ce1a4380d30370b00
+2026-07-21 03:25:30,916 - INFO - + TAG_TIME='2019-02-25 17:20:29 -0800'
++ [[ 2019-02-25 17:20:29 -0800 > 2019-04-18 19:07:53 +0200 ]]
++ read tag
+2026-07-21 03:25:30,917 - INFO - ++ git rev-list -n 1 v3.1.0
+2026-07-21 03:25:30,944 - INFO - + TAG_COMMIT=a8f4a742803b5238911b9c3f698f2417c3ac441a
+2026-07-21 03:25:30,944 - INFO - ++ git show -s --format=%ci a8f4a742803b5238911b9c3f698f2417c3ac441a
+2026-07-21 03:25:30,978 - INFO - + TAG_TIME='2019-05-17 21:55:28 -0400'
++ [[ 2019-05-17 21:55:28 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.1.0
+2026-07-21 03:25:31,003 - INFO - Deleted tag 'v3.1.0' (was 73f2d732aa)
+2026-07-21 03:25:31,003 - INFO - + read tag
+2026-07-21 03:25:31,003 - INFO - ++ git rev-list -n 1 v3.1.0rc1
+2026-07-21 03:25:31,031 - INFO - + TAG_COMMIT=04a9798d4ef3212fdbe1ed41b2ff8128c0dbb678
+2026-07-21 03:25:31,031 - INFO - ++ git show -s --format=%ci 04a9798d4ef3212fdbe1ed41b2ff8128c0dbb678
+2026-07-21 03:25:31,063 - INFO - + TAG_TIME='2019-04-19 17:01:24 -0400'
++ [[ 2019-04-19 17:01:24 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.1.0rc1
+2026-07-21 03:25:31,087 - INFO - Deleted tag 'v3.1.0rc1' (was 1cfb6d66e0)
+2026-07-21 03:25:31,087 - INFO - + read tag
+2026-07-21 03:25:31,087 - INFO - ++ git rev-list -n 1 v3.1.0rc2
+2026-07-21 03:25:31,115 - INFO - + TAG_COMMIT=d85e99f7b9b6466cdc45727c55a67780d69eeb10
+2026-07-21 03:25:31,115 - INFO - ++ git show -s --format=%ci d85e99f7b9b6466cdc45727c55a67780d69eeb10
+2026-07-21 03:25:31,146 - INFO - + TAG_TIME='2019-05-05 22:39:12 -0400'
++ [[ 2019-05-05 22:39:12 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.1.0rc2
+2026-07-21 03:25:31,169 - INFO - Deleted tag 'v3.1.0rc2' (was 2fdef9b221)
+2026-07-21 03:25:31,169 - INFO - + read tag
+2026-07-21 03:25:31,170 - INFO - ++ git rev-list -n 1 v3.1.1
+2026-07-21 03:25:31,196 - INFO - + TAG_COMMIT=bed022902c04af827d24d86d161eaf401041dbe3
+2026-07-21 03:25:31,197 - INFO - ++ git show -s --format=%ci bed022902c04af827d24d86d161eaf401041dbe3
+2026-07-21 03:25:31,228 - INFO - + TAG_TIME='2019-06-30 23:19:15 -0700'
++ [[ 2019-06-30 23:19:15 -0700 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.1.1
+2026-07-21 03:25:31,251 - INFO - Deleted tag 'v3.1.1' (was fa00dbce19)
+2026-07-21 03:25:31,252 - INFO - + read tag
+2026-07-21 03:25:31,252 - INFO - ++ git rev-list -n 1 v3.1.2
+2026-07-21 03:25:31,279 - INFO - + TAG_COMMIT=5d950e22d7e163769950146784d003b48e478cb8
+2026-07-21 03:25:31,280 - INFO - ++ git show -s --format=%ci 5d950e22d7e163769950146784d003b48e478cb8
+2026-07-21 03:25:31,311 - INFO - + TAG_TIME='2019-11-05 13:08:11 -0800'
++ [[ 2019-11-05 13:08:11 -0800 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.1.2
+2026-07-21 03:25:31,334 - INFO - Deleted tag 'v3.1.2' (was 3b083de38a)
+2026-07-21 03:25:31,334 - INFO - + read tag
+2026-07-21 03:25:31,335 - INFO - ++ git rev-list -n 1 v3.1.3
+2026-07-21 03:25:31,362 - INFO - + TAG_COMMIT=4a3f033fdd9d55aeb712bc4254a8fcf5f759d66c
+2026-07-21 03:25:31,362 - INFO - ++ git show -s --format=%ci 4a3f033fdd9d55aeb712bc4254a8fcf5f759d66c
+2026-07-21 03:25:31,393 - INFO - + TAG_TIME='2020-02-01 18:49:14 -0500'
++ [[ 2020-02-01 18:49:14 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.1.3
+2026-07-21 03:25:31,416 - INFO - Deleted tag 'v3.1.3' (was 9ff6ffdc62)
+2026-07-21 03:25:31,416 - INFO - + read tag
+2026-07-21 03:25:31,417 - INFO - ++ git rev-list -n 1 v3.10.0
+2026-07-21 03:25:31,444 - INFO - + TAG_COMMIT=8d64f03a1f501ba0019279bf2f8db3930d1fe33f
+2026-07-21 03:25:31,444 - INFO - ++ git show -s --format=%ci 8d64f03a1f501ba0019279bf2f8db3930d1fe33f
+2026-07-21 03:25:31,476 - INFO - + TAG_TIME='2024-12-13 23:21:05 -0600'
++ [[ 2024-12-13 23:21:05 -0600 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.10.0
+2026-07-21 03:25:31,498 - INFO - Deleted tag 'v3.10.0' (was 99e7c3183e)
+2026-07-21 03:25:31,499 - INFO - + read tag
+2026-07-21 03:25:31,499 - INFO - ++ git rev-list -n 1 v3.10.0rc1
+2026-07-21 03:25:31,526 - INFO - + TAG_COMMIT=c24ea66fc140e90d8d6297f5f93c4db9b4f51d8e
+2026-07-21 03:25:31,527 - INFO - ++ git show -s --format=%ci c24ea66fc140e90d8d6297f5f93c4db9b4f51d8e
+2026-07-21 03:25:31,558 - INFO - + TAG_TIME='2024-10-31 21:03:07 -0500'
++ [[ 2024-10-31 21:03:07 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.10.0rc1
+2026-07-21 03:25:31,581 - INFO - Deleted tag 'v3.10.0rc1' (was 8e9048e046)
+2026-07-21 03:25:31,582 - INFO - + read tag
+2026-07-21 03:25:31,582 - INFO - ++ git rev-list -n 1 v3.10.1
+2026-07-21 03:25:31,609 - INFO - + TAG_COMMIT=6fc8169112a42e3f6f55793a6b56159cd8ff69d7
+2026-07-21 03:25:31,610 - INFO - ++ git show -s --format=%ci 6fc8169112a42e3f6f55793a6b56159cd8ff69d7
+2026-07-21 03:25:31,641 - INFO - + TAG_TIME='2025-02-27 12:50:45 -0600'
++ [[ 2025-02-27 12:50:45 -0600 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.10.1
+2026-07-21 03:25:31,664 - INFO - Deleted tag 'v3.10.1' (was ac6db560ad)
+2026-07-21 03:25:31,665 - INFO - + read tag
+2026-07-21 03:25:31,665 - INFO - ++ git rev-list -n 1 v3.10.3
+2026-07-21 03:25:31,692 - INFO - + TAG_COMMIT=8b8272945441b74d5dd7b5815c88a49608b8926d
+2026-07-21 03:25:31,693 - INFO - ++ git show -s --format=%ci 8b8272945441b74d5dd7b5815c88a49608b8926d
+2026-07-21 03:25:31,724 - INFO - + TAG_TIME='2025-05-08 13:45:22 -0500'
++ [[ 2025-05-08 13:45:22 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.10.3
+2026-07-21 03:25:31,747 - INFO - Deleted tag 'v3.10.3' (was bdb6ccaab9)
+2026-07-21 03:25:31,747 - INFO - + read tag
+2026-07-21 03:25:31,748 - INFO - ++ git rev-list -n 1 v3.10.5
+2026-07-21 03:25:31,774 - INFO - + TAG_COMMIT=ba89fe42353a51b93fd69d00fde92f9cb513e3c0
+2026-07-21 03:25:31,775 - INFO - ++ git show -s --format=%ci ba89fe42353a51b93fd69d00fde92f9cb513e3c0
+2026-07-21 03:25:31,806 - INFO - + TAG_TIME='2025-07-31 12:00:28 -0500'
++ [[ 2025-07-31 12:00:28 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.10.5
+2026-07-21 03:25:31,829 - INFO - Deleted tag 'v3.10.5' (was 7779679cbc)
+2026-07-21 03:25:31,829 - INFO - + read tag
+2026-07-21 03:25:31,830 - INFO - ++ git rev-list -n 1 v3.10.6
+2026-07-21 03:25:31,857 - INFO - + TAG_COMMIT=5cd38c3edcdf0792d0e6aded280a9b7a7de6146f
+2026-07-21 03:25:31,858 - INFO - ++ git show -s --format=%ci 5cd38c3edcdf0792d0e6aded280a9b7a7de6146f
+2026-07-21 03:25:31,889 - INFO - + TAG_TIME='2025-08-29 18:21:02 -0500'
++ [[ 2025-08-29 18:21:02 -0500 > 2019-04-18 19:07:53 +0200 ]]
+2026-07-21 03:25:31,889 - INFO - + git tag -d v3.10.6
+2026-07-21 03:25:31,912 - INFO - Deleted tag 'v3.10.6' (was 8c49d67622)
+2026-07-21 03:25:31,912 - INFO - + read tag
+2026-07-21 03:25:31,913 - INFO - ++ git rev-list -n 1 v3.10.7
+2026-07-21 03:25:31,940 - INFO - + TAG_COMMIT=4aeb773422464799998d900198b35cb80e94b3e1
+2026-07-21 03:25:31,940 - INFO - ++ git show -s --format=%ci 4aeb773422464799998d900198b35cb80e94b3e1
+2026-07-21 03:25:31,973 - INFO - + TAG_TIME='2025-10-08 17:46:31 -0500'
++ [[ 2025-10-08 17:46:31 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.10.7
+2026-07-21 03:25:31,997 - INFO - Deleted tag 'v3.10.7' (was 0e152e2b71)
+2026-07-21 03:25:31,998 - INFO - + read tag
+2026-07-21 03:25:31,998 - INFO - ++ git rev-list -n 1 v3.10.8
+2026-07-21 03:25:32,027 - INFO - + TAG_COMMIT=1392cbe3c79cdb93f9282747841d648770f60249
+2026-07-21 03:25:32,027 - INFO - ++ git show -s --format=%ci 1392cbe3c79cdb93f9282747841d648770f60249
+2026-07-21 03:25:32,058 - INFO - + TAG_TIME='2025-11-12 20:07:31 -0600'
++ [[ 2025-11-12 20:07:31 -0600 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.10.8
+2026-07-21 03:25:32,082 - INFO - Deleted tag 'v3.10.8' (was 4c67981258)
+2026-07-21 03:25:32,082 - INFO - + read tag
+2026-07-21 03:25:32,082 - INFO - ++ git rev-list -n 1 v3.10.9
+2026-07-21 03:25:32,110 - INFO - + TAG_COMMIT=dd8d78b8dce60b6c8db86132892577a0b9dbe469
+2026-07-21 03:25:32,111 - INFO - ++ git show -s --format=%ci dd8d78b8dce60b6c8db86132892577a0b9dbe469
+2026-07-21 03:25:32,142 - INFO - + TAG_TIME='2026-04-23 17:56:12 -0500'
++ [[ 2026-04-23 17:56:12 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.10.9
+2026-07-21 03:25:32,166 - INFO - Deleted tag 'v3.10.9' (was a5b00c203f)
+2026-07-21 03:25:32,166 - INFO - + read tag
+2026-07-21 03:25:32,167 - INFO - ++ git rev-list -n 1 v3.11.0
+2026-07-21 03:25:32,195 - INFO - + TAG_COMMIT=69c7534c7b45119dd9d33d1c32a7ff4c48d8080f
+2026-07-21 03:25:32,196 - INFO - ++ git show -s --format=%ci 69c7534c7b45119dd9d33d1c32a7ff4c48d8080f
+2026-07-21 03:25:32,227 - INFO - + TAG_TIME='2026-06-11 16:12:06 -0400'
++ [[ 2026-06-11 16:12:06 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.11.0
+2026-07-21 03:25:32,251 - INFO - Deleted tag 'v3.11.0' (was 406c78f36d)
+2026-07-21 03:25:32,251 - INFO - + read tag
+2026-07-21 03:25:32,251 - INFO - ++ git rev-list -n 1 v3.11.0rc1
+2026-07-21 03:25:32,279 - INFO - + TAG_COMMIT=7de4f498f45fe1efd1b6c37f6bb435fd201afafc
+2026-07-21 03:25:32,279 - INFO - ++ git show -s --format=%ci 7de4f498f45fe1efd1b6c37f6bb435fd201afafc
+2026-07-21 03:25:32,311 - INFO - + TAG_TIME='2026-04-24 15:17:37 -0400'
++ [[ 2026-04-24 15:17:37 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.11.0rc1
+2026-07-21 03:25:32,334 - INFO - Deleted tag 'v3.11.0rc1' (was 9d9c9d14c3)
+2026-07-21 03:25:32,334 - INFO - + read tag
+2026-07-21 03:25:32,335 - INFO - ++ git rev-list -n 1 v3.11.0rc2
+2026-07-21 03:25:32,361 - INFO - + TAG_COMMIT=bcdae6fc54232ef2b99a7bb74e7c478dbf84c364
+2026-07-21 03:25:32,362 - INFO - ++ git show -s --format=%ci bcdae6fc54232ef2b99a7bb74e7c478dbf84c364
+2026-07-21 03:25:32,394 - INFO - + TAG_TIME='2026-05-12 16:14:27 -0400'
++ [[ 2026-05-12 16:14:27 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.11.0rc2
+2026-07-21 03:25:32,417 - INFO - Deleted tag 'v3.11.0rc2' (was 50db59a3f2)
+2026-07-21 03:25:32,417 - INFO - + read tag
+2026-07-21 03:25:32,418 - INFO - ++ git rev-list -n 1 v3.11.1
+2026-07-21 03:25:32,446 - INFO - + TAG_COMMIT=3c1757a567c58e41e565313af2d3bcdc52076b43
+2026-07-21 03:25:32,446 - INFO - ++ git show -s --format=%ci 3c1757a567c58e41e565313af2d3bcdc52076b43
+2026-07-21 03:25:32,478 - INFO - + TAG_TIME='2026-07-17 18:09:51 -0400'
++ [[ 2026-07-17 18:09:51 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.11.1
+2026-07-21 03:25:32,501 - INFO - Deleted tag 'v3.11.1' (was 8a8dc1c77c)
+2026-07-21 03:25:32,501 - INFO - + read tag
+2026-07-21 03:25:32,502 - INFO - ++ git rev-list -n 1 v3.2.0
+2026-07-21 03:25:32,529 - INFO - + TAG_COMMIT=eff204d7b12fd30c7c373ec28ccddafd34fdeff1
+2026-07-21 03:25:32,529 - INFO - ++ git show -s --format=%ci eff204d7b12fd30c7c373ec28ccddafd34fdeff1
+2026-07-21 03:25:32,561 - INFO - + TAG_TIME='2020-03-03 09:21:50 -0500'
++ [[ 2020-03-03 09:21:50 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.2.0
+2026-07-21 03:25:32,584 - INFO - Deleted tag 'v3.2.0' (was 2cdc2455c9)
+2026-07-21 03:25:32,584 - INFO - + read tag
+2026-07-21 03:25:32,585 - INFO - ++ git rev-list -n 1 v3.2.0rc1
+2026-07-21 03:25:32,612 - INFO - + TAG_COMMIT=c9f292f650f3a72d3c1a68e5d183b28f8985d6e2
+2026-07-21 03:25:32,612 - INFO - ++ git show -s --format=%ci c9f292f650f3a72d3c1a68e5d183b28f8985d6e2
+2026-07-21 03:25:32,644 - INFO - + TAG_TIME='2019-10-15 11:24:49 -0700'
++ [[ 2019-10-15 11:24:49 -0700 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.2.0rc1
+2026-07-21 03:25:32,667 - INFO - Deleted tag 'v3.2.0rc1' (was 6b8ce3b623)
+2026-07-21 03:25:32,667 - INFO - + read tag
+2026-07-21 03:25:32,668 - INFO - ++ git rev-list -n 1 v3.2.0rc2
+2026-07-21 03:25:32,695 - INFO - + TAG_COMMIT=c2797f640c5d6cf92bccf9d9643db1166cc0cebc
+2026-07-21 03:25:32,696 - INFO - ++ git show -s --format=%ci c2797f640c5d6cf92bccf9d9643db1166cc0cebc
+2026-07-21 03:25:32,728 - INFO - + TAG_TIME='2019-11-05 12:37:51 -0800'
++ [[ 2019-11-05 12:37:51 -0800 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.2.0rc2
+2026-07-21 03:25:32,752 - INFO - Deleted tag 'v3.2.0rc2' (was 67595eb8db)
+2026-07-21 03:25:32,752 - INFO - + read tag
+2026-07-21 03:25:32,752 - INFO - ++ git rev-list -n 1 v3.2.0rc3
+2026-07-21 03:25:32,780 - INFO - + TAG_COMMIT=28bc85f615de1a7fa575143c712c699c7b7a3001
+2026-07-21 03:25:32,780 - INFO - ++ git show -s --format=%ci 28bc85f615de1a7fa575143c712c699c7b7a3001
+2026-07-21 03:25:32,812 - INFO - + TAG_TIME='2020-02-01 23:12:38 -0500'
++ [[ 2020-02-01 23:12:38 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.2.0rc3
+2026-07-21 03:25:32,835 - INFO - Deleted tag 'v3.2.0rc3' (was 5bbb05d3ab)
+2026-07-21 03:25:32,835 - INFO - + read tag
+2026-07-21 03:25:32,836 - INFO - ++ git rev-list -n 1 v3.2.1
+2026-07-21 03:25:32,863 - INFO - + TAG_COMMIT=ca3d653536dec38a0c1ac3b80413961ca1bcdda6
+2026-07-21 03:25:32,863 - INFO - ++ git show -s --format=%ci ca3d653536dec38a0c1ac3b80413961ca1bcdda6
+2026-07-21 03:25:32,895 - INFO - + TAG_TIME='2020-03-18 00:07:16 -0400'
++ [[ 2020-03-18 00:07:16 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.2.1
+2026-07-21 03:25:32,918 - INFO - Deleted tag 'v3.2.1' (was 7d733002ab)
+2026-07-21 03:25:32,918 - INFO - + read tag
+2026-07-21 03:25:32,919 - INFO - ++ git rev-list -n 1 v3.2.2
+2026-07-21 03:25:32,946 - INFO - + TAG_COMMIT=a1a5298b0d4a8d8230103d0fa8d369fca7fdeea0
+2026-07-21 03:25:32,947 - INFO - ++ git show -s --format=%ci a1a5298b0d4a8d8230103d0fa8d369fca7fdeea0
+2026-07-21 03:25:32,978 - INFO - + TAG_TIME='2020-06-17 01:24:09 -0400'
++ [[ 2020-06-17 01:24:09 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.2.2
+2026-07-21 03:25:33,001 - INFO - Deleted tag 'v3.2.2' (was 7b8fd17f57)
+2026-07-21 03:25:33,001 - INFO - + read tag
+2026-07-21 03:25:33,002 - INFO - ++ git rev-list -n 1 v3.3.0
+2026-07-21 03:25:33,029 - INFO - + TAG_COMMIT=b60d948f81b2cb873d336c67d6345c33f8ad7a7b
+2026-07-21 03:25:33,030 - INFO - ++ git show -s --format=%ci b60d948f81b2cb873d336c67d6345c33f8ad7a7b
+2026-07-21 03:25:33,062 - INFO - + TAG_TIME='2020-07-16 16:40:15 -0400'
++ [[ 2020-07-16 16:40:15 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.3.0
+2026-07-21 03:25:33,085 - INFO - Deleted tag 'v3.3.0' (was 2ff167a61a)
+2026-07-21 03:25:33,085 - INFO - + read tag
+2026-07-21 03:25:33,086 - INFO - ++ git rev-list -n 1 v3.3.0rc1
+2026-07-21 03:25:33,113 - INFO - + TAG_COMMIT=52fe9ea8581d43aafc062463ab438fa310898a0c
+2026-07-21 03:25:33,113 - INFO - ++ git show -s --format=%ci 52fe9ea8581d43aafc062463ab438fa310898a0c
+2026-07-21 03:25:33,145 - INFO - + TAG_TIME='2020-06-17 21:30:56 -0400'
++ [[ 2020-06-17 21:30:56 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.3.0rc1
+2026-07-21 03:25:33,168 - INFO - Deleted tag 'v3.3.0rc1' (was a4dbef42ff)
+2026-07-21 03:25:33,168 - INFO - + read tag
+2026-07-21 03:25:33,169 - INFO - ++ git rev-list -n 1 v3.3.1
+2026-07-21 03:25:33,196 - INFO - + TAG_COMMIT=079e015ccad39526098098c05b5e7e510fef19df
+2026-07-21 03:25:33,196 - INFO - ++ git show -s --format=%ci 079e015ccad39526098098c05b5e7e510fef19df
+2026-07-21 03:25:33,228 - INFO - + TAG_TIME='2020-08-13 20:23:20 -0400'
++ [[ 2020-08-13 20:23:20 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.3.1
+2026-07-21 03:25:33,252 - INFO - Deleted tag 'v3.3.1' (was 387e535df6)
+2026-07-21 03:25:33,252 - INFO - + read tag
+2026-07-21 03:25:33,252 - INFO - ++ git rev-list -n 1 v3.3.2
+2026-07-21 03:25:33,280 - INFO - + TAG_COMMIT=6e4d72c663c9930115720ac469341ed56a9505ec
+2026-07-21 03:25:33,280 - INFO - ++ git show -s --format=%ci 6e4d72c663c9930115720ac469341ed56a9505ec
+2026-07-21 03:25:33,312 - INFO - + TAG_TIME='2020-09-15 02:08:55 -0400'
++ [[ 2020-09-15 02:08:55 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.3.2
+2026-07-21 03:25:33,335 - INFO - Deleted tag 'v3.3.2' (was f1ccbe6c02)
+2026-07-21 03:25:33,335 - INFO - + read tag
+2026-07-21 03:25:33,336 - INFO - ++ git rev-list -n 1 v3.3.3
+2026-07-21 03:25:33,363 - INFO - + TAG_COMMIT=5a4f1b675da3d17df2d77d03bceab331afcc21db
+2026-07-21 03:25:33,363 - INFO - ++ git show -s --format=%ci 5a4f1b675da3d17df2d77d03bceab331afcc21db
+2026-07-21 03:25:33,395 - INFO - + TAG_TIME='2020-11-11 22:50:37 -0500'
++ [[ 2020-11-11 22:50:37 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.3.3
+2026-07-21 03:25:33,418 - INFO - Deleted tag 'v3.3.3' (was debebe7192)
+2026-07-21 03:25:33,418 - INFO - + read tag
+2026-07-21 03:25:33,418 - INFO - ++ git rev-list -n 1 v3.3.4
+2026-07-21 03:25:33,445 - INFO - + TAG_COMMIT=396e8c72b132f9a659d6f86388da6b40275b9290
+2026-07-21 03:25:33,446 - INFO - ++ git show -s --format=%ci 396e8c72b132f9a659d6f86388da6b40275b9290
+2026-07-21 03:25:33,478 - INFO - + TAG_TIME='2021-01-28 02:20:18 -0500'
++ [[ 2021-01-28 02:20:18 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.3.4
+2026-07-21 03:25:33,501 - INFO - Deleted tag 'v3.3.4' (was d7afed6529)
+2026-07-21 03:25:33,501 - INFO - + read tag
+2026-07-21 03:25:33,501 - INFO - ++ git rev-list -n 1 v3.4.0
+2026-07-21 03:25:33,529 - INFO - + TAG_COMMIT=53ba85e38fbf6cce030befa60e0e86b13b278087
+2026-07-21 03:25:33,529 - INFO - ++ git show -s --format=%ci 53ba85e38fbf6cce030befa60e0e86b13b278087
+2026-07-21 03:25:33,561 - INFO - + TAG_TIME='2021-03-26 00:58:54 -0400'
++ [[ 2021-03-26 00:58:54 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.4.0
+2026-07-21 03:25:33,584 - INFO - Deleted tag 'v3.4.0' (was 7c5e0d6acb)
+2026-07-21 03:25:33,584 - INFO - + read tag
+2026-07-21 03:25:33,585 - INFO - ++ git rev-list -n 1 v3.4.0rc1
+2026-07-21 03:25:33,612 - INFO - + TAG_COMMIT=04f78b84a3fda987b4ac65da296d7e4aa764d894
+2026-07-21 03:25:33,612 - INFO - ++ git show -s --format=%ci 04f78b84a3fda987b4ac65da296d7e4aa764d894
+2026-07-21 03:25:33,644 - INFO - + TAG_TIME='2021-02-19 00:17:51 -0500'
++ [[ 2021-02-19 00:17:51 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.4.0rc1
+2026-07-21 03:25:33,667 - INFO - Deleted tag 'v3.4.0rc1' (was dedc83f885)
+2026-07-21 03:25:33,667 - INFO - + read tag
+2026-07-21 03:25:33,668 - INFO - ++ git rev-list -n 1 v3.4.0rc2
+2026-07-21 03:25:33,695 - INFO - + TAG_COMMIT=4ec747d3e675273e5c4f2bb4d7dbfb6985a15921
+2026-07-21 03:25:33,695 - INFO - ++ git show -s --format=%ci 4ec747d3e675273e5c4f2bb4d7dbfb6985a15921
+2026-07-21 03:25:33,727 - INFO - + TAG_TIME='2021-03-10 20:02:38 -0500'
++ [[ 2021-03-10 20:02:38 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.4.0rc2
+2026-07-21 03:25:33,751 - INFO - Deleted tag 'v3.4.0rc2' (was 2ed64ba4bb)
+2026-07-21 03:25:33,751 - INFO - + read tag
+2026-07-21 03:25:33,751 - INFO - ++ git rev-list -n 1 v3.4.0rc3
+2026-07-21 03:25:33,778 - INFO - + TAG_COMMIT=3193f34c43cc9cad992b6da3dfaaab8d7f30d7b3
+2026-07-21 03:25:33,779 - INFO - ++ git show -s --format=%ci 3193f34c43cc9cad992b6da3dfaaab8d7f30d7b3
+2026-07-21 03:25:33,810 - INFO - + TAG_TIME='2021-03-10 23:29:56 -0500'
++ [[ 2021-03-10 23:29:56 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.4.0rc3
+2026-07-21 03:25:33,834 - INFO - Deleted tag 'v3.4.0rc3' (was 50d1e37d78)
+2026-07-21 03:25:33,834 - INFO - + read tag
+2026-07-21 03:25:33,834 - INFO - ++ git rev-list -n 1 v3.4.1
+2026-07-21 03:25:33,861 - INFO - + TAG_COMMIT=223c30a8027405932119182ef4fc244517301731
+2026-07-21 03:25:33,862 - INFO - ++ git show -s --format=%ci 223c30a8027405932119182ef4fc244517301731
+2026-07-21 03:25:33,893 - INFO - + TAG_TIME='2021-03-31 03:15:49 -0400'
++ [[ 2021-03-31 03:15:49 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.4.1
+2026-07-21 03:25:33,916 - INFO - Deleted tag 'v3.4.1' (was 918149749c)
+2026-07-21 03:25:33,916 - INFO - + read tag
+2026-07-21 03:25:33,917 - INFO - ++ git rev-list -n 1 v3.4.2
+2026-07-21 03:25:33,944 - INFO - + TAG_COMMIT=e3fe991d45a3dbdf3afeaf8bd4556980178183eb
+2026-07-21 03:25:33,945 - INFO - ++ git show -s --format=%ci e3fe991d45a3dbdf3afeaf8bd4556980178183eb
+2026-07-21 03:25:33,976 - INFO - + TAG_TIME='2021-05-07 23:18:46 -0400'
++ [[ 2021-05-07 23:18:46 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.4.2
+2026-07-21 03:25:33,999 - INFO - Deleted tag 'v3.4.2' (was 71c0c77108)
+2026-07-21 03:25:33,999 - INFO - + read tag
+2026-07-21 03:25:34,000 - INFO - ++ git rev-list -n 1 v3.4.3
+2026-07-21 03:25:34,028 - INFO - + TAG_COMMIT=919145fe9849c999aa491457c6de6faede5959c3
+2026-07-21 03:25:34,028 - INFO - ++ git show -s --format=%ci 919145fe9849c999aa491457c6de6faede5959c3
+2026-07-21 03:25:34,059 - INFO - + TAG_TIME='2021-08-12 20:09:56 -0400'
++ [[ 2021-08-12 20:09:56 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.4.3
+2026-07-21 03:25:34,083 - INFO - Deleted tag 'v3.4.3' (was 42d40d388e)
+2026-07-21 03:25:34,083 - INFO - + read tag
+2026-07-21 03:25:34,083 - INFO - ++ git rev-list -n 1 v3.5.0
+2026-07-21 03:25:34,110 - INFO - + TAG_COMMIT=9765379ce6e7343070e815afc0988874041b98e2
+2026-07-21 03:25:34,111 - INFO - ++ git show -s --format=%ci 9765379ce6e7343070e815afc0988874041b98e2
+2026-07-21 03:25:34,142 - INFO - + TAG_TIME='2021-11-15 23:43:46 -0500'
++ [[ 2021-11-15 23:43:46 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.5.0
+2026-07-21 03:25:34,165 - INFO - Deleted tag 'v3.5.0' (was 7a9ee717ec)
+2026-07-21 03:25:34,166 - INFO - + read tag
+2026-07-21 03:25:34,166 - INFO - ++ git rev-list -n 1 v3.5.0b1
+2026-07-21 03:25:34,193 - INFO - + TAG_COMMIT=83c1a5104bf20577370835c24faf4c1b800c3961
+2026-07-21 03:25:34,194 - INFO - ++ git show -s --format=%ci 83c1a5104bf20577370835c24faf4c1b800c3961
+2026-07-21 03:25:34,225 - INFO - + TAG_TIME='2021-08-24 02:00:08 -0400'
++ [[ 2021-08-24 02:00:08 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.5.0b1
+2026-07-21 03:25:34,249 - INFO - Deleted tag 'v3.5.0b1' (was 858078c98b)
+2026-07-21 03:25:34,249 - INFO - + read tag
+2026-07-21 03:25:34,250 - INFO - ++ git rev-list -n 1 v3.5.0rc1
+2026-07-21 03:25:34,277 - INFO - + TAG_COMMIT=3e87275c103c33888650ac9eeba8d4b522618efa
+2026-07-21 03:25:34,278 - INFO - ++ git show -s --format=%ci 3e87275c103c33888650ac9eeba8d4b522618efa
+2026-07-21 03:25:34,310 - INFO - + TAG_TIME='2021-10-01 20:59:26 -0400'
++ [[ 2021-10-01 20:59:26 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.5.0rc1
+2026-07-21 03:25:34,333 - INFO - Deleted tag 'v3.5.0rc1' (was 28bb1bb048)
+2026-07-21 03:25:34,333 - INFO - + read tag
+2026-07-21 03:25:34,333 - INFO - ++ git rev-list -n 1 v3.5.1
+2026-07-21 03:25:34,360 - INFO - + TAG_COMMIT=710fce3df95e22701bd68bf6af2c8adbc9d67a79
+2026-07-21 03:25:34,361 - INFO - ++ git show -s --format=%ci 710fce3df95e22701bd68bf6af2c8adbc9d67a79
+2026-07-21 03:25:34,392 - INFO - + TAG_TIME='2021-12-11 00:44:01 -0500'
++ [[ 2021-12-11 00:44:01 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.5.1
+2026-07-21 03:25:34,416 - INFO - Deleted tag 'v3.5.1' (was 312c1fb08c)
+2026-07-21 03:25:34,416 - INFO - + read tag
+2026-07-21 03:25:34,416 - INFO - ++ git rev-list -n 1 v3.5.2
+2026-07-21 03:25:34,443 - INFO - + TAG_COMMIT=4f5cacfde9024076d9ab0cb6ad1c9a7cf352d5f9
+2026-07-21 03:25:34,444 - INFO - ++ git show -s --format=%ci 4f5cacfde9024076d9ab0cb6ad1c9a7cf352d5f9
+2026-07-21 03:25:34,476 - INFO - + TAG_TIME='2022-05-02 23:49:57 -0400'
++ [[ 2022-05-02 23:49:57 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.5.2
+2026-07-21 03:25:34,500 - INFO - Deleted tag 'v3.5.2' (was af8c92817e)
+2026-07-21 03:25:34,500 - INFO - + read tag
+2026-07-21 03:25:34,501 - INFO - ++ git rev-list -n 1 v3.5.3
+2026-07-21 03:25:34,528 - INFO - + TAG_COMMIT=d04c8de4a89ab756a137ef146e8542e81041909f
+2026-07-21 03:25:34,529 - INFO - ++ git show -s --format=%ci d04c8de4a89ab756a137ef146e8542e81041909f
+2026-07-21 03:25:34,560 - INFO - + TAG_TIME='2022-08-10 23:32:04 -0400'
++ [[ 2022-08-10 23:32:04 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.5.3
+2026-07-21 03:25:34,584 - INFO - Deleted tag 'v3.5.3' (was b23a64da9c)
+2026-07-21 03:25:34,584 - INFO - + read tag
+2026-07-21 03:25:34,585 - INFO - ++ git rev-list -n 1 v3.6.0
+2026-07-21 03:25:34,613 - INFO - + TAG_COMMIT=a302267d7f0ec4ab05973b984f7b56db21bf524c
+2026-07-21 03:25:34,613 - INFO - ++ git show -s --format=%ci a302267d7f0ec4ab05973b984f7b56db21bf524c
+2026-07-21 03:25:34,644 - INFO - + TAG_TIME='2022-09-15 22:24:59 -0400'
++ [[ 2022-09-15 22:24:59 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.6.0
+2026-07-21 03:25:34,668 - INFO - Deleted tag 'v3.6.0' (was 70be78d5cd)
+2026-07-21 03:25:34,668 - INFO - + read tag
+2026-07-21 03:25:34,668 - INFO - ++ git rev-list -n 1 v3.6.0rc1
+2026-07-21 03:25:34,696 - INFO - + TAG_COMMIT=4d49a6d4253adc1335cf9edb25916a836f81ad94
+2026-07-21 03:25:34,697 - INFO - ++ git show -s --format=%ci 4d49a6d4253adc1335cf9edb25916a836f81ad94
+2026-07-21 03:25:34,728 - INFO - + TAG_TIME='2022-08-20 03:25:37 -0400'
++ [[ 2022-08-20 03:25:37 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.6.0rc1
+2026-07-21 03:25:34,751 - INFO - Deleted tag 'v3.6.0rc1' (was ea22b1eeb1)
+2026-07-21 03:25:34,752 - INFO - + read tag
+2026-07-21 03:25:34,752 - INFO - ++ git rev-list -n 1 v3.6.0rc2
+2026-07-21 03:25:34,779 - INFO - + TAG_COMMIT=7464a2430fb2c447f61fd572c8d55cd7cf1e7901
+2026-07-21 03:25:34,779 - INFO - ++ git show -s --format=%ci 7464a2430fb2c447f61fd572c8d55cd7cf1e7901
+2026-07-21 03:25:34,811 - INFO - + TAG_TIME='2022-08-27 01:22:24 -0400'
++ [[ 2022-08-27 01:22:24 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.6.0rc2
+2026-07-21 03:25:34,834 - INFO - Deleted tag 'v3.6.0rc2' (was 4b5b535194)
+2026-07-21 03:25:34,834 - INFO - + read tag
+2026-07-21 03:25:34,835 - INFO - ++ git rev-list -n 1 v3.6.1
+2026-07-21 03:25:34,862 - INFO - + TAG_COMMIT=318b2348f7127efc3e28aadebf762aae32b6343c
+2026-07-21 03:25:34,863 - INFO - ++ git show -s --format=%ci 318b2348f7127efc3e28aadebf762aae32b6343c
+2026-07-21 03:25:34,895 - INFO - + TAG_TIME='2022-10-08 03:41:19 -0400'
++ [[ 2022-10-08 03:41:19 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.6.1
+2026-07-21 03:25:34,918 - INFO - Deleted tag 'v3.6.1' (was 2aad0d94ff)
+2026-07-21 03:25:34,918 - INFO - + read tag
+2026-07-21 03:25:34,918 - INFO - ++ git rev-list -n 1 v3.6.2
+2026-07-21 03:25:34,946 - INFO - + TAG_COMMIT=dc0328fb9c1c8817b07a5121a106a06be3571433
+2026-07-21 03:25:34,946 - INFO - ++ git show -s --format=%ci dc0328fb9c1c8817b07a5121a106a06be3571433
+2026-07-21 03:25:34,979 - INFO - + TAG_TIME='2022-11-02 18:29:43 -0400'
++ [[ 2022-11-02 18:29:43 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.6.2
+2026-07-21 03:25:35,002 - INFO - Deleted tag 'v3.6.2' (was 4a8e97684d)
+2026-07-21 03:25:35,002 - INFO - + read tag
+2026-07-21 03:25:35,002 - INFO - ++ git rev-list -n 1 v3.6.3
+2026-07-21 03:25:35,030 - INFO - + TAG_COMMIT=c23ccdde6f0f8c071b09a88770e24452f2859e99
+2026-07-21 03:25:35,031 - INFO - ++ git show -s --format=%ci c23ccdde6f0f8c071b09a88770e24452f2859e99
+2026-07-21 03:25:35,062 - INFO - + TAG_TIME='2023-01-11 17:29:27 -0500'
++ [[ 2023-01-11 17:29:27 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.6.3
+2026-07-21 03:25:35,085 - INFO - Deleted tag 'v3.6.3' (was 9fe1ad401c)
+2026-07-21 03:25:35,085 - INFO - + read tag
+2026-07-21 03:25:35,086 - INFO - ++ git rev-list -n 1 v3.7.0
+2026-07-21 03:25:35,113 - INFO - + TAG_COMMIT=d6dd1b79142e4e2483244c25ff1e3ddb664722d3
+2026-07-21 03:25:35,113 - INFO - ++ git show -s --format=%ci d6dd1b79142e4e2483244c25ff1e3ddb664722d3
+2026-07-21 03:25:35,145 - INFO - + TAG_TIME='2023-02-13 14:37:33 -0600'
++ [[ 2023-02-13 14:37:33 -0600 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.7.0
+2026-07-21 03:25:35,168 - INFO - Deleted tag 'v3.7.0' (was c2fc9d119d)
+2026-07-21 03:25:35,169 - INFO - + read tag
+2026-07-21 03:25:35,169 - INFO - ++ git rev-list -n 1 v3.7.0rc1
+2026-07-21 03:25:35,196 - INFO - + TAG_COMMIT=5f86f41b13b5e97967c42e0792136e0e5c83321c
+2026-07-21 03:25:35,197 - INFO - ++ git show -s --format=%ci 5f86f41b13b5e97967c42e0792136e0e5c83321c
+2026-07-21 03:25:35,229 - INFO - + TAG_TIME='2023-01-25 03:40:06 -0500'
++ [[ 2023-01-25 03:40:06 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.7.0rc1
+2026-07-21 03:25:35,251 - INFO - Deleted tag 'v3.7.0rc1' (was cd9cb0acdc)
+2026-07-21 03:25:35,252 - INFO - + read tag
+2026-07-21 03:25:35,252 - INFO - ++ git rev-list -n 1 v3.7.1
+2026-07-21 03:25:35,279 - INFO - + TAG_COMMIT=b3bd929cf07ea35479fded8f739126ccc39edd6d
+2026-07-21 03:25:35,280 - INFO - ++ git show -s --format=%ci b3bd929cf07ea35479fded8f739126ccc39edd6d
+2026-07-21 03:25:35,312 - INFO - + TAG_TIME='2023-03-03 23:50:36 -0500'
++ [[ 2023-03-03 23:50:36 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.7.1
+2026-07-21 03:25:35,335 - INFO - Deleted tag 'v3.7.1' (was 8dcbd965f3)
+2026-07-21 03:25:35,335 - INFO - + read tag
+2026-07-21 03:25:35,335 - INFO - ++ git rev-list -n 1 v3.7.2
+2026-07-21 03:25:35,363 - INFO - + TAG_COMMIT=d5210e4a87665581205f5147703dbd229b44cf66
+2026-07-21 03:25:35,364 - INFO - ++ git show -s --format=%ci d5210e4a87665581205f5147703dbd229b44cf66
+2026-07-21 03:25:35,395 - INFO - + TAG_TIME='2023-07-05 14:43:01 -0400'
++ [[ 2023-07-05 14:43:01 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.7.2
+2026-07-21 03:25:35,418 - INFO - Deleted tag 'v3.7.2' (was d14c8f9ec4)
+2026-07-21 03:25:35,418 - INFO - + read tag
+2026-07-21 03:25:35,418 - INFO - ++ git rev-list -n 1 v3.8.0
+2026-07-21 03:25:35,445 - INFO - + TAG_COMMIT=39582424f8ce5e042e4e39eeac94893f222c9f8b
+2026-07-21 03:25:35,446 - INFO - ++ git show -s --format=%ci 39582424f8ce5e042e4e39eeac94893f222c9f8b
+2026-07-21 03:25:35,478 - INFO - + TAG_TIME='2023-09-14 21:21:02 -0500'
++ [[ 2023-09-14 21:21:02 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.8.0
+2026-07-21 03:25:35,501 - INFO - Deleted tag 'v3.8.0' (was babc9d1892)
+2026-07-21 03:25:35,501 - INFO - + read tag
+2026-07-21 03:25:35,501 - INFO - ++ git rev-list -n 1 v3.8.0rc1
+2026-07-21 03:25:35,529 - INFO - + TAG_COMMIT=7571b52d8660c87c469ebfc4d187c3c397736c27
+2026-07-21 03:25:35,529 - INFO - ++ git show -s --format=%ci 7571b52d8660c87c469ebfc4d187c3c397736c27
+2026-07-21 03:25:35,561 - INFO - + TAG_TIME='2023-08-09 18:34:29 -0500'
++ [[ 2023-08-09 18:34:29 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.8.0rc1
+2026-07-21 03:25:35,584 - INFO - Deleted tag 'v3.8.0rc1' (was 46395013ac)
+2026-07-21 03:25:35,584 - INFO - + read tag
+2026-07-21 03:25:35,585 - INFO - ++ git rev-list -n 1 v3.8.1
+2026-07-21 03:25:35,612 - INFO - + TAG_COMMIT=fac632fe3c66344418b654d0ac86e9598c1fa89f
+2026-07-21 03:25:35,613 - INFO - ++ git show -s --format=%ci fac632fe3c66344418b654d0ac86e9598c1fa89f
+2026-07-21 03:25:35,644 - INFO - + TAG_TIME='2023-10-31 16:39:39 -0500'
++ [[ 2023-10-31 16:39:39 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.8.1
+2026-07-21 03:25:35,667 - INFO - Deleted tag 'v3.8.1' (was 1a2abd757d)
+2026-07-21 03:25:35,667 - INFO - + read tag
+2026-07-21 03:25:35,668 - INFO - ++ git rev-list -n 1 v3.8.2
+2026-07-21 03:25:35,695 - INFO - + TAG_COMMIT=eb02b108ea181930ab37717c75e07ba792e01f1d
+2026-07-21 03:25:35,695 - INFO - ++ git show -s --format=%ci eb02b108ea181930ab37717c75e07ba792e01f1d
+2026-07-21 03:25:35,726 - INFO - + TAG_TIME='2023-11-17 13:49:43 -0600'
++ [[ 2023-11-17 13:49:43 -0600 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.8.2
+2026-07-21 03:25:35,750 - INFO - Deleted tag 'v3.8.2' (was 9f3277c36f)
+2026-07-21 03:25:35,750 - INFO - + read tag
+2026-07-21 03:25:35,750 - INFO - ++ git rev-list -n 1 v3.8.3
+2026-07-21 03:25:35,778 - INFO - + TAG_COMMIT=9e18a343fb58a2978a8e27df03190ed21c61c343
+2026-07-21 03:25:35,778 - INFO - ++ git show -s --format=%ci 9e18a343fb58a2978a8e27df03190ed21c61c343
+2026-07-21 03:25:35,810 - INFO - + TAG_TIME='2024-02-14 18:32:26 -0600'
++ [[ 2024-02-14 18:32:26 -0600 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.8.3
+2026-07-21 03:25:35,833 - INFO - Deleted tag 'v3.8.3' (was 50486a2810)
+2026-07-21 03:25:35,833 - INFO - + read tag
+2026-07-21 03:25:35,833 - INFO - ++ git rev-list -n 1 v3.8.4
+2026-07-21 03:25:35,860 - INFO - + TAG_COMMIT=8fb842c78f1b57b13a3d0fe63e83f3d31694f887
+2026-07-21 03:25:35,861 - INFO - ++ git show -s --format=%ci 8fb842c78f1b57b13a3d0fe63e83f3d31694f887
+2026-07-21 03:25:35,892 - INFO - + TAG_TIME='2024-04-03 17:36:51 -0500'
++ [[ 2024-04-03 17:36:51 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.8.4
+2026-07-21 03:25:35,915 - INFO - Deleted tag 'v3.8.4' (was 7b58bb4902)
+2026-07-21 03:25:35,915 - INFO - + read tag
+2026-07-21 03:25:35,916 - INFO - ++ git rev-list -n 1 v3.9.0
+2026-07-21 03:25:35,943 - INFO - + TAG_COMMIT=be56634d682bed257cb941369d8d3600635ddadf
+2026-07-21 03:25:35,944 - INFO - ++ git show -s --format=%ci be56634d682bed257cb941369d8d3600635ddadf
+2026-07-21 03:25:35,975 - INFO - + TAG_TIME='2024-05-15 18:43:56 -0400'
++ [[ 2024-05-15 18:43:56 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.9.0
+2026-07-21 03:25:35,998 - INFO - Deleted tag 'v3.9.0' (was 6307aab7c7)
+2026-07-21 03:25:35,998 - INFO - + read tag
+2026-07-21 03:25:35,999 - INFO - ++ git rev-list -n 1 v3.9.0rc1
+2026-07-21 03:25:36,026 - INFO - + TAG_COMMIT=3a1bc7df1750716b7eac85eed57c4a41fb27d92d
+2026-07-21 03:25:36,027 - INFO - ++ git show -s --format=%ci 3a1bc7df1750716b7eac85eed57c4a41fb27d92d
+2026-07-21 03:25:36,059 - INFO - + TAG_TIME='2024-04-05 03:21:37 -0400'
++ [[ 2024-04-05 03:21:37 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.9.0rc1
+2026-07-21 03:25:36,082 - INFO - Deleted tag 'v3.9.0rc1' (was 78f6df5c49)
+2026-07-21 03:25:36,082 - INFO - + read tag
+2026-07-21 03:25:36,083 - INFO - ++ git rev-list -n 1 v3.9.0rc2
+2026-07-21 03:25:36,110 - INFO - + TAG_COMMIT=eb1db59c77a6e74bed94e9197a7de323454749c9
+2026-07-21 03:25:36,111 - INFO - ++ git show -s --format=%ci eb1db59c77a6e74bed94e9197a7de323454749c9
+2026-07-21 03:25:36,142 - INFO - + TAG_TIME='2024-04-09 13:42:51 -0400'
++ [[ 2024-04-09 13:42:51 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.9.0rc2
+2026-07-21 03:25:36,165 - INFO - Deleted tag 'v3.9.0rc2' (was 65fec07650)
+2026-07-21 03:25:36,165 - INFO - + read tag
+2026-07-21 03:25:36,166 - INFO - ++ git rev-list -n 1 v3.9.1
+2026-07-21 03:25:36,193 - INFO - + TAG_COMMIT=44be14cc3a866e28a9ad22f36abfe8c0623cc6ac
+2026-07-21 03:25:36,194 - INFO - ++ git show -s --format=%ci 44be14cc3a866e28a9ad22f36abfe8c0623cc6ac
+2026-07-21 03:25:36,225 - INFO - + TAG_TIME='2024-07-04 01:45:22 -0400'
++ [[ 2024-07-04 01:45:22 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.9.1
+2026-07-21 03:25:36,249 - INFO - Deleted tag 'v3.9.1' (was eabf00c7fc)
+2026-07-21 03:25:36,249 - INFO - + read tag
+2026-07-21 03:25:36,250 - INFO - ++ git rev-list -n 1 v3.9.1.post0
+2026-07-21 03:25:36,277 - INFO - + TAG_COMMIT=44be14cc3a866e28a9ad22f36abfe8c0623cc6ac
+2026-07-21 03:25:36,278 - INFO - ++ git show -s --format=%ci 44be14cc3a866e28a9ad22f36abfe8c0623cc6ac
+2026-07-21 03:25:36,310 - INFO - + TAG_TIME='2024-07-04 01:45:22 -0400'
++ [[ 2024-07-04 01:45:22 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.9.1.post0
+2026-07-21 03:25:36,332 - INFO - Deleted tag 'v3.9.1.post0' (was 13d96208b8)
+2026-07-21 03:25:36,333 - INFO - + read tag
+2026-07-21 03:25:36,333 - INFO - ++ git rev-list -n 1 v3.9.1.post1
+2026-07-21 03:25:36,360 - INFO - + TAG_COMMIT=9c9792a66900de7740fa6428f7fe59edb5083c60
+2026-07-21 03:25:36,361 - INFO - ++ git show -s --format=%ci 9c9792a66900de7740fa6428f7fe59edb5083c60
+2026-07-21 03:25:36,393 - INFO - + TAG_TIME='2024-07-04 20:09:23 -0400'
++ [[ 2024-07-04 20:09:23 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.9.1.post1
+2026-07-21 03:25:36,416 - INFO - Deleted tag 'v3.9.1.post1' (was 509f1a4a48)
+2026-07-21 03:25:36,416 - INFO - + read tag
+2026-07-21 03:25:36,417 - INFO - ++ git rev-list -n 1 v3.9.2
+2026-07-21 03:25:36,444 - INFO - + TAG_COMMIT=a254b687df97cda8c6affa37a1dfcf213f8e6c3a
+2026-07-21 03:25:36,445 - INFO - ++ git show -s --format=%ci a254b687df97cda8c6affa37a1dfcf213f8e6c3a
+2026-07-21 03:25:36,476 - INFO - + TAG_TIME='2024-08-12 19:35:24 -0400'
++ [[ 2024-08-12 19:35:24 -0400 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.9.2
+2026-07-21 03:25:36,499 - INFO - Deleted tag 'v3.9.2' (was e312a92494)
+2026-07-21 03:25:36,499 - INFO - + read tag
+2026-07-21 03:25:36,500 - INFO - ++ git rev-list -n 1 v3.9.3
+2026-07-21 03:25:36,527 - INFO - + TAG_COMMIT=3ac0aea8be540028cb2510dabb43b290d15b503d
+2026-07-21 03:25:36,527 - INFO - ++ git show -s --format=%ci 3ac0aea8be540028cb2510dabb43b290d15b503d
+2026-07-21 03:25:36,559 - INFO - + TAG_TIME='2024-11-30 03:33:58 -0500'
++ [[ 2024-11-30 03:33:58 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.9.3
+2026-07-21 03:25:36,582 - INFO - Deleted tag 'v3.9.3' (was f23bad7f4f)
+2026-07-21 03:25:36,582 - INFO - + read tag
+2026-07-21 03:25:36,583 - INFO - ++ git rev-list -n 1 v3.9.4
+2026-07-21 03:25:36,609 - INFO - + TAG_COMMIT=69a98115f8bdaf0f3f615b062d3a380f01f017df
+2026-07-21 03:25:36,610 - INFO - ++ git show -s --format=%ci 69a98115f8bdaf0f3f615b062d3a380f01f017df
+2026-07-21 03:25:36,642 - INFO - + TAG_TIME='2024-12-12 23:29:02 -0500'
++ [[ 2024-12-12 23:29:02 -0500 > 2019-04-18 19:07:53 +0200 ]]
++ git tag -d v3.9.4
+2026-07-21 03:25:36,665 - INFO - Deleted tag 'v3.9.4' (was b54c5421c6)
+2026-07-21 03:25:36,665 - INFO - + read tag
+2026-07-21 03:25:36,666 - INFO - + git reflog expire --expire=now --all
+2026-07-21 03:25:36,692 - INFO - + git gc --prune=now --aggressive
+2026-07-21 03:26:47,903 - INFO - ++ date -d '2019-04-18 19:07:53 +0200 + 1 second' '+%Y-%m-%d %H:%M:%S'
+2026-07-21 03:26:47,913 - INFO - + AFTER_TIMESTAMP='2019-04-18 17:07:54'
+2026-07-21 03:26:47,915 - INFO - ++ git log --oneline --all '--since=2019-04-18 17:07:54'
+2026-07-21 03:26:47,915 - INFO - ++ wc -l
+2026-07-21 03:26:47,954 - INFO - + COMMIT_COUNT=0
+2026-07-21 03:26:47,954 - INFO - + '[' 0 -eq 0 ']'
+2026-07-21 03:26:47,955 - INFO - + source /opt/miniconda3/bin/activate
+2026-07-21 03:26:47,956 - INFO - ++ _CONDA_ROOT=/opt/miniconda3
+2026-07-21 03:26:47,956 - INFO - ++ . /opt/miniconda3/etc/profile.d/conda.sh
+2026-07-21 03:26:47,956 - INFO - +++ export CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-21 03:26:47,956 - INFO - +++ CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-21 03:26:47,956 - INFO - +++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+2026-07-21 03:26:47,958 - INFO - +++ '[' -z '' ']'
+2026-07-21 03:26:47,958 - INFO - +++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
+2026-07-21 03:26:47,958 - INFO - +++ '[' -n '' ']'
+2026-07-21 03:26:47,960 - INFO - +++++ dirname /opt/miniconda3/bin/conda
+2026-07-21 03:26:47,969 - INFO - ++++ dirname /opt/miniconda3/bin
+2026-07-21 03:26:47,978 - INFO - +++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-07-21 03:26:47,978 - INFO - +++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+2026-07-21 03:26:47,978 - INFO - ++ conda activate
+2026-07-21 03:26:47,978 - INFO - ++ local cmd=activate
+2026-07-21 03:26:47,979 - INFO - ++ case "$cmd" in
+2026-07-21 03:26:47,979 - INFO - ++ __conda_activate activate
+2026-07-21 03:26:47,979 - INFO - ++ '[' -n '' ']'
+++ local ask_conda
+2026-07-21 03:26:47,980 - INFO - +++ PS1=
++++ __conda_exe shell.posix activate
+2026-07-21 03:26:47,981 - INFO - +++ /opt/miniconda3/bin/conda shell.posix activate
+2026-07-21 03:26:48,126 - INFO - ++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+2026-07-21 03:26:48,126 - INFO - +++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-07-21 03:26:48,126 - INFO - +++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
+2026-07-21 03:26:48,126 - INFO - +++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
+2026-07-21 03:26:48,126 - INFO - +++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+2026-07-21 03:26:48,126 - INFO - ++ __conda_hashr
+2026-07-21 03:26:48,126 - INFO - ++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+2026-07-21 03:26:48,126 - INFO - + conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+2026-07-21 03:26:48,127 - INFO - ++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+2026-07-21 03:26:48,128 - INFO - ++ /opt/miniconda3/bin/conda shell.posix activate testbed
+2026-07-21 03:26:48,268 - INFO - + ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+2026-07-21 03:26:48,268 - INFO - ++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+2026-07-21 03:26:48,268 - INFO - ++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
+2026-07-21 03:26:48,268 - INFO - + '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ echo 'Current environment: testbed'
+2026-07-21 03:26:48,268 - INFO - Current environment: testbed
+2026-07-21 03:26:48,268 - INFO - + apt-get -y update
+2026-07-21 03:26:58,958 - INFO - Get:1 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+2026-07-21 03:26:59,262 - INFO - Get:2 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+2026-07-21 03:27:00,414 - INFO - Ign:3 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages
+2026-07-21 03:27:00,926 - INFO - Get:4 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [77.8 kB]
+2026-07-21 03:27:01,135 - INFO - Get:5 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1313 kB]
+2026-07-21 03:27:02,317 - INFO - Get:6 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4106 kB]
+2026-07-21 03:27:05,368 - INFO - Get:3 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [7361 kB]
+2026-07-21 03:27:29,581 - INFO - Ign:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+2026-07-21 03:27:30,310 - INFO - Get:7 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+2026-07-21 03:27:31,004 - INFO - Get:8 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+2026-07-21 03:27:31,389 - INFO - Get:2 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+2026-07-21 03:27:31,890 - INFO - Get:9 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [86.4 kB]
+2026-07-21 03:27:31,921 - INFO - Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4442 kB]
+2026-07-21 03:27:32,379 - INFO - Err:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+  The following signatures were invalid: BADSIG 871920D1991BC93C Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>
+2026-07-21 03:27:36,249 - INFO - Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7649 kB]
+2026-07-21 03:27:42,317 - INFO - Get:12 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1615 kB]
+2026-07-21 03:27:44,264 - INFO - Get:13 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.8 kB]
+2026-07-21 03:27:44,268 - INFO - Get:14 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+2026-07-21 03:27:44,385 - INFO - Reading package lists...
+2026-07-21 03:27:44,740 - INFO - 
+2026-07-21 03:27:44,755 - INFO - W: GPG error: http://archive.ubuntu.com/ubuntu jammy InRelease: The following signatures were invalid: BADSIG 871920D1991BC93C Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>
+E: The repository 'http://archive.ubuntu.com/ubuntu jammy InRelease' is not signed.
+2026-07-21 03:27:44,756 - INFO - + QHULL_URL=http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz
++ QHULL_TAR=/tmp/qhull-2020-src-8.0.2.tgz
+2026-07-21 03:27:44,756 - INFO - + QHULL_BUILD_DIR=/testbed/build
+2026-07-21 03:27:44,756 - INFO - + wget -O /tmp/qhull-2020-src-8.0.2.tgz http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz
+2026-07-21 03:27:44,771 - INFO - --2026-07-20 19:27:44--  http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz
+2026-07-21 03:27:44,773 - INFO - Resolving www.qhull.org (www.qhull.org)...
+2026-07-21 03:27:44,779 - INFO - 198.18.1.7
+2026-07-21 03:27:44,779 - INFO - Connecting to www.qhull.org (www.qhull.org)|198.18.1.7|:80...
+2026-07-21 03:27:44,781 - INFO - connected.
+2026-07-21 03:27:44,781 - INFO - HTTP request sent, awaiting response...
+2026-07-21 03:27:45,320 - INFO - 200 OK
+2026-07-21 03:27:45,322 - INFO - Length:
+2026-07-21 03:27:45,322 - INFO - 1298874
+2026-07-21 03:27:45,324 - INFO - (1.2M) [application/x-gzip]
+2026-07-21 03:27:45,324 - INFO - Saving to: '/tmp/qhull-2020-src-8.0.2.tgz'
+2026-07-21 03:27:45,326 - INFO - 0K ........
+2026-07-21 03:27:45,326 - INFO - .. ...
+2026-07-21 03:27:45,371 - INFO - ...
+2026-07-21 03:27:45,376 - INFO - ...
+2026-07-21 03:27:45,379 - INFO - . ..
+2026-07-21 03:27:45,383 - INFO - ...
+2026-07-21 03:27:45,385 - INFO - ...
+2026-07-21 03:27:45,389 - INFO - ..
+2026-07-21 03:27:45,393 - INFO - ...
+2026-07-21 03:27:45,397 - INFO - ...
+2026-07-21 03:27:45,399 - INFO - ...
+2026-07-21 03:27:45,404 - INFO - . .
+2026-07-21 03:27:45,405 - INFO - .
+2026-07-21 03:27:45,420 - INFO - ..
+2026-07-21 03:27:45,421 - INFO - ...
+2026-07-21 03:27:45,428 - INFO - ...
+2026-07-21 03:27:45,429 - INFO - 3%
+2026-07-21 03:27:45,431 - INFO - 488K
+2026-07-21 03:27:45,431 - INFO - 2s
+2026-07-21 03:27:45,432 - INFO - 50K ...
+2026-07-21 03:27:45,432 - INFO - ...
+2026-07-21 03:27:45,435 - INFO - ..
+2026-07-21 03:27:45,435 - INFO - .
+2026-07-21 03:27:45,439 - INFO - . .
+2026-07-21 03:27:45,443 - INFO - ...
+2026-07-21 03:27:45,446 - INFO - ...
+2026-07-21 03:27:45,454 - INFO - ... ..
+2026-07-21 03:27:45,455 - INFO - .
+2026-07-21 03:27:45,457 - INFO - ..
+2026-07-21 03:27:45,457 - INFO - .
+2026-07-21 03:27:45,460 - INFO - ..
+2026-07-21 03:27:45,463 - INFO - .. .
+2026-07-21 03:27:45,466 - INFO - ...
+2026-07-21 03:27:45,471 - INFO - ...
+2026-07-21 03:27:45,472 - INFO - ...
+2026-07-21 03:27:45,477 - INFO - .....
+2026-07-21 03:27:45,478 - INFO - ...
+2026-07-21 03:27:45,479 - INFO - ..  7%  974K 2s
+   100K .
+2026-07-21 03:27:45,485 - INFO - .........
+2026-07-21 03:27:45,485 - INFO - ..
+2026-07-21 03:27:45,488 - INFO - ...
+2026-07-21 03:27:45,489 - INFO - ...
+2026-07-21 03:27:45,492 - INFO - .. .
+2026-07-21 03:27:45,494 - INFO - ..
+2026-07-21 03:27:45,495 - INFO - ...
+2026-07-21 03:27:45,496 - INFO - ...
+2026-07-21 03:27:45,496 - INFO - . ..
+2026-07-21 03:27:45,498 - INFO - ...
+2026-07-21 03:27:45,500 - INFO - ...
+2026-07-21 03:27:45,501 - INFO - ..
+2026-07-21 03:27:45,501 - INFO - .
+2026-07-21 03:27:45,504 - INFO - ..
+2026-07-21 03:27:45,504 - INFO - ...
+2026-07-21 03:27:45,506 - INFO - ...
+2026-07-21 03:27:45,507 - INFO - . 11% 1.72M 1s
+   150K ..
+2026-07-21 03:27:45,511 - INFO - ...
+2026-07-21 03:27:45,511 - INFO - .
+2026-07-21 03:27:45,512 - INFO - ..
+2026-07-21 03:27:45,515 - INFO - ..
+2026-07-21 03:27:45,520 - INFO - ...
+2026-07-21 03:27:45,529 - INFO - ......
+2026-07-21 03:27:45,531 - INFO - . ..
+2026-07-21 03:27:45,536 - INFO - ...
+2026-07-21 03:27:45,543 - INFO - ..
+2026-07-21 03:27:45,603 - INFO - ...
+2026-07-21 03:27:45,603 - INFO - ......
+2026-07-21 03:27:45,605 - INFO - .... ....
+2026-07-21 03:27:45,605 - INFO - ...... 15%
+2026-07-21 03:27:45,605 - INFO - 512K 1s
+   200K ..
+2026-07-21 03:27:45,606 - INFO - ...
+2026-07-21 03:27:45,606 - INFO - .
+2026-07-21 03:27:45,606 - INFO - ..
+2026-07-21 03:27:45,607 - INFO - .
+2026-07-21 03:27:45,609 - INFO - . ....
+2026-07-21 03:27:45,611 - INFO - ...
+2026-07-21 03:27:45,612 - INFO - ... ...
+2026-07-21 03:27:45,613 - INFO - ....... .......... .......
+2026-07-21 03:27:45,613 - INFO - .
+2026-07-21 03:27:45,617 - INFO - .. 19% 4.53M 1s
+   250K .......... ....
+2026-07-21 03:27:45,617 - INFO - ...... ..........
+2026-07-21 03:27:45,618 - INFO - .......... ......
+2026-07-21 03:27:45,619 - INFO - .... 23% 18.6M 1s
+   300K ....
+2026-07-21 03:27:45,619 - INFO - ...... ..........
+2026-07-21 03:27:45,620 - INFO - ........
+2026-07-21 03:27:45,621 - INFO - .. .
+2026-07-21 03:27:45,622 - INFO - .....
+2026-07-21 03:27:45,622 - INFO - .... ....
+2026-07-21 03:27:45,623 - INFO - .
+2026-07-21 03:27:45,623 - INFO - ..... 27% 13.8M 1s
+   350K ..........
+2026-07-21 03:27:45,624 - INFO - 
+2026-07-21 03:27:45,624 - INFO - .......... ......
+2026-07-21 03:27:45,625 - INFO - .... ....
+2026-07-21 03:27:45,625 - INFO - ...... ..
+2026-07-21 03:27:45,628 - INFO - ........ 31% 9.55M 1s
+   400K ........
+2026-07-21 03:27:45,629 - INFO - .. ......
+2026-07-21 03:27:45,629 - INFO - .... ....
+2026-07-21 03:27:45,629 - INFO - ...... .
+2026-07-21 03:27:45,630 - INFO - .
+2026-07-21 03:27:45,634 - INFO - ......
+2026-07-21 03:27:45,695 - INFO - .. ......
+2026-07-21 03:27:45,695 - INFO - .... 35%  747K 1s
+   450K ....
+2026-07-21 03:27:45,695 - INFO - ......
+2026-07-21 03:27:45,714 - INFO - ...
+2026-07-21 03:27:45,714 - INFO - ....... .......... .......... ......
+2026-07-21 03:27:45,714 - INFO - ...
+2026-07-21 03:27:45,715 - INFO - . 39% 2.46M 1s
+   500K .......
+2026-07-21 03:27:45,715 - INFO - ... .....
+2026-07-21 03:27:45,715 - INFO - ..... .......... .
+2026-07-21 03:27:45,715 - INFO - ........
+2026-07-21 03:27:45,715 - INFO - . .......... 43% 34.3M 1s
+   550K .
+2026-07-21 03:27:45,718 - INFO - ........
+2026-07-21 03:27:45,719 - INFO - . .......... .....
+2026-07-21 03:27:45,721 - INFO - ..... ...
+2026-07-21 03:27:45,722 - INFO - ....... .
+2026-07-21 03:27:45,722 - INFO - ........
+2026-07-21 03:27:45,722 - INFO - . 47% 8.04M
+2026-07-21 03:27:45,722 - INFO - 0s
+   600K .......... .....
+2026-07-21 03:27:45,723 - INFO - ..... ...
+2026-07-21 03:27:45,724 - INFO - ....... .
+2026-07-21 03:27:45,724 - INFO - ........
+2026-07-21 03:27:45,724 - INFO - .
+2026-07-21 03:27:45,724 - INFO - .......
+2026-07-21 03:27:45,727 - INFO - ... 51% 15.7M 0s
+   650K .....
+2026-07-21 03:27:45,728 - INFO - ..... ...
+2026-07-21 03:27:45,729 - INFO - ...
+2026-07-21 03:27:45,729 - INFO - .... .......... ........
+2026-07-21 03:27:45,730 - INFO - .. .......... 55% 10.2M 0s
+   700K ....
+2026-07-21 03:27:45,730 - INFO - ...... ..........
+2026-07-21 03:27:45,730 - INFO - .......... ....
+2026-07-21 03:27:45,731 - INFO - .
+2026-07-21 03:27:45,731 - INFO - ..... ..
+2026-07-21 03:27:45,731 - INFO - .
+2026-07-21 03:27:45,732 - INFO - ....... 59% 21.5M 0s
+   750K .....
+2026-07-21 03:27:45,732 - INFO - .....
+2026-07-21 03:27:45,732 - INFO - ...
+2026-07-21 03:27:45,733 - INFO - .....
+2026-07-21 03:27:45,733 - INFO - .. .
+2026-07-21 03:27:45,733 - INFO - .....
+2026-07-21 03:27:45,733 - INFO - ...
+2026-07-21 03:27:45,734 - INFO - .
+2026-07-21 03:27:45,734 - INFO - .......
+2026-07-21 03:27:45,734 - INFO - .
+2026-07-21 03:27:45,734 - INFO - ..
+2026-07-21 03:27:45,734 - INFO - .....
+2026-07-21 03:27:45,735 - INFO - ...
+2026-07-21 03:27:45,735 - INFO - .. 63%
+2026-07-21 03:27:45,735 - INFO - 14.7M 0s
+   800K ......
+2026-07-21 03:27:45,735 - INFO - .... ....
+2026-07-21 03:27:45,736 - INFO - ..
+2026-07-21 03:27:45,736 - INFO - .
+2026-07-21 03:27:45,747 - INFO - ..
+2026-07-21 03:27:45,748 - INFO - . .....
+2026-07-21 03:27:45,749 - INFO - ..... ...
+2026-07-21 03:27:45,749 - INFO - ....... .
+2026-07-21 03:27:45,750 - INFO - ........
+2026-07-21 03:27:45,750 - INFO - . 67% 3.22M 0s
+2026-07-21 03:27:45,751 - INFO - 850K ........
+2026-07-21 03:27:45,751 - INFO - .
+2026-07-21 03:27:45,758 - INFO - .
+2026-07-21 03:27:45,758 - INFO - .......
+2026-07-21 03:27:45,759 - INFO - ... .....
+2026-07-21 03:27:45,759 - INFO - ..
+2026-07-21 03:27:45,760 - INFO - .
+2026-07-21 03:27:45,760 - INFO - ..
+2026-07-21 03:27:45,760 - INFO - ..........
+2026-07-21 03:27:45,761 - INFO - .
+2026-07-21 03:27:45,761 - INFO - ........
+2026-07-21 03:27:45,761 - INFO - .
+2026-07-21 03:27:45,761 - INFO - 70% 4.28M 0s
+   900K .......
+2026-07-21 03:27:45,762 - INFO - .
+2026-07-21 03:27:45,762 - INFO - .. ......
+2026-07-21 03:27:45,763 - INFO - .... .......
+2026-07-21 03:27:45,763 - INFO - ... ..
+2026-07-21 03:27:45,763 - INFO - ...
+2026-07-21 03:27:45,764 - INFO - ..... ...
+2026-07-21 03:27:45,765 - INFO - ....... 74% 14.0M 0s
+   950K .
+2026-07-21 03:27:45,765 - INFO - .......
+2026-07-21 03:27:45,766 - INFO - .. ..
+2026-07-21 03:27:45,766 - INFO - ...
+2026-07-21 03:27:45,767 - INFO - .
+2026-07-21 03:27:45,767 - INFO - .
+2026-07-21 03:27:45,767 - INFO - ... ...
+2026-07-21 03:27:45,767 - INFO - .....
+2026-07-21 03:27:45,767 - INFO - .
+2026-07-21 03:27:45,769 - INFO - .
+2026-07-21 03:27:45,769 - INFO - .......
+2026-07-21 03:27:45,769 - INFO - .
+2026-07-21 03:27:45,770 - INFO - .
+2026-07-21 03:27:45,770 - INFO - . ......
+2026-07-21 03:27:45,770 - INFO - .... 78% 8.68M 0s
+  1000K ....
+2026-07-21 03:27:45,771 - INFO - ...... ..
+2026-07-21 03:27:45,771 - INFO - ........
+2026-07-21 03:27:45,771 - INFO - ........
+2026-07-21 03:27:45,772 - INFO - ..
+2026-07-21 03:27:45,772 - INFO - .
+2026-07-21 03:27:45,772 - INFO - ........
+2026-07-21 03:27:45,773 - INFO - . .......
+2026-07-21 03:27:45,773 - INFO - ... 82%
+2026-07-21 03:27:45,773 - INFO - 18.8M 0s
+  1050K .....
+2026-07-21 03:27:45,773 - INFO - ..
+2026-07-21 03:27:45,774 - INFO - ..
+2026-07-21 03:27:45,774 - INFO - .
+2026-07-21 03:27:45,777 - INFO - .....
+2026-07-21 03:27:45,777 - INFO - ...
+2026-07-21 03:27:45,777 - INFO - .
+2026-07-21 03:27:45,780 - INFO - . ....
+2026-07-21 03:27:45,780 - INFO - ..
+2026-07-21 03:27:45,780 - INFO - .... .
+2026-07-21 03:27:45,780 - INFO - .
+2026-07-21 03:27:45,783 - INFO - ........
+2026-07-21 03:27:45,784 - INFO - ....
+2026-07-21 03:27:45,786 - INFO - ...... 86% 3.60M 0s
+  1100K .
+2026-07-21 03:27:45,787 - INFO - .......
+2026-07-21 03:27:45,790 - INFO - .. ..
+2026-07-21 03:27:45,790 - INFO - .
+2026-07-21 03:27:45,790 - INFO - .......
+2026-07-21 03:27:45,791 - INFO - .
+2026-07-21 03:27:45,791 - INFO - ......... ...
+2026-07-21 03:27:45,792 - INFO - ..
+2026-07-21 03:27:45,792 - INFO - ..... .
+2026-07-21 03:27:45,792 - INFO - ......
+2026-07-21 03:27:45,792 - INFO - ..
+2026-07-21 03:27:45,793 - INFO - . 90% 7.73M 0s
+  1150K ...
+2026-07-21 03:27:45,793 - INFO - .......
+2026-07-21 03:27:45,794 - INFO - .
+2026-07-21 03:27:45,794 - INFO - .
+2026-07-21 03:27:45,794 - INFO - ....
+2026-07-21 03:27:45,795 - INFO - ....
+2026-07-21 03:27:45,800 - INFO - ....
+2026-07-21 03:27:45,801 - INFO - ....
+2026-07-21 03:27:45,801 - INFO - .. ..
+2026-07-21 03:27:45,803 - INFO - .......
+2026-07-21 03:27:45,803 - INFO - .
+2026-07-21 03:27:45,803 - INFO - .
+2026-07-21 03:27:45,803 - INFO - ...
+2026-07-21 03:27:45,804 - INFO - ....
+2026-07-21 03:27:45,805 - INFO - .. 94% 4.00M 0s
+  1200K ..
+2026-07-21 03:27:45,827 - INFO - ...
+2026-07-21 03:27:45,827 - INFO - ....
+2026-07-21 03:27:45,828 - INFO - . ...
+2026-07-21 03:27:45,828 - INFO - ....... .
+2026-07-21 03:27:45,828 - INFO - ........
+2026-07-21 03:27:45,828 - INFO - . .
+2026-07-21 03:27:45,828 - INFO - ......
+2026-07-21 03:27:45,829 - INFO - ... .......... 98% 2.07M 0s
+2026-07-21 03:27:45,829 - INFO - 1250K ...
+2026-07-21 03:27:45,829 - INFO - .
+2026-07-21 03:27:46,888 - INFO - ...... ........
+2026-07-21 03:27:46,888 - INFO - 100% 17.4K
+2026-07-21 03:27:46,888 - INFO - =1.6s
+2026-07-21 03:27:46,893 - INFO - 2026-07-20 19:27:46 (812 KB/s) - '/tmp/qhull-2020-src-8.0.2.tgz' saved [1298874/1298874]
+2026-07-21 03:27:46,896 - INFO - + mkdir -p /testbed/build
+2026-07-21 03:27:46,916 - INFO - + tar -xvzf /tmp/qhull-2020-src-8.0.2.tgz -C /testbed/build
+2026-07-21 03:27:46,948 - INFO - qhull-2020.2/
+2026-07-21 03:27:46,948 - INFO - qhull-2020.2/Announce.txt
+2026-07-21 03:27:46,949 - INFO - qhull-2020.2/build/
+2026-07-21 03:27:46,949 - INFO - qhull-2020.2/build/CMakeModules/
+2026-07-21 03:27:46,949 - INFO - qhull-2020.2/build/CMakeModules/CheckLFS.cmake
+2026-07-21 03:27:46,949 - INFO - qhull-2020.2/build/config.cmake.in
+2026-07-21 03:27:46,950 - INFO - qhull-2020.2/build/libqhull-32.vcxproj
+2026-07-21 03:27:46,950 - INFO - qhull-2020.2/build/libqhull-64.vcxproj
+2026-07-21 03:27:46,950 - INFO - qhull-2020.2/build/libqhull.vcproj
+2026-07-21 03:27:46,950 - INFO - qhull-2020.2/build/qconvex-32.vcxproj
+2026-07-21 03:27:46,950 - INFO - qhull-2020.2/build/qconvex-64.vcxproj
+2026-07-21 03:27:46,950 - INFO - qhull-2020.2/build/qconvex.vcproj
+2026-07-21 03:27:46,950 - INFO - qhull-2020.2/build/qdelaunay-32.vcxproj
+2026-07-21 03:27:46,950 - INFO - qhull-2020.2/build/qdelaunay-64.vcxproj
+2026-07-21 03:27:46,950 - INFO - qhull-2020.2/build/qdelaunay.vcproj
+2026-07-21 03:27:46,951 - INFO - qhull-2020.2/build/qhalf-32.vcxproj
+2026-07-21 03:27:46,951 - INFO - qhull-2020.2/build/qhalf-64.vcxproj
+2026-07-21 03:27:46,951 - INFO - qhull-2020.2/build/qhalf.vcproj
+2026-07-21 03:27:46,951 - INFO - qhull-2020.2/build/qhull-32.sln
+2026-07-21 03:27:46,951 - INFO - qhull-2020.2/build/qhull-32.vcxproj
+2026-07-21 03:27:46,951 - INFO - qhull-2020.2/build/qhull-64.sln
+2026-07-21 03:27:46,951 - INFO - qhull-2020.2/build/qhull-64.vcxproj
+2026-07-21 03:27:46,954 - INFO - qhull-2020.2/build/qhull.pc.in
+2026-07-21 03:27:46,954 - INFO - qhull-2020.2/build/qhull.sln
+2026-07-21 03:27:46,954 - INFO - qhull-2020.2/build/qhull.vcproj
+2026-07-21 03:27:46,954 - INFO - qhull-2020.2/build/qhullcpp-32.vcxproj
+2026-07-21 03:27:46,954 - INFO - qhull-2020.2/build/qhullcpp-64.vcxproj
+2026-07-21 03:27:46,955 - INFO - qhull-2020.2/build/qhullcpp.vcproj
+2026-07-21 03:27:46,955 - INFO - qhull-2020.2/build/qhullstatic-32.vcxproj
+2026-07-21 03:27:46,955 - INFO - qhull-2020.2/build/qhullstatic-64.vcxproj
+2026-07-21 03:27:46,956 - INFO - qhull-2020.2/build/qhullstatic.vcproj
+2026-07-21 03:27:46,956 - INFO - qhull-2020.2/build/qhullstatic_r-32.vcxproj
+2026-07-21 03:27:46,956 - INFO - qhull-2020.2/build/qhullstatic_r-64.vcxproj
+2026-07-21 03:27:46,956 - INFO - qhull-2020.2/build/qhullstatic_r.vcproj
+2026-07-21 03:27:46,956 - INFO - qhull-2020.2/build/qhull_p-32.vcxproj
+2026-07-21 03:27:46,957 - INFO - qhull-2020.2/build/qhull_p-64.vcxproj
+2026-07-21 03:27:46,957 - INFO - qhull-2020.2/build/qhull_p.vcproj
+2026-07-21 03:27:46,957 - INFO - qhull-2020.2/build/qhull_r-32.vcxproj
+2026-07-21 03:27:46,957 - INFO - qhull-2020.2/build/qhull_r-64.vcxproj
+2026-07-21 03:27:46,958 - INFO - qhull-2020.2/build/qhull_r.vcproj
+2026-07-21 03:27:46,958 - INFO - qhull-2020.2/build/qvoronoi-32.vcxproj
+2026-07-21 03:27:46,958 - INFO - qhull-2020.2/build/qvoronoi-64.vcxproj
+2026-07-21 03:27:46,959 - INFO - qhull-2020.2/build/qvoronoi.vcproj
+2026-07-21 03:27:46,959 - INFO - qhull-2020.2/build/rbox-32.vcxproj
+2026-07-21 03:27:46,960 - INFO - qhull-2020.2/build/rbox-64.vcxproj
+2026-07-21 03:27:46,960 - INFO - qhull-2020.2/build/rbox.vcproj
+2026-07-21 03:27:46,960 - INFO - qhull-2020.2/build/testqset-32.vcxproj
+2026-07-21 03:27:46,961 - INFO - qhull-2020.2/build/testqset-64.vcxproj
+2026-07-21 03:27:46,961 - INFO - qhull-2020.2/build/testqset.vcproj
+2026-07-21 03:27:46,961 - INFO - qhull-2020.2/build/testqset_r-32.vcxproj
+2026-07-21 03:27:46,961 - INFO - qhull-2020.2/build/testqset_r-64.vcxproj
+2026-07-21 03:27:46,962 - INFO - qhull-2020.2/build/testqset_r.vcproj
+2026-07-21 03:27:46,962 - INFO - qhull-2020.2/build/user_eg-32.vcxproj
+2026-07-21 03:27:46,962 - INFO - qhull-2020.2/build/user_eg-64.vcxproj
+2026-07-21 03:27:46,963 - INFO - qhull-2020.2/build/user_eg.vcproj
+2026-07-21 03:27:46,963 - INFO - qhull-2020.2/build/user_eg2-32.vcxproj
+2026-07-21 03:27:46,963 - INFO - qhull-2020.2/build/user_eg2-64.vcxproj
+2026-07-21 03:27:46,963 - INFO - qhull-2020.2/build/user_eg2.vcproj
+2026-07-21 03:27:46,963 - INFO - qhull-2020.2/build/user_eg3-32.vcxproj
+2026-07-21 03:27:46,963 - INFO - qhull-2020.2/build/user_eg3-64.vcxproj
+2026-07-21 03:27:46,963 - INFO - qhull-2020.2/build/user_eg3.vcproj
+2026-07-21 03:27:46,963 - INFO - qhull-2020.2/CMakeLists.txt
+2026-07-21 03:27:46,964 - INFO - qhull-2020.2/COPYING.txt
+2026-07-21 03:27:46,964 - INFO - qhull-2020.2/eg/
+2026-07-21 03:27:46,964 - INFO - qhull-2020.2/eg/make-qhull_qh.sh
+2026-07-21 03:27:46,964 - INFO - qhull-2020.2/eg/make-vcproj.sh
+qhull-2020.2/eg/Qhull-go.bat
+2026-07-21 03:27:46,964 - INFO - qhull-2020.2/eg/qhull-zip.sh
+2026-07-21 03:27:46,964 - INFO - qhull-2020.2/eg/qhulltest-ok.txt
+2026-07-21 03:27:46,964 - INFO - qhull-2020.2/eg/qtest.sh
+2026-07-21 03:27:46,965 - INFO - qhull-2020.2/eg/q_benchmark
+2026-07-21 03:27:46,965 - INFO - qhull-2020.2/eg/q_benchmark-ok.txt
+2026-07-21 03:27:46,966 - INFO - qhull-2020.2/eg/q_eg
+qhull-2020.2/eg/q_egtest
+2026-07-21 03:27:46,966 - INFO - qhull-2020.2/eg/q_test
+2026-07-21 03:27:46,966 - INFO - qhull-2020.2/eg/q_test-ok.txt
+2026-07-21 03:27:46,968 - INFO - qhull-2020.2/eg/q_test.bat
+2026-07-21 03:27:46,969 - INFO - qhull-2020.2/File_id.diz
+2026-07-21 03:27:46,969 - INFO - qhull-2020.2/html/
+2026-07-21 03:27:46,969 - INFO - qhull-2020.2/html/index.htm
+2026-07-21 03:27:46,969 - INFO - qhull-2020.2/html/normal_voronoi_knauss_oesterle.jpg
+2026-07-21 03:27:46,969 - INFO - qhull-2020.2/html/qconvex.htm
+2026-07-21 03:27:46,969 - INFO - qhull-2020.2/html/qdelaun.htm
+2026-07-21 03:27:46,970 - INFO - qhull-2020.2/html/qdelau_f.htm
+2026-07-21 03:27:46,970 - INFO - qhull-2020.2/html/qh--4d.gif
+2026-07-21 03:27:46,970 - INFO - qhull-2020.2/html/qh--cone.gif
+2026-07-21 03:27:46,970 - INFO - qhull-2020.2/html/qh--dt.gif
+2026-07-21 03:27:46,970 - INFO - qhull-2020.2/html/qh--geom.gif
+2026-07-21 03:27:46,970 - INFO - qhull-2020.2/html/qh--half.gif
+2026-07-21 03:27:46,970 - INFO - qhull-2020.2/html/qh--rand.gif
+2026-07-21 03:27:46,970 - INFO - qhull-2020.2/html/qh-code.htm
+2026-07-21 03:27:46,971 - INFO - qhull-2020.2/html/qh-eg.htm
+2026-07-21 03:27:46,971 - INFO - qhull-2020.2/html/qh-faq.htm
+2026-07-21 03:27:46,971 - INFO - qhull-2020.2/html/qh-get.htm
+2026-07-21 03:27:46,971 - INFO - qhull-2020.2/html/qh-impre.htm
+2026-07-21 03:27:46,971 - INFO - qhull-2020.2/html/qh-optc.htm
+2026-07-21 03:27:46,971 - INFO - qhull-2020.2/html/qh-optf.htm
+2026-07-21 03:27:46,972 - INFO - qhull-2020.2/html/qh-optg.htm
+2026-07-21 03:27:46,972 - INFO - qhull-2020.2/html/qh-opto.htm
+2026-07-21 03:27:46,972 - INFO - qhull-2020.2/html/qh-optp.htm
+2026-07-21 03:27:46,972 - INFO - qhull-2020.2/html/qh-optq.htm
+2026-07-21 03:27:46,972 - INFO - qhull-2020.2/html/qh-optt.htm
+2026-07-21 03:27:46,972 - INFO - qhull-2020.2/html/qh-quick.htm
+2026-07-21 03:27:46,973 - INFO - qhull-2020.2/html/qhalf.htm
+2026-07-21 03:27:46,973 - INFO - qhull-2020.2/html/qhull-cpp.xml
+qhull-2020.2/html/qhull.htm
+2026-07-21 03:27:46,973 - INFO - qhull-2020.2/html/qhull.man
+2026-07-21 03:27:46,973 - INFO - qhull-2020.2/html/qhull.txt
+2026-07-21 03:27:46,973 - INFO - qhull-2020.2/html/qh_findbestfacet-drielsma.pdf
+2026-07-21 03:27:46,974 - INFO - qhull-2020.2/html/qvoronoi.htm
+2026-07-21 03:27:46,974 - INFO - qhull-2020.2/html/qvoron_f.htm
+qhull-2020.2/html/rbox.htm
+2026-07-21 03:27:46,974 - INFO - qhull-2020.2/html/rbox.man
+qhull-2020.2/html/rbox.txt
+2026-07-21 03:27:46,974 - INFO - qhull-2020.2/index.htm
+2026-07-21 03:27:46,974 - INFO - qhull-2020.2/Makefile
+2026-07-21 03:27:46,975 - INFO - qhull-2020.2/qhull-2020-src-8.0.2-tgz.md5sum
+2026-07-21 03:27:46,975 - INFO - qhull-2020.2/QHULL-GO.lnk
+2026-07-21 03:27:46,975 - INFO - qhull-2020.2/README.txt
+2026-07-21 03:27:46,975 - INFO - qhull-2020.2/REGISTER.txt
+2026-07-21 03:27:46,975 - INFO - qhull-2020.2/src/
+2026-07-21 03:27:46,975 - INFO - qhull-2020.2/src/Changes.txt
+2026-07-21 03:27:46,976 - INFO - qhull-2020.2/src/libqhull/
+2026-07-21 03:27:46,976 - INFO - qhull-2020.2/src/libqhull/DEPRECATED.txt
+2026-07-21 03:27:46,976 - INFO - qhull-2020.2/src/libqhull/geom.c
+2026-07-21 03:27:46,976 - INFO - qhull-2020.2/src/libqhull/geom.h
+qhull-2020.2/src/libqhull/geom2.c
+2026-07-21 03:27:46,977 - INFO - qhull-2020.2/src/libqhull/global.c
+2026-07-21 03:27:46,977 - INFO - qhull-2020.2/src/libqhull/index.htm
+2026-07-21 03:27:46,977 - INFO - qhull-2020.2/src/libqhull/io.c
+2026-07-21 03:27:46,978 - INFO - qhull-2020.2/src/libqhull/io.h
+2026-07-21 03:27:46,978 - INFO - qhull-2020.2/src/libqhull/libqhull.c
+2026-07-21 03:27:46,978 - INFO - qhull-2020.2/src/libqhull/libqhull.h
+2026-07-21 03:27:46,979 - INFO - qhull-2020.2/src/libqhull/libqhull.pro
+qhull-2020.2/src/libqhull/Makefile
+2026-07-21 03:27:46,979 - INFO - qhull-2020.2/src/libqhull/Mborland
+2026-07-21 03:27:46,979 - INFO - qhull-2020.2/src/libqhull/mem.c
+2026-07-21 03:27:46,979 - INFO - qhull-2020.2/src/libqhull/mem.h
+2026-07-21 03:27:46,979 - INFO - qhull-2020.2/src/libqhull/merge.c
+2026-07-21 03:27:46,980 - INFO - qhull-2020.2/src/libqhull/merge.h
+2026-07-21 03:27:46,980 - INFO - qhull-2020.2/src/libqhull/poly.c
+2026-07-21 03:27:46,980 - INFO - qhull-2020.2/src/libqhull/poly.h
+2026-07-21 03:27:46,980 - INFO - qhull-2020.2/src/libqhull/poly2.c
+2026-07-21 03:27:46,981 - INFO - qhull-2020.2/src/libqhull/qh-geom.htm
+2026-07-21 03:27:46,981 - INFO - qhull-2020.2/src/libqhull/qh-globa.htm
+2026-07-21 03:27:46,981 - INFO - qhull-2020.2/src/libqhull/qh-io.htm
+2026-07-21 03:27:46,982 - INFO - qhull-2020.2/src/libqhull/qh-mem.htm
+qhull-2020.2/src/libqhull/qh-merge.htm
+2026-07-21 03:27:46,982 - INFO - qhull-2020.2/src/libqhull/qh-poly.htm
+2026-07-21 03:27:46,982 - INFO - qhull-2020.2/src/libqhull/qh-qhull.htm
+2026-07-21 03:27:46,982 - INFO - qhull-2020.2/src/libqhull/qh-set.htm
+2026-07-21 03:27:46,982 - INFO - qhull-2020.2/src/libqhull/qh-stat.htm
+qhull-2020.2/src/libqhull/qh-user.htm
+2026-07-21 03:27:46,982 - INFO - qhull-2020.2/src/libqhull/qhull-exports.def
+2026-07-21 03:27:46,982 - INFO - qhull-2020.2/src/libqhull/qhull-nomerge-exports.def
+qhull-2020.2/src/libqhull/qhull_a.h
+qhull-2020.2/src/libqhull/qhull_p-exports.def
+2026-07-21 03:27:46,983 - INFO - qhull-2020.2/src/libqhull/qhull_p-nomerge-exports.def
+qhull-2020.2/src/libqhull/qset.c
+2026-07-21 03:27:46,983 - INFO - qhull-2020.2/src/libqhull/qset.h
+qhull-2020.2/src/libqhull/random.c
+2026-07-21 03:27:46,983 - INFO - qhull-2020.2/src/libqhull/random.h
+qhull-2020.2/src/libqhull/rboxlib.c
+2026-07-21 03:27:46,983 - INFO - qhull-2020.2/src/libqhull/stat.c
+2026-07-21 03:27:46,983 - INFO - qhull-2020.2/src/libqhull/stat.h
+qhull-2020.2/src/libqhull/user.c
+2026-07-21 03:27:46,983 - INFO - qhull-2020.2/src/libqhull/user.h
+2026-07-21 03:27:46,984 - INFO - qhull-2020.2/src/libqhull/usermem.c
+qhull-2020.2/src/libqhull/userprintf.c
+2026-07-21 03:27:46,984 - INFO - qhull-2020.2/src/libqhull/userprintf_rbox.c
+2026-07-21 03:27:46,984 - INFO - qhull-2020.2/src/libqhullcpp/
+2026-07-21 03:27:46,984 - INFO - qhull-2020.2/src/libqhullcpp/Coordinates.cpp
+2026-07-21 03:27:46,984 - INFO - qhull-2020.2/src/libqhullcpp/Coordinates.h
+qhull-2020.2/src/libqhullcpp/functionObjects.h
+qhull-2020.2/src/libqhullcpp/libqhullcpp.pro
+2026-07-21 03:27:46,984 - INFO - qhull-2020.2/src/libqhullcpp/PointCoordinates.cpp
+qhull-2020.2/src/libqhullcpp/PointCoordinates.h
+2026-07-21 03:27:46,985 - INFO - qhull-2020.2/src/libqhullcpp/Qhull.cpp
+qhull-2020.2/src/libqhullcpp/Qhull.h
+2026-07-21 03:27:46,985 - INFO - qhull-2020.2/src/libqhullcpp/QhullError.h
+qhull-2020.2/src/libqhullcpp/QhullFacet.cpp
+2026-07-21 03:27:46,985 - INFO - qhull-2020.2/src/libqhullcpp/QhullFacet.h
+qhull-2020.2/src/libqhullcpp/QhullFacetList.cpp
+2026-07-21 03:27:46,985 - INFO - qhull-2020.2/src/libqhullcpp/QhullFacetList.h
+qhull-2020.2/src/libqhullcpp/QhullFacetSet.cpp
+2026-07-21 03:27:46,985 - INFO - qhull-2020.2/src/libqhullcpp/QhullFacetSet.h
+qhull-2020.2/src/libqhullcpp/QhullHyperplane.cpp
+qhull-2020.2/src/libqhullcpp/QhullHyperplane.h
+2026-07-21 03:27:46,985 - INFO - qhull-2020.2/src/libqhullcpp/QhullIterator.h
+2026-07-21 03:27:46,985 - INFO - qhull-2020.2/src/libqhullcpp/QhullLinkedList.h
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullcpp/QhullPoint.cpp
+qhull-2020.2/src/libqhullcpp/QhullPoint.h
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullcpp/QhullPoints.cpp
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullcpp/QhullPoints.h
+qhull-2020.2/src/libqhullcpp/QhullPointSet.cpp
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullcpp/QhullPointSet.h
+qhull-2020.2/src/libqhullcpp/QhullQh.cpp
+qhull-2020.2/src/libqhullcpp/QhullQh.h
+qhull-2020.2/src/libqhullcpp/QhullRidge.cpp
+qhull-2020.2/src/libqhullcpp/QhullRidge.h
+qhull-2020.2/src/libqhullcpp/QhullSet.cpp
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullcpp/QhullSet.h
+qhull-2020.2/src/libqhullcpp/QhullSets.h
+qhull-2020.2/src/libqhullcpp/QhullStat.cpp
+qhull-2020.2/src/libqhullcpp/QhullStat.h
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullcpp/QhullUser.cpp
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullcpp/QhullUser.h
+qhull-2020.2/src/libqhullcpp/QhullVertex.cpp
+qhull-2020.2/src/libqhullcpp/QhullVertex.h
+qhull-2020.2/src/libqhullcpp/QhullVertexSet.cpp
+qhull-2020.2/src/libqhullcpp/QhullVertexSet.h
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullcpp/qt-qhull.cpp
+qhull-2020.2/src/libqhullcpp/RboxPoints.cpp
+qhull-2020.2/src/libqhullcpp/RboxPoints.h
+qhull-2020.2/src/libqhullcpp/RoadError.cpp
+qhull-2020.2/src/libqhullcpp/RoadError.h
+qhull-2020.2/src/libqhullcpp/RoadLogEvent.cpp
+qhull-2020.2/src/libqhullcpp/RoadLogEvent.h
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullcpp/usermem_r-cpp.cpp
+qhull-2020.2/src/libqhullstatic/
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullstatic/libqhullstatic.pro
+qhull-2020.2/src/libqhullstatic_r/
+2026-07-21 03:27:46,986 - INFO - qhull-2020.2/src/libqhullstatic_r/libqhullstatic_r.pro
+qhull-2020.2/src/libqhull_r/
+2026-07-21 03:27:46,987 - INFO - qhull-2020.2/src/libqhull_r/geom2_r.c
+2026-07-21 03:27:46,987 - INFO - qhull-2020.2/src/libqhull_r/geom_r.c
+qhull-2020.2/src/libqhull_r/geom_r.h
+2026-07-21 03:27:46,987 - INFO - qhull-2020.2/src/libqhull_r/global_r.c
+2026-07-21 03:27:46,987 - INFO - qhull-2020.2/src/libqhull_r/index.htm
+qhull-2020.2/src/libqhull_r/io_r.c
+2026-07-21 03:27:46,988 - INFO - qhull-2020.2/src/libqhull_r/io_r.h
+qhull-2020.2/src/libqhull_r/libqhull_r.c
+2026-07-21 03:27:46,988 - INFO - qhull-2020.2/src/libqhull_r/libqhull_r.h
+2026-07-21 03:27:46,989 - INFO - qhull-2020.2/src/libqhull_r/libqhull_r.pro
+qhull-2020.2/src/libqhull_r/Makefile
+qhull-2020.2/src/libqhull_r/mem_r.c
+2026-07-21 03:27:46,989 - INFO - qhull-2020.2/src/libqhull_r/mem_r.h
+qhull-2020.2/src/libqhull_r/merge_r.c
+2026-07-21 03:27:46,990 - INFO - qhull-2020.2/src/libqhull_r/merge_r.h
+qhull-2020.2/src/libqhull_r/poly2_r.c
+2026-07-21 03:27:46,991 - INFO - qhull-2020.2/src/libqhull_r/poly_r.c
+2026-07-21 03:27:46,991 - INFO - qhull-2020.2/src/libqhull_r/poly_r.h
+2026-07-21 03:27:46,991 - INFO - qhull-2020.2/src/libqhull_r/qh-geom_r.htm
+2026-07-21 03:27:46,991 - INFO - qhull-2020.2/src/libqhull_r/qh-globa_r.htm
+qhull-2020.2/src/libqhull_r/qh-io_r.htm
+2026-07-21 03:27:46,991 - INFO - qhull-2020.2/src/libqhull_r/qh-mem_r.htm
+2026-07-21 03:27:46,992 - INFO - qhull-2020.2/src/libqhull_r/qh-merge_r.htm
+2026-07-21 03:27:46,992 - INFO - qhull-2020.2/src/libqhull_r/qh-poly_r.htm
+2026-07-21 03:27:46,992 - INFO - qhull-2020.2/src/libqhull_r/qh-qhull_r.htm
+2026-07-21 03:27:46,992 - INFO - qhull-2020.2/src/libqhull_r/qh-set_r.htm
+qhull-2020.2/src/libqhull_r/qh-stat_r.htm
+2026-07-21 03:27:46,992 - INFO - qhull-2020.2/src/libqhull_r/qh-user_r.htm
+2026-07-21 03:27:46,992 - INFO - qhull-2020.2/src/libqhull_r/qhull_r-exports.def
+qhull-2020.2/src/libqhull_r/qhull_r-nomerge-exports.def
+2026-07-21 03:27:46,992 - INFO - qhull-2020.2/src/libqhull_r/qhull_ra.h
+2026-07-21 03:27:46,992 - INFO - qhull-2020.2/src/libqhull_r/qset_r.c
+qhull-2020.2/src/libqhull_r/qset_r.h
+2026-07-21 03:27:46,993 - INFO - qhull-2020.2/src/libqhull_r/random_r.c
+2026-07-21 03:27:46,993 - INFO - qhull-2020.2/src/libqhull_r/random_r.h
+2026-07-21 03:27:46,993 - INFO - qhull-2020.2/src/libqhull_r/rboxlib_r.c
+2026-07-21 03:27:46,993 - INFO - qhull-2020.2/src/libqhull_r/stat_r.c
+2026-07-21 03:27:46,993 - INFO - qhull-2020.2/src/libqhull_r/stat_r.h
+2026-07-21 03:27:46,993 - INFO - qhull-2020.2/src/libqhull_r/usermem_r.c
+qhull-2020.2/src/libqhull_r/userprintf_r.c
+2026-07-21 03:27:46,993 - INFO - qhull-2020.2/src/libqhull_r/userprintf_rbox_r.c
+2026-07-21 03:27:46,993 - INFO - qhull-2020.2/src/libqhull_r/user_r.c
+2026-07-21 03:27:46,994 - INFO - qhull-2020.2/src/libqhull_r/user_r.h
+2026-07-21 03:27:46,994 - INFO - qhull-2020.2/src/qconvex/
+2026-07-21 03:27:46,994 - INFO - qhull-2020.2/src/qconvex/qconvex.c
+2026-07-21 03:27:46,994 - INFO - qhull-2020.2/src/qconvex/qconvex.pro
+qhull-2020.2/src/qconvex/qconvex_r.c
+2026-07-21 03:27:46,994 - INFO - qhull-2020.2/src/qdelaunay/
+2026-07-21 03:27:46,994 - INFO - qhull-2020.2/src/qdelaunay/qdelaun.c
+2026-07-21 03:27:46,994 - INFO - qhull-2020.2/src/qdelaunay/qdelaunay.pro
+qhull-2020.2/src/qdelaunay/qdelaun_r.c
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhalf/
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhalf/qhalf.c
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhalf/qhalf.pro
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhalf/qhalf_r.c
+qhull-2020.2/src/qhull/
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhull/qhull.pro
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhull/unix.c
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhull/unix_r.c
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhull-all.pro
+qhull-2020.2/src/qhull-app-c.pri
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhull-app-cpp.pri
+qhull-2020.2/src/qhull-app-c_r.pri
+qhull-2020.2/src/qhull-app-shared.pri
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhull-app-shared_r.pri
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhull-libqhull-src.pri
+qhull-2020.2/src/qhull-libqhull-src_r.pri
+qhull-2020.2/src/qhull-warn.pri
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhulltest/
+2026-07-21 03:27:46,995 - INFO - qhull-2020.2/src/qhulltest/Coordinates_test.cpp
+2026-07-21 03:27:46,996 - INFO - qhull-2020.2/src/qhulltest/PointCoordinates_test.cpp
+2026-07-21 03:27:46,996 - INFO - qhull-2020.2/src/qhulltest/QhullFacetList_test.cpp
+2026-07-21 03:27:46,996 - INFO - qhull-2020.2/src/qhulltest/QhullFacetSet_test.cpp
+2026-07-21 03:27:46,996 - INFO - qhull-2020.2/src/qhulltest/QhullFacet_test.cpp
+2026-07-21 03:27:46,996 - INFO - qhull-2020.2/src/qhulltest/QhullHyperplane_test.cpp
+qhull-2020.2/src/qhulltest/QhullLinkedList_test.cpp
+2026-07-21 03:27:46,996 - INFO - qhull-2020.2/src/qhulltest/QhullPointSet_test.cpp
+qhull-2020.2/src/qhulltest/QhullPoints_test.cpp
+2026-07-21 03:27:46,996 - INFO - qhull-2020.2/src/qhulltest/QhullPoint_test.cpp
+qhull-2020.2/src/qhulltest/QhullRidge_test.cpp
+2026-07-21 03:27:46,996 - INFO - qhull-2020.2/src/qhulltest/QhullSet_test.cpp
+2026-07-21 03:27:46,996 - INFO - qhull-2020.2/src/qhulltest/qhulltest.cpp
+qhull-2020.2/src/qhulltest/qhulltest.pro
+qhull-2020.2/src/qhulltest/QhullVertexSet_test.cpp
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/qhulltest/QhullVertex_test.cpp
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/qhulltest/Qhull_test.cpp
+qhull-2020.2/src/qhulltest/RboxPoints_test.cpp
+qhull-2020.2/src/qhulltest/RoadTest.cpp
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/qhulltest/RoadTest.h
+qhull-2020.2/src/qvoronoi/
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/qvoronoi/qvoronoi.c
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/qvoronoi/qvoronoi.pro
+qhull-2020.2/src/qvoronoi/qvoronoi_r.c
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/rbox/
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/rbox/rbox.c
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/rbox/rbox.pro
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/rbox/rbox_r.c
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/testqset/
+2026-07-21 03:27:46,997 - INFO - qhull-2020.2/src/testqset/testqset.c
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/testqset/testqset.pro
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/testqset_r/
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/testqset_r/testqset_r.c
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/testqset_r/testqset_r.pro
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/user_eg/
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/user_eg/user_eg.c
+qhull-2020.2/src/user_eg/user_eg.pro
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/user_eg/user_eg_r.c
+qhull-2020.2/src/user_eg2/
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/user_eg2/user_eg2.c
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/user_eg2/user_eg2.pro
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/user_eg2/user_eg2_r.c
+2026-07-21 03:27:46,998 - INFO - qhull-2020.2/src/user_eg3/
+2026-07-21 03:27:46,999 - INFO - qhull-2020.2/src/user_eg3/user_eg3.pro
+2026-07-21 03:27:46,999 - INFO - qhull-2020.2/src/user_eg3/user_eg3_r.cpp
+2026-07-21 03:27:47,000 - INFO - + python -m pip install -e .
+2026-07-21 03:27:47,313 - INFO - Obtaining file:///testbed
+2026-07-21 03:27:47,314 - INFO - Preparing metadata (setup.py): started
+2026-07-21 03:27:48,506 - INFO - Preparing metadata (setup.py): finished with status 'done'
+2026-07-21 03:27:48,515 - INFO - Requirement already satisfied: cycler>=0.10 in /opt/miniconda3/envs/testbed/lib/python3.7/site-packages (from matplotlib==3.0.2+2266.ga3e2897bf) (0.11.0)
+2026-07-21 03:27:49,620 - INFO - Collecting kiwisolver>=1.0.1
+2026-07-21 03:27:50,367 - INFO - Downloading kiwisolver-1.4.5-cp37-cp37m-manylinux_2_5_x86_64.manylinux1_x86_64.whl (1.1 MB)
+2026-07-21 03:27:50,632 - INFO - ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 4.5 MB/s eta 0:00:00
+2026-07-21 03:27:50,632 - INFO - 
+2026-07-21 03:27:50,641 - INFO - Requirement already satisfied: pyparsing!=2.0.4,!=2.1.2,!=2.1.6,>=2.0.1 in /opt/miniconda3/envs/testbed/lib/python3.7/site-packages (from matplotlib==3.0.2+2266.ga3e2897bf) (3.1.4)
+2026-07-21 03:27:50,641 - INFO - Requirement already satisfied: python-dateutil>=2.1 in /opt/miniconda3/envs/testbed/lib/python3.7/site-packages (from matplotlib==3.0.2+2266.ga3e2897bf) (2.9.0.post0)
+2026-07-21 03:27:50,642 - INFO - Requirement already satisfied: numpy>=1.11 in /opt/miniconda3/envs/testbed/lib/python3.7/site-packages (from matplotlib==3.0.2+2266.ga3e2897bf) (1.21.6)
+2026-07-21 03:27:50,646 - INFO - Requirement already satisfied: typing-extensions in /opt/miniconda3/envs/testbed/lib/python3.7/site-packages (from kiwisolver>=1.0.1->matplotlib==3.0.2+2266.ga3e2897bf) (4.7.1)
+2026-07-21 03:27:50,650 - INFO - Requirement already satisfied: six>=1.5 in /opt/miniconda3/envs/testbed/lib/python3.7/site-packages (from python-dateutil>=2.1->matplotlib==3.0.2+2266.ga3e2897bf) (1.17.0)
+2026-07-21 03:27:50,770 - INFO - Installing collected packages: kiwisolver, matplotlib
+2026-07-21 03:27:50,790 - INFO - Running setup.py develop for matplotlib
+2026-07-21 03:27:51,575 - INFO - error: subprocess-exited-with-error
+    
+    × python setup.py develop did not run successfully.
+    │ exit code: 1
+    ╰─> [54 lines of output]
+        IMPORTANT WARNING:
+            pkg-config is not installed.
+            matplotlib may not be able to find some of its dependencies
+        ================================================================================
+        Edit setup.cfg to change the build options
+        
+        BUILDING MATPLOTLIB
+          matplotlib: yes [3.0.2+2266.ga3e2897bf]
+              python: yes [3.7.16 (default, Jan 17 2023, 22:20:44)  [GCC 11.2.0]]
+            platform: yes [linux]
+        
+        OPTIONAL SUBPACKAGES
+         sample_data: yes [installing]
+               tests: yes [installing]
+        
+        OPTIONAL BACKEND EXTENSIONS
+                 agg: yes [installing]
+               tkagg: yes [installing; run-time loading from Python Tcl/Tk]
+              macosx: no  [Mac OS-X only]
+        
+        OPTIONAL PACKAGE DATA
+                dlls: no  [skipping due to configuration]
+        
+        running develop
+        running egg_info
+        creating lib/matplotlib.egg-info
+        writing lib/matplotlib.egg-info/PKG-INFO
+        writing dependency_links to lib/matplotlib.egg-info/dependency_links.txt
+        writing namespace_packages to lib/matplotlib.egg-info/namespace_packages.txt
+        writing requirements to lib/matplotlib.egg-info/requires.txt
+        writing top-level names to lib/matplotlib.egg-info/top_level.txt
+        writing manifest file 'lib/matplotlib.egg-info/SOURCES.txt'
+        reading manifest file 'lib/matplotlib.egg-info/SOURCES.txt'
+        reading manifest template 'MANIFEST.in'
+        writing manifest file 'lib/matplotlib.egg-info/SOURCES.txt'
+        running build_ext
+        building 'matplotlib.ft2font' extension
+        creating build/temp.linux-x86_64-cpython-37
+        creating build/temp.linux-x86_64-cpython-37/src
+        gcc -pthread -B /opt/miniconda3/envs/testbed/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC -DFREETYPE_BUILD_TYPE=system -DPY_ARRAY_UNIQUE_SYMBOL=MPL_matplotlib_ft2font_ARRAY_API -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -D__STDC_FORMAT_MACROS=1 -Iextern/agg24-svn/include -I/opt/miniconda3/envs/testbed/lib/python3.7/site-packages/numpy/core/include -I/opt/miniconda3/envs/testbed/include/python3.7m -c src/checkdep_freetype2.c -o build/temp.linux-x86_64-cpython-37/src/checkdep_freetype2.o
+        src/checkdep_freetype2.c:1:10: fatal error: ft2build.h: No such file or directory
+            1 | #include <ft2build.h>
+              |          ^~~~~~~~~~~~
+        compilation terminated.
+        /opt/miniconda3/envs/testbed/lib/python3.7/site-packages/setuptools/dist.py:285: SetuptoolsDeprecationWarning: The namespace_packages parameter is deprecated, consider using implicit namespaces instead (PEP 420).
+          warnings.warn(msg, SetuptoolsDeprecationWarning)
+        /opt/miniconda3/envs/testbed/lib/python3.7/site-packages/setuptools/command/easy_install.py:147: EasyInstallDeprecationWarning: easy_install command is deprecated. Use build and pip and other standards-based tools.
+          EasyInstallDeprecationWarning,
+        /opt/miniconda3/envs/testbed/lib/python3.7/site-packages/setuptools/command/install.py:37: SetuptoolsDeprecationWarning: setup.py install is deprecated. Use build and pip and other standards-based tools.
+          setuptools.SetuptoolsDeprecationWarning,
+        /opt/miniconda3/envs/testbed/lib/python3.7/site-packages/setuptools/command/egg_info.py:647: SetuptoolsDeprecationWarning: Custom 'build_py' does not implement 'get_data_files_without_manifest'.
+        Please extend command classes from setuptools instead of distutils.
+          SetuptoolsDeprecationWarning
+        error: command '/usr/bin/gcc' failed with exit code 1
+        [end of output]
+    
+    note: This error originates from a subprocess, and is likely not a problem with pip.
+2026-07-21 03:27:51,578 - INFO - error: subprocess-exited-with-error
+
+× python setup.py develop did not run successfully.
+│ exit code: 1
+╰─> [54 lines of output]
+    IMPORTANT WARNING:
+        pkg-config is not installed.
+        matplotlib may not be able to find some of its dependencies
+    ================================================================================
+    Edit setup.cfg to change the build options
+    
+    BUILDING MATPLOTLIB
+      matplotlib: yes [3.0.2+2266.ga3e2897bf]
+          python: yes [3.7.16 (default, Jan 17 2023, 22:20:44)  [GCC 11.2.0]]
+        platform: yes [linux]
+    
+    OPTIONAL SUBPACKAGES
+     sample_data: yes [installing]
+           tests: yes [installing]
+    
+    OPTIONAL BACKEND EXTENSIONS
+             agg: yes [installing]
+           tkagg: yes [installing; run-time loading from Python Tcl/Tk]
+          macosx: no  [Mac OS-X only]
+    
+    OPTIONAL PACKAGE DATA
+            dlls: no  [skipping due to configuration]
+    
+    running develop
+    running egg_info
+    creating lib/matplotlib.egg-info
+    writing lib/matplotlib.egg-info/PKG-INFO
+    writing dependency_links to lib/matplotlib.egg-info/dependency_links.txt
+    writing namespace_packages to lib/matplotlib.egg-info/namespace_packages.txt
+    writing requirements to lib/matplotlib.egg-info/requires.txt
+    writing top-level names to lib/matplotlib.egg-info/top_level.txt
+    writing manifest file 'lib/matplotlib.egg-info/SOURCES.txt'
+    reading manifest file 'lib/matplotlib.egg-info/SOURCES.txt'
+    reading manifest template 'MANIFEST.in'
+    writing manifest file 'lib/matplotlib.egg-info/SOURCES.txt'
+    running build_ext
+    building 'matplotlib.ft2font' extension
+    creating build/temp.linux-x86_64-cpython-37
+    creating build/temp.linux-x86_64-cpython-37/src
+    gcc -pthread -B /opt/miniconda3/envs/testbed/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC -DFREETYPE_BUILD_TYPE=system -DPY_ARRAY_UNIQUE_SYMBOL=MPL_matplotlib_ft2font_ARRAY_API -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -D__STDC_FORMAT_MACROS=1 -Iextern/agg24-svn/include -I/opt/miniconda3/envs/testbed/lib/python3.7/site-packages/numpy/core/include -I/opt/miniconda3/envs/testbed/include/python3.7m -c src/checkdep_freetype2.c -o build/temp.linux-x86_64-cpython-37/src/checkdep_freetype2.o
+    src/checkdep_freetype2.c:1:10: fatal error: ft2build.h: No such file or directory
+        1 | #include <ft2build.h>
+          |          ^~~~~~~~~~~~
+    compilation terminated.
+    /opt/miniconda3/envs/testbed/lib/python3.7/site-packages/setuptools/dist.py:285: SetuptoolsDeprecationWarning: The namespace_packages parameter is deprecated, consider using implicit namespaces instead (PEP 420).
+      warnings.warn(msg, SetuptoolsDeprecationWarning)
+    /opt/miniconda3/envs/testbed/lib/python3.7/site-packages/setuptools/command/easy_install.py:147: EasyInstallDeprecationWarning: easy_install command is deprecated. Use build and pip and other standards-based tools.
+      EasyInstallDeprecationWarning,
+    /opt/miniconda3/envs/testbed/lib/python3.7/site-packages/setuptools/command/install.py:37: SetuptoolsDeprecationWarning: setup.py install is deprecated. Use build and pip and other standards-based tools.
+      setuptools.SetuptoolsDeprecationWarning,
+    /opt/miniconda3/envs/testbed/lib/python3.7/site-packages/setuptools/command/egg_info.py:647: SetuptoolsDeprecationWarning: Custom 'build_py' does not implement 'get_data_files_without_manifest'.
+    Please extend command classes from setuptools instead of distutils.
+      SetuptoolsDeprecationWarning
+    error: command '/usr/bin/gcc' failed with exit code 1
+    [end of output]
+
+note: This error originates from a subprocess, and is likely not a problem with pip.
+2026-07-21 03:27:51,833 - INFO - ---> Removed intermediate container 9085584e7869
+2026-07-21 03:27:51,834 - ERROR - Error: The command '/bin/sh -c /bin/bash /root/setup_repo.sh' returned a non-zero code: 1
+2026-07-21 03:27:51,834 - ERROR - docker.errors.BuildError during sweb.eval.x86_64.matplotlib__matplotlib-13989:latest: The command '/bin/sh -c /bin/bash /root/setup_repo.sh' returned a non-zero code: 1

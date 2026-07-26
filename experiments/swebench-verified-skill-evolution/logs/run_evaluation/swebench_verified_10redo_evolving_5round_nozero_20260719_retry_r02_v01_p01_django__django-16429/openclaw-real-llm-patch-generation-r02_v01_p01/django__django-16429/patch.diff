@@ -1,0 +1,6 @@
+diff --git a/django/utils/timesince.py b/django/utils/timesince.py
+--- a/django/utils/timesince.py
++++ b/django/utils/timesince.py
+@@ -93,7 +93,7 @@ def timesince(d, now=None, reversed=False, time_strings=TIME_STRINGS, depth=1):
+-    pivot = datetime(now.year - 1, now.month, now.day)
++    pivot = datetime(now.year - 1, now.month, now.day, tzinfo=d.tzinfo)

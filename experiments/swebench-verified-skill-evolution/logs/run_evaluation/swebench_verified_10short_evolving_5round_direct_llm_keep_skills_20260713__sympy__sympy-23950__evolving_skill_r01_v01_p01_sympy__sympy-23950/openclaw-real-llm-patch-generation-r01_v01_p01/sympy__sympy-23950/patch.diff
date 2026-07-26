@@ -1,0 +1,15 @@
+diff --git a/sympy/sets/contains.py b/sympy/sets/contains.py
+--- a/sympy/sets/contains.py
++++ b/sympy/sets/contains.py
+@@ -44,6 +44,11 @@ class Contains(BooleanFunction):
+ 
+     is_Contains = True
+ 
++    def as_set(self):
++        if self.args[0].is_Symbol:
++            return self.args[1]
++        return super().as_set()
++
+     def __new__(cls, x, s, evaluate=None):
+ 
+         x = sympify(x)

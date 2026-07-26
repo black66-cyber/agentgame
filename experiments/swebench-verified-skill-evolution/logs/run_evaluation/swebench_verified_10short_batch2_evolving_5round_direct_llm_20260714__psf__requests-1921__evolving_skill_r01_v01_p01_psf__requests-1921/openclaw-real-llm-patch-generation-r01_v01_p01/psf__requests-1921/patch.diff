@@ -1,0 +1,16 @@
+diff --git a/requests/sessions.py b/requests/sessions.py
+index 9d60e85..5f51e13 100644
+--- a/requests/sessions.py
++++ b/requests/sessions.py
+@@ -49,7 +49,10 @@ def merge_setting(request_setting, session_setting, dict_class=OrderedDict):
+     if session_setting is None:
+         return request_setting
+ 
+-    if request_setting is None:
++    if request_setting is None and not (
++        isinstance(session_setting, Mapping) or
++        isinstance(session_setting, MutableMapping)
++    ):
+         return session_setting
+ 
+     # Bypass if not a dictionary (e.g. verify)

@@ -1,0 +1,12 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -21,6 +21,8 @@ _kw_only_py3 = {'False', 'nonlocal', 'True'}
+ 
+ _known_functions = {
+     'Abs': 'abs',
++    'Min': 'min',
++    'Max': 'max',
+ }
+ _known_functions_math = {
+     'acos': 'acos',

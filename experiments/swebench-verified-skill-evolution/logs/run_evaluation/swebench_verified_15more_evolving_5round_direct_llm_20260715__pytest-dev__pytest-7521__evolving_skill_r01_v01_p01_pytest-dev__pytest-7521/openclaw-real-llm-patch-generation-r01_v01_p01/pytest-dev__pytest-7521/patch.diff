@@ -1,0 +1,19 @@
+diff --git a/src/_pytest/capture.py b/src/_pytest/capture.py
+index 14d3f60..59d8e83 100644
+--- a/src/_pytest/capture.py
++++ b/src/_pytest/capture.py
+@@ -427,7 +427,13 @@ class FDCaptureBinary:
+ 
+ class FDCapture(FDCaptureBinary):
+     EMPTY_BUFFER = ""
+-    tmpfile = EncodedFile(TemporaryFile(buffering=0), encoding="UTF-8", errors="replace")
++    tmpfile = EncodedFile(
++        TemporaryFile(buffering=0),
++        encoding="UTF-8",
++        errors="replace",
++        newline="",
++        write_through=True,
++    )
+ 
+     def snap(self) -> str:
+         self._assert_state("snap", ("started", "suspended"))

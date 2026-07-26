@@ -1,0 +1,16 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -536,6 +536,12 @@ def _print_Not(self, expr):
+     def _print_ITE(self, expr):
+         return '{} if {} else {}'.format(self._print(expr.args[1]), self._print(expr.args[0]), self._print(expr.args[2]))
+ 
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
++
+ 
+ class PythonCodePrinter(AbstractPythonCodePrinter):
+     """A printer to convert python expressions to strings of Python code"""

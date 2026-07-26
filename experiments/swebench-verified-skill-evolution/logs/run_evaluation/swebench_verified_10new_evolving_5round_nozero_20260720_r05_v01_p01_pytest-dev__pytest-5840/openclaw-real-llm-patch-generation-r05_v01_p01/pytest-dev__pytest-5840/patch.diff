@@ -1,0 +1,13 @@
+diff --git a/src/_pytest/config/__init__.py b/src/_pytest/config/__init__.py
+index 2f6e1d8e0..b4f7c8d3a 100644
+--- a/src/_pytest/config/__init__.py
++++ b/src/_pytest/config/__init__.py
+@@ -492,7 +492,7 @@ class PytestPluginManager(PluginManager):
+             if safe_exists(anchor):
+                 self._try_load_conftest(anchor)
+                 foundanchor = True
+-        if not foundanchor:
++        if not foundanchor or invocation_dir is not None:
+             self._try_load_conftest(invocation_dir)
+ 
+     def _is_in_confcutdir(self, path):

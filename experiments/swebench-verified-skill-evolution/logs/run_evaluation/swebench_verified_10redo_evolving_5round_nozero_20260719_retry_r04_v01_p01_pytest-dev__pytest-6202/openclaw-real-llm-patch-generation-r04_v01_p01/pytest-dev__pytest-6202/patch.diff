@@ -1,0 +1,12 @@
+diff --git a/src/_pytest/python.py b/src/_pytest/python.py
+--- a/src/_pytest/python.py
++++ b/src/_pytest/python.py
+@@ -288,7 +288,7 @@ def getmodpath(self, stopatmodule=True, includemodule=False):
+                 values.append(x.name)
+             x = x.parent
+         values.reverse()
+-        return ".".join(values).replace(".[", "[")
++        return ".".join(values)
+ 
+     def reportinfo(self):
+         # XXX caching?

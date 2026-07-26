@@ -1,0 +1,19 @@
+diff --git a/pylint/lint/expand_modules.py b/pylint/lint/expand_modules.py
+index 8ffbd3e47..fa5bb8d22 100644
+--- a/pylint/lint/expand_modules.py
++++ b/pylint/lint/expand_modules.py
+@@ -47,11 +47,16 @@ def _is_ignored_file(
+     ignore_list_re: list[Pattern[str]],
+     ignore_list_paths_re: list[Pattern[str]],
+ ) -> bool:
++    element_to_check = element
++    if element.startswith(f".{os.sep}"):
++        element_to_check = element[2:]
++
+     basename = os.path.basename(element)
+     return (
+         basename in ignore_list
+         or _is_in_ignore_list_re(basename, ignore_list_re)
+         or _is_in_ignore_list_re(element, ignore_list_paths_re)
++        or _is_in_ignore_list_re(element_to_check, ignore_list_paths_re)
+     )

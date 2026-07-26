@@ -1,0 +1,38 @@
+diff --git a/sympy/matrices/expressions/blockmatrix.py b/sympy/matrices/expressions/blockmatrix.py
+index 95302be..0be4d73 100644
+--- a/sympy/matrices/expressions/blockmatrix.py
++++ b/sympy/matrices/expressions/blockmatrix.py
+@@ -87,15 +87,29 @@ class BlockMatrix(MatrixExpr):
+         return self.shape
+ 
+     def _blockmul(self, other):
++        def blocks_to_zero_matrices(blocks, rowblocksizes, colblocksizes):
++            return Matrix(blocks.rows, blocks.cols, lambda i, j:
++                ZeroMatrix(rowblocksizes[i], colblocksizes[j])
++                if blocks[i, j] == S.Zero else blocks[i, j])
++
+         if (isinstance(other, BlockMatrix) and
+                 self.colblocksizes == other.rowblocksizes):
+-            return BlockMatrix(self.blocks*other.blocks)
++            return BlockMatrix(blocks_to_zero_matrices(
++                self.blocks*other.blocks,
++                self.rowblocksizes,
++                other.colblocksizes))
+ 
+         return self * other
+ 
+     def _blockadd(self, other):
++        def blocks_to_zero_matrices(blocks, rowblocksizes, colblocksizes):
++            return Matrix(blocks.rows, blocks.cols, lambda i, j:
++                ZeroMatrix(rowblocksizes[i], colblocksizes[j])
++                if blocks[i, j] == S.Zero else blocks[i, j])
++
+         if (isinstance(other, BlockMatrix)
+                 and self.structurally_equal(other)):
+-            return BlockMatrix(self.blocks + other.blocks)
++            return BlockMatrix(blocks_to_zero_matrices(
++                self.blocks + other.blocks,
++                self.rowblocksizes,
++                self.colblocksizes))
+ 
+         return self + other

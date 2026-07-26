@@ -1,0 +1,13 @@
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+index 0f99f8a..d91c8ee 100644
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -389,6 +389,8 @@ def coerce_pandas_values(objects):
+ 
+     out = []
+     for obj in objects:
++        if isinstance(obj, DataArray):
++            obj = obj.to_dataset()
+         if isinstance(obj, Dataset):
+             variables = obj._variables.copy()
+             indexes = obj._indexes.copy()

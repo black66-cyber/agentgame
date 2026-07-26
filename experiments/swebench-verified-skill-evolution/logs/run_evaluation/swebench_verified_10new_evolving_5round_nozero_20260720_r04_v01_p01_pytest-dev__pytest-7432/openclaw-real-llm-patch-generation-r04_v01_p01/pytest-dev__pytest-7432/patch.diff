@@ -1,0 +1,16 @@
+diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py
+--- a/src/_pytest/skipping.py
++++ b/src/_pytest/skipping.py
+@@ -238,7 +238,11 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]):
+     rep = outcome.get_result()
+     xfailed = item._store.get(xfailed_key, None)
+     # unittest special case, see setting of unexpectedsuccess_key
+-    if item.config.option.runxfail:
++    if (
++        item.config.option.runxfail
++        and not call.excinfo
++        and not isinstance(call.excinfo.value, xfail.Exception)
++    ):
+         pass  # don't interfere
+     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):
+         assert call.excinfo.value.msg is not None

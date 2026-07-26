@@ -1,0 +1,14 @@
+diff --git a/sympy/sets/contains.py b/sympy/sets/contains.py
+index 3044e7a..9b9c3f2 100644
+--- a/sympy/sets/contains.py
++++ b/sympy/sets/contains.py
+@@ -69,6 +69,9 @@ def binary_symbols(self):
+     def binary_symbols(self):
+         return set().union(*[i.binary_symbols for i in self.args])
+ 
++    def as_set(self):
++        return self.args[1]
++
+     @property
+     def lhs(self):
+         return self.args[0]

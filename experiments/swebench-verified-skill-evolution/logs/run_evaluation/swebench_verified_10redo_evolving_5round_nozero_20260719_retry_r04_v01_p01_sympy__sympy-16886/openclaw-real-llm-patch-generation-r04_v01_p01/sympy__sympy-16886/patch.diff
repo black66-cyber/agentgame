@@ -1,0 +1,12 @@
+diff --git a/sympy/crypto/crypto.py b/sympy/crypto/crypto.py
+--- a/sympy/crypto/crypto.py
++++ b/sympy/crypto/crypto.py
+@@ -1777,7 +1777,7 @@
+     "--..": "Z",
+     ".----.": "'",
+     "--..--": ",",
+-    "----": "1",
++    ".----": "1",
+     "..---": "2",
+     "...--": "3",
+     "....-": "4",

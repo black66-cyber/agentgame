@@ -1,0 +1,14 @@
+diff --git a/django/utils/datastructures.py b/django/utils/datastructures.py
+index 4470098d12..2f7f41671a 100644
+--- a/django/utils/datastructures.py
++++ b/django/utils/datastructures.py
+@@ -23,6 +23,9 @@ class OrderedSet:
+     def __iter__(self):
+         return iter(self.dict)
+ 
++    def __reversed__(self):
++        return reversed(self.dict)
++
+     def __contains__(self, item):
+         return item in self.dict
+ הנ

@@ -1,0 +1,23 @@
+diff --git a/sklearn/feature_extraction/text.py b/sklearn/feature_extraction/text.py
+--- a/sklearn/feature_extraction/text.py
++++ b/sklearn/feature_extraction/text.py
+@@ -860,10 +860,16 @@ class CountVectorizer(_VectorizerMixin, BaseEstimator):
+     def get_feature_names(self):
+         """Array mapping from feature integer indices to feature name"""
+-        self._check_vocabulary()
+-
+-        return [t for t, i in sorted(six.iteritems(self.vocabulary_),
+-                                     key=itemgetter(1))]
++        if hasattr(self, 'vocabulary_'):
++            vocabulary = self.vocabulary_
++        elif self.vocabulary is not None:
++            vocabulary = self.vocabulary
++            if not hasattr(vocabulary, 'items'):
++                vocabulary = dict((t, i) for i, t in enumerate(vocabulary))
++        else:
++            self._check_vocabulary()
++
++        return [t for t, i in sorted(six.iteritems(vocabulary), key=itemgetter(1))]
+ 
+     def _warn_for_unused_params(self):
+         """Warn when unused parameters are passed to the vectorizer.

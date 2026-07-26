@@ -1,0 +1,10 @@
+diff --git a/sympy/core/symbol.py b/sympy/core/symbol.py
+--- a/sympy/core/symbol.py
++++ b/sympy/core/symbol.py
+@@ -875,5 +875,5 @@ def symbols(names, *, cls=Symbol, **args) -> Any:
+     if not isinstance(names, str):
+         result = []
+         for name in names:
+-            result.append(symbols(name, **args))
++            result.append(symbols(name, cls=cls, **args))
+         return type(names)(result)

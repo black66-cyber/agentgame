@@ -1,0 +1,31 @@
+diff --git a/sympy/matrices/expressions/blockmatrix.py b/sympy/matrices/expressions/blockmatrix.py
+--- a/sympy/matrices/expressions/blockmatrix.py
++++ b/sympy/matrices/expressions/blockmatrix.py
+@@ -90,13 +90,25 @@ class BlockMatrix(MatrixExpr):
+     def _blockmul(self, other):
+         if (isinstance(other, BlockMatrix) and
+                 self.colblocksizes == other.rowblocksizes):
+-            return BlockMatrix(self.blocks*other.blocks)
++            blocks = Matrix(self.blocks*other.blocks)
++            for i in range(self.blockshape[0]):
++                for j in range(other.blockshape[1]):
++                    if blocks[i, j] == 0:
++                        blocks[i, j] = ZeroMatrix(self.rowblocksizes[i],
++                                                  other.colblocksizes[j])
++            return BlockMatrix(blocks)
+ 
+         return self * other
+ 
+     def _blockadd(self, other):
+         if (isinstance(other, BlockMatrix)
+                 and self.structurally_equal(other)):
+-            return BlockMatrix(self.blocks + other.blocks)
++            blocks = Matrix(self.blocks + other.blocks)
++            for i in range(self.blockshape[0]):
++                for j in range(self.blockshape[1]):
++                    if blocks[i, j] == 0:
++                        blocks[i, j] = ZeroMatrix(self.rowblocksizes[i],
++                                                  self.colblocksizes[j])
++            return BlockMatrix(blocks)
+ 
+         return self + other

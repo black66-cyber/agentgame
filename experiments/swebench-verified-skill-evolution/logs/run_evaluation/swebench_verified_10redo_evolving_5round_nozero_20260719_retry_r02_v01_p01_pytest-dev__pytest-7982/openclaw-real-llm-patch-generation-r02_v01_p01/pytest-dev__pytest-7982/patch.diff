@@ -1,0 +1,13 @@
+diff --git a/src/_pytest/main.py b/src/_pytest/main.py
+--- a/src/_pytest/main.py
++++ b/src/_pytest/main.py
+@@ -675,7 +675,7 @@ def visit(
+     for entry in entries:
+         if entry.is_file():
+             yield py.path.local(entry.path)
+     for entry in entries:
+-        if entry.is_dir(follow_symlinks=False):
++        if entry.is_dir():
+             path = py.path.local(entry.path)
+             if recurse(path):
+                 yield from visit(path, recurse)

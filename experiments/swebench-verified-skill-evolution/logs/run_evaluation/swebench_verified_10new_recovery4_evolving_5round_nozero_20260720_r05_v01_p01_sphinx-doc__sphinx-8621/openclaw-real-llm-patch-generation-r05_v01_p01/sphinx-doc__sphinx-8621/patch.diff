@@ -1,0 +1,12 @@
+diff --git a/sphinx/writers/html5.py b/sphinx/writers/html5.py
+--- a/sphinx/writers/html5.py
++++ b/sphinx/writers/html5.py
+@@ -156,7 +156,7 @@ class HTML5Translator(SphinxTranslator):
+     # overwritten
+     secnumber_suffix = ". "
+ 
+-    keyboard_re = re.compile(r'([-+^])')
++    keyboard_re = re.compile(r'(?<=.)([-+^])(?=.)')
+ 
+     def __init__(self, document: nodes.document, builder: "StandaloneHTMLBuilder") -> None:
+         super().__init__(document, builder)

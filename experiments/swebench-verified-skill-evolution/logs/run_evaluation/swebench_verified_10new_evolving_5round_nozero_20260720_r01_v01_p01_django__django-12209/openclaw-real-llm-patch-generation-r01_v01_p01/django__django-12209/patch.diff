@@ -1,0 +1,22 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 6f5a3b5..6b1c7f9 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -919,7 +919,7 @@ class Model:
+             force_insert = True
+         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.
+         if pk_set and not force_insert:
+-            base_qs = cls._base_manager.using(using)
++            base_qs = cls._base_manager.using(using)
+             values = [
+                 (
+                     f,
+@@ -932,7 +932,8 @@ class Model:
+             forced_update = update_fields or force_update
+             updated = self._do_update(base_qs, using, pk_val, values, update_fields,
+                                       forced_update)
+-            if force_update and not updated:
++            if force_update and not updated:
+                 raise DatabaseError("Forced update did not affect any rows.")
+             if update_fields and not updated:
+                 raise DatabaseError("Save with update_fields did not affect any rows.")

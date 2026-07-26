@@ -1,0 +1,51 @@
+2026-07-15 02:57:43,431 - INFO - Environment image sweb.env.py.x86_64.a33dddf55cdff5d8e23374:latest found for django__django-15863
+Building instance image sweb.eval.x86_64.django__django-15863:latest for django__django-15863
+2026-07-15 03:05:44,677 - INFO - Creating container for django__django-15863...
+2026-07-15 03:05:44,781 - INFO - Container for django__django-15863 created: 74d4f8b8702b28f6c09d9eaf649522ab064ba3d2913f750e9aeea72d8bb4f9b1
+2026-07-15 03:05:44,883 - INFO - Container for django__django-15863 started: 74d4f8b8702b28f6c09d9eaf649522ab064ba3d2913f750e9aeea72d8bb4f9b1
+2026-07-15 03:05:44,884 - INFO - Intermediate patch for django__django-15863 written to logs/run_evaluation/swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-15863__evolving_skill_r01_v01_p01_django__django-15863/openclaw-real-llm-patch-generation-r01_v01_p01/django__django-15863/patch.diff, now applying to container...
+2026-07-15 03:05:45,056 - INFO - Failed to apply patch to container: git apply --verbose
+2026-07-15 03:05:45,148 - INFO - Failed to apply patch to container: git apply --verbose --reject
+2026-07-15 03:05:45,212 - INFO - >>>>> Applied Patch:
+patching file django/template/defaultfilters.py
+Hunk #1 succeeded at 152 with fuzz 1 (offset -12 lines).
+
+2026-07-15 03:05:45,995 - INFO - Git diff before:
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 7a5b28d159..225dd44ff4 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -152,7 +152,7 @@ def floatformat(text, arg=-1):
+             arg = arg[:-1] or -1
+     try:
+         input_val = repr(text)
+-        d = Decimal(input_val)
++        d = text if isinstance(text, Decimal) else Decimal(input_val)
+     except InvalidOperation:
+         try:
+             d = Decimal(str(float(text)))
+2026-07-15 03:05:45,996 - INFO - Eval script for django__django-15863 written to logs/run_evaluation/swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-15863__evolving_skill_r01_v01_p01_django__django-15863/openclaw-real-llm-patch-generation-r01_v01_p01/django__django-15863/eval.sh; copying to container...
+2026-07-15 03:05:52,440 - INFO - Test runtime: 6.38 seconds
+2026-07-15 03:05:52,441 - INFO - Test output for django__django-15863 written to logs/run_evaluation/swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-15863__evolving_skill_r01_v01_p01_django__django-15863/openclaw-real-llm-patch-generation-r01_v01_p01/django__django-15863/test_output.txt
+2026-07-15 03:05:52,548 - INFO - Git diff after:
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 7a5b28d159..225dd44ff4 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -152,7 +152,7 @@ def floatformat(text, arg=-1):
+             arg = arg[:-1] or -1
+     try:
+         input_val = repr(text)
+-        d = Decimal(input_val)
++        d = text if isinstance(text, Decimal) else Decimal(input_val)
+     except InvalidOperation:
+         try:
+             d = Decimal(str(float(text)))
+2026-07-15 03:05:52,548 - INFO - Grading answer for django__django-15863...
+2026-07-15 03:05:52,550 - INFO - report: {'django__django-15863': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_inputs (template_tests.filter_tests.test_floatformat.FunctionTests)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_floatformat01 (template_tests.filter_tests.test_floatformat.FloatformatTests)', 'test_floatformat02 (template_tests.filter_tests.test_floatformat.FloatformatTests)', 'test_float_dunder_method (template_tests.filter_tests.test_floatformat.FunctionTests)', 'test_force_grouping (template_tests.filter_tests.test_floatformat.FunctionTests)', 'test_infinity (template_tests.filter_tests.test_floatformat.FunctionTests)', '#15789', 'test_negative_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests)', 'test_unlocalize (template_tests.filter_tests.test_floatformat.FunctionTests)', 'test_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-15863: resolved: True
+2026-07-15 03:05:52,551 - INFO - Attempting to stop container sweb.eval.django__django-15863.swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-15863__evolving_skill_r01_v01_p01_django__django-15863...
+2026-07-15 03:06:07,718 - INFO - Attempting to remove container sweb.eval.django__django-15863.swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-15863__evolving_skill_r01_v01_p01_django__django-15863...
+2026-07-15 03:06:07,739 - INFO - Container sweb.eval.django__django-15863.swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-15863__evolving_skill_r01_v01_p01_django__django-15863 removed.
+2026-07-15 03:06:07,739 - INFO - Attempting to remove image sweb.eval.x86_64.django__django-15863:latest...
+2026-07-15 03:06:07,871 - INFO - Image sweb.eval.x86_64.django__django-15863:latest removed.

@@ -1,0 +1,48 @@
+2026-07-13 00:53:34,650 - INFO - Environment image sweb.env.py.x86_64.aa92880033da20ca313928:latest found for scikit-learn__scikit-learn-14141
+Building instance image sweb.eval.x86_64.scikit-learn__scikit-learn-14141:latest for scikit-learn__scikit-learn-14141
+2026-07-13 01:00:15,510 - INFO - Creating container for scikit-learn__scikit-learn-14141...
+2026-07-13 01:00:15,571 - INFO - Container for scikit-learn__scikit-learn-14141 created: d310085f689fa70abae7707e6b907e6796ce985a8a78fcb5207154bb7aa015cf
+2026-07-13 01:00:15,647 - INFO - Container for scikit-learn__scikit-learn-14141 started: d310085f689fa70abae7707e6b907e6796ce985a8a78fcb5207154bb7aa015cf
+2026-07-13 01:00:15,650 - INFO - Intermediate patch for scikit-learn__scikit-learn-14141 written to logs/run_evaluation/real_llm_2short_5round_20260713__scikit-learn__scikit-learn-14141_r01_v01_p02_scikit-learn__scikit-learn-14141/openclaw-real-llm-patch-generation-r01_v01_p02/scikit-learn__scikit-learn-14141/patch.diff, now applying to container...
+2026-07-13 01:00:15,848 - INFO - >>>>> Applied Patch:
+Checking patch sklearn/utils/_show_versions.py...
+Hunk #1 succeeded at 45 (offset 10 lines).
+Applied patch sklearn/utils/_show_versions.py cleanly.
+
+2026-07-13 01:00:16,038 - INFO - Git diff before:
+diff --git a/sklearn/utils/_show_versions.py b/sklearn/utils/_show_versions.py
+index e5d3141bf..bb6194ddb 100644
+--- a/sklearn/utils/_show_versions.py
++++ b/sklearn/utils/_show_versions.py
+@@ -45,6 +45,7 @@ def _get_deps_info():
+         "sklearn",
+         "numpy",
+         "scipy",
++        "joblib",
+         "Cython",
+         "pandas",
+         "matplotlib",
+2026-07-13 01:00:16,039 - INFO - Eval script for scikit-learn__scikit-learn-14141 written to logs/run_evaluation/real_llm_2short_5round_20260713__scikit-learn__scikit-learn-14141_r01_v01_p02_scikit-learn__scikit-learn-14141/openclaw-real-llm-patch-generation-r01_v01_p02/scikit-learn__scikit-learn-14141/eval.sh; copying to container...
+2026-07-13 01:00:20,335 - INFO - Test runtime: 4.25 seconds
+2026-07-13 01:00:20,335 - INFO - Test output for scikit-learn__scikit-learn-14141 written to logs/run_evaluation/real_llm_2short_5round_20260713__scikit-learn__scikit-learn-14141_r01_v01_p02_scikit-learn__scikit-learn-14141/openclaw-real-llm-patch-generation-r01_v01_p02/scikit-learn__scikit-learn-14141/test_output.txt
+2026-07-13 01:00:20,404 - INFO - Git diff after:
+diff --git a/sklearn/utils/_show_versions.py b/sklearn/utils/_show_versions.py
+index e5d3141bf..bb6194ddb 100644
+--- a/sklearn/utils/_show_versions.py
++++ b/sklearn/utils/_show_versions.py
+@@ -45,6 +45,7 @@ def _get_deps_info():
+         "sklearn",
+         "numpy",
+         "scipy",
++        "joblib",
+         "Cython",
+         "pandas",
+         "matplotlib",
+2026-07-13 01:00:20,404 - INFO - Grading answer for scikit-learn__scikit-learn-14141...
+2026-07-13 01:00:20,409 - INFO - report: {'scikit-learn__scikit-learn-14141': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['sklearn/utils/tests/test_show_versions.py::test_get_deps_info'], 'failure': []}, 'PASS_TO_PASS': {'success': ['sklearn/utils/tests/test_show_versions.py::test_get_sys_info', 'sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-14141: resolved: True
+2026-07-13 01:00:20,410 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-14141.real_llm_2short_5round_20260713__scikit-learn__scikit-learn-14141_r01_v01_p02_scikit-learn__scikit-learn-14141...
+2026-07-13 01:00:35,565 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-14141.real_llm_2short_5round_20260713__scikit-learn__scikit-learn-14141_r01_v01_p02_scikit-learn__scikit-learn-14141...
+2026-07-13 01:00:35,577 - INFO - Container sweb.eval.scikit-learn__scikit-learn-14141.real_llm_2short_5round_20260713__scikit-learn__scikit-learn-14141_r01_v01_p02_scikit-learn__scikit-learn-14141 removed.
+2026-07-13 01:00:35,577 - INFO - Attempting to remove image sweb.eval.x86_64.scikit-learn__scikit-learn-14141:latest...
+2026-07-13 01:00:35,652 - INFO - Image sweb.eval.x86_64.scikit-learn__scikit-learn-14141:latest removed.

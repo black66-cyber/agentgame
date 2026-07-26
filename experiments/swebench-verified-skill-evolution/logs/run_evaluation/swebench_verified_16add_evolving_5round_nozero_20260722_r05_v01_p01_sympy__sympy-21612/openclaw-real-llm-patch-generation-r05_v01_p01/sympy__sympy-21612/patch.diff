@@ -1,0 +1,13 @@
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -286,7 +286,9 @@ class StrPrinter(Printer):
+         if not b:
+             return sign + '*'.join(a_str)
+         elif len(b) == 1:
+-            return sign + '*'.join(a_str) + "/" + b_str[0]
++            if b[0].is_Mul:
++                return sign + '*'.join(a_str) + "/(%s)" % b_str[0]
++            return sign + '*'.join(a_str) + "/" + b_str[0]
+         else:
+             return sign + '*'.join(a_str) + "/(%s)" % '*'.join(b_str)

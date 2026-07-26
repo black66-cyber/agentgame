@@ -1,0 +1,12 @@
+diff --git a/django/apps/registry.py b/django/apps/registry.py
+index 0683f3ad3c..f0f20c349d 100644
+--- a/django/apps/registry.py
++++ b/django/apps/registry.py
+@@ -370,6 +370,7 @@ class Apps:
+         """
+         self.get_swappable_settings_name.cache_clear()
+         self.get_models.cache_clear()
++        self.get_swappable_settings_name.cache_clear()
+         if self.ready:
+             # Circumvent self.get_models() to prevent that the cache is refilled.
+             # This particularly prevents that an empty value is cached while cloning.

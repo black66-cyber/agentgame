@@ -1,0 +1,1654 @@
+2026-07-15 02:09:51,152 - INFO - Building image sweb.eval.x86_64.matplotlib__matplotlib-23314:latest
+Using dockerfile:
+FROM --platform=linux/x86_64 sweb.env.py.x86_64.7037e8c448a4b8ebfe9b13:latest
+
+COPY ./setup_repo.sh /root/
+RUN sed -i -e 's/\r$//' /root/setup_repo.sh
+RUN /bin/bash /root/setup_repo.sh
+
+WORKDIR /testbed/
+
+Adding (1) setup scripts to image build repo
+2026-07-15 02:09:51,152 - INFO - [SETUP SCRIPT] setup_repo.sh:
+#!/bin/bash
+set -euxo pipefail
+git clone -o origin  --single-branch https://github.com/matplotlib/matplotlib /testbed
+chmod -R 777 /testbed
+cd /testbed
+git reset --hard 97fc1154992f64cfb2f86321155a7404efeb2d8a
+git remote remove origin
+TARGET_TIMESTAMP=$(git show -s --format=%ci 97fc1154992f64cfb2f86321155a7404efeb2d8a)
+git tag -l | while read tag; do TAG_COMMIT=$(git rev-list -n 1 "$tag"); TAG_TIME=$(git show -s --format=%ci "$TAG_COMMIT"); if [[ "$TAG_TIME" > "$TARGET_TIMESTAMP" ]]; then git tag -d "$tag"; fi; done
+git reflog expire --expire=now --all
+git gc --prune=now --aggressive
+AFTER_TIMESTAMP=$(date -d "$TARGET_TIMESTAMP + 1 second" '+%Y-%m-%d %H:%M:%S')
+COMMIT_COUNT=$(git log --oneline --all --since="$AFTER_TIMESTAMP" | wc -l)
+[ "$COMMIT_COUNT" -eq 0 ] || exit 1
+source /opt/miniconda3/bin/activate
+conda activate testbed
+echo "Current environment: $CONDA_DEFAULT_ENV"
+apt-get -y update && apt-get -y upgrade && DEBIAN_FRONTEND=noninteractive apt-get install -y imagemagick ffmpeg texlive texlive-latex-extra texlive-fonts-recommended texlive-xetex texlive-luatex cm-super dvipng
+QHULL_URL="http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz"
+QHULL_TAR="/tmp/qhull-2020-src-8.0.2.tgz"
+QHULL_BUILD_DIR="/testbed/build"
+wget -O "$QHULL_TAR" "$QHULL_URL"
+mkdir -p "$QHULL_BUILD_DIR"
+tar -xvzf "$QHULL_TAR" -C "$QHULL_BUILD_DIR"
+python -m pip install -e .
+git config --global user.email setup@swebench.config
+git config --global user.name SWE-bench
+git commit --allow-empty -am SWE-bench
+
+2026-07-15 02:09:51,153 - INFO - Building docker image sweb.eval.x86_64.matplotlib__matplotlib-23314:latest in logs/build_images/instances/sweb.eval.x86_64.matplotlib__matplotlib-23314__latest with platform linux/x86_64
+2026-07-15 02:09:51,619 - INFO - Step 1/5 : FROM --platform=linux/x86_64 sweb.env.py.x86_64.7037e8c448a4b8ebfe9b13:latest
+2026-07-15 02:09:51,619 - INFO - 
+2026-07-15 02:09:51,626 - INFO - ---> d03f05f45873
+2026-07-15 02:09:51,626 - INFO - Step 2/5 : COPY ./setup_repo.sh /root/
+2026-07-15 02:09:51,626 - INFO - 
+2026-07-15 02:10:05,190 - INFO - ---> cde0b2bf4f18
+2026-07-15 02:10:05,192 - INFO - Step 3/5 : RUN sed -i -e 's/\r$//' /root/setup_repo.sh
+2026-07-15 02:10:05,193 - INFO - 
+2026-07-15 02:10:05,234 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-15 02:10:05,234 - INFO - ---> Running in 638fdc46df60
+2026-07-15 02:10:18,631 - INFO - ---> Removed intermediate container 638fdc46df60
+2026-07-15 02:10:18,634 - INFO - ---> 826fae887703
+2026-07-15 02:10:18,635 - INFO - Step 4/5 : RUN /bin/bash /root/setup_repo.sh
+2026-07-15 02:10:18,635 - INFO - 
+2026-07-15 02:10:18,682 - INFO - ---> [Warning] The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+2026-07-15 02:10:18,682 - INFO - ---> Running in dbe7153ad87a
+2026-07-15 02:10:18,800 - INFO - + git clone -o origin --single-branch https://github.com/matplotlib/matplotlib /testbed
+2026-07-15 02:10:18,817 - INFO - Cloning into '/testbed'...
+2026-07-15 02:19:31,080 - INFO - + chmod -R 777 /testbed
+2026-07-15 02:19:31,092 - INFO - + cd /testbed
+2026-07-15 02:19:31,092 - INFO - + git reset --hard 97fc1154992f64cfb2f86321155a7404efeb2d8a
+2026-07-15 02:19:31,588 - INFO - HEAD is now at 97fc115499 Merge pull request #23286 from oscargus/pdfurlrefactor
+2026-07-15 02:19:31,590 - INFO - + git remote remove origin
+2026-07-15 02:19:31,618 - INFO - ++ git show -s --format=%ci 97fc1154992f64cfb2f86321155a7404efeb2d8a
+2026-07-15 02:19:31,652 - INFO - + TARGET_TIMESTAMP='2022-06-20 18:18:00 +0200'
+2026-07-15 02:19:31,653 - INFO - + git tag -l
+2026-07-15 02:19:31,654 - INFO - + read tag
+2026-07-15 02:19:31,676 - INFO - ++ git rev-list -n 1 v0.91.2
+2026-07-15 02:19:31,704 - INFO - + TAG_COMMIT=eb09eed0f9386609f2bd375ca57cac761b338f64
+2026-07-15 02:19:31,705 - INFO - ++ git show -s --format=%ci eb09eed0f9386609f2bd375ca57cac761b338f64
+2026-07-15 02:19:31,737 - INFO - + TAG_TIME='2008-01-06 18:28:17 +0000'
+2026-07-15 02:19:31,738 - INFO - + [[ 2008-01-06 18:28:17 +0000 > 2022-06-20 18:18:00 +0200 ]]
+2026-07-15 02:19:31,738 - INFO - + read tag
+2026-07-15 02:19:31,739 - INFO - ++ git rev-list -n 1 v0.91.3
+2026-07-15 02:19:31,766 - INFO - + TAG_COMMIT=562ec2c5fc1bde61e81d9f2cec0fe03c1058df00
+2026-07-15 02:19:31,767 - INFO - ++ git show -s --format=%ci 562ec2c5fc1bde61e81d9f2cec0fe03c1058df00
+2026-07-15 02:19:31,800 - INFO - + TAG_TIME='2008-05-30 03:07:39 +0000'
++ [[ 2008-05-30 03:07:39 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:31,800 - INFO - ++ git rev-list -n 1 v0.91.4
+2026-07-15 02:19:31,828 - INFO - + TAG_COMMIT=1ee56a8402a7573615b377126b5084adbbae9c0b
+2026-07-15 02:19:31,828 - INFO - ++ git show -s --format=%ci 1ee56a8402a7573615b377126b5084adbbae9c0b
+2026-07-15 02:19:31,861 - INFO - + TAG_TIME='2008-06-23 02:11:08 +0000'
++ [[ 2008-06-23 02:11:08 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:31,862 - INFO - ++ git rev-list -n 1 v0.98.0
+2026-07-15 02:19:31,889 - INFO - + TAG_COMMIT=f42da8a909d00343f99906e270dd9d64b27cb10e
+2026-07-15 02:19:31,889 - INFO - ++ git show -s --format=%ci f42da8a909d00343f99906e270dd9d64b27cb10e
+2026-07-15 02:19:31,927 - INFO - + TAG_TIME='2008-05-30 03:09:53 +0000'
++ [[ 2008-05-30 03:09:53 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:31,927 - INFO - ++ git rev-list -n 1 v0.98.1
+2026-07-15 02:19:31,955 - INFO - + TAG_COMMIT=a8386f8c4afb6aee6f28ab7c46b9592155eadf28
+2026-07-15 02:19:31,956 - INFO - ++ git show -s --format=%ci a8386f8c4afb6aee6f28ab7c46b9592155eadf28
+2026-07-15 02:19:31,988 - INFO - + TAG_TIME='2008-06-23 01:32:18 +0000'
++ [[ 2008-06-23 01:32:18 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:31,989 - INFO - ++ git rev-list -n 1 v0.98.2
+2026-07-15 02:19:32,016 - INFO - + TAG_COMMIT=ca27821ea5fcad5e5fdf3431fc96ea0037799945
+2026-07-15 02:19:32,017 - INFO - ++ git show -s --format=%ci ca27821ea5fcad5e5fdf3431fc96ea0037799945
+2026-07-15 02:19:32,051 - INFO - + TAG_TIME='2008-06-24 18:13:40 +0000'
++ [[ 2008-06-24 18:13:40 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,051 - INFO - ++ git rev-list -n 1 v0.98.3
+2026-07-15 02:19:32,079 - INFO - + TAG_COMMIT=cfadd363b1d9ad0a5975a29f4866c009f1a38b07
+2026-07-15 02:19:32,080 - INFO - ++ git show -s --format=%ci cfadd363b1d9ad0a5975a29f4866c009f1a38b07
+2026-07-15 02:19:32,113 - INFO - + TAG_TIME='2008-08-03 17:56:58 +0000'
++ [[ 2008-08-03 17:56:58 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,113 - INFO - ++ git rev-list -n 1 v0.99.0
+2026-07-15 02:19:32,141 - INFO - + TAG_COMMIT=3f1a8dd40ca750962c1ceebd891123da873ee79d
+2026-07-15 02:19:32,141 - INFO - ++ git show -s --format=%ci 3f1a8dd40ca750962c1ceebd891123da873ee79d
+2026-07-15 02:19:32,174 - INFO - + TAG_TIME='2009-08-06 12:02:33 +0000'
++ [[ 2009-08-06 12:02:33 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,175 - INFO - ++ git rev-list -n 1 v0.99.0.rc1
+2026-07-15 02:19:32,202 - INFO - + TAG_COMMIT=ac387d18b7b4aa1fbf3d2b4e1180a634281eb51a
+2026-07-15 02:19:32,203 - INFO - ++ git show -s --format=%ci ac387d18b7b4aa1fbf3d2b4e1180a634281eb51a
+2026-07-15 02:19:32,245 - INFO - + TAG_TIME='2009-07-31 13:33:06 +0000'
++ [[ 2009-07-31 13:33:06 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,246 - INFO - ++ git rev-list -n 1 v1.0.0
+2026-07-15 02:19:32,274 - INFO - + TAG_COMMIT=668a769fb6ef399476d573bf86cceb2fa9168495
+2026-07-15 02:19:32,275 - INFO - ++ git show -s --format=%ci 668a769fb6ef399476d573bf86cceb2fa9168495
+2026-07-15 02:19:32,309 - INFO - + TAG_TIME='2010-07-06 13:56:31 +0000'
++ [[ 2010-07-06 13:56:31 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,310 - INFO - ++ git rev-list -n 1 v1.0.1
+2026-07-15 02:19:32,337 - INFO - + TAG_COMMIT=a9f3f3a50745a1ca0e666bb1b6d0b9d782553dd9
+2026-07-15 02:19:32,338 - INFO - ++ git show -s --format=%ci a9f3f3a50745a1ca0e666bb1b6d0b9d782553dd9
+2026-07-15 02:19:32,375 - INFO - + TAG_TIME='2011-01-06 13:50:07 +0000'
++ [[ 2011-01-06 13:50:07 +0000 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,375 - INFO - ++ git rev-list -n 1 v1.1.0
+2026-07-15 02:19:32,403 - INFO - + TAG_COMMIT=0fc9830fe946f6221e9ceff2910cd0c2118b0965
+2026-07-15 02:19:32,404 - INFO - ++ git show -s --format=%ci 0fc9830fe946f6221e9ceff2910cd0c2118b0965
+2026-07-15 02:19:32,436 - INFO - + TAG_TIME='2011-10-06 11:55:41 -0400'
++ [[ 2011-10-06 11:55:41 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,437 - INFO - ++ git rev-list -n 1 v1.1.0-rc1
+2026-07-15 02:19:32,464 - INFO - + TAG_COMMIT=6ada57f7309121f16cf55ead0930e96966599b2f
+2026-07-15 02:19:32,465 - INFO - ++ git show -s --format=%ci 6ada57f7309121f16cf55ead0930e96966599b2f
+2026-07-15 02:19:32,497 - INFO - + TAG_TIME='2011-09-24 12:13:51 -0500'
++ [[ 2011-09-24 12:13:51 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,498 - INFO - ++ git rev-list -n 1 v1.1.1
+2026-07-15 02:19:32,525 - INFO - + TAG_COMMIT=7e47149a7b05f8e5cf1cc899a7e4e7c90dd4244f
+2026-07-15 02:19:32,525 - INFO - ++ git show -s --format=%ci 7e47149a7b05f8e5cf1cc899a7e4e7c90dd4244f
+2026-07-15 02:19:32,558 - INFO - + TAG_TIME='2012-06-30 12:33:22 -0700'
++ [[ 2012-06-30 12:33:22 -0700 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,559 - INFO - ++ git rev-list -n 1 v1.1.1-rc2
+2026-07-15 02:19:32,586 - INFO - + TAG_COMMIT=97f713098a71c70d70c46602794c2a0fd126b614
+2026-07-15 02:19:32,587 - INFO - ++ git show -s --format=%ci 97f713098a71c70d70c46602794c2a0fd126b614
+2026-07-15 02:19:32,620 - INFO - + TAG_TIME='2012-06-09 13:31:42 -0700'
++ [[ 2012-06-09 13:31:42 -0700 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,621 - INFO - ++ git rev-list -n 1 v1.2.0
+2026-07-15 02:19:32,648 - INFO - + TAG_COMMIT=85b020cfc259193eb9a25d5280e8f0c577fc22f1
+2026-07-15 02:19:32,648 - INFO - ++ git show -s --format=%ci 85b020cfc259193eb9a25d5280e8f0c577fc22f1
+2026-07-15 02:19:32,681 - INFO - + TAG_TIME='2012-11-08 11:38:38 -0500'
++ [[ 2012-11-08 11:38:38 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,681 - INFO - ++ git rev-list -n 1 v1.2.0rc1
+2026-07-15 02:19:32,709 - INFO - + TAG_COMMIT=bda6dd9feab86d437f5ade4cea089420160bd238
+2026-07-15 02:19:32,710 - INFO - ++ git show -s --format=%ci bda6dd9feab86d437f5ade4cea089420160bd238
+2026-07-15 02:19:32,742 - INFO - + TAG_TIME='2012-09-12 10:32:55 -0400'
++ [[ 2012-09-12 10:32:55 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,743 - INFO - ++ git rev-list -n 1 v1.2.0rc2
+2026-07-15 02:19:32,770 - INFO - + TAG_COMMIT=656c88f3e5467f087125efb2cbff65fa0332092e
+2026-07-15 02:19:32,771 - INFO - ++ git show -s --format=%ci 656c88f3e5467f087125efb2cbff65fa0332092e
+2026-07-15 02:19:32,803 - INFO - + TAG_TIME='2012-09-19 13:33:32 -0400'
++ [[ 2012-09-19 13:33:32 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,803 - INFO - ++ git rev-list -n 1 v1.2.0rc3
+2026-07-15 02:19:32,831 - INFO - + TAG_COMMIT=60ba70f9b50fa9d373e8857a01d07a55aaa36ba9
+2026-07-15 02:19:32,831 - INFO - ++ git show -s --format=%ci 60ba70f9b50fa9d373e8857a01d07a55aaa36ba9
+2026-07-15 02:19:32,864 - INFO - + TAG_TIME='2012-10-30 09:31:51 -0400'
++ [[ 2012-10-30 09:31:51 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,865 - INFO - ++ git rev-list -n 1 v1.2.1
+2026-07-15 02:19:32,893 - INFO - + TAG_COMMIT=8a17df09af8af05bde97532603fff9e6068e328e
+2026-07-15 02:19:32,893 - INFO - ++ git show -s --format=%ci 8a17df09af8af05bde97532603fff9e6068e328e
+2026-07-15 02:19:32,929 - INFO - + TAG_TIME='2013-03-26 10:21:49 -0400'
++ [[ 2013-03-26 10:21:49 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,930 - INFO - ++ git rev-list -n 1 v1.3.0
+2026-07-15 02:19:32,958 - INFO - + TAG_COMMIT=1614a0d392076296a8333bb89e9188c1a8ccae76
+2026-07-15 02:19:32,959 - INFO - ++ git show -s --format=%ci 1614a0d392076296a8333bb89e9188c1a8ccae76
+2026-07-15 02:19:32,992 - INFO - + TAG_TIME='2013-07-31 11:34:06 -0400'
++ [[ 2013-07-31 11:34:06 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:32,992 - INFO - ++ git rev-list -n 1 v1.3.0rc1
+2026-07-15 02:19:33,020 - INFO - + TAG_COMMIT=8a090dc86c6b4720ffe5b867c18b49fce760eb63
+2026-07-15 02:19:33,020 - INFO - ++ git show -s --format=%ci 8a090dc86c6b4720ffe5b867c18b49fce760eb63
+2026-07-15 02:19:33,053 - INFO - + TAG_TIME='2013-05-29 14:21:53 -0400'
++ [[ 2013-05-29 14:21:53 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,054 - INFO - ++ git rev-list -n 1 v1.3.0rc2
+2026-07-15 02:19:33,081 - INFO - + TAG_COMMIT=b43d5f512c22d37c0570d88b396ee51bedefa8b7
+2026-07-15 02:19:33,082 - INFO - ++ git show -s --format=%ci b43d5f512c22d37c0570d88b396ee51bedefa8b7
+2026-07-15 02:19:33,115 - INFO - + TAG_TIME='2013-05-29 15:59:12 -0400'
++ [[ 2013-05-29 15:59:12 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,115 - INFO - ++ git rev-list -n 1 v1.3.0rc3
+2026-07-15 02:19:33,143 - INFO - + TAG_COMMIT=c371e639489d55b8099fb05c381b62b859eb41d8
+2026-07-15 02:19:33,143 - INFO - ++ git show -s --format=%ci c371e639489d55b8099fb05c381b62b859eb41d8
+2026-07-15 02:19:33,176 - INFO - + TAG_TIME='2013-06-18 15:14:41 -0400'
++ [[ 2013-06-18 15:14:41 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,177 - INFO - ++ git rev-list -n 1 v1.3.0rc4
+2026-07-15 02:19:33,208 - INFO - + TAG_COMMIT=03e093686ecb4d74627ee49f5561b0d9c924bd4d
+2026-07-15 02:19:33,210 - INFO - ++ git show -s --format=%ci 03e093686ecb4d74627ee49f5561b0d9c924bd4d
+2026-07-15 02:19:33,253 - INFO - + TAG_TIME='2013-06-21 13:37:13 -0400'
++ [[ 2013-06-21 13:37:13 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,254 - INFO - ++ git rev-list -n 1 v1.3.0rc5
+2026-07-15 02:19:33,284 - INFO - + TAG_COMMIT=53e2237e865d7aab3986da466c223535df0e6dc7
+2026-07-15 02:19:33,284 - INFO - ++ git show -s --format=%ci 53e2237e865d7aab3986da466c223535df0e6dc7
+2026-07-15 02:19:33,317 - INFO - + TAG_TIME='2013-07-19 12:20:51 -0400'
++ [[ 2013-07-19 12:20:51 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,318 - INFO - ++ git rev-list -n 1 v1.3.1rc1
+2026-07-15 02:19:33,346 - INFO - + TAG_COMMIT=cb2e0b8ac1070780bbbafba005dd2e63002d9e05
+2026-07-15 02:19:33,347 - INFO - ++ git show -s --format=%ci cb2e0b8ac1070780bbbafba005dd2e63002d9e05
+2026-07-15 02:19:33,379 - INFO - + TAG_TIME='2013-09-27 13:02:39 -0400'
++ [[ 2013-09-27 13:02:39 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,380 - INFO - ++ git rev-list -n 1 v1.3.1rc2
+2026-07-15 02:19:33,407 - INFO - + TAG_COMMIT=498e249c025558d48ca88568ee10c8c1eafb9fb9
+2026-07-15 02:19:33,408 - INFO - ++ git show -s --format=%ci 498e249c025558d48ca88568ee10c8c1eafb9fb9
+2026-07-15 02:19:33,441 - INFO - + TAG_TIME='2013-09-30 10:27:22 -0400'
++ [[ 2013-09-30 10:27:22 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,441 - INFO - ++ git rev-list -n 1 v1.4.0
+2026-07-15 02:19:33,469 - INFO - + TAG_COMMIT=a451e2c3af6fb4fd0e707ad7bfc3bd59b1f2715f
+2026-07-15 02:19:33,470 - INFO - ++ git show -s --format=%ci a451e2c3af6fb4fd0e707ad7bfc3bd59b1f2715f
+2026-07-15 02:19:33,502 - INFO - + TAG_TIME='2014-08-25 22:24:27 -0400'
++ [[ 2014-08-25 22:24:27 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,503 - INFO - ++ git rev-list -n 1 v1.4.0rc1
+2026-07-15 02:19:33,530 - INFO - + TAG_COMMIT=047c60a123051eb0c3ed5290f0e105eadc58498f
+2026-07-15 02:19:33,530 - INFO - ++ git show -s --format=%ci 047c60a123051eb0c3ed5290f0e105eadc58498f
+2026-07-15 02:19:33,567 - INFO - + TAG_TIME='2014-07-13 00:34:39 -0400'
++ [[ 2014-07-13 00:34:39 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,567 - INFO - ++ git rev-list -n 1 v1.4.0rc2
+2026-07-15 02:19:33,595 - INFO - + TAG_COMMIT=cfb3db63e99fc401503173eac4b67c1cc8fc9339
+2026-07-15 02:19:33,596 - INFO - ++ git show -s --format=%ci cfb3db63e99fc401503173eac4b67c1cc8fc9339
+2026-07-15 02:19:33,628 - INFO - + TAG_TIME='2014-07-26 09:18:30 -0400'
++ [[ 2014-07-26 09:18:30 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,628 - INFO - ++ git rev-list -n 1 v1.4.0rc3
+2026-07-15 02:19:33,655 - INFO - + TAG_COMMIT=3cd34f68ce189eb5c401067f5ce40bafc3c600bd
+2026-07-15 02:19:33,656 - INFO - ++ git show -s --format=%ci 3cd34f68ce189eb5c401067f5ce40bafc3c600bd
+2026-07-15 02:19:33,688 - INFO - + TAG_TIME='2014-08-09 16:43:54 -0400'
++ [[ 2014-08-09 16:43:54 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,689 - INFO - ++ git rev-list -n 1 v1.4.0rc4
+2026-07-15 02:19:33,716 - INFO - + TAG_COMMIT=756ae996cdaeba23a3a04cd588da381ba43e18fa
+2026-07-15 02:19:33,716 - INFO - ++ git show -s --format=%ci 756ae996cdaeba23a3a04cd588da381ba43e18fa
+2026-07-15 02:19:33,749 - INFO - + TAG_TIME='2014-08-17 15:52:23 -0400'
++ [[ 2014-08-17 15:52:23 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,749 - INFO - ++ git rev-list -n 1 v1.4.1
+2026-07-15 02:19:33,776 - INFO - + TAG_COMMIT=809e627f55b83849982c7071891383c0c566c7f5
+2026-07-15 02:19:33,777 - INFO - ++ git show -s --format=%ci 809e627f55b83849982c7071891383c0c566c7f5
+2026-07-15 02:19:33,809 - INFO - + TAG_TIME='2014-10-18 14:26:22 -0400'
++ [[ 2014-10-18 14:26:22 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,810 - INFO - ++ git rev-list -n 1 v1.4.1rc1
+2026-07-15 02:19:33,837 - INFO - + TAG_COMMIT=477c492966adb80741deaec7a1e98e9ba90fcb14
+2026-07-15 02:19:33,838 - INFO - ++ git show -s --format=%ci 477c492966adb80741deaec7a1e98e9ba90fcb14
+2026-07-15 02:19:33,870 - INFO - + TAG_TIME='2014-10-14 11:47:16 -0400'
++ [[ 2014-10-14 11:47:16 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,871 - INFO - ++ git rev-list -n 1 v1.4.2
+2026-07-15 02:19:33,899 - INFO - + TAG_COMMIT=3a828ddb7df3bc597254f875cbbac6aadf48aee0
+2026-07-15 02:19:33,899 - INFO - ++ git show -s --format=%ci 3a828ddb7df3bc597254f875cbbac6aadf48aee0
+2026-07-15 02:19:33,937 - INFO - + TAG_TIME='2014-10-22 21:48:48 -0400'
++ [[ 2014-10-22 21:48:48 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:33,938 - INFO - ++ git rev-list -n 1 v1.4.3
+2026-07-15 02:19:33,972 - INFO - + TAG_COMMIT=21f46ff14ea65eeb725a4fd6c36642dddf3fea79
+2026-07-15 02:19:33,973 - INFO - ++ git show -s --format=%ci 21f46ff14ea65eeb725a4fd6c36642dddf3fea79
+2026-07-15 02:19:34,012 - INFO - + TAG_TIME='2015-02-15 22:50:55 -0500'
++ [[ 2015-02-15 22:50:55 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,013 - INFO - ++ git rev-list -n 1 v1.4.3rc1
+2026-07-15 02:19:34,043 - INFO - + TAG_COMMIT=7ef79196fb16e28a3cc91b63b8be832e4f22e9bb
+2026-07-15 02:19:34,044 - INFO - ++ git show -s --format=%ci 7ef79196fb16e28a3cc91b63b8be832e4f22e9bb
+2026-07-15 02:19:34,081 - INFO - + TAG_TIME='2015-02-01 23:41:29 -0500'
++ [[ 2015-02-01 23:41:29 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,082 - INFO - ++ git rev-list -n 1 v1.5.0
+2026-07-15 02:19:34,110 - INFO - + TAG_COMMIT=a64e2a0219cb5b4a8ed1476c523724d731c67cac
+2026-07-15 02:19:34,111 - INFO - ++ git show -s --format=%ci a64e2a0219cb5b4a8ed1476c523724d731c67cac
+2026-07-15 02:19:34,144 - INFO - + TAG_TIME='2015-10-29 17:35:37 -0400'
++ [[ 2015-10-29 17:35:37 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,144 - INFO - ++ git rev-list -n 1 v1.5.0rc1
+2026-07-15 02:19:34,172 - INFO - + TAG_COMMIT=ab00a04759f5460f4d2176430594ec194d6f624b
+2026-07-15 02:19:34,173 - INFO - ++ git show -s --format=%ci ab00a04759f5460f4d2176430594ec194d6f624b
+2026-07-15 02:19:34,205 - INFO - + TAG_TIME='2015-09-14 23:03:27 -0400'
++ [[ 2015-09-14 23:03:27 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,206 - INFO - ++ git rev-list -n 1 v1.5.0rc2
+2026-07-15 02:19:34,234 - INFO - + TAG_COMMIT=0bbff96d195000bc723192bedc3c3c23a98376f6
+2026-07-15 02:19:34,235 - INFO - ++ git show -s --format=%ci 0bbff96d195000bc723192bedc3c3c23a98376f6
+2026-07-15 02:19:34,267 - INFO - + TAG_TIME='2015-10-02 18:46:01 -0400'
++ [[ 2015-10-02 18:46:01 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,268 - INFO - ++ git rev-list -n 1 v1.5.0rc3
+2026-07-15 02:19:34,295 - INFO - + TAG_COMMIT=e7e08073eb5d6e19476293cbcb3e89831da1a81a
+2026-07-15 02:19:34,296 - INFO - ++ git show -s --format=%ci e7e08073eb5d6e19476293cbcb3e89831da1a81a
+2026-07-15 02:19:34,329 - INFO - + TAG_TIME='2015-10-22 09:53:58 -0400'
++ [[ 2015-10-22 09:53:58 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,329 - INFO - ++ git rev-list -n 1 v1.5.1
+2026-07-15 02:19:34,362 - INFO - + TAG_COMMIT=be91fac9fa2b7250080557e723af75124659da4e
+2026-07-15 02:19:34,362 - INFO - ++ git show -s --format=%ci be91fac9fa2b7250080557e723af75124659da4e
+2026-07-15 02:19:34,400 - INFO - + TAG_TIME='2016-01-10 17:20:20 -0500'
++ [[ 2016-01-10 17:20:20 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,401 - INFO - ++ git rev-list -n 1 v1.5.1rc1
+2026-07-15 02:19:34,429 - INFO - + TAG_COMMIT=9d76fd4e92f00d7a314b4d601a540a0e2513dab3
+2026-07-15 02:19:34,429 - INFO - ++ git show -s --format=%ci 9d76fd4e92f00d7a314b4d601a540a0e2513dab3
+2026-07-15 02:19:34,462 - INFO - + TAG_TIME='2016-01-02 16:38:46 -0500'
++ [[ 2016-01-02 16:38:46 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,462 - INFO - ++ git rev-list -n 1 v1.5.2
+2026-07-15 02:19:34,491 - INFO - + TAG_COMMIT=179de2b384956f8ffa9f073b5a126ff3cd2a9df8
+2026-07-15 02:19:34,491 - INFO - ++ git show -s --format=%ci 179de2b384956f8ffa9f073b5a126ff3cd2a9df8
+2026-07-15 02:19:34,524 - INFO - + TAG_TIME='2016-07-03 11:37:10 -0400'
++ [[ 2016-07-03 11:37:10 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,524 - INFO - ++ git rev-list -n 1 v1.5.2rc1
+2026-07-15 02:19:34,552 - INFO - + TAG_COMMIT=d78d6df942fc6af9c70df5216ade498764f769d0
+2026-07-15 02:19:34,552 - INFO - ++ git show -s --format=%ci d78d6df942fc6af9c70df5216ade498764f769d0
+2026-07-15 02:19:34,585 - INFO - + TAG_TIME='2016-05-22 18:29:06 -0400'
++ [[ 2016-05-22 18:29:06 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,585 - INFO - ++ git rev-list -n 1 v1.5.2rc2
+2026-07-15 02:19:34,613 - INFO - + TAG_COMMIT=b572f64641b7ab91d40e64b1841ce2381cbd2e05
+2026-07-15 02:19:34,613 - INFO - ++ git show -s --format=%ci b572f64641b7ab91d40e64b1841ce2381cbd2e05
+2026-07-15 02:19:34,646 - INFO - + TAG_TIME='2016-05-26 22:19:34 -0400'
++ [[ 2016-05-26 22:19:34 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,646 - INFO - ++ git rev-list -n 1 v1.5.3
+2026-07-15 02:19:34,674 - INFO - + TAG_COMMIT=26382a72ea234ee0efd40543c8ae4a30cffc4f0d
+2026-07-15 02:19:34,675 - INFO - ++ git show -s --format=%ci 26382a72ea234ee0efd40543c8ae4a30cffc4f0d
+2026-07-15 02:19:34,707 - INFO - + TAG_TIME='2016-09-08 22:50:50 -0400'
++ [[ 2016-09-08 22:50:50 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,708 - INFO - ++ git rev-list -n 1 v2.0.0
+2026-07-15 02:19:34,736 - INFO - + TAG_COMMIT=1bfc7551f32f7b42ba50620a837f03e51d5b7c77
+2026-07-15 02:19:34,737 - INFO - ++ git show -s --format=%ci 1bfc7551f32f7b42ba50620a837f03e51d5b7c77
+2026-07-15 02:19:34,769 - INFO - + TAG_TIME='2017-01-16 21:56:43 -0500'
++ [[ 2017-01-16 21:56:43 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,770 - INFO - ++ git rev-list -n 1 v2.0.0b1
+2026-07-15 02:19:34,797 - INFO - + TAG_COMMIT=06dad9b35022fa212eb2de13884fd8d6c37926fb
+2026-07-15 02:19:34,798 - INFO - ++ git show -s --format=%ci 06dad9b35022fa212eb2de13884fd8d6c37926fb
+2026-07-15 02:19:34,830 - INFO - + TAG_TIME='2016-05-30 22:12:52 -0400'
++ [[ 2016-05-30 22:12:52 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,830 - INFO - ++ git rev-list -n 1 v2.0.0b2
+2026-07-15 02:19:34,858 - INFO - + TAG_COMMIT=be2c5fd53598a83a1b0285f6ad5c54e826133745
+2026-07-15 02:19:34,859 - INFO - ++ git show -s --format=%ci be2c5fd53598a83a1b0285f6ad5c54e826133745
+2026-07-15 02:19:34,891 - INFO - + TAG_TIME='2016-07-13 01:14:37 -0500'
++ [[ 2016-07-13 01:14:37 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,892 - INFO - ++ git rev-list -n 1 v2.0.0b3
+2026-07-15 02:19:34,923 - INFO - + TAG_COMMIT=d42e3e9b41f41cabcfd6f88ac5956e2d029d58db
+2026-07-15 02:19:34,924 - INFO - ++ git show -s --format=%ci d42e3e9b41f41cabcfd6f88ac5956e2d029d58db
+2026-07-15 02:19:34,962 - INFO - + TAG_TIME='2016-07-16 18:04:11 -0500'
++ [[ 2016-07-16 18:04:11 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:34,963 - INFO - ++ git rev-list -n 1 v2.0.0b4
+2026-07-15 02:19:34,993 - INFO - + TAG_COMMIT=155f8db0d5fb3a39b7393b6ab255265be3874288
+2026-07-15 02:19:34,994 - INFO - ++ git show -s --format=%ci 155f8db0d5fb3a39b7393b6ab255265be3874288
+2026-07-15 02:19:35,032 - INFO - + TAG_TIME='2016-09-08 23:53:26 -0400'
++ [[ 2016-09-08 23:53:26 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,032 - INFO - ++ git rev-list -n 1 v2.0.0rc1
+2026-07-15 02:19:35,066 - INFO - + TAG_COMMIT=e283a712f418fca48c60fdd93c532168fa9c07b1
+2026-07-15 02:19:35,067 - INFO - ++ git show -s --format=%ci e283a712f418fca48c60fdd93c532168fa9c07b1
+2026-07-15 02:19:35,105 - INFO - + TAG_TIME='2016-12-04 22:59:41 -0500'
++ [[ 2016-12-04 22:59:41 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,106 - INFO - ++ git rev-list -n 1 v2.0.0rc2
+2026-07-15 02:19:35,139 - INFO - + TAG_COMMIT=3a7461e5f5b6fec9491df24bc82cb0a2e20d3f44
+2026-07-15 02:19:35,139 - INFO - ++ git show -s --format=%ci 3a7461e5f5b6fec9491df24bc82cb0a2e20d3f44
+2026-07-15 02:19:35,172 - INFO - + TAG_TIME='2016-12-18 14:40:53 -0500'
++ [[ 2016-12-18 14:40:53 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,173 - INFO - ++ git rev-list -n 1 v2.0.1
+2026-07-15 02:19:35,201 - INFO - + TAG_COMMIT=cef1be3e6e6cb9b0df403fa2869db4f9f75aff09
+2026-07-15 02:19:35,201 - INFO - ++ git show -s --format=%ci cef1be3e6e6cb9b0df403fa2869db4f9f75aff09
+2026-07-15 02:19:35,234 - INFO - + TAG_TIME='2017-05-01 21:56:14 -0400'
++ [[ 2017-05-01 21:56:14 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,234 - INFO - ++ git rev-list -n 1 v2.0.2
+2026-07-15 02:19:35,262 - INFO - + TAG_COMMIT=e175a41cb81880dbc553d9140e6ae5717457afa8
+2026-07-15 02:19:35,263 - INFO - ++ git show -s --format=%ci e175a41cb81880dbc553d9140e6ae5717457afa8
+2026-07-15 02:19:35,295 - INFO - + TAG_TIME='2017-05-09 22:03:30 -0400'
++ [[ 2017-05-09 22:03:30 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,295 - INFO - ++ git rev-list -n 1 v2.1.0
+2026-07-15 02:19:35,323 - INFO - + TAG_COMMIT=b392d46466e98cd6a437e16b52b3ed8de23b0b52
+2026-07-15 02:19:35,323 - INFO - ++ git show -s --format=%ci b392d46466e98cd6a437e16b52b3ed8de23b0b52
+2026-07-15 02:19:35,356 - INFO - + TAG_TIME='2017-10-02 23:50:44 -0700'
++ [[ 2017-10-02 23:50:44 -0700 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,356 - INFO - ++ git rev-list -n 1 v2.1.0rc1
+2026-07-15 02:19:35,384 - INFO - + TAG_COMMIT=f20f43d44185ccfcf6977a4126e1a32e11bd79ab
+2026-07-15 02:19:35,385 - INFO - ++ git show -s --format=%ci f20f43d44185ccfcf6977a4126e1a32e11bd79ab
+2026-07-15 02:19:35,417 - INFO - + TAG_TIME='2017-09-01 01:17:14 -0400'
++ [[ 2017-09-01 01:17:14 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,418 - INFO - ++ git rev-list -n 1 v2.1.1
+2026-07-15 02:19:35,445 - INFO - + TAG_COMMIT=be7e4e46dc010bc237485081b42e541190754285
+2026-07-15 02:19:35,446 - INFO - ++ git show -s --format=%ci be7e4e46dc010bc237485081b42e541190754285
+2026-07-15 02:19:35,478 - INFO - + TAG_TIME='2017-12-09 22:59:43 -0500'
++ [[ 2017-12-09 22:59:43 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,479 - INFO - ++ git rev-list -n 1 v2.1.2
+2026-07-15 02:19:35,507 - INFO - + TAG_COMMIT=24f0d9c47a00c2e58da421c0621eb2e90579e4c6
+2026-07-15 02:19:35,508 - INFO - ++ git show -s --format=%ci 24f0d9c47a00c2e58da421c0621eb2e90579e4c6
+2026-07-15 02:19:35,540 - INFO - + TAG_TIME='2018-01-17 23:21:34 -0500'
++ [[ 2018-01-17 23:21:34 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,541 - INFO - ++ git rev-list -n 1 v2.2.0
+2026-07-15 02:19:35,569 - INFO - + TAG_COMMIT=66e49f9a28f29b9a3a18cd4c6bfd5fdd1836eb0e
+2026-07-15 02:19:35,569 - INFO - ++ git show -s --format=%ci 66e49f9a28f29b9a3a18cd4c6bfd5fdd1836eb0e
+2026-07-15 02:19:35,602 - INFO - + TAG_TIME='2018-03-05 00:07:21 -0500'
++ [[ 2018-03-05 00:07:21 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,603 - INFO - ++ git rev-list -n 1 v2.2.0rc1
+2026-07-15 02:19:35,631 - INFO - + TAG_COMMIT=87871d4a181b6c0c4578b3f4cafb0cb849947842
+2026-07-15 02:19:35,632 - INFO - ++ git show -s --format=%ci 87871d4a181b6c0c4578b3f4cafb0cb849947842
+2026-07-15 02:19:35,664 - INFO - + TAG_TIME='2018-02-11 22:31:36 -0500'
++ [[ 2018-02-11 22:31:36 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,665 - INFO - ++ git rev-list -n 1 v2.2.1
+2026-07-15 02:19:35,692 - INFO - + TAG_COMMIT=1021510fb4bf09680294255527ff07ce7fa3c527
+2026-07-15 02:19:35,693 - INFO - ++ git show -s --format=%ci 1021510fb4bf09680294255527ff07ce7fa3c527
+2026-07-15 02:19:35,725 - INFO - + TAG_TIME='2018-03-16 17:48:59 -0400'
++ [[ 2018-03-16 17:48:59 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,726 - INFO - ++ git rev-list -n 1 v2.2.2
+2026-07-15 02:19:35,754 - INFO - + TAG_COMMIT=b471ee21cbe0d0fdd9cf5142d0a4be01517f4e68
+2026-07-15 02:19:35,755 - INFO - ++ git show -s --format=%ci b471ee21cbe0d0fdd9cf5142d0a4be01517f4e68
+2026-07-15 02:19:35,787 - INFO - + TAG_TIME='2018-03-16 22:56:24 -0400'
++ [[ 2018-03-16 22:56:24 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,788 - INFO - ++ git rev-list -n 1 v2.2.3
+2026-07-15 02:19:35,815 - INFO - + TAG_COMMIT=2e0eb748d3c1b808ed89e86e80a2d1565b4cd896
+2026-07-15 02:19:35,816 - INFO - ++ git show -s --format=%ci 2e0eb748d3c1b808ed89e86e80a2d1565b4cd896
+2026-07-15 02:19:35,848 - INFO - + TAG_TIME='2018-08-09 23:01:31 -0400'
++ [[ 2018-08-09 23:01:31 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,848 - INFO - ++ git rev-list -n 1 v3.0.0
+2026-07-15 02:19:35,877 - INFO - + TAG_COMMIT=0881b9c94f50cf2e81280d61e28bdf252c0f463d
+2026-07-15 02:19:35,877 - INFO - ++ git show -s --format=%ci 0881b9c94f50cf2e81280d61e28bdf252c0f463d
+2026-07-15 02:19:35,912 - INFO - + TAG_TIME='2018-09-17 23:17:52 -0400'
++ [[ 2018-09-17 23:17:52 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,913 - INFO - ++ git rev-list -n 1 v3.0.0rc1
+2026-07-15 02:19:35,946 - INFO - + TAG_COMMIT=df545a043386557f01fa75a1cd231b57688fa727
+2026-07-15 02:19:35,946 - INFO - ++ git show -s --format=%ci df545a043386557f01fa75a1cd231b57688fa727
+2026-07-15 02:19:35,980 - INFO - + TAG_TIME='2018-08-11 16:55:52 -0400'
++ [[ 2018-08-11 16:55:52 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:35,981 - INFO - ++ git rev-list -n 1 v3.0.0rc2
+2026-07-15 02:19:36,009 - INFO - + TAG_COMMIT=b6563c09ce8c22d013179a101fde8f9229d7f1fd
+2026-07-15 02:19:36,010 - INFO - ++ git show -s --format=%ci b6563c09ce8c22d013179a101fde8f9229d7f1fd
+2026-07-15 02:19:36,041 - INFO - + TAG_TIME='2018-08-27 21:27:18 -0400'
++ [[ 2018-08-27 21:27:18 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,042 - INFO - ++ git rev-list -n 1 v3.0.1
+2026-07-15 02:19:36,070 - INFO - + TAG_COMMIT=682e5195fae83393a75c71e84d1434cc9ff255fb
+2026-07-15 02:19:36,071 - INFO - ++ git show -s --format=%ci 682e5195fae83393a75c71e84d1434cc9ff255fb
+2026-07-15 02:19:36,103 - INFO - + TAG_TIME='2018-10-25 11:36:14 -0400'
++ [[ 2018-10-25 11:36:14 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,104 - INFO - ++ git rev-list -n 1 v3.0.2
+2026-07-15 02:19:36,132 - INFO - + TAG_COMMIT=8858a0d1bdd149a0897789e8503ac586be14676d
+2026-07-15 02:19:36,132 - INFO - ++ git show -s --format=%ci 8858a0d1bdd149a0897789e8503ac586be14676d
+2026-07-15 02:19:36,164 - INFO - + TAG_TIME='2018-11-09 20:06:33 -0500'
++ [[ 2018-11-09 20:06:33 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,165 - INFO - ++ git rev-list -n 1 v3.0.3
+2026-07-15 02:19:36,193 - INFO - + TAG_COMMIT=93990abc5c6917a6a82d966ce1a4380d30370b00
+2026-07-15 02:19:36,194 - INFO - ++ git show -s --format=%ci 93990abc5c6917a6a82d966ce1a4380d30370b00
+2026-07-15 02:19:36,226 - INFO - + TAG_TIME='2019-02-25 17:20:29 -0800'
++ [[ 2019-02-25 17:20:29 -0800 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,227 - INFO - ++ git rev-list -n 1 v3.1.0
+2026-07-15 02:19:36,269 - INFO - + TAG_COMMIT=a8f4a742803b5238911b9c3f698f2417c3ac441a
+2026-07-15 02:19:36,270 - INFO - ++ git show -s --format=%ci a8f4a742803b5238911b9c3f698f2417c3ac441a
+2026-07-15 02:19:36,303 - INFO - + TAG_TIME='2019-05-17 21:55:28 -0400'
++ [[ 2019-05-17 21:55:28 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,303 - INFO - ++ git rev-list -n 1 v3.1.0rc1
+2026-07-15 02:19:36,331 - INFO - + TAG_COMMIT=04a9798d4ef3212fdbe1ed41b2ff8128c0dbb678
+2026-07-15 02:19:36,332 - INFO - ++ git show -s --format=%ci 04a9798d4ef3212fdbe1ed41b2ff8128c0dbb678
+2026-07-15 02:19:36,364 - INFO - + TAG_TIME='2019-04-19 17:01:24 -0400'
++ [[ 2019-04-19 17:01:24 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,365 - INFO - ++ git rev-list -n 1 v3.1.0rc2
+2026-07-15 02:19:36,402 - INFO - + TAG_COMMIT=d85e99f7b9b6466cdc45727c55a67780d69eeb10
+2026-07-15 02:19:36,403 - INFO - ++ git show -s --format=%ci d85e99f7b9b6466cdc45727c55a67780d69eeb10
+2026-07-15 02:19:36,435 - INFO - + TAG_TIME='2019-05-05 22:39:12 -0400'
++ [[ 2019-05-05 22:39:12 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,436 - INFO - ++ git rev-list -n 1 v3.1.1
+2026-07-15 02:19:36,464 - INFO - + TAG_COMMIT=bed022902c04af827d24d86d161eaf401041dbe3
+2026-07-15 02:19:36,464 - INFO - ++ git show -s --format=%ci bed022902c04af827d24d86d161eaf401041dbe3
+2026-07-15 02:19:36,496 - INFO - + TAG_TIME='2019-06-30 23:19:15 -0700'
++ [[ 2019-06-30 23:19:15 -0700 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,497 - INFO - ++ git rev-list -n 1 v3.1.2
+2026-07-15 02:19:36,525 - INFO - + TAG_COMMIT=5d950e22d7e163769950146784d003b48e478cb8
+2026-07-15 02:19:36,526 - INFO - ++ git show -s --format=%ci 5d950e22d7e163769950146784d003b48e478cb8
+2026-07-15 02:19:36,558 - INFO - + TAG_TIME='2019-11-05 13:08:11 -0800'
++ [[ 2019-11-05 13:08:11 -0800 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,558 - INFO - ++ git rev-list -n 1 v3.1.3
+2026-07-15 02:19:36,587 - INFO - + TAG_COMMIT=4a3f033fdd9d55aeb712bc4254a8fcf5f759d66c
+2026-07-15 02:19:36,588 - INFO - ++ git show -s --format=%ci 4a3f033fdd9d55aeb712bc4254a8fcf5f759d66c
+2026-07-15 02:19:36,620 - INFO - + TAG_TIME='2020-02-01 18:49:14 -0500'
++ [[ 2020-02-01 18:49:14 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:36,621 - INFO - ++ git rev-list -n 1 v3.10.0
+2026-07-15 02:19:36,648 - INFO - + TAG_COMMIT=8d64f03a1f501ba0019279bf2f8db3930d1fe33f
+2026-07-15 02:19:36,649 - INFO - ++ git show -s --format=%ci 8d64f03a1f501ba0019279bf2f8db3930d1fe33f
+2026-07-15 02:19:36,682 - INFO - + TAG_TIME='2024-12-13 23:21:05 -0600'
++ [[ 2024-12-13 23:21:05 -0600 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.10.0
+2026-07-15 02:19:36,706 - INFO - Deleted tag 'v3.10.0' (was 99e7c3183e)
+2026-07-15 02:19:36,706 - INFO - + read tag
+2026-07-15 02:19:36,706 - INFO - ++ git rev-list -n 1 v3.10.0rc1
+2026-07-15 02:19:36,737 - INFO - + TAG_COMMIT=c24ea66fc140e90d8d6297f5f93c4db9b4f51d8e
+2026-07-15 02:19:36,737 - INFO - ++ git show -s --format=%ci c24ea66fc140e90d8d6297f5f93c4db9b4f51d8e
+2026-07-15 02:19:36,771 - INFO - + TAG_TIME='2024-10-31 21:03:07 -0500'
++ [[ 2024-10-31 21:03:07 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.10.0rc1
+2026-07-15 02:19:36,795 - INFO - Deleted tag 'v3.10.0rc1' (was 8e9048e046)
+2026-07-15 02:19:36,795 - INFO - + read tag
+2026-07-15 02:19:36,796 - INFO - ++ git rev-list -n 1 v3.10.1
+2026-07-15 02:19:36,823 - INFO - + TAG_COMMIT=6fc8169112a42e3f6f55793a6b56159cd8ff69d7
+2026-07-15 02:19:36,824 - INFO - ++ git show -s --format=%ci 6fc8169112a42e3f6f55793a6b56159cd8ff69d7
+2026-07-15 02:19:36,857 - INFO - + TAG_TIME='2025-02-27 12:50:45 -0600'
++ [[ 2025-02-27 12:50:45 -0600 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.10.1
+2026-07-15 02:19:36,881 - INFO - Deleted tag 'v3.10.1' (was ac6db560ad)
+2026-07-15 02:19:36,881 - INFO - + read tag
+2026-07-15 02:19:36,882 - INFO - ++ git rev-list -n 1 v3.10.3
+2026-07-15 02:19:36,910 - INFO - + TAG_COMMIT=8b8272945441b74d5dd7b5815c88a49608b8926d
+2026-07-15 02:19:36,910 - INFO - ++ git show -s --format=%ci 8b8272945441b74d5dd7b5815c88a49608b8926d
+2026-07-15 02:19:36,948 - INFO - + TAG_TIME='2025-05-08 13:45:22 -0500'
++ [[ 2025-05-08 13:45:22 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.10.3
+2026-07-15 02:19:36,972 - INFO - Deleted tag 'v3.10.3' (was bdb6ccaab9)
+2026-07-15 02:19:36,972 - INFO - + read tag
+2026-07-15 02:19:36,973 - INFO - ++ git rev-list -n 1 v3.10.5
+2026-07-15 02:19:37,000 - INFO - + TAG_COMMIT=ba89fe42353a51b93fd69d00fde92f9cb513e3c0
+2026-07-15 02:19:37,001 - INFO - ++ git show -s --format=%ci ba89fe42353a51b93fd69d00fde92f9cb513e3c0
+2026-07-15 02:19:37,033 - INFO - + TAG_TIME='2025-07-31 12:00:28 -0500'
++ [[ 2025-07-31 12:00:28 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.10.5
+2026-07-15 02:19:37,057 - INFO - Deleted tag 'v3.10.5' (was 7779679cbc)
+2026-07-15 02:19:37,057 - INFO - + read tag
+2026-07-15 02:19:37,058 - INFO - ++ git rev-list -n 1 v3.10.6
+2026-07-15 02:19:37,086 - INFO - + TAG_COMMIT=5cd38c3edcdf0792d0e6aded280a9b7a7de6146f
+2026-07-15 02:19:37,086 - INFO - ++ git show -s --format=%ci 5cd38c3edcdf0792d0e6aded280a9b7a7de6146f
+2026-07-15 02:19:37,119 - INFO - + TAG_TIME='2025-08-29 18:21:02 -0500'
++ [[ 2025-08-29 18:21:02 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.10.6
+2026-07-15 02:19:37,142 - INFO - Deleted tag 'v3.10.6' (was 8c49d67622)
+2026-07-15 02:19:37,142 - INFO - + read tag
+2026-07-15 02:19:37,143 - INFO - ++ git rev-list -n 1 v3.10.7
+2026-07-15 02:19:37,171 - INFO - + TAG_COMMIT=4aeb773422464799998d900198b35cb80e94b3e1
+2026-07-15 02:19:37,171 - INFO - ++ git show -s --format=%ci 4aeb773422464799998d900198b35cb80e94b3e1
+2026-07-15 02:19:37,203 - INFO - + TAG_TIME='2025-10-08 17:46:31 -0500'
++ [[ 2025-10-08 17:46:31 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.10.7
+2026-07-15 02:19:37,229 - INFO - Deleted tag 'v3.10.7' (was 0e152e2b71)
+2026-07-15 02:19:37,229 - INFO - + read tag
+2026-07-15 02:19:37,230 - INFO - ++ git rev-list -n 1 v3.10.8
+2026-07-15 02:19:37,268 - INFO - + TAG_COMMIT=1392cbe3c79cdb93f9282747841d648770f60249
+2026-07-15 02:19:37,268 - INFO - ++ git show -s --format=%ci 1392cbe3c79cdb93f9282747841d648770f60249
+2026-07-15 02:19:37,301 - INFO - + TAG_TIME='2025-11-12 20:07:31 -0600'
++ [[ 2025-11-12 20:07:31 -0600 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.10.8
+2026-07-15 02:19:37,324 - INFO - Deleted tag 'v3.10.8' (was 4c67981258)
+2026-07-15 02:19:37,325 - INFO - + read tag
+2026-07-15 02:19:37,325 - INFO - ++ git rev-list -n 1 v3.10.9
+2026-07-15 02:19:37,353 - INFO - + TAG_COMMIT=dd8d78b8dce60b6c8db86132892577a0b9dbe469
+2026-07-15 02:19:37,353 - INFO - ++ git show -s --format=%ci dd8d78b8dce60b6c8db86132892577a0b9dbe469
+2026-07-15 02:19:37,387 - INFO - + TAG_TIME='2026-04-23 17:56:12 -0500'
++ [[ 2026-04-23 17:56:12 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.10.9
+2026-07-15 02:19:37,414 - INFO - Deleted tag 'v3.10.9' (was a5b00c203f)
+2026-07-15 02:19:37,414 - INFO - + read tag
+2026-07-15 02:19:37,415 - INFO - ++ git rev-list -n 1 v3.11.0
+2026-07-15 02:19:37,443 - INFO - + TAG_COMMIT=69c7534c7b45119dd9d33d1c32a7ff4c48d8080f
+2026-07-15 02:19:37,444 - INFO - ++ git show -s --format=%ci 69c7534c7b45119dd9d33d1c32a7ff4c48d8080f
+2026-07-15 02:19:37,476 - INFO - + TAG_TIME='2026-06-11 16:12:06 -0400'
++ [[ 2026-06-11 16:12:06 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.11.0
+2026-07-15 02:19:37,500 - INFO - Deleted tag 'v3.11.0' (was 406c78f36d)
+2026-07-15 02:19:37,500 - INFO - + read tag
+2026-07-15 02:19:37,501 - INFO - ++ git rev-list -n 1 v3.11.0rc1
+2026-07-15 02:19:37,529 - INFO - + TAG_COMMIT=7de4f498f45fe1efd1b6c37f6bb435fd201afafc
+2026-07-15 02:19:37,529 - INFO - ++ git show -s --format=%ci 7de4f498f45fe1efd1b6c37f6bb435fd201afafc
+2026-07-15 02:19:37,562 - INFO - + TAG_TIME='2026-04-24 15:17:37 -0400'
++ [[ 2026-04-24 15:17:37 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.11.0rc1
+2026-07-15 02:19:37,586 - INFO - Deleted tag 'v3.11.0rc1' (was 9d9c9d14c3)
+2026-07-15 02:19:37,586 - INFO - + read tag
+2026-07-15 02:19:37,587 - INFO - ++ git rev-list -n 1 v3.11.0rc2
+2026-07-15 02:19:37,615 - INFO - + TAG_COMMIT=bcdae6fc54232ef2b99a7bb74e7c478dbf84c364
+2026-07-15 02:19:37,615 - INFO - ++ git show -s --format=%ci bcdae6fc54232ef2b99a7bb74e7c478dbf84c364
+2026-07-15 02:19:37,648 - INFO - + TAG_TIME='2026-05-12 16:14:27 -0400'
++ [[ 2026-05-12 16:14:27 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.11.0rc2
+2026-07-15 02:19:37,671 - INFO - Deleted tag 'v3.11.0rc2' (was 50db59a3f2)
+2026-07-15 02:19:37,671 - INFO - + read tag
+2026-07-15 02:19:37,672 - INFO - ++ git rev-list -n 1 v3.2.0
+2026-07-15 02:19:37,700 - INFO - + TAG_COMMIT=eff204d7b12fd30c7c373ec28ccddafd34fdeff1
+2026-07-15 02:19:37,700 - INFO - ++ git show -s --format=%ci eff204d7b12fd30c7c373ec28ccddafd34fdeff1
+2026-07-15 02:19:37,732 - INFO - + TAG_TIME='2020-03-03 09:21:50 -0500'
++ [[ 2020-03-03 09:21:50 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:37,733 - INFO - ++ git rev-list -n 1 v3.2.0rc1
+2026-07-15 02:19:37,761 - INFO - + TAG_COMMIT=c9f292f650f3a72d3c1a68e5d183b28f8985d6e2
+2026-07-15 02:19:37,761 - INFO - ++ git show -s --format=%ci c9f292f650f3a72d3c1a68e5d183b28f8985d6e2
+2026-07-15 02:19:37,793 - INFO - + TAG_TIME='2019-10-15 11:24:49 -0700'
++ [[ 2019-10-15 11:24:49 -0700 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:37,794 - INFO - ++ git rev-list -n 1 v3.2.0rc2
+2026-07-15 02:19:37,822 - INFO - + TAG_COMMIT=c2797f640c5d6cf92bccf9d9643db1166cc0cebc
+2026-07-15 02:19:37,822 - INFO - ++ git show -s --format=%ci c2797f640c5d6cf92bccf9d9643db1166cc0cebc
+2026-07-15 02:19:37,855 - INFO - + TAG_TIME='2019-11-05 12:37:51 -0800'
++ [[ 2019-11-05 12:37:51 -0800 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:37,856 - INFO - ++ git rev-list -n 1 v3.2.0rc3
+2026-07-15 02:19:37,883 - INFO - + TAG_COMMIT=28bc85f615de1a7fa575143c712c699c7b7a3001
+2026-07-15 02:19:37,884 - INFO - ++ git show -s --format=%ci 28bc85f615de1a7fa575143c712c699c7b7a3001
+2026-07-15 02:19:37,919 - INFO - + TAG_TIME='2020-02-01 23:12:38 -0500'
++ [[ 2020-02-01 23:12:38 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:37,919 - INFO - ++ git rev-list -n 1 v3.2.1
+2026-07-15 02:19:37,951 - INFO - + TAG_COMMIT=ca3d653536dec38a0c1ac3b80413961ca1bcdda6
+2026-07-15 02:19:37,952 - INFO - ++ git show -s --format=%ci ca3d653536dec38a0c1ac3b80413961ca1bcdda6
+2026-07-15 02:19:37,987 - INFO - + TAG_TIME='2020-03-18 00:07:16 -0400'
++ [[ 2020-03-18 00:07:16 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:37,987 - INFO - ++ git rev-list -n 1 v3.2.2
+2026-07-15 02:19:38,016 - INFO - + TAG_COMMIT=a1a5298b0d4a8d8230103d0fa8d369fca7fdeea0
+2026-07-15 02:19:38,016 - INFO - ++ git show -s --format=%ci a1a5298b0d4a8d8230103d0fa8d369fca7fdeea0
+2026-07-15 02:19:38,048 - INFO - + TAG_TIME='2020-06-17 01:24:09 -0400'
++ [[ 2020-06-17 01:24:09 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,049 - INFO - ++ git rev-list -n 1 v3.3.0
+2026-07-15 02:19:38,077 - INFO - + TAG_COMMIT=b60d948f81b2cb873d336c67d6345c33f8ad7a7b
+2026-07-15 02:19:38,078 - INFO - ++ git show -s --format=%ci b60d948f81b2cb873d336c67d6345c33f8ad7a7b
+2026-07-15 02:19:38,110 - INFO - + TAG_TIME='2020-07-16 16:40:15 -0400'
++ [[ 2020-07-16 16:40:15 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,111 - INFO - ++ git rev-list -n 1 v3.3.0rc1
+2026-07-15 02:19:38,139 - INFO - + TAG_COMMIT=52fe9ea8581d43aafc062463ab438fa310898a0c
+2026-07-15 02:19:38,140 - INFO - ++ git show -s --format=%ci 52fe9ea8581d43aafc062463ab438fa310898a0c
+2026-07-15 02:19:38,171 - INFO - + TAG_TIME='2020-06-17 21:30:56 -0400'
++ [[ 2020-06-17 21:30:56 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,172 - INFO - ++ git rev-list -n 1 v3.3.1
+2026-07-15 02:19:38,200 - INFO - + TAG_COMMIT=079e015ccad39526098098c05b5e7e510fef19df
+2026-07-15 02:19:38,200 - INFO - ++ git show -s --format=%ci 079e015ccad39526098098c05b5e7e510fef19df
+2026-07-15 02:19:38,233 - INFO - + TAG_TIME='2020-08-13 20:23:20 -0400'
++ [[ 2020-08-13 20:23:20 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,233 - INFO - ++ git rev-list -n 1 v3.3.2
+2026-07-15 02:19:38,273 - INFO - + TAG_COMMIT=6e4d72c663c9930115720ac469341ed56a9505ec
+2026-07-15 02:19:38,274 - INFO - ++ git show -s --format=%ci 6e4d72c663c9930115720ac469341ed56a9505ec
+2026-07-15 02:19:38,306 - INFO - + TAG_TIME='2020-09-15 02:08:55 -0400'
++ [[ 2020-09-15 02:08:55 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,307 - INFO - ++ git rev-list -n 1 v3.3.3
+2026-07-15 02:19:38,338 - INFO - + TAG_COMMIT=5a4f1b675da3d17df2d77d03bceab331afcc21db
+2026-07-15 02:19:38,339 - INFO - ++ git show -s --format=%ci 5a4f1b675da3d17df2d77d03bceab331afcc21db
+2026-07-15 02:19:38,380 - INFO - + TAG_TIME='2020-11-11 22:50:37 -0500'
++ [[ 2020-11-11 22:50:37 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,381 - INFO - ++ git rev-list -n 1 v3.3.4
+2026-07-15 02:19:38,408 - INFO - + TAG_COMMIT=396e8c72b132f9a659d6f86388da6b40275b9290
+2026-07-15 02:19:38,409 - INFO - ++ git show -s --format=%ci 396e8c72b132f9a659d6f86388da6b40275b9290
+2026-07-15 02:19:38,444 - INFO - + TAG_TIME='2021-01-28 02:20:18 -0500'
++ [[ 2021-01-28 02:20:18 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,444 - INFO - ++ git rev-list -n 1 v3.4.0
+2026-07-15 02:19:38,472 - INFO - + TAG_COMMIT=53ba85e38fbf6cce030befa60e0e86b13b278087
+2026-07-15 02:19:38,473 - INFO - ++ git show -s --format=%ci 53ba85e38fbf6cce030befa60e0e86b13b278087
+2026-07-15 02:19:38,505 - INFO - + TAG_TIME='2021-03-26 00:58:54 -0400'
++ [[ 2021-03-26 00:58:54 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,506 - INFO - ++ git rev-list -n 1 v3.4.0rc1
+2026-07-15 02:19:38,534 - INFO - + TAG_COMMIT=04f78b84a3fda987b4ac65da296d7e4aa764d894
+2026-07-15 02:19:38,534 - INFO - ++ git show -s --format=%ci 04f78b84a3fda987b4ac65da296d7e4aa764d894
+2026-07-15 02:19:38,567 - INFO - + TAG_TIME='2021-02-19 00:17:51 -0500'
++ [[ 2021-02-19 00:17:51 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,567 - INFO - ++ git rev-list -n 1 v3.4.0rc2
+2026-07-15 02:19:38,596 - INFO - + TAG_COMMIT=4ec747d3e675273e5c4f2bb4d7dbfb6985a15921
+2026-07-15 02:19:38,596 - INFO - ++ git show -s --format=%ci 4ec747d3e675273e5c4f2bb4d7dbfb6985a15921
+2026-07-15 02:19:38,629 - INFO - + TAG_TIME='2021-03-10 20:02:38 -0500'
++ [[ 2021-03-10 20:02:38 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,630 - INFO - ++ git rev-list -n 1 v3.4.0rc3
+2026-07-15 02:19:38,657 - INFO - + TAG_COMMIT=3193f34c43cc9cad992b6da3dfaaab8d7f30d7b3
+2026-07-15 02:19:38,658 - INFO - ++ git show -s --format=%ci 3193f34c43cc9cad992b6da3dfaaab8d7f30d7b3
+2026-07-15 02:19:38,690 - INFO - + TAG_TIME='2021-03-10 23:29:56 -0500'
++ [[ 2021-03-10 23:29:56 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,691 - INFO - ++ git rev-list -n 1 v3.4.1
+2026-07-15 02:19:38,719 - INFO - + TAG_COMMIT=223c30a8027405932119182ef4fc244517301731
+2026-07-15 02:19:38,719 - INFO - ++ git show -s --format=%ci 223c30a8027405932119182ef4fc244517301731
+2026-07-15 02:19:38,752 - INFO - + TAG_TIME='2021-03-31 03:15:49 -0400'
++ [[ 2021-03-31 03:15:49 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,752 - INFO - ++ git rev-list -n 1 v3.4.2
+2026-07-15 02:19:38,780 - INFO - + TAG_COMMIT=e3fe991d45a3dbdf3afeaf8bd4556980178183eb
+2026-07-15 02:19:38,780 - INFO - ++ git show -s --format=%ci e3fe991d45a3dbdf3afeaf8bd4556980178183eb
+2026-07-15 02:19:38,813 - INFO - + TAG_TIME='2021-05-07 23:18:46 -0400'
++ [[ 2021-05-07 23:18:46 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,814 - INFO - ++ git rev-list -n 1 v3.4.3
+2026-07-15 02:19:38,844 - INFO - + TAG_COMMIT=919145fe9849c999aa491457c6de6faede5959c3
+2026-07-15 02:19:38,845 - INFO - ++ git show -s --format=%ci 919145fe9849c999aa491457c6de6faede5959c3
+2026-07-15 02:19:38,879 - INFO - + TAG_TIME='2021-08-12 20:09:56 -0400'
++ [[ 2021-08-12 20:09:56 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,880 - INFO - ++ git rev-list -n 1 v3.5.0
+2026-07-15 02:19:38,908 - INFO - + TAG_COMMIT=9765379ce6e7343070e815afc0988874041b98e2
+2026-07-15 02:19:38,909 - INFO - ++ git show -s --format=%ci 9765379ce6e7343070e815afc0988874041b98e2
+2026-07-15 02:19:38,946 - INFO - + TAG_TIME='2021-11-15 23:43:46 -0500'
++ [[ 2021-11-15 23:43:46 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:38,947 - INFO - ++ git rev-list -n 1 v3.5.0b1
+2026-07-15 02:19:38,979 - INFO - + TAG_COMMIT=83c1a5104bf20577370835c24faf4c1b800c3961
+2026-07-15 02:19:38,979 - INFO - ++ git show -s --format=%ci 83c1a5104bf20577370835c24faf4c1b800c3961
+2026-07-15 02:19:39,012 - INFO - + TAG_TIME='2021-08-24 02:00:08 -0400'
++ [[ 2021-08-24 02:00:08 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:39,013 - INFO - ++ git rev-list -n 1 v3.5.0rc1
+2026-07-15 02:19:39,046 - INFO - + TAG_COMMIT=3e87275c103c33888650ac9eeba8d4b522618efa
+2026-07-15 02:19:39,046 - INFO - ++ git show -s --format=%ci 3e87275c103c33888650ac9eeba8d4b522618efa
+2026-07-15 02:19:39,084 - INFO - + TAG_TIME='2021-10-01 20:59:26 -0400'
++ [[ 2021-10-01 20:59:26 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:39,085 - INFO - ++ git rev-list -n 1 v3.5.1
+2026-07-15 02:19:39,118 - INFO - + TAG_COMMIT=710fce3df95e22701bd68bf6af2c8adbc9d67a79
+2026-07-15 02:19:39,118 - INFO - ++ git show -s --format=%ci 710fce3df95e22701bd68bf6af2c8adbc9d67a79
+2026-07-15 02:19:39,154 - INFO - + TAG_TIME='2021-12-11 00:44:01 -0500'
++ [[ 2021-12-11 00:44:01 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:39,155 - INFO - ++ git rev-list -n 1 v3.5.2
+2026-07-15 02:19:39,183 - INFO - + TAG_COMMIT=4f5cacfde9024076d9ab0cb6ad1c9a7cf352d5f9
+2026-07-15 02:19:39,183 - INFO - ++ git show -s --format=%ci 4f5cacfde9024076d9ab0cb6ad1c9a7cf352d5f9
+2026-07-15 02:19:39,216 - INFO - + TAG_TIME='2022-05-02 23:49:57 -0400'
++ [[ 2022-05-02 23:49:57 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ read tag
+2026-07-15 02:19:39,217 - INFO - ++ git rev-list -n 1 v3.5.3
+2026-07-15 02:19:39,245 - INFO - + TAG_COMMIT=d04c8de4a89ab756a137ef146e8542e81041909f
+2026-07-15 02:19:39,245 - INFO - ++ git show -s --format=%ci d04c8de4a89ab756a137ef146e8542e81041909f
+2026-07-15 02:19:39,278 - INFO - + TAG_TIME='2022-08-10 23:32:04 -0400'
++ [[ 2022-08-10 23:32:04 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.5.3
+2026-07-15 02:19:39,301 - INFO - Deleted tag 'v3.5.3' (was b23a64da9c)
+2026-07-15 02:19:39,302 - INFO - + read tag
+2026-07-15 02:19:39,302 - INFO - ++ git rev-list -n 1 v3.6.0
+2026-07-15 02:19:39,330 - INFO - + TAG_COMMIT=a302267d7f0ec4ab05973b984f7b56db21bf524c
+2026-07-15 02:19:39,331 - INFO - ++ git show -s --format=%ci a302267d7f0ec4ab05973b984f7b56db21bf524c
+2026-07-15 02:19:39,363 - INFO - + TAG_TIME='2022-09-15 22:24:59 -0400'
++ [[ 2022-09-15 22:24:59 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.6.0
+2026-07-15 02:19:39,387 - INFO - Deleted tag 'v3.6.0' (was 70be78d5cd)
+2026-07-15 02:19:39,387 - INFO - + read tag
+2026-07-15 02:19:39,388 - INFO - ++ git rev-list -n 1 v3.6.0rc1
+2026-07-15 02:19:39,416 - INFO - + TAG_COMMIT=4d49a6d4253adc1335cf9edb25916a836f81ad94
+2026-07-15 02:19:39,416 - INFO - ++ git show -s --format=%ci 4d49a6d4253adc1335cf9edb25916a836f81ad94
+2026-07-15 02:19:39,448 - INFO - + TAG_TIME='2022-08-20 03:25:37 -0400'
++ [[ 2022-08-20 03:25:37 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.6.0rc1
+2026-07-15 02:19:39,472 - INFO - Deleted tag 'v3.6.0rc1' (was ea22b1eeb1)
+2026-07-15 02:19:39,472 - INFO - + read tag
+2026-07-15 02:19:39,473 - INFO - ++ git rev-list -n 1 v3.6.0rc2
+2026-07-15 02:19:39,500 - INFO - + TAG_COMMIT=7464a2430fb2c447f61fd572c8d55cd7cf1e7901
+2026-07-15 02:19:39,501 - INFO - ++ git show -s --format=%ci 7464a2430fb2c447f61fd572c8d55cd7cf1e7901
+2026-07-15 02:19:39,533 - INFO - + TAG_TIME='2022-08-27 01:22:24 -0400'
++ [[ 2022-08-27 01:22:24 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.6.0rc2
+2026-07-15 02:19:39,557 - INFO - Deleted tag 'v3.6.0rc2' (was 4b5b535194)
+2026-07-15 02:19:39,557 - INFO - + read tag
+2026-07-15 02:19:39,558 - INFO - ++ git rev-list -n 1 v3.6.1
+2026-07-15 02:19:39,586 - INFO - + TAG_COMMIT=318b2348f7127efc3e28aadebf762aae32b6343c
+2026-07-15 02:19:39,587 - INFO - ++ git show -s --format=%ci 318b2348f7127efc3e28aadebf762aae32b6343c
+2026-07-15 02:19:39,619 - INFO - + TAG_TIME='2022-10-08 03:41:19 -0400'
++ [[ 2022-10-08 03:41:19 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.6.1
+2026-07-15 02:19:39,642 - INFO - Deleted tag 'v3.6.1' (was 2aad0d94ff)
+2026-07-15 02:19:39,642 - INFO - + read tag
+2026-07-15 02:19:39,643 - INFO - ++ git rev-list -n 1 v3.6.2
+2026-07-15 02:19:39,671 - INFO - + TAG_COMMIT=dc0328fb9c1c8817b07a5121a106a06be3571433
+2026-07-15 02:19:39,671 - INFO - ++ git show -s --format=%ci dc0328fb9c1c8817b07a5121a106a06be3571433
+2026-07-15 02:19:39,704 - INFO - + TAG_TIME='2022-11-02 18:29:43 -0400'
++ [[ 2022-11-02 18:29:43 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.6.2
+2026-07-15 02:19:39,727 - INFO - Deleted tag 'v3.6.2' (was 4a8e97684d)
+2026-07-15 02:19:39,728 - INFO - + read tag
+2026-07-15 02:19:39,728 - INFO - ++ git rev-list -n 1 v3.6.3
+2026-07-15 02:19:39,756 - INFO - + TAG_COMMIT=c23ccdde6f0f8c071b09a88770e24452f2859e99
+2026-07-15 02:19:39,757 - INFO - ++ git show -s --format=%ci c23ccdde6f0f8c071b09a88770e24452f2859e99
+2026-07-15 02:19:39,789 - INFO - + TAG_TIME='2023-01-11 17:29:27 -0500'
++ [[ 2023-01-11 17:29:27 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.6.3
+2026-07-15 02:19:39,813 - INFO - Deleted tag 'v3.6.3' (was 9fe1ad401c)
+2026-07-15 02:19:39,813 - INFO - + read tag
+2026-07-15 02:19:39,814 - INFO - ++ git rev-list -n 1 v3.7.0
+2026-07-15 02:19:39,842 - INFO - + TAG_COMMIT=d6dd1b79142e4e2483244c25ff1e3ddb664722d3
+2026-07-15 02:19:39,843 - INFO - ++ git show -s --format=%ci d6dd1b79142e4e2483244c25ff1e3ddb664722d3
+2026-07-15 02:19:39,875 - INFO - + TAG_TIME='2023-02-13 14:37:33 -0600'
++ [[ 2023-02-13 14:37:33 -0600 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.7.0
+2026-07-15 02:19:39,899 - INFO - Deleted tag 'v3.7.0' (was c2fc9d119d)
+2026-07-15 02:19:39,900 - INFO - + read tag
+2026-07-15 02:19:39,900 - INFO - ++ git rev-list -n 1 v3.7.0rc1
+2026-07-15 02:19:39,937 - INFO - + TAG_COMMIT=5f86f41b13b5e97967c42e0792136e0e5c83321c
+2026-07-15 02:19:39,944 - INFO - ++ git show -s --format=%ci 5f86f41b13b5e97967c42e0792136e0e5c83321c
+2026-07-15 02:19:39,988 - INFO - + TAG_TIME='2023-01-25 03:40:06 -0500'
++ [[ 2023-01-25 03:40:06 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.7.0rc1
+2026-07-15 02:19:40,019 - INFO - Deleted tag 'v3.7.0rc1' (was cd9cb0acdc)
+2026-07-15 02:19:40,019 - INFO - + read tag
+2026-07-15 02:19:40,020 - INFO - ++ git rev-list -n 1 v3.7.1
+2026-07-15 02:19:40,053 - INFO - + TAG_COMMIT=b3bd929cf07ea35479fded8f739126ccc39edd6d
+2026-07-15 02:19:40,054 - INFO - ++ git show -s --format=%ci b3bd929cf07ea35479fded8f739126ccc39edd6d
+2026-07-15 02:19:40,087 - INFO - + TAG_TIME='2023-03-03 23:50:36 -0500'
++ [[ 2023-03-03 23:50:36 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.7.1
+2026-07-15 02:19:40,111 - INFO - Deleted tag 'v3.7.1' (was 8dcbd965f3)
+2026-07-15 02:19:40,111 - INFO - + read tag
+2026-07-15 02:19:40,112 - INFO - ++ git rev-list -n 1 v3.7.2
+2026-07-15 02:19:40,140 - INFO - + TAG_COMMIT=d5210e4a87665581205f5147703dbd229b44cf66
+2026-07-15 02:19:40,141 - INFO - ++ git show -s --format=%ci d5210e4a87665581205f5147703dbd229b44cf66
+2026-07-15 02:19:40,173 - INFO - + TAG_TIME='2023-07-05 14:43:01 -0400'
++ [[ 2023-07-05 14:43:01 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.7.2
+2026-07-15 02:19:40,197 - INFO - Deleted tag 'v3.7.2' (was d14c8f9ec4)
+2026-07-15 02:19:40,197 - INFO - + read tag
+2026-07-15 02:19:40,198 - INFO - ++ git rev-list -n 1 v3.8.0
+2026-07-15 02:19:40,225 - INFO - + TAG_COMMIT=39582424f8ce5e042e4e39eeac94893f222c9f8b
+2026-07-15 02:19:40,225 - INFO - ++ git show -s --format=%ci 39582424f8ce5e042e4e39eeac94893f222c9f8b
+2026-07-15 02:19:40,258 - INFO - + TAG_TIME='2023-09-14 21:21:02 -0500'
++ [[ 2023-09-14 21:21:02 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.8.0
+2026-07-15 02:19:40,282 - INFO - Deleted tag 'v3.8.0' (was babc9d1892)
+2026-07-15 02:19:40,282 - INFO - + read tag
+2026-07-15 02:19:40,283 - INFO - ++ git rev-list -n 1 v3.8.0rc1
+2026-07-15 02:19:40,310 - INFO - + TAG_COMMIT=7571b52d8660c87c469ebfc4d187c3c397736c27
+2026-07-15 02:19:40,311 - INFO - ++ git show -s --format=%ci 7571b52d8660c87c469ebfc4d187c3c397736c27
+2026-07-15 02:19:40,355 - INFO - + TAG_TIME='2023-08-09 18:34:29 -0500'
++ [[ 2023-08-09 18:34:29 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.8.0rc1
+2026-07-15 02:19:40,381 - INFO - Deleted tag 'v3.8.0rc1' (was 46395013ac)
+2026-07-15 02:19:40,382 - INFO - + read tag
+2026-07-15 02:19:40,382 - INFO - ++ git rev-list -n 1 v3.8.1
+2026-07-15 02:19:40,410 - INFO - + TAG_COMMIT=fac632fe3c66344418b654d0ac86e9598c1fa89f
+2026-07-15 02:19:40,411 - INFO - ++ git show -s --format=%ci fac632fe3c66344418b654d0ac86e9598c1fa89f
+2026-07-15 02:19:40,444 - INFO - + TAG_TIME='2023-10-31 16:39:39 -0500'
++ [[ 2023-10-31 16:39:39 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.8.1
+2026-07-15 02:19:40,467 - INFO - Deleted tag 'v3.8.1' (was 1a2abd757d)
+2026-07-15 02:19:40,467 - INFO - + read tag
+2026-07-15 02:19:40,468 - INFO - ++ git rev-list -n 1 v3.8.2
+2026-07-15 02:19:40,496 - INFO - + TAG_COMMIT=eb02b108ea181930ab37717c75e07ba792e01f1d
+2026-07-15 02:19:40,496 - INFO - ++ git show -s --format=%ci eb02b108ea181930ab37717c75e07ba792e01f1d
+2026-07-15 02:19:40,529 - INFO - + TAG_TIME='2023-11-17 13:49:43 -0600'
++ [[ 2023-11-17 13:49:43 -0600 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.8.2
+2026-07-15 02:19:40,553 - INFO - Deleted tag 'v3.8.2' (was 9f3277c36f)
+2026-07-15 02:19:40,553 - INFO - + read tag
+2026-07-15 02:19:40,553 - INFO - ++ git rev-list -n 1 v3.8.3
+2026-07-15 02:19:40,581 - INFO - + TAG_COMMIT=9e18a343fb58a2978a8e27df03190ed21c61c343
+2026-07-15 02:19:40,582 - INFO - ++ git show -s --format=%ci 9e18a343fb58a2978a8e27df03190ed21c61c343
+2026-07-15 02:19:40,615 - INFO - + TAG_TIME='2024-02-14 18:32:26 -0600'
++ [[ 2024-02-14 18:32:26 -0600 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.8.3
+2026-07-15 02:19:40,638 - INFO - Deleted tag 'v3.8.3' (was 50486a2810)
+2026-07-15 02:19:40,639 - INFO - + read tag
+2026-07-15 02:19:40,639 - INFO - ++ git rev-list -n 1 v3.8.4
+2026-07-15 02:19:40,668 - INFO - + TAG_COMMIT=8fb842c78f1b57b13a3d0fe63e83f3d31694f887
+2026-07-15 02:19:40,668 - INFO - ++ git show -s --format=%ci 8fb842c78f1b57b13a3d0fe63e83f3d31694f887
+2026-07-15 02:19:40,701 - INFO - + TAG_TIME='2024-04-03 17:36:51 -0500'
++ [[ 2024-04-03 17:36:51 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.8.4
+2026-07-15 02:19:40,724 - INFO - Deleted tag 'v3.8.4' (was 7b58bb4902)
+2026-07-15 02:19:40,724 - INFO - + read tag
+2026-07-15 02:19:40,725 - INFO - ++ git rev-list -n 1 v3.9.0
+2026-07-15 02:19:40,753 - INFO - + TAG_COMMIT=be56634d682bed257cb941369d8d3600635ddadf
+2026-07-15 02:19:40,753 - INFO - ++ git show -s --format=%ci be56634d682bed257cb941369d8d3600635ddadf
+2026-07-15 02:19:40,786 - INFO - + TAG_TIME='2024-05-15 18:43:56 -0400'
++ [[ 2024-05-15 18:43:56 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.9.0
+2026-07-15 02:19:40,809 - INFO - Deleted tag 'v3.9.0' (was 6307aab7c7)
+2026-07-15 02:19:40,809 - INFO - + read tag
+2026-07-15 02:19:40,810 - INFO - ++ git rev-list -n 1 v3.9.0rc1
+2026-07-15 02:19:40,838 - INFO - + TAG_COMMIT=3a1bc7df1750716b7eac85eed57c4a41fb27d92d
+2026-07-15 02:19:40,838 - INFO - ++ git show -s --format=%ci 3a1bc7df1750716b7eac85eed57c4a41fb27d92d
+2026-07-15 02:19:40,871 - INFO - + TAG_TIME='2024-04-05 03:21:37 -0400'
++ [[ 2024-04-05 03:21:37 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.9.0rc1
+2026-07-15 02:19:40,894 - INFO - Deleted tag 'v3.9.0rc1' (was 78f6df5c49)
+2026-07-15 02:19:40,895 - INFO - + read tag
+2026-07-15 02:19:40,895 - INFO - ++ git rev-list -n 1 v3.9.0rc2
+2026-07-15 02:19:40,927 - INFO - + TAG_COMMIT=eb1db59c77a6e74bed94e9197a7de323454749c9
+2026-07-15 02:19:40,928 - INFO - ++ git show -s --format=%ci eb1db59c77a6e74bed94e9197a7de323454749c9
+2026-07-15 02:19:40,967 - INFO - + TAG_TIME='2024-04-09 13:42:51 -0400'
++ [[ 2024-04-09 13:42:51 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.9.0rc2
+2026-07-15 02:19:40,993 - INFO - Deleted tag 'v3.9.0rc2' (was 65fec07650)
+2026-07-15 02:19:40,993 - INFO - + read tag
+2026-07-15 02:19:40,993 - INFO - ++ git rev-list -n 1 v3.9.1
+2026-07-15 02:19:41,022 - INFO - + TAG_COMMIT=44be14cc3a866e28a9ad22f36abfe8c0623cc6ac
+2026-07-15 02:19:41,023 - INFO - ++ git show -s --format=%ci 44be14cc3a866e28a9ad22f36abfe8c0623cc6ac
+2026-07-15 02:19:41,055 - INFO - + TAG_TIME='2024-07-04 01:45:22 -0400'
++ [[ 2024-07-04 01:45:22 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.9.1
+2026-07-15 02:19:41,079 - INFO - Deleted tag 'v3.9.1' (was eabf00c7fc)
+2026-07-15 02:19:41,079 - INFO - + read tag
+2026-07-15 02:19:41,080 - INFO - ++ git rev-list -n 1 v3.9.1.post0
+2026-07-15 02:19:41,108 - INFO - + TAG_COMMIT=44be14cc3a866e28a9ad22f36abfe8c0623cc6ac
+2026-07-15 02:19:41,108 - INFO - ++ git show -s --format=%ci 44be14cc3a866e28a9ad22f36abfe8c0623cc6ac
+2026-07-15 02:19:41,141 - INFO - + TAG_TIME='2024-07-04 01:45:22 -0400'
++ [[ 2024-07-04 01:45:22 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.9.1.post0
+2026-07-15 02:19:41,164 - INFO - Deleted tag 'v3.9.1.post0' (was 13d96208b8)
+2026-07-15 02:19:41,165 - INFO - + read tag
+2026-07-15 02:19:41,165 - INFO - ++ git rev-list -n 1 v3.9.1.post1
+2026-07-15 02:19:41,193 - INFO - + TAG_COMMIT=9c9792a66900de7740fa6428f7fe59edb5083c60
+2026-07-15 02:19:41,194 - INFO - ++ git show -s --format=%ci 9c9792a66900de7740fa6428f7fe59edb5083c60
+2026-07-15 02:19:41,227 - INFO - + TAG_TIME='2024-07-04 20:09:23 -0400'
++ [[ 2024-07-04 20:09:23 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.9.1.post1
+2026-07-15 02:19:41,250 - INFO - Deleted tag 'v3.9.1.post1' (was 509f1a4a48)
+2026-07-15 02:19:41,250 - INFO - + read tag
+2026-07-15 02:19:41,251 - INFO - ++ git rev-list -n 1 v3.9.2
+2026-07-15 02:19:41,281 - INFO - + TAG_COMMIT=a254b687df97cda8c6affa37a1dfcf213f8e6c3a
+2026-07-15 02:19:41,281 - INFO - ++ git show -s --format=%ci a254b687df97cda8c6affa37a1dfcf213f8e6c3a
+2026-07-15 02:19:41,329 - INFO - + TAG_TIME='2024-08-12 19:35:24 -0400'
++ [[ 2024-08-12 19:35:24 -0400 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.9.2
+2026-07-15 02:19:41,354 - INFO - Deleted tag 'v3.9.2' (was e312a92494)
+2026-07-15 02:19:41,354 - INFO - + read tag
+2026-07-15 02:19:41,355 - INFO - ++ git rev-list -n 1 v3.9.3
+2026-07-15 02:19:41,383 - INFO - + TAG_COMMIT=3ac0aea8be540028cb2510dabb43b290d15b503d
+2026-07-15 02:19:41,384 - INFO - ++ git show -s --format=%ci 3ac0aea8be540028cb2510dabb43b290d15b503d
+2026-07-15 02:19:41,416 - INFO - + TAG_TIME='2024-11-30 03:33:58 -0500'
++ [[ 2024-11-30 03:33:58 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.9.3
+2026-07-15 02:19:41,440 - INFO - Deleted tag 'v3.9.3' (was f23bad7f4f)
+2026-07-15 02:19:41,440 - INFO - + read tag
+2026-07-15 02:19:41,441 - INFO - ++ git rev-list -n 1 v3.9.4
+2026-07-15 02:19:41,468 - INFO - + TAG_COMMIT=69a98115f8bdaf0f3f615b062d3a380f01f017df
+2026-07-15 02:19:41,469 - INFO - ++ git show -s --format=%ci 69a98115f8bdaf0f3f615b062d3a380f01f017df
+2026-07-15 02:19:41,501 - INFO - + TAG_TIME='2024-12-12 23:29:02 -0500'
++ [[ 2024-12-12 23:29:02 -0500 > 2022-06-20 18:18:00 +0200 ]]
++ git tag -d v3.9.4
+2026-07-15 02:19:41,525 - INFO - Deleted tag 'v3.9.4' (was b54c5421c6)
+2026-07-15 02:19:41,525 - INFO - + read tag
+2026-07-15 02:19:41,525 - INFO - + git reflog expire --expire=now --all
+2026-07-15 02:19:41,552 - INFO - + git gc --prune=now --aggressive
+2026-07-15 02:21:27,546 - INFO - ++ date -d '2022-06-20 18:18:00 +0200 + 1 second' '+%Y-%m-%d %H:%M:%S'
+2026-07-15 02:21:27,556 - INFO - + AFTER_TIMESTAMP='2022-06-20 16:18:01'
+2026-07-15 02:21:27,558 - INFO - ++ wc -l
+2026-07-15 02:21:27,558 - INFO - ++ git log --oneline --all '--since=2022-06-20 16:18:01'
+2026-07-15 02:21:27,599 - INFO - + COMMIT_COUNT=0
+2026-07-15 02:21:27,599 - INFO - + '[' 0 -eq 0 ']'
+2026-07-15 02:21:27,599 - INFO - + source /opt/miniconda3/bin/activate
+2026-07-15 02:21:27,600 - INFO - ++ _CONDA_ROOT=/opt/miniconda3
+2026-07-15 02:21:27,600 - INFO - ++ . /opt/miniconda3/etc/profile.d/conda.sh
+2026-07-15 02:21:27,601 - INFO - +++ export CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-15 02:21:27,601 - INFO - +++ CONDA_EXE=/opt/miniconda3/bin/conda
+2026-07-15 02:21:27,601 - INFO - +++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+2026-07-15 02:21:27,603 - INFO - +++ '[' -z '' ']'
+2026-07-15 02:21:27,603 - INFO - +++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
+2026-07-15 02:21:27,603 - INFO - +++ '[' -n '' ']'
+2026-07-15 02:21:27,604 - INFO - +++++ dirname /opt/miniconda3/bin/conda
+2026-07-15 02:21:27,614 - INFO - ++++ dirname /opt/miniconda3/bin
+2026-07-15 02:21:27,624 - INFO - +++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-07-15 02:21:27,624 - INFO - +++ export PATH
+2026-07-15 02:21:27,624 - INFO - +++ '[' -z '' ']'
++++ PS1=
+2026-07-15 02:21:27,624 - INFO - ++ conda activate
+2026-07-15 02:21:27,625 - INFO - ++ local cmd=activate
+2026-07-15 02:21:27,625 - INFO - ++ case "$cmd" in
+2026-07-15 02:21:27,625 - INFO - ++ __conda_activate activate
+2026-07-15 02:21:27,626 - INFO - ++ '[' -n '' ']'
+++ local ask_conda
+2026-07-15 02:21:27,626 - INFO - +++ PS1=
++++ __conda_exe shell.posix activate
+2026-07-15 02:21:27,627 - INFO - +++ /opt/miniconda3/bin/conda shell.posix activate
+2026-07-15 02:21:27,799 - INFO - ++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+2026-07-15 02:21:27,799 - INFO - +++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+2026-07-15 02:21:27,799 - INFO - ++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+2026-07-15 02:21:27,799 - INFO - + conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
+2026-07-15 02:21:27,799 - INFO - + '[' -n '' ']'
++ local ask_conda
+2026-07-15 02:21:27,799 - INFO - ++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+2026-07-15 02:21:27,800 - INFO - ++ /opt/miniconda3/bin/conda shell.posix activate testbed
+2026-07-15 02:21:27,971 - INFO - + ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\''
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/libglib_activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/libxml2-split_activate.sh"'
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\''
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/libglib_activate.sh"
+. "/opt/miniconda3/envs/testbed/etc/conda/activate.d/libxml2-split_activate.sh"'
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+2026-07-15 02:21:27,971 - INFO - ++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/libglib_activate.sh
+2026-07-15 02:21:27,972 - INFO - +++ export GSETTINGS_SCHEMA_DIR_CONDA_BACKUP=
++++ GSETTINGS_SCHEMA_DIR_CONDA_BACKUP=
++++ export GSETTINGS_SCHEMA_DIR=/opt/miniconda3/envs/testbed/share/glib-2.0/schemas
++++ GSETTINGS_SCHEMA_DIR=/opt/miniconda3/envs/testbed/share/glib-2.0/schemas
+++ . /opt/miniconda3/envs/testbed/etc/conda/activate.d/libxml2-split_activate.sh
+2026-07-15 02:21:27,972 - INFO - +++ test -n ''
++++ xml_catalog_files_libxml2=
++++ XML_CATALOG_FILES=
++++ conda_catalog_files=
++++ ifs_libxml2=' 	
+'
++++ IFS=' '
++++ rem=/opt/miniconda3/envs/testbed
++++ for pre in ${rem}
+2026-07-15 02:21:27,975 - INFO - +++ test '' = /opt/miniconda3/envs/testbed
++++ conda_catalog_files=/opt/miniconda3/envs/testbed
++++ rem=
+2026-07-15 02:21:27,975 - INFO - +++ IFS=' 	
+'
+2026-07-15 02:21:27,975 - INFO - +++ conda_catalog_files='file:///opt/miniconda3/envs/testbed/etc/xml/catalog file:///etc/xml/catalog'
++++ export 'XML_CATALOG_FILES=file:///opt/miniconda3/envs/testbed/etc/xml/catalog file:///etc/xml/catalog'
++++ XML_CATALOG_FILES='file:///opt/miniconda3/envs/testbed/etc/xml/catalog file:///etc/xml/catalog'
+2026-07-15 02:21:27,976 - INFO - +++ unset conda_catalog_files ifs_libxml2 rem
+2026-07-15 02:21:27,976 - INFO - + __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ echo 'Current environment: testbed'
+2026-07-15 02:21:27,977 - INFO - + apt-get -y update
+2026-07-15 02:21:27,977 - INFO - Current environment: testbed
+2026-07-15 02:21:28,911 - INFO - Get:1 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+2026-07-15 02:21:29,111 - INFO - Get:2 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+2026-07-15 02:21:30,062 - INFO - Get:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+2026-07-15 02:21:30,129 - INFO - Get:4 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [7332 kB]
+2026-07-15 02:21:30,598 - INFO - Get:5 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+2026-07-15 02:21:44,560 - INFO - Get:6 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+2026-07-15 02:21:44,726 - INFO - Get:7 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1792 kB]
+2026-07-15 02:21:45,497 - INFO - Get:8 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+2026-07-15 02:21:45,578 - INFO - Get:9 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+2026-07-15 02:21:50,963 - INFO - Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1615 kB]
+2026-07-15 02:21:51,061 - INFO - Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [86.4 kB]
+2026-07-15 02:21:51,062 - INFO - Get:12 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4426 kB]
+2026-07-15 02:21:52,073 - INFO - Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7619 kB]
+2026-07-15 02:21:53,221 - INFO - Get:14 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1312 kB]
+2026-07-15 02:21:55,154 - INFO - Get:15 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.8 kB]
+2026-07-15 02:21:55,166 - INFO - Get:16 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+2026-07-15 02:21:56,066 - INFO - Get:17 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4089 kB]
+2026-07-15 02:21:58,328 - INFO - Get:18 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [77.8 kB]
+2026-07-15 02:21:58,485 - INFO - Fetched 47.0 MB in 30s (1552 kB/s)
+Reading package lists...
+2026-07-15 02:21:59,199 - INFO - 
+2026-07-15 02:21:59,221 - INFO - + apt-get -y upgrade
+2026-07-15 02:21:59,293 - INFO - Reading package lists...
+2026-07-15 02:21:59,950 - INFO - 
+2026-07-15 02:21:59,969 - INFO - Building dependency tree...
+2026-07-15 02:22:00,126 - INFO - Reading state information...
+2026-07-15 02:22:00,126 - INFO - 
+2026-07-15 02:22:00,151 - INFO - Calculating upgrade...
+2026-07-15 02:22:00,199 - INFO - 
+2026-07-15 02:22:00,338 - INFO - The following packages will be upgraded:
+2026-07-15 02:22:00,338 - INFO - gzip libncurses6 libncursesw6 libtinfo6 ncurses-base ncurses-bin
+2026-07-15 02:22:00,338 - INFO - openssh-client tar
+2026-07-15 02:22:01,235 - INFO - 8 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Need to get 1865 kB of archives.
+After this operation, 11.3 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gzip amd64 1.10-4ubuntu4.2 [96.1 kB]
+2026-07-15 02:22:02,250 - INFO - Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 ncurses-bin amd64 6.3-2ubuntu0.2 [184 kB]
+2026-07-15 02:22:02,739 - INFO - Get:3 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 tar amd64 1.34+dfsg-1ubuntu0.1.22.04.4 [298 kB]
+2026-07-15 02:22:02,947 - INFO - Get:4 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 ncurses-base all 6.3-2ubuntu0.2 [20.1 kB]
+2026-07-15 02:22:02,954 - INFO - Get:5 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libncurses6 amd64 6.3-2ubuntu0.2 [111 kB]
+2026-07-15 02:22:02,977 - INFO - Get:6 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libncursesw6 amd64 6.3-2ubuntu0.2 [147 kB]
+2026-07-15 02:22:03,015 - INFO - Get:7 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtinfo6 amd64 6.3-2ubuntu0.2 [105 kB]
+2026-07-15 02:22:03,088 - INFO - Get:8 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 openssh-client amd64 1:8.9p1-3ubuntu0.16 [904 kB]
+2026-07-15 02:22:04,102 - INFO - debconf: delaying package configuration, since apt-utils is not installed
+2026-07-15 02:22:04,145 - INFO - Fetched 1865 kB in 4s (524 kB/s)
+2026-07-15 02:22:04,209 - INFO - (Reading database ...
+2026-07-15 02:22:04,211 - INFO - (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+2026-07-15 02:22:04,212 - INFO - (Reading database ... 65%
+2026-07-15 02:22:04,213 - INFO - (Reading database ... 70%
+2026-07-15 02:22:04,213 - INFO - (Reading database ... 75%
+2026-07-15 02:22:04,214 - INFO - (Reading database ... 80%
+2026-07-15 02:22:04,215 - INFO - (Reading database ... 85%
+2026-07-15 02:22:04,216 - INFO - (Reading database ... 90%
+2026-07-15 02:22:04,216 - INFO - (Reading database ... 95%
+2026-07-15 02:22:04,216 - INFO - (Reading database ... 100%(Reading database ... 26993 files and directories currently installed.)
+2026-07-15 02:22:04,217 - INFO - Preparing to unpack .../gzip_1.10-4ubuntu4.2_amd64.deb ...
+2026-07-15 02:22:04,221 - INFO - Unpacking gzip (1.10-4ubuntu4.2) over (1.10-4ubuntu4.1) ...
+2026-07-15 02:22:04,290 - INFO - Setting up gzip (1.10-4ubuntu4.2) ...
+2026-07-15 02:22:04,358 - INFO - (Reading database ...
+2026-07-15 02:22:04,359 - INFO - (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+2026-07-15 02:22:04,360 - INFO - (Reading database ... 65%
+2026-07-15 02:22:04,361 - INFO - (Reading database ... 70%
+2026-07-15 02:22:04,361 - INFO - (Reading database ... 75%
+2026-07-15 02:22:04,361 - INFO - (Reading database ... 80%
+2026-07-15 02:22:04,362 - INFO - (Reading database ... 85%
+2026-07-15 02:22:04,363 - INFO - (Reading database ... 90%
+2026-07-15 02:22:04,363 - INFO - (Reading database ... 95%
+2026-07-15 02:22:04,363 - INFO - (Reading database ... 100%(Reading database ... 26993 files and directories currently installed.)
+2026-07-15 02:22:04,364 - INFO - Preparing to unpack .../ncurses-bin_6.3-2ubuntu0.2_amd64.deb ...
+2026-07-15 02:22:04,368 - INFO - Unpacking ncurses-bin (6.3-2ubuntu0.2) over (6.3-2ubuntu0.1) ...
+2026-07-15 02:22:04,430 - INFO - Setting up ncurses-bin (6.3-2ubuntu0.2) ...
+2026-07-15 02:22:04,500 - INFO - (Reading database ...
+2026-07-15 02:22:04,501 - INFO - (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+2026-07-15 02:22:04,502 - INFO - (Reading database ... 65%
+2026-07-15 02:22:04,503 - INFO - (Reading database ... 70%
+2026-07-15 02:22:04,503 - INFO - (Reading database ... 75%
+2026-07-15 02:22:04,503 - INFO - (Reading database ... 80%
+2026-07-15 02:22:04,504 - INFO - (Reading database ... 85%
+2026-07-15 02:22:04,505 - INFO - (Reading database ... 90%
+2026-07-15 02:22:04,505 - INFO - (Reading database ... 95%
+2026-07-15 02:22:04,505 - INFO - (Reading database ... 100%(Reading database ... 26993 files and directories currently installed.)
+2026-07-15 02:22:04,506 - INFO - Preparing to unpack .../tar_1.34+dfsg-1ubuntu0.1.22.04.4_amd64.deb ...
+2026-07-15 02:22:04,522 - INFO - Unpacking tar (1.34+dfsg-1ubuntu0.1.22.04.4) over (1.34+dfsg-1ubuntu0.1.22.04.3) ...
+2026-07-15 02:22:04,592 - INFO - Setting up tar (1.34+dfsg-1ubuntu0.1.22.04.4) ...
+2026-07-15 02:22:04,687 - INFO - (Reading database ...
+2026-07-15 02:22:04,688 - INFO - (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+2026-07-15 02:22:04,689 - INFO - (Reading database ... 65%
+2026-07-15 02:22:04,690 - INFO - (Reading database ... 70%
+2026-07-15 02:22:04,690 - INFO - (Reading database ... 75%
+2026-07-15 02:22:04,690 - INFO - (Reading database ... 80%
+2026-07-15 02:22:04,691 - INFO - (Reading database ... 85%
+2026-07-15 02:22:04,692 - INFO - (Reading database ... 90%
+2026-07-15 02:22:04,692 - INFO - (Reading database ... 95%
+2026-07-15 02:22:04,692 - INFO - (Reading database ... 100%(Reading database ... 26993 files and directories currently installed.)
+2026-07-15 02:22:04,692 - INFO - Preparing to unpack .../ncurses-base_6.3-2ubuntu0.2_all.deb ...
+2026-07-15 02:22:04,696 - INFO - Unpacking ncurses-base (6.3-2ubuntu0.2) over (6.3-2ubuntu0.1) ...
+2026-07-15 02:22:04,779 - INFO - Setting up ncurses-base (6.3-2ubuntu0.2) ...
+2026-07-15 02:22:04,849 - INFO - (Reading database ...
+2026-07-15 02:22:04,850 - INFO - (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+2026-07-15 02:22:04,851 - INFO - (Reading database ... 65%
+2026-07-15 02:22:04,852 - INFO - (Reading database ... 70%
+2026-07-15 02:22:04,853 - INFO - (Reading database ... 75%
+2026-07-15 02:22:04,853 - INFO - (Reading database ... 80%
+2026-07-15 02:22:04,854 - INFO - (Reading database ... 85%
+2026-07-15 02:22:04,855 - INFO - (Reading database ... 90%
+2026-07-15 02:22:04,855 - INFO - (Reading database ... 95%
+2026-07-15 02:22:04,855 - INFO - (Reading database ... 100%(Reading database ... 26993 files and directories currently installed.)
+2026-07-15 02:22:04,856 - INFO - Preparing to unpack .../libncurses6_6.3-2ubuntu0.2_amd64.deb ...
+2026-07-15 02:22:04,861 - INFO - Unpacking libncurses6:amd64 (6.3-2ubuntu0.2) over (6.3-2ubuntu0.1) ...
+2026-07-15 02:22:04,936 - INFO - Preparing to unpack .../libncursesw6_6.3-2ubuntu0.2_amd64.deb ...
+2026-07-15 02:22:04,938 - INFO - Unpacking libncursesw6:amd64 (6.3-2ubuntu0.2) over (6.3-2ubuntu0.1) ...
+2026-07-15 02:22:05,008 - INFO - Preparing to unpack .../libtinfo6_6.3-2ubuntu0.2_amd64.deb ...
+2026-07-15 02:22:05,010 - INFO - Unpacking libtinfo6:amd64 (6.3-2ubuntu0.2) over (6.3-2ubuntu0.1) ...
+2026-07-15 02:22:05,067 - INFO - Setting up libtinfo6:amd64 (6.3-2ubuntu0.2) ...
+2026-07-15 02:22:05,135 - INFO - (Reading database ...
+2026-07-15 02:22:05,136 - INFO - (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+2026-07-15 02:22:05,137 - INFO - (Reading database ... 65%
+2026-07-15 02:22:05,138 - INFO - (Reading database ... 70%
+2026-07-15 02:22:05,138 - INFO - (Reading database ... 75%
+2026-07-15 02:22:05,139 - INFO - (Reading database ... 80%
+2026-07-15 02:22:05,140 - INFO - (Reading database ... 85%
+2026-07-15 02:22:05,140 - INFO - (Reading database ... 90%
+2026-07-15 02:22:05,140 - INFO - (Reading database ... 95%
+2026-07-15 02:22:05,140 - INFO - (Reading database ... 100%(Reading database ... 26993 files and directories currently installed.)
+2026-07-15 02:22:05,141 - INFO - Preparing to unpack .../openssh-client_1%3a8.9p1-3ubuntu0.16_amd64.deb ...
+2026-07-15 02:22:05,253 - INFO - Unpacking openssh-client (1:8.9p1-3ubuntu0.16) over (1:8.9p1-3ubuntu0.15) ...
+2026-07-15 02:22:05,389 - INFO - Setting up openssh-client (1:8.9p1-3ubuntu0.16) ...
+2026-07-15 02:22:05,554 - INFO - Setting up libncurses6:amd64 (6.3-2ubuntu0.2) ...
+2026-07-15 02:22:05,556 - INFO - Setting up libncursesw6:amd64 (6.3-2ubuntu0.2) ...
+2026-07-15 02:22:05,559 - INFO - Processing triggers for libc-bin (2.35-0ubuntu3.13) ...
+2026-07-15 02:22:05,629 - INFO - + DEBIAN_FRONTEND=noninteractive
++ apt-get install -y imagemagick ffmpeg texlive texlive-latex-extra texlive-fonts-recommended texlive-xetex texlive-luatex cm-super dvipng
+2026-07-15 02:22:05,691 - INFO - Reading package lists...
+2026-07-15 02:22:06,353 - INFO - 
+2026-07-15 02:22:06,371 - INFO - Building dependency tree...
+2026-07-15 02:22:06,523 - INFO - Reading state information...
+2026-07-15 02:22:06,524 - INFO - 
+2026-07-15 02:22:06,663 - INFO - The following additional packages will be installed:
+  adwaita-icon-theme alsa-topology-conf alsa-ucm-conf at-spi2-core
+  cm-super-minimal dbus dbus-user-session dconf-gsettings-backend
+  dconf-service dmsetup dvisvgm fontconfig fonts-droid-fallback fonts-lato
+  fonts-lmodern fonts-noto-mono fonts-texgyre fonts-urw-base35 ghostscript
+2026-07-15 02:22:06,664 - INFO - gir1.2-glib-2.0 gsettings-desktop-schemas gsfonts gtk-update-icon-cache
+  hicolor-icon-theme humanity-icon-theme i965-va-driver imagemagick-6-common
+  imagemagick-6.q16 intel-media-va-driver libaacs0 libaom3 libapache-pom-java
+  libapparmor1 libargon2-1 libasound2 libasound2-data libass9 libasyncns0
+  libatk-bridge2.0-0 libatk1.0-0 libatk1.0-data libatspi2.0-0
+  libauthen-sasl-perl libavahi-client3 libavahi-common-data libavahi-common3
+  libavc1394-0 libavcodec58 libavdevice58 libavfilter7 libavformat58
+  libavutil56 libbdplus0 libblas3 libbluray2 libbs2b0 libcaca0
+  libcairo-gobject2 libcairo2 libcdio-cdda2 libcdio-paranoia2 libcdio19
+  libchromaprint1 libclone-perl libcodec2-1.0 libcolord2
+2026-07-15 02:22:06,664 - INFO - libcommons-logging-java libcommons-parent-java libcryptsetup12 libcups2
+  libdata-dump-perl libdatrie1 libdav1d5 libdbus-1-3 libdc1394-25 libdconf1
+  libde265-0 libdecor-0-0 libdecor-0-plugin-1-cairo libdevmapper1.02.1
+  libdjvulibre-text libdjvulibre21 libdrm-amdgpu1 libdrm-common libdrm-intel1
+2026-07-15 02:22:06,664 - INFO - libdrm-nouveau2 libdrm-radeon1 libdrm2 libelf1 libencode-locale-perl
+  libepoxy0 libfftw3-double3 libfile-basedir-perl libfile-desktopentry-perl
+  libfile-listing-perl libfile-mimeinfo-perl libflac8 libflite1
+  libfont-afm-perl libfontbox-java libfontenc1 libfribidi0 libgbm1
+  libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-bin libgdk-pixbuf2.0-common
+2026-07-15 02:22:06,665 - INFO - libgfortran5 libgirepository-1.0-1 libgl1 libgl1-amber-dri libgl1-mesa-dri
+  libglapi-mesa libglib2.0-0 libglib2.0-data libglvnd0 libglx-mesa0 libglx0
+  libgme0 libgraphite2-3 libgs9 libgs9-common libgsm1 libgtk-3-0 libgtk-3-bin
+  libgtk-3-common libgtkd-3-0 libharfbuzz0b libheif1 libhtml-form-perl
+  libhtml-format-perl libhtml-parser-perl libhtml-tagset-perl
+  libhtml-tree-perl libhttp-cookies-perl libhttp-daemon-perl libhttp-date-perl
+  libhttp-message-perl libhttp-negotiate-perl libice6 libicu70 libidn12
+  libiec61883-0 libigdgmm12 libijs-0.35 libilmbase25 libio-html-perl
+  libio-socket-ssl-perl libio-stringy-perl libip4tc2 libipc-system-simple-perl
+  libjack-jackd2-0 libjbig2dec0 libjson-c5 libjxr-tools libjxr0 libkmod2
+2026-07-15 02:22:06,665 - INFO - libkpathsea6 liblapack3 liblcms2-2 liblilv-0-0 libllvm11 libllvm15
+  liblqr-1-0 libltdl7 liblwp-mediatypes-perl liblwp-protocol-https-perl
+  libmagickcore-6.q16-6 libmagickcore-6.q16-6-extra libmagickwand-6.q16-6
+  libmailtools-perl libmfx1 libmp3lame0 libmpg123-0 libmysofa1
+  libnet-dbus-perl libnet-http-perl libnet-smtp-ssl-perl libnet-ssleay-perl
+  libnetpbm10 libnorm1 libnss-systemd libnuma1 libogg0 libopenal-data
+2026-07-15 02:22:06,665 - INFO - libopenal1 libopenexr25 libopenjp2-7 libopenmpt0 libopus0 libpam-systemd
+  libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0 libpaper-utils
+  libpaper1 libpciaccess0 libpdfbox-java libpgm-5.3-0 libphobos2-ldc-shared98
+  libpixman-1-0 libpocketsphinx3 libpostproc55 libptexenc1 libpulse0
+  librabbitmq4 libraw1394-11 librsvg2-2 librsvg2-common librubberband2
+2026-07-15 02:22:06,665 - INFO - libruby3.0 libsamplerate0 libsdl2-2.0-0 libsensors-config libsensors5
+  libserd-0-0 libshine3 libslang2 libsm6 libsnappy1v5 libsndfile1 libsndio7.0
+  libsodium23 libsord-0-0 libsoxr0 libspeex1 libsphinxbase3 libsratom-0-0
+  libsrt1.4-gnutls libssh-gcrypt-4 libswresample3 libswscale5 libsynctex2
+  libtcl8.6 libteckit0 libtexlua53 libtexluajit2 libtext-iconv-perl
+  libthai-data libthai0 libtheora0 libtie-ixhash-perl libtimedate-perl
+  libtk8.6 libtry-tiny-perl libtwolame0 libudfread0 libunwind8 liburi-perl
+  libusb-1.0-0 libva-drm2 libva-x11-2 libva2 libvdpau1 libvidstab1.1
+  libvorbis0a libvorbisenc2 libvorbisfile3 libvpx7 libvte-2.91-0
+  libvte-2.91-common libvted-3-0 libwayland-client0 libwayland-cursor0
+2026-07-15 02:22:06,665 - INFO - libwayland-egl1 libwayland-server0 libwebpdemux2 libwebpmux3
+  libwmflite-0.2-7 libwoff1 libwww-perl libwww-robotrules-perl
+  libx11-protocol-perl libx11-xcb1 libx264-163 libx265-199 libxaw7
+  libxcb-dri2-0 libxcb-dri3-0 libxcb-glx0 libxcb-present0 libxcb-randr0
+  libxcb-render0 libxcb-shape0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0
+  libxcomposite1 libxcursor1 libxdamage1 libxfixes3 libxft2 libxi6
+  libxinerama1 libxkbcommon0 libxkbfile1 libxml-parser-perl libxml-twig-perl
+  libxml-xpathengine-perl libxml2 libxmu6 libxrandr2 libxrender1 libxshmfence1
+  libxss1 libxt6 libxtst6 libxv1 libxvidcore4 libxxf86dga1 libxxf86vm1
+2026-07-15 02:22:06,665 - INFO - libyaml-0-2 libzimg2 libzmq5 libzvbi-common libzvbi0 libzzip-0-13 lmodern
+2026-07-15 02:22:06,665 - INFO - mesa-va-drivers mesa-vdpau-drivers netpbm networkd-dispatcher
+2026-07-15 02:22:06,665 - INFO - ocl-icd-libopencl1 perl-openssl-defaults pfb2t1c2pfb pocketsphinx-en-us
+2026-07-15 02:22:06,665 - INFO - poppler-data preview-latex-style python3-dbus python3-gi rake ruby
+  ruby-net-telnet ruby-rubygems ruby-webrick ruby-xmlrpc ruby3.0
+  rubygems-integration session-migration shared-mime-info systemd systemd-sysv
+  systemd-timesyncd t1utils tcl tcl8.6 teckit tex-common tex-gyre texlive-base
+  texlive-binaries texlive-latex-base texlive-latex-recommended
+  texlive-pictures texlive-plain-generic tilix tilix-common tipa tk tk8.6
+  ubuntu-mono unzip va-driver-all vdpau-driver-all x11-common x11-utils
+  x11-xserver-utils xdg-user-dirs xdg-utils xfonts-encodings xfonts-utils
+2026-07-15 02:22:06,665 - INFO - xkb-data zip
+2026-07-15 02:22:06,666 - INFO - Suggested packages:
+  ffmpeg-doc fonts-noto fonts-freefont-otf | fonts-freefont-ttf ghostscript-x
+  i965-va-driver-shaders imagemagick-doc autotrace cups-bsd | lpr | lprng
+  enscript gimp gnuplot grads graphviz groff-base hp2xx html2ps libwmf-bin
+  mplayer povray radiance sane-utils transfig ufraw-batch libasound2-plugins
+  alsa-utils libdigest-hmac-perl libgssapi-perl libcuda1 libnvcuvid1
+  libnvidia-encode1 libbluray-bdj colord libavalon-framework-java
+  libcommons-logging-java-doc libexcalibur-logkit-java liblog4j1.2-java
+  cups-common libfftw3-bin libfftw3-dev gvfs jackd2 liblcms2-utils
+  libcrypt-ssleay-perl inkscape libportaudio2 opus-tools pciutils pulseaudio
+  libraw1394-doc librsvg2-bin lm-sensors serdi sndiod sordi speex
+  libsub-name-perl libbusiness-isbn-perl libauthen-ntlm-perl
+  libunicode-map8-perl libunicode-string-perl xml-twig-tools iw
+  | wireless-tools opencl-icd poppler-utils fonts-japanese-mincho
+  | fonts-ipafont-mincho fonts-japanese-gothic | fonts-ipafont-gothic
+  fonts-arphic-ukai fonts-arphic-uming fonts-nanum python-dbus-doc ri ruby-dev
+  bundler systemd-container libtss2-esys-3.0.2-0 libtss2-mu0 libtss2-rc0
+  policykit-1 tcl-tclreadline debhelper perl-tk xpdf | pdf-viewer xzdec
+  texlive-fonts-recommended-doc texlive-latex-base-doc python3-pygments
+  icc-profiles libfile-which-perl libspreadsheet-parseexcel-perl
+  texlive-latex-extra-doc texlive-latex-recommended-doc texlive-pstricks
+  dot2tex prerex texlive-pictures-doc vprerex default-jre-headless
+  python-nautilus tipa-doc libvdpau-va-gl1 mesa-utils nickle cairo-5c
+  xorg-docs-core
+2026-07-15 02:22:07,192 - INFO - The following NEW packages will be installed:
+  adwaita-icon-theme alsa-topology-conf alsa-ucm-conf at-spi2-core cm-super
+  cm-super-minimal dbus dbus-user-session dconf-gsettings-backend
+2026-07-15 02:22:07,192 - INFO - dconf-service dmsetup dvipng dvisvgm ffmpeg fontconfig fonts-droid-fallback
+  fonts-lato fonts-lmodern fonts-noto-mono fonts-texgyre fonts-urw-base35
+2026-07-15 02:22:07,193 - INFO - ghostscript gir1.2-glib-2.0 gsettings-desktop-schemas gsfonts
+  gtk-update-icon-cache hicolor-icon-theme humanity-icon-theme i965-va-driver
+  imagemagick imagemagick-6-common imagemagick-6.q16 intel-media-va-driver
+  libaacs0 libaom3 libapache-pom-java libapparmor1 libargon2-1 libasound2
+  libasound2-data libass9 libasyncns0 libatk-bridge2.0-0 libatk1.0-0
+  libatk1.0-data libatspi2.0-0 libauthen-sasl-perl libavahi-client3
+  libavahi-common-data libavahi-common3 libavc1394-0 libavcodec58
+2026-07-15 02:22:07,193 - INFO - libavdevice58 libavfilter7 libavformat58 libavutil56 libbdplus0 libblas3
+2026-07-15 02:22:07,193 - INFO - libbluray2 libbs2b0 libcaca0 libcairo-gobject2 libcairo2 libcdio-cdda2
+  libcdio-paranoia2 libcdio19 libchromaprint1 libclone-perl libcodec2-1.0
+  libcolord2 libcommons-logging-java libcommons-parent-java libcryptsetup12
+  libcups2 libdata-dump-perl libdatrie1 libdav1d5 libdbus-1-3 libdc1394-25
+  libdconf1 libde265-0 libdecor-0-0 libdecor-0-plugin-1-cairo
+  libdevmapper1.02.1 libdjvulibre-text libdjvulibre21 libdrm-amdgpu1
+  libdrm-common libdrm-intel1 libdrm-nouveau2 libdrm-radeon1 libdrm2 libelf1
+  libencode-locale-perl libepoxy0 libfftw3-double3 libfile-basedir-perl
+  libfile-desktopentry-perl libfile-listing-perl libfile-mimeinfo-perl
+  libflac8 libflite1 libfont-afm-perl libfontbox-java libfontenc1 libfribidi0
+  libgbm1 libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-bin libgdk-pixbuf2.0-common
+  libgfortran5 libgirepository-1.0-1 libgl1 libgl1-amber-dri libgl1-mesa-dri
+  libglapi-mesa libglib2.0-0 libglib2.0-data libglvnd0 libglx-mesa0 libglx0
+  libgme0 libgraphite2-3 libgs9 libgs9-common libgsm1 libgtk-3-0 libgtk-3-bin
+2026-07-15 02:22:07,193 - INFO - libgtk-3-common libgtkd-3-0 libharfbuzz0b libheif1 libhtml-form-perl
+  libhtml-format-perl libhtml-parser-perl libhtml-tagset-perl
+  libhtml-tree-perl libhttp-cookies-perl libhttp-daemon-perl libhttp-date-perl
+  libhttp-message-perl libhttp-negotiate-perl libice6 libicu70 libidn12
+  libiec61883-0 libigdgmm12 libijs-0.35 libilmbase25 libio-html-perl
+  libio-socket-ssl-perl libio-stringy-perl libip4tc2 libipc-system-simple-perl
+2026-07-15 02:22:07,193 - INFO - libjack-jackd2-0 libjbig2dec0 libjson-c5 libjxr-tools libjxr0 libkmod2
+  libkpathsea6 liblapack3 liblcms2-2 liblilv-0-0 libllvm11 libllvm15
+  liblqr-1-0 libltdl7 liblwp-mediatypes-perl liblwp-protocol-https-perl
+  libmagickcore-6.q16-6 libmagickcore-6.q16-6-extra libmagickwand-6.q16-6
+2026-07-15 02:22:07,193 - INFO - libmailtools-perl libmfx1 libmp3lame0 libmpg123-0 libmysofa1
+  libnet-dbus-perl libnet-http-perl libnet-smtp-ssl-perl libnet-ssleay-perl
+  libnetpbm10 libnorm1 libnss-systemd libnuma1 libogg0 libopenal-data
+  libopenal1 libopenexr25 libopenjp2-7 libopenmpt0 libopus0 libpam-systemd
+  libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0 libpaper-utils
+  libpaper1 libpciaccess0 libpdfbox-java libpgm-5.3-0 libphobos2-ldc-shared98
+  libpixman-1-0 libpocketsphinx3 libpostproc55 libptexenc1 libpulse0
+2026-07-15 02:22:07,194 - INFO - librabbitmq4 libraw1394-11 librsvg2-2 librsvg2-common librubberband2
+2026-07-15 02:22:07,194 - INFO - libruby3.0 libsamplerate0 libsdl2-2.0-0 libsensors-config libsensors5
+  libserd-0-0 libshine3 libslang2 libsm6 libsnappy1v5 libsndfile1 libsndio7.0
+  libsodium23 libsord-0-0 libsoxr0 libspeex1 libsphinxbase3 libsratom-0-0
+  libsrt1.4-gnutls libssh-gcrypt-4 libswresample3 libswscale5 libsynctex2
+  libtcl8.6 libteckit0 libtexlua53 libtexluajit2 libtext-iconv-perl
+  libthai-data libthai0 libtheora0 libtie-ixhash-perl libtimedate-perl
+2026-07-15 02:22:07,194 - INFO - libtk8.6 libtry-tiny-perl libtwolame0 libudfread0 libunwind8 liburi-perl
+2026-07-15 02:22:07,194 - INFO - libusb-1.0-0 libva-drm2 libva-x11-2 libva2 libvdpau1 libvidstab1.1
+  libvorbis0a libvorbisenc2 libvorbisfile3 libvpx7 libvte-2.91-0
+  libvte-2.91-common libvted-3-0 libwayland-client0 libwayland-cursor0
+  libwayland-egl1 libwayland-server0 libwebpdemux2 libwebpmux3
+  libwmflite-0.2-7 libwoff1 libwww-perl libwww-robotrules-perl
+  libx11-protocol-perl libx11-xcb1 libx264-163 libx265-199 libxaw7
+  libxcb-dri2-0 libxcb-dri3-0 libxcb-glx0 libxcb-present0 libxcb-randr0
+  libxcb-render0 libxcb-shape0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0
+  libxcomposite1 libxcursor1 libxdamage1 libxfixes3 libxft2 libxi6
+  libxinerama1 libxkbcommon0 libxkbfile1 libxml-parser-perl libxml-twig-perl
+  libxml-xpathengine-perl libxml2 libxmu6 libxrandr2 libxrender1 libxshmfence1
+  libxss1 libxt6 libxtst6 libxv1 libxvidcore4 libxxf86dga1 libxxf86vm1
+2026-07-15 02:22:07,194 - INFO - libyaml-0-2 libzimg2 libzmq5 libzvbi-common libzvbi0 libzzip-0-13 lmodern
+2026-07-15 02:22:07,194 - INFO - mesa-va-drivers mesa-vdpau-drivers netpbm networkd-dispatcher
+2026-07-15 02:22:07,194 - INFO - ocl-icd-libopencl1 perl-openssl-defaults pfb2t1c2pfb pocketsphinx-en-us
+2026-07-15 02:22:07,194 - INFO - poppler-data preview-latex-style python3-dbus python3-gi rake ruby
+  ruby-net-telnet ruby-rubygems ruby-webrick ruby-xmlrpc ruby3.0
+2026-07-15 02:22:07,194 - INFO - rubygems-integration session-migration shared-mime-info systemd systemd-sysv
+  systemd-timesyncd t1utils tcl tcl8.6 teckit tex-common tex-gyre texlive
+  texlive-base texlive-binaries texlive-fonts-recommended texlive-latex-base
+  texlive-latex-extra texlive-latex-recommended texlive-luatex
+  texlive-pictures texlive-plain-generic texlive-xetex tilix tilix-common tipa
+  tk tk8.6 ubuntu-mono unzip va-driver-all vdpau-driver-all x11-common
+  x11-utils x11-xserver-utils xdg-user-dirs xdg-utils xfonts-encodings
+2026-07-15 02:22:07,194 - INFO - xfonts-utils xkb-data zip
+2026-07-15 02:22:08,165 - INFO - 0 upgraded, 381 newly installed, 0 to remove and 0 not upgraded.
+Need to get 434 MB of archives.
+After this operation, 1379 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libapparmor1 amd64 3.0.4-2ubuntu2.5 [39.6 kB]
+2026-07-15 02:22:13,952 - INFO - Get:2 http://archive.ubuntu.com/ubuntu jammy/main amd64 libargon2-1 amd64 0~20171227-0.3 [19.5 kB]
+2026-07-15 02:22:14,363 - INFO - Get:3 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdevmapper1.02.1 amd64 2:1.02.175-2.1ubuntu5 [139 kB]
+2026-07-15 02:22:15,659 - INFO - Get:4 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libjson-c5 amd64 0.15-3~ubuntu1.22.04.2 [33.5 kB]
+2026-07-15 02:22:16,198 - INFO - Get:5 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcryptsetup12 amd64 2:2.4.3-1ubuntu1.3 [211 kB]
+2026-07-15 02:22:17,486 - INFO - Get:6 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libip4tc2 amd64 1.8.7-1ubuntu5.2 [19.9 kB]
+2026-07-15 02:22:17,850 - INFO - Get:7 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libkmod2 amd64 29-1ubuntu1.1 [48.1 kB]
+2026-07-15 02:22:18,721 - INFO - Get:8 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 systemd amd64 249.11-0ubuntu3.21 [4585 kB]
+2026-07-15 02:22:23,874 - INFO - Get:9 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 systemd-sysv amd64 249.11-0ubuntu3.21 [10.5 kB]
+2026-07-15 02:22:24,697 - INFO - Get:10 http://archive.ubuntu.com/ubuntu jammy/main amd64 fonts-droid-fallback all 1:6.0.1r16-1.1build1 [1805 kB]
+2026-07-15 02:22:26,546 - INFO - Get:11 http://archive.ubuntu.com/ubuntu jammy/main amd64 fonts-lato all 2.0-2.1 [2696 kB]
+2026-07-15 02:22:28,584 - INFO - Get:12 http://archive.ubuntu.com/ubuntu jammy/main amd64 libfftw3-double3 amd64 3.3.8-2ubuntu8 [770 kB]
+2026-07-15 02:22:29,769 - INFO - Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libaom3 amd64 3.3.0-1ubuntu0.1 [1748 kB]
+2026-07-15 02:22:31,914 - INFO - Get:14 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libdav1d5 amd64 0.9.2-1 [463 kB]
+2026-07-15 02:22:32,575 - INFO - Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libde265-0 amd64 1.0.8-1ubuntu0.3 [290 kB]
+2026-07-15 02:22:33,318 - INFO - Get:16 http://archive.ubuntu.com/ubuntu jammy/main amd64 libnuma1 amd64 2.0.14-3ubuntu2 [22.5 kB]
+2026-07-15 02:22:33,721 - INFO - Get:17 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libx265-199 amd64 3.5-2 [1170 kB]
+2026-07-15 02:22:34,828 - INFO - Get:18 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libheif1 amd64 1.12.0-2build1 [196 kB]
+2026-07-15 02:22:35,238 - INFO - Get:19 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 liblcms2-2 amd64 2.12~rc1-2ubuntu0.1 [159 kB]
+2026-07-15 02:22:35,686 - INFO - Get:20 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglib2.0-0 amd64 2.72.4-0ubuntu2.9 [1467 kB]
+2026-07-15 02:22:36,610 - INFO - Get:21 http://archive.ubuntu.com/ubuntu jammy/universe amd64 liblqr-1-0 amd64 0.4.2-2.1 [27.7 kB]
+2026-07-15 02:22:37,010 - INFO - Get:22 http://archive.ubuntu.com/ubuntu jammy/main amd64 libltdl7 amd64 2.4.6-15build2 [39.6 kB]
+2026-07-15 02:22:37,433 - INFO - Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libopenjp2-7 amd64 2.4.0-6ubuntu0.5 [158 kB]
+2026-07-15 02:22:38,805 - INFO - Get:24 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libwebpdemux2 amd64 1.2.2-2ubuntu0.22.04.2 [9964 B]
+2026-07-15 02:22:39,219 - INFO - Get:25 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libwebpmux3 amd64 1.2.2-2ubuntu0.22.04.2 [20.5 kB]
+2026-07-15 02:22:39,628 - INFO - Get:26 http://archive.ubuntu.com/ubuntu jammy/main amd64 libicu70 amd64 70.1-2 [10.6 MB]
+2026-07-15 02:22:45,000 - INFO - Get:27 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libxml2 amd64 2.9.13+dfsg-1ubuntu0.12 [765 kB]
+2026-07-15 02:22:45,721 - INFO - Get:28 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 imagemagick-6-common all 8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5 [64.3 kB]
+2026-07-15 02:22:46,138 - INFO - Get:29 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libmagickcore-6.q16-6 amd64 8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5 [1795 kB]
+2026-07-15 02:22:47,333 - INFO - Get:30 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libmagickwand-6.q16-6 amd64 8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5 [328 kB]
+2026-07-15 02:22:47,804 - INFO - Get:31 http://archive.ubuntu.com/ubuntu jammy/main amd64 poppler-data all 0.4.11-1 [2171 kB]
+2026-07-15 02:22:48,988 - INFO - Get:32 http://archive.ubuntu.com/ubuntu jammy/universe amd64 tex-common all 6.17 [33.7 kB]
+2026-07-15 02:22:49,395 - INFO - Get:33 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdbus-1-3 amd64 1.12.20-2ubuntu4.1 [189 kB]
+2026-07-15 02:22:49,837 - INFO - Get:34 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 dbus amd64 1.12.20-2ubuntu4.1 [158 kB]
+2026-07-15 02:22:50,276 - INFO - Get:35 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 dmsetup amd64 2:1.02.175-2.1ubuntu5 [81.7 kB]
+2026-07-15 02:22:50,695 - INFO - Get:36 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgirepository-1.0-1 amd64 1.72.0-1 [55.6 kB]
+2026-07-15 02:22:51,104 - INFO - Get:37 http://archive.ubuntu.com/ubuntu jammy/main amd64 gir1.2-glib-2.0 amd64 1.72.0-1 [164 kB]
+2026-07-15 02:22:51,543 - INFO - Get:38 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libelf1 amd64 0.186-1ubuntu0.1 [51.1 kB]
+2026-07-15 02:22:52,048 - INFO - Get:39 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libfribidi0 amd64 1.0.8-2ubuntu3.1 [26.1 kB]
+2026-07-15 02:22:53,061 - INFO - Get:40 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglib2.0-data all 2.72.4-0ubuntu2.9 [5088 B]
+2026-07-15 02:22:53,561 - INFO - Get:41 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libnss-systemd amd64 249.11-0ubuntu3.21 [133 kB]
+2026-07-15 02:22:53,992 - INFO - Get:42 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpam-systemd amd64 249.11-0ubuntu3.21 [203 kB]
+2026-07-15 02:22:54,425 - INFO - Get:43 http://archive.ubuntu.com/ubuntu jammy/main amd64 libslang2 amd64 2.3.2-5build4 [468 kB]
+2026-07-15 02:22:55,969 - INFO - Get:44 http://archive.ubuntu.com/ubuntu jammy/main amd64 libtext-iconv-perl amd64 1.7-7build3 [14.3 kB]
+2026-07-15 02:22:57,925 - INFO - Get:45 http://archive.ubuntu.com/ubuntu jammy/main amd64 libyaml-0-2 amd64 0.2.2-1build2 [51.6 kB]
+2026-07-15 02:23:01,983 - INFO - Get:46 http://archive.ubuntu.com/ubuntu jammy/main amd64 python3-dbus amd64 1.2.18-3build1 [99.5 kB]
+2026-07-15 02:23:04,151 - INFO - Get:47 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-gi amd64 3.42.1-0ubuntu1 [229 kB]
+2026-07-15 02:23:06,359 - INFO - Get:48 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 networkd-dispatcher all 2.1-2ubuntu0.22.04.2 [15.8 kB]
+2026-07-15 02:23:07,524 - INFO - Get:49 http://archive.ubuntu.com/ubuntu jammy/main amd64 shared-mime-info amd64 2.1-2 [454 kB]
+2026-07-15 02:23:09,968 - INFO - Get:50 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 systemd-timesyncd amd64 249.11-0ubuntu3.21 [31.2 kB]
+2026-07-15 02:23:10,428 - INFO - Get:51 http://archive.ubuntu.com/ubuntu jammy/main amd64 xdg-user-dirs amd64 0.17-2ubuntu4 [53.9 kB]
+2026-07-15 02:23:10,976 - INFO - Get:52 http://archive.ubuntu.com/ubuntu jammy/main amd64 xkb-data all 2.33-1 [394 kB]
+2026-07-15 02:23:12,350 - INFO - Get:53 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdrm-common all 2.4.113-2~ubuntu0.22.04.1 [5450 B]
+2026-07-15 02:23:12,709 - INFO - Get:54 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdrm2 amd64 2.4.113-2~ubuntu0.22.04.1 [38.1 kB]
+2026-07-15 02:23:13,142 - INFO - Get:55 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libusb-1.0-0 amd64 2:1.0.25-1ubuntu2 [52.7 kB]
+2026-07-15 02:23:13,607 - INFO - Get:56 http://archive.ubuntu.com/ubuntu jammy/main amd64 hicolor-icon-theme all 0.17-2 [9976 B]
+2026-07-15 02:23:13,997 - INFO - Get:57 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgdk-pixbuf2.0-common all 2.42.8+dfsg-1ubuntu0.5 [5560 B]
+2026-07-15 02:23:14,361 - INFO - Get:58 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgdk-pixbuf-2.0-0 amd64 2.42.8+dfsg-1ubuntu0.5 [148 kB]
+2026-07-15 02:23:15,010 - INFO - Get:59 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gtk-update-icon-cache amd64 3.24.33-1ubuntu2.2 [31.4 kB]
+2026-07-15 02:23:15,426 - INFO - Get:60 http://archive.ubuntu.com/ubuntu jammy/main amd64 humanity-icon-theme all 0.6.16 [1282 kB]
+2026-07-15 02:23:17,689 - INFO - Get:61 http://archive.ubuntu.com/ubuntu jammy/main amd64 ubuntu-mono all 20.10-0ubuntu2 [153 kB]
+2026-07-15 02:23:18,183 - INFO - Get:62 http://archive.ubuntu.com/ubuntu jammy/main amd64 adwaita-icon-theme all 41.0-1ubuntu1 [3444 kB]
+2026-07-15 02:23:21,070 - INFO - Get:63 http://archive.ubuntu.com/ubuntu jammy/main amd64 alsa-topology-conf all 1.2.5.1-2 [15.5 kB]
+2026-07-15 02:23:21,892 - INFO - Get:64 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libasound2-data all 1.2.6.1-1ubuntu1.2 [19.3 kB]
+2026-07-15 02:23:22,262 - INFO - Get:65 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libasound2 amd64 1.2.6.1-1ubuntu1.2 [391 kB]
+2026-07-15 02:23:22,926 - INFO - Get:66 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 alsa-ucm-conf all 1.2.6.3-1ubuntu1.12 [43.5 kB]
+2026-07-15 02:23:23,310 - INFO - Get:67 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxi6 amd64 2:1.8-1build1 [32.6 kB]
+2026-07-15 02:23:23,792 - INFO - Get:68 http://archive.ubuntu.com/ubuntu jammy/main amd64 libatspi2.0-0 amd64 2.44.0-3 [80.9 kB]
+2026-07-15 02:23:24,204 - INFO - Get:69 http://archive.ubuntu.com/ubuntu jammy/main amd64 x11-common all 1:7.7+23ubuntu2 [23.4 kB]
+2026-07-15 02:23:24,575 - INFO - Get:70 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxtst6 amd64 2:1.2.3-1build4 [13.4 kB]
+2026-07-15 02:23:24,945 - INFO - Get:71 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 dbus-user-session amd64 1.12.20-2ubuntu4.1 [9442 B]
+2026-07-15 02:23:25,303 - INFO - Get:72 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdconf1 amd64 0.40.0-3ubuntu0.1 [40.5 kB]
+2026-07-15 02:23:25,679 - INFO - Get:73 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 dconf-service amd64 0.40.0-3ubuntu0.1 [28.1 kB]
+2026-07-15 02:23:26,154 - INFO - Get:74 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 dconf-gsettings-backend amd64 0.40.0-3ubuntu0.1 [22.7 kB]
+2026-07-15 02:23:26,637 - INFO - Get:75 http://archive.ubuntu.com/ubuntu jammy/main amd64 session-migration amd64 0.3.6 [9774 B]
+2026-07-15 02:23:27,005 - INFO - Get:76 http://archive.ubuntu.com/ubuntu jammy/main amd64 gsettings-desktop-schemas all 42.0-1ubuntu1 [31.1 kB]
+2026-07-15 02:23:27,471 - INFO - Get:77 http://archive.ubuntu.com/ubuntu jammy/main amd64 at-spi2-core amd64 2.44.0-3 [54.4 kB]
+2026-07-15 02:23:27,859 - INFO - Get:78 http://archive.ubuntu.com/ubuntu jammy/main amd64 libpaper1 amd64 1.1.28build2 [13.8 kB]
+2026-07-15 02:23:28,220 - INFO - Get:79 http://archive.ubuntu.com/ubuntu jammy/main amd64 libpaper-utils amd64 1.1.28build2 [8674 B]
+2026-07-15 02:23:28,579 - INFO - Get:80 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libkpathsea6 amd64 2021.20210626.59705-1ubuntu0.3 [60.6 kB]
+2026-07-15 02:23:29,206 - INFO - Get:81 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libptexenc1 amd64 2021.20210626.59705-1ubuntu0.3 [39.1 kB]
+2026-07-15 02:23:29,579 - INFO - Get:82 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libsynctex2 amd64 2021.20210626.59705-1ubuntu0.3 [55.8 kB]
+2026-07-15 02:23:29,975 - INFO - Get:83 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtexlua53 amd64 2021.20210626.59705-1ubuntu0.3 [120 kB]
+2026-07-15 02:23:30,405 - INFO - Get:84 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtexluajit2 amd64 2021.20210626.59705-1ubuntu0.3 [267 kB]
+2026-07-15 02:23:30,967 - INFO - Get:85 http://archive.ubuntu.com/ubuntu jammy/main amd64 t1utils amd64 1.41-4build2 [61.3 kB]
+2026-07-15 02:23:35,065 - INFO - Get:86 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpixman-1-0 amd64 0.40.0-1ubuntu0.22.04.1 [264 kB]
+2026-07-15 02:23:38,285 - INFO - Get:87 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-render0 amd64 1.14-3ubuntu3 [16.4 kB]
+2026-07-15 02:23:40,535 - INFO - Get:88 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-shm0 amd64 1.14-3ubuntu3 [5780 B]
+2026-07-15 02:23:42,470 - INFO - Get:89 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxrender1 amd64 1:0.9.10-1build4 [19.7 kB]
+2026-07-15 02:23:44,444 - INFO - Get:90 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcairo2 amd64 1.16.0-5ubuntu2.1 [628 kB]
+2026-07-15 02:23:48,229 - INFO - Get:91 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgraphite2-3 amd64 1.3.14-1ubuntu0.1 [71.6 kB]
+2026-07-15 02:23:50,217 - INFO - Get:92 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libharfbuzz0b amd64 2.7.4-1ubuntu3.2 [353 kB]
+2026-07-15 02:23:54,205 - INFO - Get:93 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libteckit0 amd64 2.5.11+ds1-1 [421 kB]
+2026-07-15 02:23:58,483 - INFO - Get:94 http://archive.ubuntu.com/ubuntu jammy/main amd64 libice6 amd64 2:1.0.10-1build2 [42.6 kB]
+2026-07-15 02:24:00,526 - INFO - Get:95 http://archive.ubuntu.com/ubuntu jammy/main amd64 libsm6 amd64 2:1.2.3-1build2 [16.7 kB]
+2026-07-15 02:24:02,252 - INFO - Get:96 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxt6 amd64 1:1.2.1-1 [177 kB]
+2026-07-15 02:24:04,534 - INFO - Get:97 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxmu6 amd64 2:1.1.3-3 [49.6 kB]
+2026-07-15 02:24:06,253 - INFO - Get:98 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxaw7 amd64 2:1.0.14-1 [191 kB]
+2026-07-15 02:24:08,502 - INFO - Get:99 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libzzip-0-13 amd64 0.13.72+dfsg.1-1.1 [27.0 kB]
+2026-07-15 02:24:10,253 - INFO - Get:100 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 texlive-binaries amd64 2021.20210626.59705-1ubuntu0.3 [9861 kB]
+2026-07-15 02:24:30,534 - INFO - Get:101 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 xdg-utils all 1.1.3-4.1ubuntu3~22.04.1 [61.9 kB]
+2026-07-15 02:24:32,270 - INFO - Get:102 http://archive.ubuntu.com/ubuntu jammy/universe amd64 texlive-base all 2021.20220204-1 [21.0 MB]
+2026-07-15 02:25:06,345 - INFO - Get:103 http://archive.ubuntu.com/ubuntu jammy/universe amd64 fonts-lmodern all 2.004.5-6.1 [4532 kB]
+2026-07-15 02:25:18,362 - INFO - Get:104 http://archive.ubuntu.com/ubuntu jammy/universe amd64 texlive-latex-base all 2021.20220204-1 [1128 kB]
+2026-07-15 02:25:22,634 - INFO - Get:105 http://archive.ubuntu.com/ubuntu jammy/universe amd64 texlive-latex-recommended all 2021.20220204-1 [14.4 MB]
+2026-07-15 02:25:40,615 - INFO - Get:106 http://archive.ubuntu.com/ubuntu jammy/universe amd64 cm-super-minimal all 0.3.4-17 [5777 kB]
+2026-07-15 02:25:46,649 - INFO - Get:107 http://archive.ubuntu.com/ubuntu jammy/universe amd64 pfb2t1c2pfb amd64 0.3-11 [9342 B]
+2026-07-15 02:25:48,372 - INFO - Get:108 http://archive.ubuntu.com/ubuntu jammy/universe amd64 cm-super all 0.3.4-17 [20.2 MB]
+2026-07-15 02:26:24,409 - INFO - Get:109 http://archive.ubuntu.com/ubuntu jammy/main amd64 fonts-urw-base35 all 20200910-1 [6367 kB]
+2026-07-15 02:26:29,323 - INFO - Get:110 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgs9-common all 9.55.0~dfsg1-0ubuntu5.13 [753 kB]
+2026-07-15 02:26:29,713 - INFO - Get:111 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libavahi-common-data amd64 0.8-5ubuntu5.5 [24.0 kB]
+2026-07-15 02:26:30,231 - INFO - Get:112 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libavahi-common3 amd64 0.8-5ubuntu5.5 [23.9 kB]
+2026-07-15 02:26:30,529 - INFO - Get:113 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libavahi-client3 amd64 0.8-5ubuntu5.5 [28.1 kB]
+2026-07-15 02:26:30,903 - INFO - Get:114 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcups2 amd64 2.4.1op1-1ubuntu4.21 [266 kB]
+2026-07-15 02:26:31,664 - INFO - Get:115 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libidn12 amd64 1.38-4ubuntu1.1 [60.5 kB]
+2026-07-15 02:26:32,327 - INFO - Get:116 http://archive.ubuntu.com/ubuntu jammy/main amd64 libijs-0.35 amd64 0.35-15build2 [16.5 kB]
+2026-07-15 02:26:32,643 - INFO - Get:117 http://archive.ubuntu.com/ubuntu jammy/main amd64 libjbig2dec0 amd64 0.19-3build2 [64.7 kB]
+2026-07-15 02:26:33,284 - INFO - Get:118 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgs9 amd64 9.55.0~dfsg1-0ubuntu5.13 [5032 kB]
+2026-07-15 02:26:38,441 - INFO - Get:119 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 ghostscript amd64 9.55.0~dfsg1-0ubuntu5.13 [49.4 kB]
+2026-07-15 02:26:38,744 - INFO - Get:120 http://archive.ubuntu.com/ubuntu jammy/universe amd64 dvipng amd64 1.15-1.1 [78.9 kB]
+2026-07-15 02:26:39,124 - INFO - Get:121 http://archive.ubuntu.com/ubuntu jammy/main amd64 libwoff1 amd64 1.0.2-1build4 [45.2 kB]
+2026-07-15 02:26:39,662 - INFO - Get:122 http://archive.ubuntu.com/ubuntu jammy/universe amd64 dvisvgm amd64 2.13.1-1 [1221 kB]
+2026-07-15 02:26:40,297 - INFO - Get:123 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libva2 amd64 2.14.0-1 [65.0 kB]
+2026-07-15 02:26:40,608 - INFO - Get:124 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libmfx1 amd64 22.3.0-1 [3105 kB]
+2026-07-15 02:26:42,677 - INFO - Get:125 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libva-drm2 amd64 2.14.0-1 [7502 B]
+2026-07-15 02:26:42,971 - INFO - Get:126 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxfixes3 amd64 1:6.0.0-1 [11.7 kB]
+2026-07-15 02:26:43,373 - INFO - Get:127 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libva-x11-2 amd64 2.14.0-1 [12.6 kB]
+2026-07-15 02:26:43,669 - INFO - Get:128 http://archive.ubuntu.com/ubuntu jammy/main amd64 libvdpau1 amd64 1.4-3build2 [27.0 kB]
+2026-07-15 02:26:43,967 - INFO - Get:129 http://archive.ubuntu.com/ubuntu jammy/universe amd64 ocl-icd-libopencl1 amd64 2.2.14-3 [39.1 kB]
+2026-07-15 02:26:44,369 - INFO - Get:130 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libavutil56 amd64 7:4.4.2-0ubuntu0.22.04.1 [290 kB]
+2026-07-15 02:26:44,830 - INFO - Get:131 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libcodec2-1.0 amd64 1.0.1-3 [8435 kB]
+2026-07-15 02:26:51,408 - INFO - Get:132 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libgsm1 amd64 1.0.19-1 [27.7 kB]
+2026-07-15 02:26:52,880 - INFO - Get:133 http://archive.ubuntu.com/ubuntu jammy/main amd64 libmp3lame0 amd64 3.100-3build2 [141 kB]
+2026-07-15 02:26:53,715 - INFO - Get:134 http://archive.ubuntu.com/ubuntu jammy/main amd64 libopus0 amd64 1.3.1-0.1build2 [203 kB]
+2026-07-15 02:26:54,269 - INFO - Get:135 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcairo-gobject2 amd64 1.16.0-5ubuntu2.1 [19.5 kB]
+2026-07-15 02:26:54,652 - INFO - Get:136 http://archive.ubuntu.com/ubuntu jammy/main amd64 fontconfig amd64 2.13.1-4.2ubuntu5 [177 kB]
+2026-07-15 02:26:55,089 - INFO - Get:137 http://archive.ubuntu.com/ubuntu jammy/main amd64 libthai-data all 0.1.29-1build1 [162 kB]
+2026-07-15 02:26:55,568 - INFO - Get:138 http://archive.ubuntu.com/ubuntu jammy/main amd64 libdatrie1 amd64 0.2.13-2 [19.9 kB]
+2026-07-15 02:26:55,977 - INFO - Get:139 http://archive.ubuntu.com/ubuntu jammy/main amd64 libthai0 amd64 0.1.29-1build1 [19.2 kB]
+2026-07-15 02:26:56,366 - INFO - Get:140 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpango-1.0-0 amd64 1.50.6+ds-2ubuntu1 [230 kB]
+2026-07-15 02:26:57,070 - INFO - Get:141 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpangoft2-1.0-0 amd64 1.50.6+ds-2ubuntu1 [54.0 kB]
+2026-07-15 02:26:57,746 - INFO - Get:142 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpangocairo-1.0-0 amd64 1.50.6+ds-2ubuntu1 [39.8 kB]
+2026-07-15 02:26:58,142 - INFO - Get:143 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 librsvg2-2 amd64 2.52.5+dfsg-3ubuntu0.2 [2974 kB]
+2026-07-15 02:27:00,806 - INFO - Get:144 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libshine3 amd64 3.1.1-2 [23.2 kB]
+2026-07-15 02:27:01,420 - INFO - Get:145 http://archive.ubuntu.com/ubuntu jammy/main amd64 libsnappy1v5 amd64 1.1.8-1build3 [17.5 kB]
+2026-07-15 02:27:01,904 - INFO - Get:146 http://archive.ubuntu.com/ubuntu jammy/main amd64 libspeex1 amd64 1.2~rc1.2-1.1ubuntu3 [57.9 kB]
+2026-07-15 02:27:02,302 - INFO - Get:147 http://archive.ubuntu.com/ubuntu jammy/main amd64 libsoxr0 amd64 0.1.3-4build2 [79.8 kB]
+2026-07-15 02:27:02,708 - INFO - Get:148 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libswresample3 amd64 7:4.4.2-0ubuntu0.22.04.1 [62.2 kB]
+2026-07-15 02:27:03,097 - INFO - Get:149 http://archive.ubuntu.com/ubuntu jammy/main amd64 libogg0 amd64 1.3.5-0ubuntu3 [22.9 kB]
+2026-07-15 02:27:03,482 - INFO - Get:150 http://archive.ubuntu.com/ubuntu jammy/main amd64 libtheora0 amd64 1.1.1+dfsg.1-15ubuntu4 [209 kB]
+2026-07-15 02:27:04,005 - INFO - Get:151 http://archive.ubuntu.com/ubuntu jammy/main amd64 libtwolame0 amd64 0.4.0-2build2 [52.5 kB]
+2026-07-15 02:27:04,495 - INFO - Get:152 http://archive.ubuntu.com/ubuntu jammy/main amd64 libvorbis0a amd64 1.3.7-1build2 [99.2 kB]
+2026-07-15 02:27:05,134 - INFO - Get:153 http://archive.ubuntu.com/ubuntu jammy/main amd64 libvorbisenc2 amd64 1.3.7-1build2 [82.6 kB]
+2026-07-15 02:27:05,517 - INFO - Get:154 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libvpx7 amd64 1.11.0-2ubuntu2.5 [1078 kB]
+2026-07-15 02:27:06,195 - INFO - Get:155 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libx264-163 amd64 2:0.163.3060+git5db6aa6-2build1 [591 kB]
+2026-07-15 02:27:11,772 - INFO - Get:156 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libxvidcore4 amd64 2:1.3.7-1 [201 kB]
+2026-07-15 02:27:12,792 - INFO - Get:157 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libzvbi-common all 0.2.35-19 [35.5 kB]
+2026-07-15 02:27:13,605 - INFO - Get:158 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libzvbi0 amd64 0.2.35-19 [262 kB]
+2026-07-15 02:27:14,521 - INFO - Get:159 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libavcodec58 amd64 7:4.4.2-0ubuntu0.22.04.1 [5567 kB]
+2026-07-15 02:27:20,956 - INFO - Get:160 http://archive.ubuntu.com/ubuntu jammy/main amd64 libraw1394-11 amd64 2.1.2-2build2 [27.0 kB]
+2026-07-15 02:27:21,852 - INFO - Get:161 http://archive.ubuntu.com/ubuntu jammy/main amd64 libavc1394-0 amd64 0.5.4-5build2 [17.0 kB]
+2026-07-15 02:27:22,234 - INFO - Get:162 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libass9 amd64 1:0.15.2-1 [97.5 kB]
+2026-07-15 02:27:22,667 - INFO - Get:163 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libudfread0 amd64 1.1.2-1 [16.2 kB]
+2026-07-15 02:27:23,053 - INFO - Get:164 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libbluray2 amd64 1:1.3.1-1 [159 kB]
+2026-07-15 02:27:23,488 - INFO - Get:165 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libchromaprint1 amd64 1.5.1-2 [28.4 kB]
+2026-07-15 02:27:23,874 - INFO - Get:166 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libgme0 amd64 0.6.3-2 [127 kB]
+2026-07-15 02:27:24,647 - INFO - Get:167 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libmpg123-0 amd64 1.29.3-1ubuntu0.1 [172 kB]
+2026-07-15 02:27:25,156 - INFO - Get:168 http://archive.ubuntu.com/ubuntu jammy/main amd64 libvorbisfile3 amd64 1.3.7-1build2 [17.1 kB]
+2026-07-15 02:27:25,551 - INFO - Get:169 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libopenmpt0 amd64 0.6.1-1 [592 kB]
+2026-07-15 02:27:26,336 - INFO - Get:170 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 librabbitmq4 amd64 0.10.0-1ubuntu2.1 [39.5 kB]
+2026-07-15 02:27:26,774 - INFO - Get:171 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libsrt1.4-gnutls amd64 1.4.4-4 [309 kB]
+2026-07-15 02:27:27,445 - INFO - Get:172 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libssh-gcrypt-4 amd64 0.9.6-2ubuntu0.22.04.7 [224 kB]
+2026-07-15 02:27:27,885 - INFO - Get:173 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libnorm1 amd64 1.5.9+dfsg-2 [221 kB]
+2026-07-15 02:27:28,341 - INFO - Get:174 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libpgm-5.3-0 amd64 5.3.128~dfsg-2 [161 kB]
+2026-07-15 02:27:28,770 - INFO - Get:175 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libsodium23 amd64 1.0.18-1ubuntu0.22.04.1 [164 kB]
+2026-07-15 02:27:29,206 - INFO - Get:176 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libzmq5 amd64 4.3.4-2 [256 kB]
+2026-07-15 02:27:29,721 - INFO - Get:177 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libavformat58 amd64 7:4.4.2-0ubuntu0.22.04.1 [1103 kB]
+2026-07-15 02:27:30,581 - INFO - Get:178 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libbs2b0 amd64 3.1.0+dfsg-2.2build1 [10.2 kB]
+2026-07-15 02:27:30,972 - INFO - Get:179 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libflite1 amd64 2.2-3 [13.7 MB]
+2026-07-15 02:27:39,256 - INFO - Get:180 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libserd-0-0 amd64 0.30.10-2 [40.8 kB]
+2026-07-15 02:27:42,899 - INFO - Get:181 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libsord-0-0 amd64 0.16.8-2 [21.2 kB]
+2026-07-15 02:27:44,900 - INFO - Get:182 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libsratom-0-0 amd64 0.6.8-1 [17.0 kB]
+2026-07-15 02:27:48,892 - INFO - Get:183 http://archive.ubuntu.com/ubuntu jammy/universe amd64 liblilv-0-0 amd64 0.24.12-2 [42.8 kB]
+2026-07-15 02:27:51,165 - INFO - Get:184 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libmysofa1 amd64 1.2.1~dfsg0-1 [1157 kB]

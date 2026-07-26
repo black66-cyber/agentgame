@@ -1,0 +1,12 @@
+diff --git a/sympy/core/assumptions.py b/sympy/core/assumptions.py
+--- a/sympy/core/assumptions.py
++++ b/sympy/core/assumptions.py
+@@ -178,6 +178,8 @@ _assume_rules = FactRules([
+     'noninteger     ==  extended_real & !integer',
+     'odd            ==  integer & !even',
+     'even           ==  integer & !odd',
++    'odd            ->  finite',
++    'even           ->  finite',
+ 
+     'real           ==  negative | zero | positive',
+     'extended_real  ==  real | infinite',

@@ -1,0 +1,13 @@
+diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py
+--- a/sklearn/pipeline.py
++++ b/sklearn/pipeline.py
+@@ -123,6 +123,10 @@ class Pipeline(_BaseComposition):
+     def __init__(self, steps, memory=None, verbose=False):
+         self.steps = steps
+         self.memory = memory
+         self.verbose = verbose
++
++    def __len__(self):
++        return len(self.steps)
++
+     def _validate_steps(self):

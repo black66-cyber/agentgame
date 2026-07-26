@@ -1,0 +1,16 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -532,6 +532,12 @@ class PythonCodePrinter(AbstractPythonCodePrinter):
+         PREC = precedence(expr)
+         return "%s if %s else %s" % (self.parenthesize(e, PREC), self._print(c), self._print(else_expr))
+ 
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
++
+     def _print_Relational(self, expr):
+         "Relational printer for Equality and Unequality"
+         op = expr.rel_op

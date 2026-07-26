@@ -1,0 +1,17 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 4357cc2f07..76ba7237a3 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -571,6 +571,12 @@ class PythonCodePrinter(AbstractPythonCodePrinter):
+ 
+     _print_Not = lambda self, e: 'not ({})'.format(self._print(e.args[0]))
+ 
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
++
+     def _print_Indexed(self, expr):
+         base = expr.args[0]
+         index = expr.args[1:]

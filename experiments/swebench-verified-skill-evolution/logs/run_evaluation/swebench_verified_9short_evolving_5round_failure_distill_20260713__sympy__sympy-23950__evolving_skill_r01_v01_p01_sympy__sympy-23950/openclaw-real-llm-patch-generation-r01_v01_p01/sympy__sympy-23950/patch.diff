@@ -1,0 +1,16 @@
+diff --git a/sympy/sets/contains.py b/sympy/sets/contains.py
+index 8fc91d4..c6f0266 100644
+--- a/sympy/sets/contains.py
++++ b/sympy/sets/contains.py
+@@ -87,6 +87,11 @@ class Contains(BooleanFunction):
+         ret = s.contains(x)
+         if not isinstance(ret, Contains) or ret == Contains(x, s):
+             return ret
++
++    def as_set(self):
++        if self.args[0].is_Symbol:
++            return self.args[1]
++        return super(Contains, self).as_set()
+ 
+     @property
+     def binary_symbols(self):

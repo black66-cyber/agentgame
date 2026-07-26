@@ -1,0 +1,16 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -456,6 +456,12 @@ class PythonCodePrinter(AbstractPythonCodePrinter):
+     def _print_bool(self, e):
+         return str(e)
+ 
++    def _print_Min(self, expr):
++        return "min({})".format(", ".join(self._print(arg) for arg in expr.args))
++
++    def _print_Max(self, expr):
++        return "max({})".format(", ".join(self._print(arg) for arg in expr.args))
++
+     def _print_Not(self, e):
+         PREC = precedence(e)
+         return "not {}".format(self.parenthesize(e.args[0], PREC))

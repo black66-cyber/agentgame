@@ -1,0 +1,12 @@
+diff --git a/astropy/io/ascii/html.py b/astropy/io/ascii/html.py
+index 6e35f9f3a..f04c62e26 100644
+--- a/astropy/io/ascii/html.py
++++ b/astropy/io/ascii/html.py
+@@ -410,6 +410,7 @@ class HTMLData(core.BaseData):
+         """
+         cols = self.cols
+         self._set_fill_values(cols)
++        self._set_col_formats()
+ 
+         if cols:
+             n_rows = len(cols[0])

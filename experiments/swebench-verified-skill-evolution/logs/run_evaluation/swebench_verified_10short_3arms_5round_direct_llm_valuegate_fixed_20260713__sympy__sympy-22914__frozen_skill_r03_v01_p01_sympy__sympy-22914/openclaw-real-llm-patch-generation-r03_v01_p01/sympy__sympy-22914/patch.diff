@@ -1,0 +1,17 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 5d563b1d91..f9a327fb76 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -528,6 +528,12 @@ def _print_MatrixElement(self, expr):
+     def _print_sign(self, e):
+         return "math.copysign(1, %s)" % self._print(e.args[0])
+ 
++    def _print_Min(self, expr):
++        return "min(%s)" % ", ".join(self._print(arg) for arg in expr.args)
++
++    def _print_Max(self, expr):
++        return "max(%s)" % ", ".join(self._print(arg) for arg in expr.args)
++
+     def _print_Not(self, expr):
+         PREC = precedence(expr)
+         return 'not %s' % self.parenthesize(expr.args[0], PREC)

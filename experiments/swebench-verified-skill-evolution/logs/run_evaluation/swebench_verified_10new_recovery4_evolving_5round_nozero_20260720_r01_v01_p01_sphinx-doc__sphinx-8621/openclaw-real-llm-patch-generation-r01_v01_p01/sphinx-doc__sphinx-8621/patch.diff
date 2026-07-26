@@ -1,0 +1,37 @@
+diff --git a/sphinx/writers/html5.py b/sphinx/writers/html5.py
+--- a/sphinx/writers/html5.py
++++ b/sphinx/writers/html5.py
+@@ -73,6 +73,31 @@
+ kbd_separator_re = re.compile(r'(-|\+|\^)')
+ 
+ 
++def split_kbd_keys(text: str) -> List[str]:
++    parts = []
++    start = 0
++
++    for i, char in enumerate(text):
++        if char not in '-+^':
++            continue
++        if start == i or i + 1 == len(text):
++            continue
++        if text[i + 1] in '-+^' and i + 2 != len(text):
++            continue
++
++        parts.append(text[start:i])
++        parts.append(char)
++        start = i + 1
++
++    parts.append(text[start:])
++    return parts
++
++
+ class HTML5Translator(SphinxTranslator):
+@@ -346,7 +371,7 @@ def visit_literal(self, node: Element) -> None:
+             raise nodes.SkipChildren
+ 
+     def visit_literal_kbd(self, node: Element) -> None:
+-        parts = kbd_separator_re.split(node.astext())
++        parts = split_kbd_keys(node.astext())
+         if len(parts) == 1:
+             self.body.append(self.starttag(node, 'kbd', '',
+                                            CLASS='docutils literal notranslate'))

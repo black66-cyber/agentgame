@@ -1,0 +1,25 @@
+diff --git a/astropy/io/fits/diff.py b/astropy/io/fits/diff.py
+--- a/astropy/io/fits/diff.py
++++ b/astropy/io/fits/diff.py
+@@ -84,6 +84,21 @@ def where_not_allclose(a, b, rtol=0.0, atol=0.0):
+     relative and absolute tolerances.
+     """
+ 
++    if a.dtype.kind == "O" or b.dtype.kind == "O":
++        diffs = []
++
++        for idx, (aval, bval) in enumerate(zip(a, b)):
++            try:
++                differs = not np.allclose(aval, bval, rtol=rtol, atol=atol)
++            except (TypeError, ValueError):
++                differs = not np.array_equal(aval, bval)
++
++            if differs:
++                diffs.append(idx)
++
++        return (np.array(diffs),)
++
+     if rtol == 0.0 and atol == 0.0:
+         return np.where(a != b)
+     else:
+         return np.where(~np.isclose(a, b, rtol=rtol, atol=atol))

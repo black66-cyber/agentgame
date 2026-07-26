@@ -1,0 +1,15 @@
+diff --git a/src/_pytest/capture.py b/src/_pytest/capture.py
+index 5f2f630f4..b3d8ef47d 100644
+--- a/src/_pytest/capture.py
++++ b/src/_pytest/capture.py
+@@ -432,6 +432,10 @@ class EncodedFile(object):
+     def name(self):
+         return repr(self.buffer)
+ 
++    @property
++    def mode(self):
++        return self.buffer.mode.replace("b", "")
++
+     def write(self, obj):
+         if isinstance(obj, six.text_type):
+             obj = obj.encode(self.encoding, "replace")

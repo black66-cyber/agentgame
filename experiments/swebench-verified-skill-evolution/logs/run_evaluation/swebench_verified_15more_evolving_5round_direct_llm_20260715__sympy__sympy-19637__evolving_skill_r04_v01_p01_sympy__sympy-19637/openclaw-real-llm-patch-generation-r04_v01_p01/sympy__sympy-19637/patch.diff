@@ -1,0 +1,12 @@
+diff --git a/sympy/core/sympify.py b/sympy/core/sympify.py
+index 9cc4fec8f0..fef1e866c6 100644
+--- a/sympy/core/sympify.py
++++ b/sympy/core/sympify.py
+@@ -565,6 +565,7 @@ def kernS(s):
+ 
+     if s.count('(') != s.count(")"):
+         raise SympifyError('unmatched left parenthesis')
++    kern = uniquely_named_symbol('kern', s).name
+ 
+     # mask off the multiplication that needs to be hidden
+     if '*(' in s:

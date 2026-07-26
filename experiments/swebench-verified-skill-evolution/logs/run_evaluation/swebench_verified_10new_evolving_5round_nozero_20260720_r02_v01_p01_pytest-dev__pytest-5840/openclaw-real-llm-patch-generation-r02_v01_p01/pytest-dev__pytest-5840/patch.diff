@@ -1,0 +1,11 @@
+diff --git a/src/_pytest/config/__init__.py b/src/_pytest/config/__init__.py
+--- a/src/_pytest/config/__init__.py
++++ b/src/_pytest/config/__init__.py
+@@ -465,7 +465,7 @@ def _try_load_conftest(self, anchor):
+         self._getconftestmodules(anchor)
+         # let's also consider test* subdirs
+         if anchor.check(dir=1):
+-            for x in anchor.listdir("test*"):
++            for x in anchor.listdir(lambda x: x.basename in ("test", "tests")):
+                 if x.check(dir=1):
+                     self._getconftestmodules(x)

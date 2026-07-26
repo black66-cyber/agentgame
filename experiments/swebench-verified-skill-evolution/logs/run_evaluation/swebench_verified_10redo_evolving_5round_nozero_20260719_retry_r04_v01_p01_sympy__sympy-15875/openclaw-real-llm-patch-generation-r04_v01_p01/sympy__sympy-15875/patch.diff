@@ -1,0 +1,12 @@
+diff --git a/sympy/core/add.py b/sympy/core/add.py
+--- a/sympy/core/add.py
++++ b/sympy/core/add.py
+@@ -604,8 +604,6 @@ def _eval_is_zero(self):
+             b = self.func(*nz)
+             if b.is_positive or b.is_negative:
+                 return False
+-        elif im and not im_or_z:
+-            return False
+ 
+     def _eval_is_odd(self):
+         l = [f for f in self.args if not (f.is_even is True)]

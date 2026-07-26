@@ -1,0 +1,12 @@
+diff --git a/sympy/algebras/quaternion.py b/sympy/algebras/quaternion.py
+--- a/sympy/algebras/quaternion.py
++++ b/sympy/algebras/quaternion.py
+@@ -486,7 +486,7 @@ def to_rotation_matrix(self, v=None):
+         m = Matrix([[1 - 2*y**2 - 2*z**2, 2*x*y - 2*z*s, 2*x*z + 2*y*s],
+                     [2*x*y + 2*z*s, 1 - 2*x**2 - 2*z**2, 2*y*z - 2*x*s],
+                     [2*x*z - 2*y*s, 2*y*z + 2*x*s, 1 - 2*x**2 - 2*y**2]])
+-
++
+         if v:
+             m = m.row_join(v)
+             m = m.col_join(Matrix([[0, 0, 0, 1]]))

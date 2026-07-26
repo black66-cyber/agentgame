@@ -1,0 +1,12 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 0e5ce8f31f..fa11f82c1c 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -570,6 +570,7 @@ _connector_combinations = [
+             (fields.FloatField, fields.IntegerField, fields.FloatField),
+         ],
+         Combinable.ADD,
++        Combinable.MOD,
+         Combinable.SUB,
+         Combinable.MUL,
+         Combinable.DIV,

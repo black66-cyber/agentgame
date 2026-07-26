@@ -1,0 +1,46 @@
+diff --git a/pylint/lint/pylinter.py b/pylint/lint/pylinter.py
+index 10a6f19c1..eb53d7f6d 100644
+--- a/pylint/lint/pylinter.py
++++ b/pylint/lint/pylinter.py
+@@ -42,7 +42,7 @@ from pylint.exceptions import (
+ )
+ from pylint.interfaces import HIGH
+ from pylint.lint.base_options import _make_linter_options
+-from pylint.lint.expand_modules import expand_modules
++from pylint.lint.expand_modules import _is_ignored_file, expand_modules
+ from pylint.lint.message_state_handler import _MessageStateHandler
+ from pylint.lint.parallel import check_parallel
+ from pylint.message import Message
+@@ -607,22 +607,32 @@ class PyLinter(
+     def _discover_files(self, files_or_modules: Sequence[str]) -> Iterator[str]:
+         """Discover python modules and packages in sub-directory."""
++
++        def is_ignored_file(file_path: str) -> bool:
++            return _is_ignored_file(
++                os.path.relpath(file_path),
++                self.config.ignore,
++                self.config.ignore_patterns,
++                self.config.ignore_paths,
++            )
++
+         for something in files_or_modules:
+             if os.path.isdir(something) and not os.path.isfile(
+                 os.path.join(something, "__init__.py")
+             ):
+                 skip_subtrees: list[str] = []
+                 for root, _, files in os.walk(something):
+                     if any(root.startswith(s) for s in skip_subtrees):
+                         # Skip subtree of already discovered package.
+                         continue
+                     if "__init__.py" in files:
+                         skip_subtrees.append(root)
+                         yield root
+                     else:
+                         yield from (
+                             os.path.join(root, file)
+                             for file in files
+                             if file.endswith(".py")
++                            and not is_ignored_file(os.path.join(root, file))
+                         )
+             else:
+                 yield something

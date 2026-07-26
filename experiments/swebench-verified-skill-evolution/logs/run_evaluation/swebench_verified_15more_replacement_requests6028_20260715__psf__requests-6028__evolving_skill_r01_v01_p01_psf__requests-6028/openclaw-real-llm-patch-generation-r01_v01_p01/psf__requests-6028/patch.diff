@@ -1,0 +1,14 @@
+diff --git a/requests/utils.py b/requests/utils.py
+index 0b7b22b7..8d5e2f3d 100644
+--- a/requests/utils.py
++++ b/requests/utils.py
+@@ -994,6 +994,9 @@ def prepend_scheme_if_needed(url, new_scheme):
+     """
+     scheme, netloc, path, params, query, fragment = parse_url(url)
+ 
++    if scheme:
++        return url
++
+     # urlparse is a finicky beast, and sometimes decides that there isn't a
+     # netloc present. Assume that it's being over-cautious, and switch netloc
+     # and path if urlparse decided there was no netloc.

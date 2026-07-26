@@ -1,0 +1,12 @@
+diff --git a/sphinx/writers/html5.py b/sphinx/writers/html5.py
+--- a/sphinx/writers/html5.py
++++ b/sphinx/writers/html5.py
+@@ -30,7 +30,7 @@
+ logger = logging.getLogger(__name__)
+ 
+ 
+-kbd_separator_re = re.compile(r'([+^-])')
++kbd_separator_re = re.compile(r'(?<=.)([+^-])(?=.)')
+ 
+ 
+ class HTML5Translator(SphinxTranslator, BaseTranslator):

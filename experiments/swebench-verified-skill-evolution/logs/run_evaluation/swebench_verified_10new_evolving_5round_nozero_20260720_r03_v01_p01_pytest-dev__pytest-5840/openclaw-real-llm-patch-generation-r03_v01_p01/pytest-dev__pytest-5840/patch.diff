@@ -1,0 +1,13 @@
+diff --git a/src/_pytest/config/__init__.py b/src/_pytest/config/__init__.py
+index 7fcb1ddc5..a3d64f1df 100644
+--- a/src/_pytest/config/__init__.py
++++ b/src/_pytest/config/__init__.py
+@@ -441,7 +441,7 @@ class PytestPluginManager(PluginManager):
+             if i != -1:
+                 path = path[:i]
+             anchor = current = py.path.local(path)
+-            if current.basename in ("test", "tests"):
++            if current.basename in ("test", "tests") and not current.check():
+                 current = current.dirpath()
+                 anchor = current
+             if current.check(dir=1):
