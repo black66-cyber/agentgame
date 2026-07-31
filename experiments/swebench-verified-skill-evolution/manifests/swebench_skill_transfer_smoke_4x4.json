@@ -1,0 +1,56 @@
+{
+  "schema_version": "swebench_skill_transfer_v1",
+  "benchmark": "SWE-bench Verified",
+  "purpose": "Small real-run smoke manifest for validating the SWE-bench skill transfer workflow before the fixed 40/40 experiment.",
+  "selection_policy": {
+    "dataset": "SWE-bench/SWE-bench_Verified",
+    "split": "test",
+    "train_count": 4,
+    "test_count": 4,
+    "pairing": "Disjoint train/test sets with matched repository counts for a low-cost workflow smoke run.",
+    "repository_counts": {
+      "astropy/astropy": 1,
+      "django/django": 1,
+      "matplotlib/matplotlib": 1,
+      "pytest-dev/pytest": 1
+    }
+  },
+  "runtime": {
+    "patch_backend": "direct_llm",
+    "train_arm": "evolving_skill",
+    "test_base_arm": "no_skill",
+    "test_transfer_arm": "frozen_skill",
+    "train_rounds": 5,
+    "test_rounds": 1,
+    "export_skill_rounds": [
+      1,
+      5
+    ],
+    "parallel_instances": 1,
+    "patch_gate_max_attempts": 1,
+    "value_gate_max_attempts": 1,
+    "agent_timeout_seconds": 0
+  },
+  "skill_budget": {
+    "max_rules": 60,
+    "max_chars": 12000,
+    "priority": [
+      "support_count_desc",
+      "source_order_asc",
+      "rule_text_asc"
+    ],
+    "strip_task_specifics": true
+  },
+  "train_instances": [
+    "astropy__astropy-14309",
+    "django__django-13406",
+    "matplotlib__matplotlib-13989",
+    "pytest-dev__pytest-6202"
+  ],
+  "test_instances": [
+    "astropy__astropy-7336",
+    "django__django-12304",
+    "matplotlib__matplotlib-26208",
+    "pytest-dev__pytest-5262"
+  ]
+}

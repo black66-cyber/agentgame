@@ -155,8 +155,10 @@ function skipCompleted(target, label) {
 function validateManifest(data) {
   const train = data.train_instances || [];
   const test = data.test_instances || [];
-  if (train.length !== 40) throw new Error("manifest train_instances must contain 40 ids, got " + train.length);
-  if (test.length !== 40) throw new Error("manifest test_instances must contain 40 ids, got " + test.length);
+  const expectedTrainCount = Number(data.selection_policy?.train_count || train.length);
+  const expectedTestCount = Number(data.selection_policy?.test_count || test.length);
+  if (train.length !== expectedTrainCount) throw new Error("manifest train_instances must contain " + expectedTrainCount + " ids, got " + train.length);
+  if (test.length !== expectedTestCount) throw new Error("manifest test_instances must contain " + expectedTestCount + " ids, got " + test.length);
   assertUnique(train, "train_instances");
   assertUnique(test, "test_instances");
   const overlap = train.filter((id) => new Set(test).has(id));
