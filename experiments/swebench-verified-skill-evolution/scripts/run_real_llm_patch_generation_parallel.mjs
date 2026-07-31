@@ -63,6 +63,8 @@ if (dryRun) {
 
 let nextIndex = 0;
 let failures = 0;
+let abortRequested = false;
+const activeChildren = new Map();
 await Promise.all(Array.from({ length: Math.min(parallelInstances, jobs.length) }, () => worker()));
 const summary = summarizeChildren(jobs);
 summary.failed_jobs = failures;
@@ -70,14 +72,30 @@ fs.writeFileSync(path.join(parentDir, "parallel_summary.json"), JSON.stringify(s
 if (failures > 0) process.exit(1);
 
 async function worker() {
-  while (nextIndex < jobs.length) {
+  while (!abortRequested && nextIndex < jobs.length) {
     const job = jobs[nextIndex++];
     if (resume && fs.existsSync(path.join(job.child_run_dir, "summary.json"))) {
       console.log("[parallel] skip completed " + job.instance_id);
       continue;
     }
     const code = await runJob(job);
-    if (code !== 0) failures += 1;
+    if (code !== 0) {
+      failures += 1;
+      requestAbortAfterFailure(job, code);
+      break;
+    }
+  }
+}
+
+function requestAbortAfterFailure(failedJob, code) {
+  if (abortRequested) return;
+  abortRequested = true;
+  nextIndex = jobs.length;
+  console.error("[parallel] abort after failed child " + failedJob.instance_id + " exit=" + code + "; no further jobs will be started");
+  for (const [instanceId, child] of activeChildren) {
+    if (instanceId === failedJob.instance_id || child.killed) continue;
+    console.error("[parallel] terminating active child " + instanceId + " because another child failed");
+    child.kill("SIGTERM");
   }
 }
 
@@ -86,12 +104,14 @@ function runJob(job) {
     console.log("[parallel] start " + job.instance_id + " child_run_id=" + job.child_run_id + " dir=" + job.child_run_dir);
     console.log("[parallel] command node " + job.args.map(shellQuote).join(" "));
     const child = spawn(process.execPath, job.args, { cwd: path.resolve("."), env: process.env, stdio: ["ignore", "pipe", "pipe"] });
+    activeChildren.set(job.instance_id, child);
     const logDir = path.join(parentDir, "logs");
     fs.mkdirSync(logDir, { recursive: true });
     const log = fs.createWriteStream(path.join(logDir, safe(job.instance_id) + ".log"), { flags: "a" });
     child.stdout.on("data", (chunk) => { process.stdout.write(chunk); log.write(chunk); });
     child.stderr.on("data", (chunk) => { process.stderr.write(chunk); log.write(chunk); });
     child.on("close", (code) => {
+      activeChildren.delete(job.instance_id);
       log.end();
       console.log("[parallel] finish " + job.instance_id + " exit=" + code);
       resolve(code || 0);
