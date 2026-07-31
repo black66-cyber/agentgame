@@ -83,7 +83,8 @@ async function worker() {
 
 function runJob(job) {
   return new Promise((resolve) => {
-    console.log("[parallel] start " + job.instance_id);
+    console.log("[parallel] start " + job.instance_id + " child_run_id=" + job.child_run_id + " dir=" + job.child_run_dir);
+    console.log("[parallel] command node " + job.args.map(shellQuote).join(" "));
     const child = spawn(process.execPath, job.args, { cwd: path.resolve("."), env: process.env, stdio: ["ignore", "pipe", "pipe"] });
     const logDir = path.join(parentDir, "logs");
     fs.mkdirSync(logDir, { recursive: true });

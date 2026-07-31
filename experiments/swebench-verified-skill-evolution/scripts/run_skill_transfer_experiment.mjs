@@ -37,7 +37,7 @@ for (const item of stages) {
 function runTrain() {
   const ids = selectedIds("train_instances");
   const runPath = path.join(ROOT, "runs", runId, "train");
-  if (skipCompleted(runPath, "train")) return;
+  if (skipTrainCompleted(runPath, ids, manifest.runtime.export_skill_rounds || [1, 5])) return;
   runNode(script("run_real_llm_patch_generation_parallel.mjs"), [
     "--instance-ids", ids.join(","),
     "--rounds", String(manifest.runtime.train_rounds || 5),
@@ -129,9 +129,14 @@ function runNode(file, args, label) {
     console.log("[" + label + "] node " + [file, ...args].map(shellQuote).join(" "));
     return;
   }
+  console.log("[stage] " + new Date().toISOString() + " start " + label);
+  console.log("[stage] command node " + [file, ...args].map(shellQuote).join(" "));
+  const startedAt = Date.now();
   const result = spawnSync(process.execPath, [file, ...args], { cwd: path.resolve("."), env: process.env, encoding: "utf8", maxBuffer: 1024 * 1024 * 100 });
   if (result.stdout) process.stdout.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
+  const seconds = ((Date.now() - startedAt) / 1000).toFixed(2);
+  console.log("[stage] " + new Date().toISOString() + " finish " + label + " exit=" + result.status + " seconds=" + seconds);
   if (result.status !== 0) throw new Error(label + " failed with exit code " + result.status);
 }
 
@@ -145,8 +150,45 @@ function skipCompleted(target, label) {
   if (fs.existsSync(target)) {
     const summary = fs.statSync(target).isDirectory() ? path.join(target, "parallel_summary.json") : target;
     if (fs.existsSync(summary)) {
+      if (fs.statSync(summary).isFile() && path.basename(summary) === "parallel_summary.json") {
+        const data = readJson(summary);
+        if (Number(data.failed_jobs || 0) > 0) {
+          console.log("[resume] rerun incomplete " + label + " because parallel_summary.json has failed_jobs=" + data.failed_jobs);
+          return false;
+        }
+      }
       console.log("[resume] skip completed " + label);
       return true;
+    }
+  }
+  return false;
+}
+
+function skipTrainCompleted(target, ids, exportRounds) {
+  if (!skipCompleted(target, "train")) return false;
+  const missing = [];
+  for (const instanceId of ids) {
+    for (const round of exportRounds) {
+      const fileName = instanceId + "__after_round_" + String(round).padStart(2, "0") + ".SKILL.md";
+      if (!hasFileNamed(target, fileName)) missing.push(fileName);
+    }
+  }
+  if (missing.length) {
+    console.log("[resume] rerun incomplete train because exported Skill snapshots are missing: " + missing.slice(0, 5).join(",") + (missing.length > 5 ? ",..." : ""));
+    return false;
+  }
+  return true;
+}
+
+function hasFileNamed(rootDir, fileName) {
+  if (!fs.existsSync(rootDir)) return false;
+  const stack = [rootDir];
+  while (stack.length) {
+    const dir = stack.pop();
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) stack.push(full);
+      else if (entry.isFile() && entry.name === fileName) return true;
     }
   }
   return false;

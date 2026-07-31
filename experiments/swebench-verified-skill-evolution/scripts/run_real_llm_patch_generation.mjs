@@ -129,6 +129,7 @@ for (const instance of instances) {
   let previousAcceptedRow = null;
 
   for (let round = 1; round <= ROUNDS; round += 1) {
+    console.log(`[runner] ${new Date().toISOString()} ${instance.instance_id} round ${round}/${ROUNDS} start arm=${ARM} backend=${PATCH_BACKEND}`);
     const skillPath = path.join(RUN_DIR, "skills", `${instance.instance_id}__round_${pad(round)}.SKILL.md`);
     fs.writeFileSync(skillPath, skill);
 
@@ -145,6 +146,7 @@ for (const instance of instances) {
     const roundResult = REQUIRE_FIRST_ROUND_RECORD && round === 1
       ? await runFirstRoundUntilValid(roundArgs)
       : await runRoundWithRetries(roundArgs);
+    console.log(`[runner] ${new Date().toISOString()} ${instance.instance_id} round ${round}/${ROUNDS} result ready`);
     const row = roundResult.row;
     row.arm = ARM;
     skill = roundResult.skill;
@@ -153,11 +155,9 @@ for (const instance of instances) {
     previousValueGate = roundResult.previousValueGate;
     previousAcceptedRow = roundResult.previousAcceptedRow;
     if (EXPORT_SKILL_ROUNDS.has(round)) {
-      fs.writeFileSync(
-        path.join(RUN_DIR, "exported_skills", `${instance.instance_id}__after_round_${pad(round)}.SKILL.md`),
-        skill,
-        "utf8",
-      );
+      const exportPath = path.join(RUN_DIR, "exported_skills", `${instance.instance_id}__after_round_${pad(round)}.SKILL.md`);
+      fs.writeFileSync(exportPath, skill, "utf8");
+      console.log(`[runner] ${new Date().toISOString()} ${instance.instance_id} round ${round}/${ROUNDS} exported_skill=${exportPath}`);
     }
     allRows.push(row);
     appendJsonl(path.join(RUN_DIR, "rounds.jsonl"), row);
@@ -581,6 +581,7 @@ async function materializeCandidate({ instance, round, skill, skillPath, feedbac
     patchAttempt,
     attemptLabel,
   });
+  assertVerifierCompletedOrThrow({ row, verifier, instance, predictionPath: predPath, attemptLabel });
   return { row, patchDiagnostics };
 }
 
@@ -627,6 +628,7 @@ async function generatePatchWithDirectLlm({ instance, skill, previousFeedback, r
   let result = null;
   const errors = [];
   for (let retry = 0; retry <= maxRetries; retry += 1) {
+    console.log(`[llm] ${new Date().toISOString()} ${instance.instance_id} ${attemptLabel} request retry=${retry}/${maxRetries}`);
     result = await llmAdapter.generateText({
       purpose: "swebench_verified_patch_generation",
       system: [
@@ -638,6 +640,7 @@ async function generatePatchWithDirectLlm({ instance, skill, previousFeedback, r
       temperature: 0.2,
       fallback: "",
     });
+    console.log(`[llm] ${new Date().toISOString()} ${instance.instance_id} ${attemptLabel} response used_llm=${result.used_llm} tokens=${Number(result.usage?.total || 0)} error=${result.error || "none"}`);
     if (result.used_llm || !isRetryableLlmError(result.error) || retry === maxRetries) break;
     errors.push(result.error);
     await delay(Math.min(30000, 5000 * (retry + 1)));
@@ -980,6 +983,7 @@ function findPatchCheckWorktree(instance) {
 function runVerifier({ instanceId, predictionPath, round, attemptLabel = `r${pad(round)}` }) {
   const runId = `${RUN_ID}_${attemptLabel}_${instanceId}`;
   const start = Date.now();
+  console.log(`[verifier] ${new Date().toISOString()} ${instanceId} ${attemptLabel} start prediction=${predictionPath}`);
   const result = run(
     VENV_PY,
     [
@@ -1013,6 +1017,7 @@ function runVerifier({ instanceId, predictionPath, round, attemptLabel = `r${pad
     },
   );
   const seconds = round2((Date.now() - start) / 1000);
+  console.log(`[verifier] ${new Date().toISOString()} ${instanceId} ${attemptLabel} finish status=${result.status} seconds=${seconds}`);
   return {
     status: result.status,
     verifier_harness_seconds: seconds,
@@ -1020,6 +1025,32 @@ function runVerifier({ instanceId, predictionPath, round, attemptLabel = `r${pad
     stderr: result.stderr,
     run_id: runId,
   };
+}
+
+function assertVerifierCompletedOrThrow({ row, verifier, instance, predictionPath, attemptLabel }) {
+  const verifierCompleted = verifier.status === 0 && row.verifier_report_found;
+  if (verifierCompleted) return;
+
+  const stdout = String(verifier.stdout || "").trim();
+  const stderr = String(verifier.stderr || "").trim();
+  const logDir = path.join(ROOT, "logs", "run_evaluation", verifier.run_id);
+  const reportDir = path.join(RUN_DIR, "reports");
+  const diagnostics = [
+    `[verifier:error] ${new Date().toISOString()} Verifier did not complete successfully; aborting to avoid spending more LLM budget without valid SWE-bench verification.`,
+    `[verifier:error] instance=${instance.instance_id} repo=${instance.repo} attempt=${attemptLabel}`,
+    `[verifier:error] status=${verifier.status} report_found=${row.verifier_report_found} run_id=${verifier.run_id}`,
+    `[verifier:error] prediction=${predictionPath}`,
+    `[verifier:error] expected_log_dir=${logDir}`,
+    `[verifier:error] report_dir=${reportDir}`,
+  ];
+  const combined = `${stdout}\n${stderr}`;
+  if (/docker|DockerException|unix_socket|\/var\/run\/docker\.sock|Cannot connect to the Docker daemon/i.test(combined)) {
+    diagnostics.push("[verifier:error] docker_hint=Check that Docker Desktop is running and WSL integration exposes /var/run/docker.sock inside this distro.");
+  }
+  if (stdout) diagnostics.push(`[verifier:stdout:last4000]\n${stdout.slice(-4000)}`);
+  if (stderr) diagnostics.push(`[verifier:stderr:last4000]\n${stderr.slice(-4000)}`);
+  console.error(diagnostics.join("\n"));
+  throw new Error(`Verifier failed for ${instance.instance_id} ${attemptLabel}; status=${verifier.status}; report_found=${row.verifier_report_found}`);
 }
 
 function summarizeRound({ instance, round, skillPath, predPath, patch, llm, verifier, patchDiagnostics, valueAttempt = 1, patchAttempt = 1, attemptLabel = "" }) {
@@ -1040,6 +1071,7 @@ function summarizeRound({ instance, round, skillPath, predPath, patch, llm, veri
     fs.copyFileSync(summaryFile, path.join(RUN_DIR, "reports", path.basename(summaryFile)));
   }
   const instanceReport = findInstanceReport(verifier.run_id, instance.instance_id);
+  const verifierReportFound = Boolean(reportSummary || instanceReport);
   if (instanceReport?.resolved === true) resolved = true;
   if (instanceReport?.patch_is_None === true || instanceReport?.patch_exists === false) emptyPatch = true;
   const logPatchApplySuccess = inferPatchApplySuccessFromLogs(verifier.run_id, instance.instance_id);
@@ -1089,6 +1121,8 @@ function summarizeRound({ instance, round, skillPath, predPath, patch, llm, veri
     patch_chars: patch.length,
     patch_summary: summarizePatch(patch),
     verifier_status: verifier.status,
+    verifier_report_found: verifierReportFound,
+    verifier_infrastructure_ok: verifier.status === 0 && verifierReportFound,
     verifier_skipped_by_patch_gate: false,
     verifier_stdout: String(verifier.stdout || "").slice(-4000),
     verifier_stderr: String(verifier.stderr || "").slice(-4000),
@@ -1663,12 +1697,13 @@ function nonNegative(value) {
 }
 
 function hfOfflineEnv() {
-  return {
+  const env = {
     ...process.env,
-    HF_HOME: path.join(path.resolve(ROOT), "cache", "hf"),
     HF_HUB_OFFLINE: process.env.HF_HUB_OFFLINE || "1",
     HF_DATASETS_OFFLINE: process.env.HF_DATASETS_OFFLINE || "1",
   };
+  if (process.env.SWEBENCH_HF_HOME) env.HF_HOME = process.env.SWEBENCH_HF_HOME;
+  return env;
 }
 
 function openClawEnv() {
