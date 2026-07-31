@@ -1,0 +1,226 @@
+#!/usr/bin/env node
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve("experiments/swebench-verified-skill-evolution");
+const manifestPath = path.resolve(arg("--manifest") || path.join(ROOT, "manifests", "swebench_skill_transfer_v1.json"));
+const manifest = readJson(manifestPath);
+const stage = arg("--stage") || "all";
+const runId = arg("--run-id") || "skill_transfer_" + timestamp();
+const parallelInstances = Number(arg("--parallel-instances") || manifest.runtime?.parallel_instances || 2);
+const dryRun = flag("--dry-run");
+const resume = flag("--resume");
+const smokeTest = flag("--smoke-test");
+const rootRunDir = path.join(ROOT, "runs", runId);
+const skillSetDir = path.join(rootRunDir, "skill_sets");
+const summaryDir = path.join(rootRunDir, "transfer_summary");
+
+const stages = stage === "all" ? ["train", "build", "test-base", "test-s1", "test-s5", "summarize"] : [stage];
+for (const item of stages) {
+  if (!["train", "build", "test-base", "test-s1", "test-s5", "summarize"].includes(item)) throw new Error("Unknown --stage " + item);
+}
+
+validateManifest(manifest);
+fs.mkdirSync(rootRunDir, { recursive: true });
+writeExperimentManifest();
+
+for (const item of stages) {
+  if (item === "train") runTrain();
+  else if (item === "build") runBuild();
+  else if (item === "test-base") runTestBase();
+  else if (item === "test-s1") runTestTransfer("s1", path.join(skillSetDir, "S1.SKILL.md"));
+  else if (item === "test-s5") runTestTransfer("s5", path.join(skillSetDir, "S5.SKILL.md"));
+  else if (item === "summarize") runSummarize();
+}
+
+function runTrain() {
+  const ids = selectedIds("train_instances");
+  const runPath = path.join(ROOT, "runs", runId, "train");
+  if (skipCompleted(runPath, "train")) return;
+  runNode(script("run_real_llm_patch_generation_parallel.mjs"), [
+    "--instance-ids", ids.join(","),
+    "--rounds", String(manifest.runtime.train_rounds || 5),
+    "--arm", manifest.runtime.train_arm || "evolving_skill",
+    "--run-id", runId + "/train",
+    "--parallel-instances", String(parallelInstances),
+    "--patch-backend", manifest.runtime.patch_backend || "direct_llm",
+    "--export-skill-rounds", (manifest.runtime.export_skill_rounds || [1, 5]).join(","),
+    "--patch-gate-max-attempts", String(manifest.runtime.patch_gate_max_attempts || 1),
+    "--value-gate-max-attempts", String(manifest.runtime.value_gate_max_attempts || 1),
+    "--agent-timeout", String(manifest.runtime.agent_timeout_seconds || 0),
+    ...(resume ? ["--resume"] : []),
+    ...(dryRun ? ["--dry-run"] : []),
+  ], "train");
+}
+
+function runBuild() {
+  if (skipCompleted(path.join(skillSetDir, "transfer_skill_sets.manifest.json"), "build")) return;
+  if (!dryRun) ensureExists(path.join(ROOT, "runs", runId, "train"), "train run directory is required before build");
+  runNode(script("build_transfer_skill_sets.mjs"), [
+    "--manifest", manifestPath,
+    "--source-run-dir", path.join(ROOT, "runs", runId, "train"),
+    "--output-dir", skillSetDir,
+    "--rounds", (manifest.runtime.export_skill_rounds || [1, 5]).join(","),
+    "--max-rules", String(manifest.skill_budget?.max_rules || 60),
+    "--max-chars", String(manifest.skill_budget?.max_chars || 12000),
+  ], "build");
+}
+
+function runTestBase() {
+  const ids = selectedIds("test_instances");
+  const runPath = path.join(ROOT, "runs", runId, "test-base");
+  if (skipCompleted(runPath, "test-base")) return;
+  runNode(script("run_real_llm_patch_generation_parallel.mjs"), [
+    "--instance-ids", ids.join(","),
+    "--rounds", String(manifest.runtime.test_rounds || 1),
+    "--arm", manifest.runtime.test_base_arm || "no_skill",
+    "--run-id", runId + "/test-base",
+    "--parallel-instances", String(parallelInstances),
+    "--patch-backend", manifest.runtime.patch_backend || "direct_llm",
+    "--patch-gate-max-attempts", String(manifest.runtime.patch_gate_max_attempts || 1),
+    "--value-gate-max-attempts", String(manifest.runtime.value_gate_max_attempts || 1),
+    "--agent-timeout", String(manifest.runtime.agent_timeout_seconds || 0),
+    ...(resume ? ["--resume"] : []),
+    ...(dryRun ? ["--dry-run"] : []),
+  ], "test-base");
+}
+
+function runTestTransfer(label, seedSkillFile) {
+  const ids = selectedIds("test_instances");
+  const runPath = path.join(ROOT, "runs", runId, "test-" + label);
+  if (skipCompleted(runPath, "test-" + label)) return;
+  if (!dryRun) ensureExists(seedSkillFile, label.toUpperCase() + " skill file is required before test-" + label);
+  runNode(script("run_real_llm_patch_generation_parallel.mjs"), [
+    "--instance-ids", ids.join(","),
+    "--rounds", String(manifest.runtime.test_rounds || 1),
+    "--arm", manifest.runtime.test_transfer_arm || "frozen_skill",
+    "--run-id", runId + "/test-" + label,
+    "--parallel-instances", String(parallelInstances),
+    "--patch-backend", manifest.runtime.patch_backend || "direct_llm",
+    "--seed-skill-file", seedSkillFile,
+    "--patch-gate-max-attempts", String(manifest.runtime.patch_gate_max_attempts || 1),
+    "--value-gate-max-attempts", String(manifest.runtime.value_gate_max_attempts || 1),
+    "--agent-timeout", String(manifest.runtime.agent_timeout_seconds || 0),
+    ...(resume ? ["--resume"] : []),
+    ...(dryRun ? ["--dry-run"] : []),
+  ], "test-" + label);
+}
+
+function runSummarize() {
+  if (skipCompleted(path.join(summaryDir, "paired_results.csv"), "summarize")) return;
+  if (!dryRun) {
+    ensureExists(path.join(ROOT, "runs", runId, "test-base"), "test-base run directory is required before summarize");
+    ensureExists(path.join(ROOT, "runs", runId, "test-s1"), "test-s1 run directory is required before summarize");
+    ensureExists(path.join(ROOT, "runs", runId, "test-s5"), "test-s5 run directory is required before summarize");
+  }
+  runNode(script("summarize_skill_transfer.mjs"), [
+    "--manifest", manifestPath,
+    "--base-run-dir", path.join(ROOT, "runs", runId, "test-base"),
+    "--s1-run-dir", path.join(ROOT, "runs", runId, "test-s1"),
+    "--s5-run-dir", path.join(ROOT, "runs", runId, "test-s5"),
+    "--output-dir", summaryDir,
+    ...(dryRun ? ["--dry-run"] : []),
+  ], "summarize");
+}
+
+function runNode(file, args, label) {
+  if (dryRun) {
+    console.log("[" + label + "] node " + [file, ...args].map(shellQuote).join(" "));
+    return;
+  }
+  const result = spawnSync(process.execPath, [file, ...args], { cwd: path.resolve("."), env: process.env, encoding: "utf8", maxBuffer: 1024 * 1024 * 100 });
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  if (result.status !== 0) throw new Error(label + " failed with exit code " + result.status);
+}
+
+function selectedIds(key) {
+  const ids = manifest[key] || [];
+  return smokeTest ? ids.slice(0, 2) : ids;
+}
+
+function skipCompleted(target, label) {
+  if (!resume || dryRun) return false;
+  if (fs.existsSync(target)) {
+    const summary = fs.statSync(target).isDirectory() ? path.join(target, "parallel_summary.json") : target;
+    if (fs.existsSync(summary)) {
+      console.log("[resume] skip completed " + label);
+      return true;
+    }
+  }
+  return false;
+}
+
+function validateManifest(data) {
+  const train = data.train_instances || [];
+  const test = data.test_instances || [];
+  if (train.length !== 40) throw new Error("manifest train_instances must contain 40 ids, got " + train.length);
+  if (test.length !== 40) throw new Error("manifest test_instances must contain 40 ids, got " + test.length);
+  assertUnique(train, "train_instances");
+  assertUnique(test, "test_instances");
+  const overlap = train.filter((id) => new Set(test).has(id));
+  if (overlap.length) throw new Error("manifest train/test overlap: " + overlap.join(","));
+  const expected = data.selection_policy?.repository_counts || {};
+  assertCounts(repoCounts(train), expected, "train_instances");
+  assertCounts(repoCounts(test), expected, "test_instances");
+}
+
+function writeExperimentManifest() {
+  fs.writeFileSync(path.join(rootRunDir, "skill_transfer_experiment.json"), JSON.stringify({
+    schema_version: "swebench_skill_transfer_experiment_run_v1",
+    run_id: runId,
+    manifest: manifestPath,
+    requested_stage: stage,
+    stages,
+    dry_run: dryRun,
+    smoke_test: smokeTest,
+    resume,
+    parallel_instances: parallelInstances,
+    run_dirs: {
+      train: path.join(ROOT, "runs", runId, "train"),
+      test_base: path.join(ROOT, "runs", runId, "test-base"),
+      test_s1: path.join(ROOT, "runs", runId, "test-s1"),
+      test_s5: path.join(ROOT, "runs", runId, "test-s5"),
+      skill_sets: skillSetDir,
+      summary: summaryDir,
+    },
+  }, null, 2) + "\n", "utf8");
+}
+
+function repoCounts(ids) {
+  const counts = {};
+  for (const id of ids) {
+    const repo = repoFromInstanceId(id);
+    counts[repo] = (counts[repo] || 0) + 1;
+  }
+  return counts;
+}
+
+function repoFromInstanceId(id) {
+  if (id.startsWith("pytest-dev__pytest-")) return "pytest-dev/pytest";
+  if (id.startsWith("scikit-learn__scikit-learn-")) return "scikit-learn/scikit-learn";
+  const match = id.match(/^([^_]+)__([^-]+)-\d+$/);
+  if (!match) throw new Error("Cannot infer repo from instance_id: " + id);
+  return match[1] + "/" + match[2];
+}
+
+function assertUnique(ids, label) {
+  const repeated = ids.filter((id, index) => ids.indexOf(id) !== index);
+  if (repeated.length) throw new Error(label + " contains duplicates: " + [...new Set(repeated)].join(","));
+}
+
+function assertCounts(actual, expected, label) {
+  const actualJson = JSON.stringify(sortObject(actual));
+  const expectedJson = JSON.stringify(sortObject(expected));
+  if (actualJson !== expectedJson) throw new Error(label + " repository counts mismatch: expected " + expectedJson + " got " + actualJson);
+}
+
+function ensureExists(target, message) { if (!fs.existsSync(target)) throw new Error(message + ": " + target); }
+function script(name) { return path.join(ROOT, "scripts", name); }
+function sortObject(value) { return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b))); }
+function shellQuote(value) { return /[^A-Za-z0-9_./:=,-]/.test(value) ? JSON.stringify(value) : value; }
+function timestamp() { const d = new Date(); const z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "_" + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()); }
+function readJson(file) { return JSON.parse(fs.readFileSync(file, "utf8")); }
+function flag(name) { return process.argv.includes(name); }
+function arg(name) { const index = process.argv.indexOf(name); return index < 0 ? null : process.argv[index + 1]; }

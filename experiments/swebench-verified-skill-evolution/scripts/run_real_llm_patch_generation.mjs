@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { env as projectEnv } from "../../../server/config/env.js";
@@ -20,6 +21,10 @@ const FIRST_ROUND_MAX_RETRIES = Number(arg("--first-round-max-retries") || proce
 const AGENT_TIMEOUT_SECONDS = Number(arg("--agent-timeout") || process.env.SWEBENCH_AGENT_TIMEOUT_SECONDS || 0);
 const PATCH_BACKEND = normalizePatchBackend(arg("--patch-backend") || process.env.SWEBENCH_PATCH_BACKEND || "direct_llm");
 const ARM = normalizeArm(arg("--arm") || process.env.SWEBENCH_SKILL_ARM || "evolving_skill");
+const SEED_SKILL_FILE = arg("--seed-skill-file");
+const EXPORT_SKILL_ROUNDS = new Set(String(arg("--export-skill-rounds") || "").split(",")
+  .map((item) => Number(item.trim()))
+  .filter((item) => Number.isInteger(item) && item > 0));
 const RUN_ID = arg("--run-id") || `real_llm_10task_${timestamp()}`;
 const RUN_DIR = path.join(ROOT, "runs", RUN_ID);
 const MODEL_NAME = "openclaw-real-llm-patch-generation";
@@ -36,8 +41,16 @@ fs.mkdirSync(path.join(RUN_DIR, "predictions"), { recursive: true });
 fs.mkdirSync(path.join(RUN_DIR, "llm_outputs"), { recursive: true });
 fs.mkdirSync(path.join(RUN_DIR, "reports"), { recursive: true });
 fs.mkdirSync(path.join(RUN_DIR, "patch_checks"), { recursive: true });
+fs.mkdirSync(path.join(RUN_DIR, "exported_skills"), { recursive: true });
 
 const instances = loadInstances(INSTANCE_COUNT, INSTANCE_IDS);
+const seedSkillOverride = SEED_SKILL_FILE ? (() => {
+  const sourceFile = path.resolve(SEED_SKILL_FILE);
+  if (!fs.existsSync(sourceFile)) throw new Error(`--seed-skill-file does not exist: ${sourceFile}`);
+  const text = fs.readFileSync(sourceFile, "utf8");
+  if (!text.trim()) throw new Error(`--seed-skill-file is empty: ${sourceFile}`);
+  return { sourceFile, text, sha256: crypto.createHash("sha256").update(text).digest("hex") };
+})() : null;
 const manifest = {
   benchmark: "SWE-bench Verified",
   run_id: RUN_ID,
@@ -46,6 +59,10 @@ const manifest = {
   patch_generation_model: PATCH_BACKEND === "direct_llm" ? projectEnv.llm.model : "openclaw-agent",
   instance_count: INSTANCE_COUNT,
   rounds: ROUNDS,
+  seed_skill: seedSkillOverride
+    ? { source_file: seedSkillOverride.sourceFile, sha256: seedSkillOverride.sha256 }
+    : null,
+  export_skill_rounds: [...EXPORT_SKILL_ROUNDS],
   retry_policy: {
     patch_gate_max_attempts: PATCH_GATE_MAX_ATTEMPTS,
     patch_gate_attempts_count_toward_value_gate: false,
@@ -101,7 +118,7 @@ fs.writeFileSync(path.join(RUN_DIR, "manifest.json"), JSON.stringify(manifest, n
 const allRows = [];
 for (const instance of instances) {
   console.log(`\n=== Instance ${instance.instance_id} (${instance.repo}) ===`);
-  const seedSkill = ARM === "no_skill" ? emptySkill(instance) : initialSkill(instance);
+  const seedSkill = seedSkillOverride?.text ?? (ARM === "no_skill" ? emptySkill(instance) : initialSkill(instance));
   let skill = seedSkill;
   let executionFeedback = [
     `Initial attempt. Generate a minimal production-code patch for ${instance.instance_id}.`,
@@ -135,6 +152,13 @@ for (const instance of instances) {
     baselineValueGate = roundResult.baselineValueGate;
     previousValueGate = roundResult.previousValueGate;
     previousAcceptedRow = roundResult.previousAcceptedRow;
+    if (EXPORT_SKILL_ROUNDS.has(round)) {
+      fs.writeFileSync(
+        path.join(RUN_DIR, "exported_skills", `${instance.instance_id}__after_round_${pad(round)}.SKILL.md`),
+        skill,
+        "utf8",
+      );
+    }
     allRows.push(row);
     appendJsonl(path.join(RUN_DIR, "rounds.jsonl"), row);
     console.log(
