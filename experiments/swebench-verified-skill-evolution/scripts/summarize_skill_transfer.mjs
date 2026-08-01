@@ -6,21 +6,20 @@ const ROOT = path.resolve("experiments/swebench-verified-skill-evolution");
 const manifestPath = path.resolve(arg("--manifest") || path.join(ROOT, "manifests", "swebench_skill_transfer_v1.json"));
 const manifest = readJson(manifestPath);
 const baseRunDir = path.resolve(required("--base-run-dir"));
-const s1RunDir = path.resolve(required("--s1-run-dir"));
-const s5RunDir = path.resolve(required("--s5-run-dir"));
+const transferRunDirs = parseTransferRunDirs(arg("--transfer-run-dirs"));
 const outputDir = path.resolve(required("--output-dir"));
 const dryRun = flag("--dry-run");
 
 if (dryRun) {
-  console.log("DRY RUN summarize base=" + baseRunDir + " s1=" + s1RunDir + " s5=" + s5RunDir + " output=" + outputDir);
+  console.log("DRY RUN summarize base=" + baseRunDir + " transfers=" + transferRunDirs.map((item) => item.label + "=" + item.dir).join(",") + " output=" + outputDir);
   process.exit(0);
 }
 
 const ids = manifest.test_instances || [];
+const transferLabels = transferRunDirs.map((item) => item.label);
 const arms = {
   base: latestByInstance(readRunRows(baseRunDir)),
-  s1: latestByInstance(readRunRows(s1RunDir)),
-  s5: latestByInstance(readRunRows(s5RunDir)),
+  ...Object.fromEntries(transferRunDirs.map((item) => [item.label, latestByInstance(readRunRows(item.dir))])),
 };
 fs.mkdirSync(outputDir, { recursive: true });
 
@@ -39,51 +38,45 @@ console.log("Wrote " + path.join(outputDir, "summary.json"));
 
 function pairedRow(instanceId, arms) {
   const base = arms.base.get(instanceId) || null;
-  const s1 = arms.s1.get(instanceId) || null;
-  const s5 = arms.s5.get(instanceId) || null;
-  return {
+  const row = {
     instance_id: instanceId,
     repo: repoFromInstanceId(instanceId),
     base_Q: q(base),
-    s1_Q: q(s1),
-    s5_Q: q(s5),
-    s1_minus_base_Q: nullableDiff(q(s1), q(base)),
-    s5_minus_base_Q: nullableDiff(q(s5), q(base)),
     base_round: base?.round ?? null,
-    s1_round: s1?.round ?? null,
-    s5_round: s5?.round ?? null,
     base_agent_seconds: numberOrNull(base?.agent_execution_time_seconds),
-    s1_agent_seconds: numberOrNull(s1?.agent_execution_time_seconds),
-    s5_agent_seconds: numberOrNull(s5?.agent_execution_time_seconds),
     base_tokens: numberOrNull(base?.agent_execution_token_count),
-    s1_tokens: numberOrNull(s1?.agent_execution_token_count),
-    s5_tokens: numberOrNull(s5?.agent_execution_token_count),
-    s1_minus_base_tokens: nullableDiff(numberOrNull(s1?.agent_execution_token_count), numberOrNull(base?.agent_execution_token_count)),
-    s5_minus_base_tokens: nullableDiff(numberOrNull(s5?.agent_execution_token_count), numberOrNull(base?.agent_execution_token_count)),
     base_final_decision: base?.final_decision ?? null,
-    s1_final_decision: s1?.final_decision ?? null,
-    s5_final_decision: s5?.final_decision ?? null,
     base_child_run_dir: base?.__source_file ? path.dirname(base.__source_file) : null,
-    s1_child_run_dir: s1?.__source_file ? path.dirname(s1.__source_file) : null,
-    s5_child_run_dir: s5?.__source_file ? path.dirname(s5.__source_file) : null,
   };
+  for (const label of transferLabels) {
+    const transfer = arms[label].get(instanceId) || null;
+    row[label + "_Q"] = q(transfer);
+    row[label + "_minus_base_Q"] = nullableDiff(q(transfer), q(base));
+    row[label + "_round"] = transfer?.round ?? null;
+    row[label + "_agent_seconds"] = numberOrNull(transfer?.agent_execution_time_seconds);
+    row[label + "_tokens"] = numberOrNull(transfer?.agent_execution_token_count);
+    row[label + "_minus_base_tokens"] = nullableDiff(numberOrNull(transfer?.agent_execution_token_count), numberOrNull(base?.agent_execution_token_count));
+    row[label + "_final_decision"] = transfer?.final_decision ?? null;
+    row[label + "_child_run_dir"] = transfer?.__source_file ? path.dirname(transfer.__source_file) : null;
+  }
+  return row;
 }
 
 function buildSummary(rows) {
+  const armLabels = ["base", ...transferLabels];
+  const pairedDeltas = {};
+  for (const label of transferLabels) pairedDeltas[label + "_vs_base"] = deltaStats(rows, label, "base");
+  if (transferLabels.length >= 2) {
+    const first = transferLabels[0];
+    const last = transferLabels[transferLabels.length - 1];
+    pairedDeltas[last + "_vs_" + first] = deltaStats(rows, last, first);
+  }
   return {
-    schema_version: "swebench_skill_transfer_summary_v1",
+    schema_version: "swebench_skill_transfer_summary_v2",
     manifest: manifestPath,
     instance_count: rows.length,
-    arms: {
-      base: armStats(rows, "base"),
-      s1: armStats(rows, "s1"),
-      s5: armStats(rows, "s5"),
-    },
-    paired_deltas: {
-      s1_vs_base: deltaStats(rows, "s1", "base"),
-      s5_vs_base: deltaStats(rows, "s5", "base"),
-      s5_vs_s1: deltaStats(rows, "s5", "s1"),
-    },
+    arms: Object.fromEntries(armLabels.map((arm) => [arm, armStats(rows, arm)])),
+    paired_deltas: pairedDeltas,
     repository_breakdown: repoBreakdown(rows),
     output_files: {
       paired_results_csv: path.join(outputDir, "paired_results.csv"),
@@ -130,20 +123,20 @@ function repoBreakdown(rows) {
     if (!byRepo.has(row.repo)) byRepo.set(row.repo, []);
     byRepo.get(row.repo).push(row);
   }
-  return Object.fromEntries([...byRepo.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([repo, group]) => [repo, {
-    count: group.length,
-    base: armStats(group, "base"),
-    s1: armStats(group, "s1"),
-    s5: armStats(group, "s5"),
-    s1_vs_base: deltaStats(group, "s1", "base"),
-    s5_vs_base: deltaStats(group, "s5", "base"),
-  }]));
+  return Object.fromEntries([...byRepo.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([repo, group]) => {
+    const entry = { count: group.length, base: armStats(group, "base") };
+    for (const label of transferLabels) {
+      entry[label] = armStats(group, label);
+      entry[label + "_vs_base"] = deltaStats(group, label, "base");
+    }
+    return [repo, entry];
+  }));
 }
 
 function buildMcnemarData(rows) {
   const pairs = [];
   for (const row of rows) {
-    for (const [left, right] of [["s1", "base"], ["s5", "base"], ["s5", "s1"]]) {
+    for (const [left, right] of comparisonPairs()) {
       if (row[left + "_Q"] === null || row[right + "_Q"] === null) continue;
       pairs.push({ instance_id: row.instance_id, repo: row.repo, comparison: left + "_vs_" + right, left_Q: row[left + "_Q"], right_Q: row[right + "_Q"] });
     }
@@ -154,7 +147,7 @@ function buildMcnemarData(rows) {
 function buildWilcoxonData(rows) {
   const pairs = [];
   for (const row of rows) {
-    for (const [left, right] of [["s1", "base"], ["s5", "base"], ["s5", "s1"]]) {
+    for (const [left, right] of comparisonPairs()) {
       const leftTokens = row[left + "_tokens"];
       const rightTokens = row[right + "_tokens"];
       const leftSeconds = row[left + "_agent_seconds"];
@@ -201,7 +194,7 @@ function renderReport(summary) {
     "| Arm | Observed | Resolved | Pass Rate | Tokens | Agent Seconds |",
     "| --- | ---: | ---: | ---: | ---: | ---: |",
   ];
-  for (const arm of ["base", "s1", "s5"]) {
+  for (const arm of Object.keys(summary.arms)) {
     const stats = summary.arms[arm];
     lines.push("| " + arm + " | " + stats.observed_instances + " | " + stats.resolved_count + " | " + percent(stats.pass_rate) + " | " + stats.total_tokens + " | " + round(stats.total_agent_seconds) + " |");
   }
@@ -220,6 +213,29 @@ function csvCell(value) {
   if (value === null || value === undefined) return "";
   const text = String(value);
   return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+}
+
+
+function parseTransferRunDirs(value) {
+  const raw = String(value || "").trim();
+  if (!raw) {
+    const s1 = arg("--s1-run-dir");
+    const s5 = arg("--s5-run-dir");
+    if (!s1 || !s5) throw new Error("Missing --transfer-run-dirs label=dir[,label=dir]. Legacy mode requires --s1-run-dir and --s5-run-dir.");
+    return [{ label: "s1", dir: path.resolve(s1) }, { label: "s5", dir: path.resolve(s5) }];
+  }
+  return raw.split(",").map((item) => {
+    const [label, ...dirParts] = item.split("=");
+    const dir = dirParts.join("=");
+    if (!/^s\d+$/.test(label || "") || !dir) throw new Error("Invalid --transfer-run-dirs entry: " + item);
+    return { label, dir: path.resolve(dir) };
+  });
+}
+
+function comparisonPairs() {
+  const pairs = transferLabels.map((label) => [label, "base"]);
+  if (transferLabels.length >= 2) pairs.push([transferLabels[transferLabels.length - 1], transferLabels[0]]);
+  return pairs;
 }
 
 function repoFromInstanceId(id) {

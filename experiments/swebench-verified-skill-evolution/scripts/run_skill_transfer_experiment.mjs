@@ -15,14 +15,17 @@ const jobMaxAttempts = Number(arg("--job-max-attempts") || manifest.runtime?.job
 const jobRetryDelaySeconds = Number(arg("--job-retry-delay-seconds") || manifest.runtime?.job_retry_delay_seconds || process.env.SWEBENCH_JOB_RETRY_DELAY_SECONDS || 30);
 const dryRun = flag("--dry-run");
 const resume = flag("--resume");
+const exportSkillRounds = (manifest.runtime.export_skill_rounds || [1, 5]).map(Number);
+const transferLabels = exportSkillRounds.map((round) => "s" + round);
 const smokeTest = flag("--smoke-test");
 const rootRunDir = path.join(ROOT, "runs", runId);
 const skillSetDir = path.join(rootRunDir, "skill_sets");
 const summaryDir = path.join(rootRunDir, "transfer_summary");
 
-const stages = stage === "all" ? ["train", "build", "test-base", "test-s1", "test-s5", "summarize"] : [stage];
+const stages = stage === "all" ? ["train", "build", "test-base", ...transferLabels.map((label) => "test-" + label), "summarize"] : [stage];
 for (const item of stages) {
-  if (!["train", "build", "test-base", "test-s1", "test-s5", "summarize"].includes(item)) throw new Error("Unknown --stage " + item);
+  const known = new Set(["train", "build", "test-base", "summarize", ...transferLabels.map((label) => "test-" + label)]);
+  if (!known.has(item)) throw new Error("Unknown --stage " + item + "; expected one of " + [...known].join(","));
 }
 
 validateManifest(manifest);
@@ -33,8 +36,10 @@ for (const item of stages) {
   if (item === "train") runTrain();
   else if (item === "build") runBuild();
   else if (item === "test-base") runTestBase();
-  else if (item === "test-s1") runTestTransfer("s1", path.join(skillSetDir, "S1.SKILL.md"));
-  else if (item === "test-s5") runTestTransfer("s5", path.join(skillSetDir, "S5.SKILL.md"));
+  else if (item.startsWith("test-s")) {
+    const label = item.slice("test-".length);
+    runTestTransfer(label, path.join(skillSetDir, label.toUpperCase() + ".SKILL.md"));
+  }
   else if (item === "summarize") runSummarize();
 }
 
@@ -49,7 +54,7 @@ function runTrain() {
     "--run-id", runId + "/train",
     "--parallel-instances", String(parallelInstances),
     "--patch-backend", manifest.runtime.patch_backend || "direct_llm",
-    "--export-skill-rounds", (manifest.runtime.export_skill_rounds || [1, 5]).join(","),
+    "--export-skill-rounds", exportSkillRounds.join(","),
     "--patch-gate-max-attempts", String(manifest.runtime.patch_gate_max_attempts || 1),
     "--value-gate-max-attempts", String(manifest.runtime.value_gate_max_attempts || 1),
     "--agent-timeout", String(manifest.runtime.agent_timeout_seconds || 0),
@@ -69,7 +74,7 @@ function runBuild() {
     "--manifest", manifestPath,
     "--source-run-dir", path.join(ROOT, "runs", runId, "train"),
     "--output-dir", skillSetDir,
-    "--rounds", (manifest.runtime.export_skill_rounds || [1, 5]).join(","),
+    "--rounds", exportSkillRounds.join(","),
     "--max-rules", String(manifest.skill_budget?.max_rules || 60),
     "--max-chars", String(manifest.skill_budget?.max_chars || 12000),
   ], "build");
@@ -127,14 +132,12 @@ function runSummarize() {
   if (skipCompleted(path.join(summaryDir, "paired_results.csv"), "summarize")) return;
   if (!dryRun) {
     ensureExists(path.join(ROOT, "runs", runId, "test-base"), "test-base run directory is required before summarize");
-    ensureExists(path.join(ROOT, "runs", runId, "test-s1"), "test-s1 run directory is required before summarize");
-    ensureExists(path.join(ROOT, "runs", runId, "test-s5"), "test-s5 run directory is required before summarize");
+    for (const label of transferLabels) ensureExists(path.join(ROOT, "runs", runId, "test-" + label), "test-" + label + " run directory is required before summarize");
   }
   runNode(script("summarize_skill_transfer.mjs"), [
     "--manifest", manifestPath,
     "--base-run-dir", path.join(ROOT, "runs", runId, "test-base"),
-    "--s1-run-dir", path.join(ROOT, "runs", runId, "test-s1"),
-    "--s5-run-dir", path.join(ROOT, "runs", runId, "test-s5"),
+    "--transfer-run-dirs", transferLabels.map((label) => label + "=" + path.join(ROOT, "runs", runId, "test-" + label)).join(","),
     "--output-dir", summaryDir,
     ...(dryRun ? ["--dry-run"] : []),
   ], "summarize");
@@ -243,7 +246,7 @@ function writeExperimentManifest() {
       train: path.join(ROOT, "runs", runId, "train"),
       test_base: path.join(ROOT, "runs", runId, "test-base"),
       test_s1: path.join(ROOT, "runs", runId, "test-s1"),
-      test_s5: path.join(ROOT, "runs", runId, "test-s5"),
+      transfer: Object.fromEntries(transferLabels.map((label) => [label, path.join(ROOT, "runs", runId, "test-" + label)])),
       skill_sets: skillSetDir,
       summary: summaryDir,
     },

@@ -18,7 +18,7 @@ const valueGateMaxAttempts = arg("--value-gate-max-attempts");
 const agentTimeout = arg("--agent-timeout");
 const verifierMaxAttempts = arg("--verifier-max-attempts");
 const verifierRetryDelaySeconds = arg("--verifier-retry-delay-seconds");
-const jobMaxAttempts = Math.max(1, Number(arg("--job-max-attempts") || process.env.SWEBENCH_JOB_MAX_ATTEMPTS || 2));
+const jobMaxAttempts = Math.max(1, Number(arg("--job-max-attempts") || process.env.SWEBENCH_JOB_MAX_ATTEMPTS || 1));
 const jobRetryDelaySeconds = Math.max(0, Number(arg("--job-retry-delay-seconds") || process.env.SWEBENCH_JOB_RETRY_DELAY_SECONDS || 30));
 const abortOnFailure = flag("--abort-on-failure") || parseBoolean(process.env.SWEBENCH_ABORT_ON_FAILURE || "false");
 const dryRun = flag("--dry-run");
@@ -48,6 +48,7 @@ const jobs = instanceIds.map((instanceId) => {
   addPair(args, "--agent-timeout", agentTimeout);
   addPair(args, "--verifier-max-attempts", verifierMaxAttempts);
   addPair(args, "--verifier-retry-delay-seconds", verifierRetryDelaySeconds);
+  if (resume) args.push("--resume");
   return { instance_id: instanceId, child_run_id: childRunId, child_run_dir: childRunDir, args };
 });
 
@@ -81,7 +82,7 @@ await Promise.all(Array.from({ length: Math.min(parallelInstances, jobs.length) 
 const summary = summarizeChildren(jobs);
 summary.failed_jobs = failures;
 fs.writeFileSync(path.join(parentDir, "parallel_summary.json"), JSON.stringify(summary, null, 2) + "\n", "utf8");
-if (failures > 0) process.exit(1);
+if (failures > 0 && abortOnFailure) process.exit(1);
 
 async function worker() {
   while (!abortRequested && nextIndex < jobs.length) {

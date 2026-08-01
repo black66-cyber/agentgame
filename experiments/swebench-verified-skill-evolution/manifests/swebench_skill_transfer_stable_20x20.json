@@ -1,7 +1,7 @@
 {
   "schema_version": "swebench_skill_transfer_v1",
   "benchmark": "SWE-bench Verified",
-  "purpose": "Stable 20/20 real-run manifest for SWE-bench skill transfer: disjoint train/test sets with matched repository counts, biased toward lightweight pure-Python repositories, short gold patches, small FAIL_TO_PASS sets, and instances without known local eval-image build failures.",
+  "purpose": "Stable 20/20 real-run manifest for SWE-bench skill transfer: disjoint train/test sets with matched repository counts, biased toward lightweight pure-Python repositories, short gold patches, small FAIL_TO_PASS sets, and instances/repositories with lower observed build risk.",
   "selection_policy": {
     "dataset": "SWE-bench/SWE-bench_Verified",
     "split": "test",
@@ -21,11 +21,12 @@
       "scikit-learn/scikit-learn": "Native/scientific dependency stack; several tasks are simple but env/test cost is higher than the selected pure-Python repos.",
       "pydata/xarray": "Many candidates have very large PASS_TO_PASS sets; good coverage later, less ideal for first stable run.",
       "pallets/flask": "Only one SWE-bench Verified instance, so it cannot support matched train/test counts.",
-      "mwaskom/seaborn": "Only two SWE-bench Verified instances, so it cannot support matched train/test counts."
+      "mwaskom/seaborn": "Only two SWE-bench Verified instances, so it cannot support matched train/test counts.",
+      "django/django": "Large repository clone/build surface; current Docker build logs show git clone https://github.com/django/django failing with connection refused, so it is excluded from the stable run."
     },
     "repository_counts": {
-      "django/django": 4,
       "psf/requests": 4,
+      "pylint-dev/pylint": 4,
       "pytest-dev/pytest": 4,
       "sphinx-doc/sphinx": 4,
       "sympy/sympy": 4
@@ -36,18 +37,18 @@
     "train_arm": "evolving_skill",
     "test_base_arm": "no_skill",
     "test_transfer_arm": "frozen_skill",
-    "train_rounds": 5,
+    "train_rounds": 2,
     "test_rounds": 1,
     "export_skill_rounds": [
       1,
-      5
+      2
     ],
     "parallel_instances": 2,
     "patch_gate_max_attempts": 1,
     "value_gate_max_attempts": 1,
     "verifier_max_attempts": 3,
     "verifier_retry_delay_seconds": 30,
-    "job_max_attempts": 2,
+    "job_max_attempts": 1,
     "job_retry_delay_seconds": 30,
     "agent_timeout_seconds": 0
   },
@@ -62,10 +63,10 @@
     "strip_task_specifics": true
   },
   "train_instances": [
-    "django__django-16429",
-    "django__django-14534",
-    "django__django-16333",
-    "django__django-14915",
+    "pylint-dev__pylint-7080",
+    "pylint-dev__pylint-4970",
+    "pylint-dev__pylint-6903",
+    "pylint-dev__pylint-7277",
     "psf__requests-1921",
     "psf__requests-1766",
     "psf__requests-6028",
@@ -84,10 +85,10 @@
     "sympy__sympy-20428"
   ],
   "test_instances": [
-    "django__django-13406",
-    "django__django-14089",
-    "django__django-12419",
-    "django__django-17029",
+    "pylint-dev__pylint-4604",
+    "pylint-dev__pylint-4661",
+    "pylint-dev__pylint-8898",
+    "pylint-dev__pylint-6386",
     "psf__requests-5414",
     "psf__requests-1142",
     "psf__requests-2931",

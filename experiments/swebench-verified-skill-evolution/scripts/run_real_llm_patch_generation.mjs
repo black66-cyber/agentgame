@@ -24,6 +24,7 @@ const AGENT_TIMEOUT_SECONDS = Number(arg("--agent-timeout") || process.env.SWEBE
 const PATCH_BACKEND = normalizePatchBackend(arg("--patch-backend") || process.env.SWEBENCH_PATCH_BACKEND || "direct_llm");
 const ARM = normalizeArm(arg("--arm") || process.env.SWEBENCH_SKILL_ARM || "evolving_skill");
 const SEED_SKILL_FILE = arg("--seed-skill-file");
+const RESUME = flag("--resume");
 const EXPORT_SKILL_ROUNDS = new Set(String(arg("--export-skill-rounds") || "").split(",")
   .map((item) => Number(item.trim()))
   .filter((item) => Number.isInteger(item) && item > 0));
@@ -38,12 +39,7 @@ if (PATCH_BACKEND === "direct_llm" && !llmAdapter.isEnabled()) {
   throw new Error("SWEBENCH_PATCH_BACKEND=direct_llm requires LLM_PROVIDER, LLM_API_KEY, LLM_BASE_URL, and LLM_MODEL in server/.env or environment.");
 }
 
-fs.mkdirSync(path.join(RUN_DIR, "skills"), { recursive: true });
-fs.mkdirSync(path.join(RUN_DIR, "predictions"), { recursive: true });
-fs.mkdirSync(path.join(RUN_DIR, "llm_outputs"), { recursive: true });
-fs.mkdirSync(path.join(RUN_DIR, "reports"), { recursive: true });
-fs.mkdirSync(path.join(RUN_DIR, "patch_checks"), { recursive: true });
-fs.mkdirSync(path.join(RUN_DIR, "exported_skills"), { recursive: true });
+fs.mkdirSync(RUN_DIR, { recursive: true });
 
 const instances = loadInstances(INSTANCE_COUNT, INSTANCE_IDS);
 const seedSkillOverride = SEED_SKILL_FILE ? (() => {
@@ -117,9 +113,10 @@ const manifest = {
     patch_chars_gold: item.patch?.length || 0,
   })),
 };
-fs.writeFileSync(path.join(RUN_DIR, "manifest.json"), JSON.stringify(manifest, null, 2));
+writeTextFile(path.join(RUN_DIR, "manifest.json"), JSON.stringify(manifest, null, 2));
 
 const allRows = [];
+const roundsFile = path.join(RUN_DIR, "rounds.jsonl");
 for (const instance of instances) {
   console.log(`\n=== Instance ${instance.instance_id} (${instance.repo}) ===`);
   const seedSkill = seedSkillOverride?.text ?? (ARM === "no_skill" ? emptySkill(instance) : initialSkill(instance));
@@ -132,10 +129,24 @@ for (const instance of instances) {
   let previousValueGate = null;
   let previousAcceptedRow = null;
 
+  const completedRowsByRound = RESUME ? latestRowsByRound(readJsonl(roundsFile).filter((row) => row.instance_id === instance.instance_id)) : new Map();
   for (let round = 1; round <= ROUNDS; round += 1) {
+    const resumedRow = completedRowsByRound.get(round);
+    if (RESUME && resumedRow && isRoundCompleteForResume(resumedRow)) {
+      console.log(`[resume] ${new Date().toISOString()} ${instance.instance_id} round ${round}/${ROUNDS} skip existing final=${resumedRow.final_decision}`);
+      allRows.push(resumedRow);
+      const resumedState = stateAfterCompletedRound({ instance, round, row: resumedRow, skill, executionFeedback, baselineValueGate, previousValueGate, previousAcceptedRow });
+      skill = resumedState.skill;
+      executionFeedback = resumedState.executionFeedback;
+      baselineValueGate = resumedState.baselineValueGate;
+      previousValueGate = resumedState.previousValueGate;
+      previousAcceptedRow = resumedState.previousAcceptedRow;
+      continue;
+    }
+
     console.log(`[runner] ${new Date().toISOString()} ${instance.instance_id} round ${round}/${ROUNDS} start arm=${ARM} backend=${PATCH_BACKEND}`);
     const skillPath = path.join(RUN_DIR, "skills", `${instance.instance_id}__round_${pad(round)}.SKILL.md`);
-    fs.writeFileSync(skillPath, skill);
+    writeTextFile(skillPath, skill);
 
     const roundArgs = {
       instance,
@@ -147,9 +158,20 @@ for (const instance of instances) {
       previousValueGate,
       previousAcceptedRow,
     };
-    const roundResult = REQUIRE_FIRST_ROUND_RECORD && round === 1
-      ? await runFirstRoundUntilValid(roundArgs)
-      : await runRoundWithRetries(roundArgs);
+    let roundResult = null;
+    try {
+      roundResult = REQUIRE_FIRST_ROUND_RECORD && round === 1
+        ? await runFirstRoundUntilValid(roundArgs)
+        : await runRoundWithRetries(roundArgs);
+    } catch (error) {
+      const failureRow = infrastructureFailureRowFromError({ error, instance, round, skillPath });
+      if (failureRow) {
+        console.error(`[runner] ${new Date().toISOString()} ${instance.instance_id} round ${round}/${ROUNDS} infrastructure_failure=${failureRow.final_decision}: ${failureRow.infrastructure_error}`);
+        allRows.push(failureRow);
+        appendOrReplaceRoundJsonl(roundsFile, failureRow);
+      }
+      throw error;
+    }
     console.log(`[runner] ${new Date().toISOString()} ${instance.instance_id} round ${round}/${ROUNDS} result ready`);
     const row = roundResult.row;
     row.arm = ARM;
@@ -160,11 +182,11 @@ for (const instance of instances) {
     previousAcceptedRow = roundResult.previousAcceptedRow;
     if (EXPORT_SKILL_ROUNDS.has(round)) {
       const exportPath = path.join(RUN_DIR, "exported_skills", `${instance.instance_id}__after_round_${pad(round)}.SKILL.md`);
-      fs.writeFileSync(exportPath, skill, "utf8");
+      writeTextFile(exportPath, skill, "utf8");
       console.log(`[runner] ${new Date().toISOString()} ${instance.instance_id} round ${round}/${ROUNDS} exported_skill=${exportPath}`);
     }
     allRows.push(row);
-    appendJsonl(path.join(RUN_DIR, "rounds.jsonl"), row);
+    appendOrReplaceRoundJsonl(roundsFile, row);
     console.log(
       `round=${round} Q=${row.Q} resolved=${row.resolved} patch_diagnostics=${row.patch_diagnostics?.status ?? "carry_forward"} agent=${row.agent_execution_time_seconds}s verifier=${row.verifier_harness_seconds}s tokens=${row.agent_execution_token_count} deltaV=${row.value_comparison?.delta_v ?? "n/a"} final=${row.final_decision}`,
     );
@@ -172,10 +194,19 @@ for (const instance of instances) {
 }
 
 const summary = summarize(allRows);
-fs.writeFileSync(path.join(RUN_DIR, "summary.json"), JSON.stringify(summary, null, 2));
-fs.writeFileSync(path.join(RUN_DIR, "report.md"), renderReport(summary), "utf8");
+writeTextFile(path.join(RUN_DIR, "summary.json"), JSON.stringify(summary, null, 2));
+writeTextFile(path.join(RUN_DIR, "report.md"), renderReport(summary), "utf8");
 console.log(`\nWrote ${path.join(RUN_DIR, "summary.json")}`);
 console.log(`Wrote ${path.join(RUN_DIR, "report.md")}`);
+
+function ensureParentDir(file) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+}
+
+function writeTextFile(file, value, encoding = "utf8") {
+  ensureParentDir(file);
+  fs.writeFileSync(file, value, encoding);
+}
 
 function arg(name) {
   const idx = process.argv.indexOf(name);
@@ -554,21 +585,33 @@ async function runCandidateWithVerifier({ instance, round, skill, skillPath, exe
 }
 
 async function materializeCandidate({ instance, round, skill, skillPath, feedback, valueAttempt, patchAttempt, attemptLabel }) {
-  const llm = await generatePatch({ instance, skill, previousFeedback: feedback, round, valueAttempt, patchAttempt, attemptLabel });
-  const patch = normalizePatch(llm.text);
   const predPath = path.join(RUN_DIR, "predictions", `${instance.instance_id}__${attemptLabel}.jsonl`);
-  fs.writeFileSync(
-    predPath,
-    JSON.stringify({
-      instance_id: instance.instance_id,
-      model_name_or_path: `${MODEL_NAME}-${attemptLabel}`,
-      model_patch: patch,
-    }) + "\n",
-  );
-  fs.writeFileSync(
-    path.join(RUN_DIR, "llm_outputs", `${instance.instance_id}__${attemptLabel}.json`),
-    JSON.stringify({ ...llm, normalized_patch: patch, value_attempt: valueAttempt, patch_attempt: patchAttempt }, null, 2),
-  );
+  const llmOutputPath = path.join(RUN_DIR, "llm_outputs", `${instance.instance_id}__${attemptLabel}.json`);
+  let llm = null;
+  let patch = "";
+  if (shouldReusePrediction({ predPath, llmOutputPath })) {
+    const reused = readExistingPrediction({ predPath, llmOutputPath });
+    llm = reused.llm;
+    patch = reused.patch;
+    console.log(`[runner] ${new Date().toISOString()} ${instance.instance_id} ${attemptLabel} reuse existing prediction=${predPath}`);
+  } else {
+    llm = await generatePatch({ instance, skill, previousFeedback: feedback, round, valueAttempt, patchAttempt, attemptLabel });
+    patch = normalizePatch(llm.text);
+    ensureParentDir(predPath);
+    fs.writeFileSync(
+      predPath,
+      JSON.stringify({
+        instance_id: instance.instance_id,
+        model_name_or_path: `${MODEL_NAME}-${attemptLabel}`,
+        model_patch: patch,
+      }) + "\n",
+    );
+    ensureParentDir(llmOutputPath);
+    fs.writeFileSync(
+      llmOutputPath,
+      JSON.stringify({ ...llm, normalized_patch: patch, value_attempt: valueAttempt, patch_attempt: patchAttempt }, null, 2),
+    );
+  }
 
   const patchDiagnostics = runPatchFormatDiagnostics({ instance, round, patch, attemptLabel });
   const verifierAttempts = [];
@@ -678,7 +721,12 @@ async function generatePatchWithDirectLlm({ instance, skill, previousFeedback, r
   }
   const seconds = round2((Date.now() - start) / 1000);
   if (!result.used_llm) {
-    throw new Error(`direct_llm patch generation failed for ${instance.instance_id} ${attemptLabel}: ${result.error || "unknown LLM adapter error"}${errors.length ? `; retries=${errors.length}; previous=${errors.join(" || ")}` : ""}`);
+    const error = new Error(`direct_llm patch generation failed for ${instance.instance_id} ${attemptLabel}: ${result.error || "unknown LLM adapter error"}${errors.length ? `; retries=${errors.length}; previous=${errors.join(" || ")}` : ""}`);
+    error.llm_failure = true;
+    error.llm_seconds = seconds;
+    error.llm_error = result.error || "unknown LLM adapter error";
+    error.llm_retry_errors = errors;
+    throw error;
   }
   return {
     ok: true,
@@ -879,7 +927,7 @@ function summarizePatch(patch) {
 
 function runPatchFormatDiagnostics({ instance, round, patch, attemptLabel = `round_${pad(round)}` }) {
   const patchPath = path.join(RUN_DIR, "patch_checks", `${instance.instance_id}__${attemptLabel}.diff`);
-  fs.writeFileSync(patchPath, patch || "", "utf8");
+  writeTextFile(patchPath, patch || "", "utf8");
   const syntax = validateUnifiedDiff(patch);
   const worktree = findPatchCheckWorktree(instance);
   if (!syntax.ok) {
@@ -1012,7 +1060,7 @@ function findPatchCheckWorktree(instance) {
 }
 
 async function runVerifier({ instanceId, predictionPath, round, attemptLabel = `r${pad(round)}`, verifierAttempt = 1 }) {
-  const runId = `${RUN_ID}_${attemptLabel}_vr${pad(verifierAttempt)}_${instanceId}`;
+  const runId = safeVerifierRunId(`${RUN_ID}_${attemptLabel}_vr${pad(verifierAttempt)}_${instanceId}`);
   const start = Date.now();
   const verifierLogDir = path.join(RUN_DIR, "verifier_logs");
   fs.mkdirSync(verifierLogDir, { recursive: true });
@@ -1061,6 +1109,36 @@ async function runVerifier({ instanceId, predictionPath, round, attemptLabel = `
     run_id: runId,
     log_file: logFile,
     attempt: verifierAttempt,
+  };
+}
+
+function shouldReusePrediction({ predPath, llmOutputPath }) {
+  if (String(process.env.SWEBENCH_REUSE_EXISTING_PREDICTIONS || "true").toLowerCase() === "false") return false;
+  return fs.existsSync(predPath) && fs.existsSync(llmOutputPath);
+}
+
+function readExistingPrediction({ predPath, llmOutputPath }) {
+  const line = fs.readFileSync(predPath, "utf8").split(/\r?\n/).find(Boolean);
+  if (!line) throw new Error(`Cannot reuse empty prediction file: ${predPath}`);
+  const prediction = JSON.parse(line);
+  const saved = JSON.parse(fs.readFileSync(llmOutputPath, "utf8"));
+  const patch = String(prediction.model_patch || saved.normalized_patch || "");
+  return {
+    patch,
+    llm: {
+      ...saved,
+      ok: saved.ok !== false,
+      text: saved.text || patch,
+      llm_patch_seconds: Number(saved.llm_patch_seconds || 0),
+      usage: saved.usage || { input: 0, output: 0, total: 0 },
+      tool_call_count: saved.tool_call_count ?? 0,
+      tool_call_names: saved.tool_call_names || [],
+      tool_call_source: saved.tool_call_source || "reused_llm_output",
+      backend: saved.backend || PATCH_BACKEND,
+      provider: saved.provider || null,
+      model: saved.model || null,
+      reused_prediction: true,
+    },
   };
 }
 
@@ -1133,7 +1211,11 @@ function assertVerifierCompletedOrThrow({ row, verifier, instance, predictionPat
   if (stdout) diagnostics.push(`[verifier:stdout:last4000]\n${stdout.slice(-4000)}`);
   if (stderr) diagnostics.push(`[verifier:stderr:last4000]\n${stderr.slice(-4000)}`);
   console.error(diagnostics.join("\n"));
-  throw new Error(`Verifier failed for ${instance.instance_id} ${attemptLabel}; status=${verifier.status}; report_found=${row.verifier_report_found}`);
+  const error = new Error(`Verifier failed for ${instance.instance_id} ${attemptLabel}; status=${verifier.status}; report_found=${row.verifier_report_found}`);
+  error.verifier_failure = true;
+  error.verifier_row = row;
+  error.verifier = verifier;
+  throw error;
 }
 
 function summarizeRound({ instance, round, skillPath, predPath, patch, llm, verifier, patchDiagnostics, valueAttempt = 1, patchAttempt = 1, attemptLabel = "", verifierAttempt = 1 }) {
@@ -1151,7 +1233,9 @@ function summarizeRound({ instance, round, skillPath, predPath, patch, llm, veri
     reportSummary = report;
     resolved = Number(report.resolved_instances || 0) > 0;
     emptyPatch = Number(report.empty_patch_instances || 0) > 0;
-    fs.copyFileSync(summaryFile, path.join(RUN_DIR, "reports", path.basename(summaryFile)));
+    const copiedReport = path.join(RUN_DIR, "reports", path.basename(summaryFile));
+    ensureParentDir(copiedReport);
+    fs.copyFileSync(summaryFile, copiedReport);
   }
   const instanceReport = findInstanceReport(verifier.run_id, instance.instance_id);
   const verifierReportFound = Boolean(reportSummary || instanceReport);
@@ -1662,6 +1746,109 @@ function decideValueGatePass({ previousValueGate = null, currentRow }) {
   };
 }
 
+
+function latestRowsByRound(rows) {
+  const byRound = new Map();
+  for (const row of rows) {
+    const round = Number(row.round);
+    if (!Number.isFinite(round)) continue;
+    byRound.set(round, row);
+  }
+  return byRound;
+}
+
+function isRoundCompleteForResume(row) {
+  if (!row || !row.final_decision) return false;
+  if (row.infrastructure_failure === true) return false;
+  if (["llm_generation_failed_after_retries", "verifier_infrastructure_failed_after_retries"].includes(row.final_decision)) return false;
+  return true;
+}
+
+function stateAfterCompletedRound({ instance, round, row, skill, executionFeedback, baselineValueGate, previousValueGate, previousAcceptedRow }) {
+  const postRoundSkill = readPostRoundSkill({ instance, round }) || skill;
+  const nextValueGate = row.value_gate || previousValueGate;
+  return {
+    skill: postRoundSkill,
+    executionFeedback: feedbackFromVerifier(row) || executionFeedback,
+    baselineValueGate: baselineValueGate || row.value_gate || null,
+    previousValueGate: nextValueGate,
+    previousAcceptedRow: row.accepted_metric_available === false ? previousAcceptedRow : row,
+  };
+}
+
+function readPostRoundSkill({ instance, round }) {
+  const candidates = [
+    path.join(RUN_DIR, "exported_skills", `${instance.instance_id}__after_round_${pad(round)}.SKILL.md`),
+    path.join(RUN_DIR, "skills", `${instance.instance_id}__round_${pad(round + 1)}.SKILL.md`),
+  ];
+  const found = candidates.find((file) => fs.existsSync(file) && fs.statSync(file).size > 0);
+  return found ? fs.readFileSync(found, "utf8") : null;
+}
+
+function infrastructureFailureRowFromError({ error, instance, round, skillPath }) {
+  if (error?.llm_failure) {
+    return {
+      arm: ARM,
+      instance_id: instance.instance_id,
+      repo: instance.repo,
+      round,
+      accepted_metric_available: false,
+      infrastructure_failure: true,
+      infrastructure_failure_type: "llm_generation",
+      infrastructure_error: String(error.llm_error || error.message || "unknown LLM failure").slice(0, 4000),
+      llm_retry_errors: error.llm_retry_errors || [],
+      final_decision: "llm_generation_failed_after_retries",
+      Q: 0,
+      resolved: false,
+      empty_patch: true,
+      patch_apply_success: null,
+      patch_generation_backend: PATCH_BACKEND,
+      patch_generation_provider: projectEnv.llm.provider || null,
+      patch_generation_model: projectEnv.llm.model || null,
+      skill_file: path.relative(RUN_DIR, skillPath),
+      agent_execution_time_seconds: Number(error.llm_seconds || 0),
+      llm_patch_seconds: Number(error.llm_seconds || 0),
+      verifier_harness_seconds: 0,
+      agent_execution_token_count: 0,
+      token_input: 0,
+      token_output: 0,
+      token_total: 0,
+      tool_call_count: null,
+      verifier_status: null,
+      verifier_report_found: false,
+      verifier_infrastructure_ok: false,
+      fail_to_pass_passed_count: 0,
+      fail_to_pass_failed_count: 0,
+      pass_to_pass_regression_count: 0,
+      skill_update_committed: false,
+      skill_patch_operations: [],
+      skill_patch_review: null,
+    };
+  }
+  if (error?.verifier_failure && error.verifier_row) {
+    return {
+      ...error.verifier_row,
+      accepted_metric_available: false,
+      infrastructure_failure: true,
+      infrastructure_failure_type: "verifier",
+      infrastructure_error: String(error.message || "verifier failed").slice(0, 4000),
+      final_decision: "verifier_infrastructure_failed_after_retries",
+      verifier_infrastructure_ok: false,
+      skill_update_committed: false,
+      skill_patch_operations: [],
+      skill_patch_review: null,
+    };
+  }
+  return null;
+}
+
+function appendOrReplaceRoundJsonl(file, value) {
+  const rows = readJsonl(file).filter((row) => !(row.instance_id === value.instance_id && Number(row.round) === Number(value.round)));
+  rows.push(value);
+  rows.sort((a, b) => Number(a.round || 0) - Number(b.round || 0));
+  fs.writeFileSync(file, rows.map((row) => JSON.stringify(row)).join("\n") + "\n", "utf8");
+}
+
 function appendJsonl(file, value) {
   fs.appendFileSync(file, `${JSON.stringify(value)}\n`);
 }
@@ -1798,6 +1985,14 @@ function openClawEnv() {
   delete env.CODEX_SANDBOX_NETWORK_DISABLED;
   delete env.Codex_SANDBOX_NETWORK_DISABLED;
   return env;
+}
+
+function shellQuote(value) {
+  return /[^A-Za-z0-9_./:=,-]/.test(value) ? JSON.stringify(value) : value;
+}
+
+function safeVerifierRunId(value) {
+  return String(value).replace(/[^A-Za-z0-9_.-]/g, "_");
 }
 
 function renderReport(summary) {
