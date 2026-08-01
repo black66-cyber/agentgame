@@ -213,6 +213,10 @@ function arg(name) {
   return idx >= 0 ? process.argv[idx + 1] : null;
 }
 
+function flag(name) {
+  return process.argv.includes(name);
+}
+
 function parseBoolean(value) {
   return ["1", "true", "yes", "on"].includes(String(value || "").trim().toLowerCase());
 }
