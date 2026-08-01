@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -18,6 +18,8 @@ const VALUE_GATE_MAX_ATTEMPTS = Number(arg("--value-gate-max-attempts") || proce
 // unless this flag is enabled for a rerun that requires a valid Round 1 row.
 const REQUIRE_FIRST_ROUND_RECORD = parseBoolean(arg("--require-first-round-record") || process.env.SWEBENCH_REQUIRE_FIRST_ROUND_RECORD || "false");
 const FIRST_ROUND_MAX_RETRIES = Number(arg("--first-round-max-retries") || process.env.SWEBENCH_FIRST_ROUND_MAX_RETRIES || 12);
+const VERIFIER_MAX_ATTEMPTS = Math.max(1, Number(arg("--verifier-max-attempts") || process.env.SWEBENCH_VERIFIER_MAX_ATTEMPTS || 3));
+const VERIFIER_RETRY_DELAY_SECONDS = Math.max(0, Number(arg("--verifier-retry-delay-seconds") || process.env.SWEBENCH_VERIFIER_RETRY_DELAY_SECONDS || 30));
 const AGENT_TIMEOUT_SECONDS = Number(arg("--agent-timeout") || process.env.SWEBENCH_AGENT_TIMEOUT_SECONDS || 0);
 const PATCH_BACKEND = normalizePatchBackend(arg("--patch-backend") || process.env.SWEBENCH_PATCH_BACKEND || "direct_llm");
 const ARM = normalizeArm(arg("--arm") || process.env.SWEBENCH_SKILL_ARM || "evolving_skill");
@@ -68,6 +70,8 @@ const manifest = {
     patch_gate_attempts_count_toward_value_gate: false,
     patch_gate_enforcement: "disabled; retained only as a backwards-compatible manifest field",
     value_gate_max_attempts: VALUE_GATE_MAX_ATTEMPTS,
+    verifier_max_attempts: VERIFIER_MAX_ATTEMPTS,
+    verifier_retry_delay_seconds: VERIFIER_RETRY_DELAY_SECONDS,
     agent_timeout_seconds: AGENT_TIMEOUT_SECONDS,
     first_round_record_policy: {
       enabled: REQUIRE_FIRST_ROUND_RECORD,
@@ -567,22 +571,49 @@ async function materializeCandidate({ instance, round, skill, skillPath, feedbac
   );
 
   const patchDiagnostics = runPatchFormatDiagnostics({ instance, round, patch, attemptLabel });
-  const verifier = runVerifier({ instanceId: instance.instance_id, predictionPath: predPath, round, attemptLabel });
-  const row = summarizeRound({
-    instance,
-    round,
-    skillPath,
-    predPath,
-    patch,
-    llm,
-    verifier,
-    patchDiagnostics,
-    valueAttempt,
-    patchAttempt,
-    attemptLabel,
-  });
-  assertVerifierCompletedOrThrow({ row, verifier, instance, predictionPath: predPath, attemptLabel });
-  return { row, patchDiagnostics };
+  const verifierAttempts = [];
+  let finalRow = null;
+  let finalVerifier = null;
+  for (let verifierAttempt = 1; verifierAttempt <= VERIFIER_MAX_ATTEMPTS; verifierAttempt += 1) {
+    const verifier = await runVerifier({ instanceId: instance.instance_id, predictionPath: predPath, round, attemptLabel, verifierAttempt });
+    const row = summarizeRound({
+      instance,
+      round,
+      skillPath,
+      predPath,
+      patch,
+      llm,
+      verifier,
+      patchDiagnostics,
+      valueAttempt,
+      patchAttempt,
+      attemptLabel,
+      verifierAttempt,
+    });
+    const decision = classifyVerifierOutcome(row, verifier);
+    verifierAttempts.push({
+      attempt: verifierAttempt,
+      status: verifier.status,
+      run_id: verifier.run_id,
+      seconds: verifier.verifier_harness_seconds,
+      report_found: row.verifier_report_found,
+      infrastructure_ok: row.verifier_infrastructure_ok,
+      retryable: decision.retryable,
+      reason: decision.reason,
+      error_instances: row.verifier_summary?.error_instances ?? null,
+      completed_instances: row.verifier_summary?.completed_instances ?? null,
+    });
+    row.verifier_attempt = verifierAttempt;
+    row.verifier_attempt_count = verifierAttempt;
+    row.verifier_attempts = verifierAttempts.slice();
+    finalRow = row;
+    finalVerifier = verifier;
+    if (!decision.retryable || verifierAttempt >= VERIFIER_MAX_ATTEMPTS) break;
+    console.error(`[verifier] ${new Date().toISOString()} ${instance.instance_id} ${attemptLabel} retry=${verifierAttempt}/${VERIFIER_MAX_ATTEMPTS} reason=${decision.reason} delay=${VERIFIER_RETRY_DELAY_SECONDS}s`);
+    await delay(VERIFIER_RETRY_DELAY_SECONDS * 1000);
+  }
+  assertVerifierCompletedOrThrow({ row: finalRow, verifier: finalVerifier, instance, predictionPath: predPath, attemptLabel });
+  return { row: finalRow, patchDiagnostics };
 }
 
 async function generatePatch(args) {
@@ -980,11 +1011,14 @@ function findPatchCheckWorktree(instance) {
   return candidates.find((dir) => fs.existsSync(path.join(dir, ".git"))) || null;
 }
 
-function runVerifier({ instanceId, predictionPath, round, attemptLabel = `r${pad(round)}` }) {
-  const runId = `${RUN_ID}_${attemptLabel}_${instanceId}`;
+async function runVerifier({ instanceId, predictionPath, round, attemptLabel = `r${pad(round)}`, verifierAttempt = 1 }) {
+  const runId = `${RUN_ID}_${attemptLabel}_vr${pad(verifierAttempt)}_${instanceId}`;
   const start = Date.now();
-  console.log(`[verifier] ${new Date().toISOString()} ${instanceId} ${attemptLabel} start prediction=${predictionPath}`);
-  const result = run(
+  const verifierLogDir = path.join(RUN_DIR, "verifier_logs");
+  fs.mkdirSync(verifierLogDir, { recursive: true });
+  const logFile = path.join(verifierLogDir, `${instanceId}__${attemptLabel}__verifier_${pad(verifierAttempt)}.log`);
+  console.log(`[verifier] ${new Date().toISOString()} ${instanceId} ${attemptLabel} attempt=${verifierAttempt}/${VERIFIER_MAX_ATTEMPTS} start prediction=${predictionPath}`);
+  const result = await runStreaming(
     VENV_PY,
     [
       "-m",
@@ -1015,20 +1049,69 @@ function runVerifier({ instanceId, predictionPath, round, attemptLabel = `r${pad
         PATH: `${DOCKER_BIN}:${process.env.PATH}`,
       },
     },
+    logFile,
   );
   const seconds = round2((Date.now() - start) / 1000);
-  console.log(`[verifier] ${new Date().toISOString()} ${instanceId} ${attemptLabel} finish status=${result.status} seconds=${seconds}`);
+  console.log(`[verifier] ${new Date().toISOString()} ${instanceId} ${attemptLabel} attempt=${verifierAttempt}/${VERIFIER_MAX_ATTEMPTS} finish status=${result.status} seconds=${seconds} log=${logFile}`);
   return {
     status: result.status,
     verifier_harness_seconds: seconds,
     stdout: result.stdout,
     stderr: result.stderr,
     run_id: runId,
+    log_file: logFile,
+    attempt: verifierAttempt,
   };
 }
 
+function runStreaming(cmd, args, options = {}, logFile = null) {
+  return new Promise((resolve) => {
+    const child = spawn(cmd, args, { ...options, stdio: ["ignore", "pipe", "pipe"] });
+    const stdoutChunks = [];
+    const stderrChunks = [];
+    const log = logFile ? fs.createWriteStream(logFile, { flags: "a" }) : null;
+    if (log) log.write(`[command] ${cmd} ${args.map(shellQuote).join(" ")}\n`);
+    child.stdout.on("data", (chunk) => {
+      stdoutChunks.push(chunk);
+      process.stdout.write(chunk);
+      if (log) log.write(chunk);
+    });
+    child.stderr.on("data", (chunk) => {
+      stderrChunks.push(chunk);
+      process.stderr.write(chunk);
+      if (log) log.write(chunk);
+    });
+    child.on("error", (error) => {
+      const chunk = Buffer.from(String(error?.stack || error || "unknown spawn error"));
+      stderrChunks.push(chunk);
+      process.stderr.write(chunk);
+      if (log) log.write(chunk);
+    });
+    child.on("close", (code) => {
+      if (log) log.end();
+      resolve({
+        status: code ?? 1,
+        stdout: Buffer.concat(stdoutChunks).toString("utf8"),
+        stderr: Buffer.concat(stderrChunks).toString("utf8"),
+      });
+    });
+  });
+}
+
+function classifyVerifierOutcome(row, verifier) {
+  const text = `${verifier?.stdout || ""}
+${verifier?.stderr || ""}`;
+  if (Number(verifier?.status) !== 0) return { retryable: true, reason: `nonzero_status_${verifier?.status}` };
+  if (!row?.verifier_report_found) return { retryable: true, reason: "missing_verifier_report" };
+  if (Number(row?.verifier_summary?.error_instances || 0) > 0) return { retryable: true, reason: "verifier_error_instances" };
+  if (/Error building image|docker\.errors\.BuildError|CondaHTTPError|gnutls_handshake|TLS connection|Could not resolve host|Connection failed|timed out|HTTP 000|Cannot connect to the Docker daemon/i.test(text)) {
+    return { retryable: true, reason: "retryable_infrastructure_log_signal" };
+  }
+  return { retryable: false, reason: "completed" };
+}
+
 function assertVerifierCompletedOrThrow({ row, verifier, instance, predictionPath, attemptLabel }) {
-  const verifierCompleted = verifier.status === 0 && row.verifier_report_found;
+  const verifierCompleted = row.verifier_infrastructure_ok === true;
   if (verifierCompleted) return;
 
   const stdout = String(verifier.stdout || "").trim();
@@ -1038,7 +1121,7 @@ function assertVerifierCompletedOrThrow({ row, verifier, instance, predictionPat
   const diagnostics = [
     `[verifier:error] ${new Date().toISOString()} Verifier did not complete successfully; aborting to avoid spending more LLM budget without valid SWE-bench verification.`,
     `[verifier:error] instance=${instance.instance_id} repo=${instance.repo} attempt=${attemptLabel}`,
-    `[verifier:error] status=${verifier.status} report_found=${row.verifier_report_found} run_id=${verifier.run_id}`,
+    `[verifier:error] status=${verifier.status} report_found=${row.verifier_report_found} infrastructure_ok=${row.verifier_infrastructure_ok} run_id=${verifier.run_id}`,
     `[verifier:error] prediction=${predictionPath}`,
     `[verifier:error] expected_log_dir=${logDir}`,
     `[verifier:error] report_dir=${reportDir}`,
@@ -1053,7 +1136,7 @@ function assertVerifierCompletedOrThrow({ row, verifier, instance, predictionPat
   throw new Error(`Verifier failed for ${instance.instance_id} ${attemptLabel}; status=${verifier.status}; report_found=${row.verifier_report_found}`);
 }
 
-function summarizeRound({ instance, round, skillPath, predPath, patch, llm, verifier, patchDiagnostics, valueAttempt = 1, patchAttempt = 1, attemptLabel = "" }) {
+function summarizeRound({ instance, round, skillPath, predPath, patch, llm, verifier, patchDiagnostics, valueAttempt = 1, patchAttempt = 1, attemptLabel = "", verifierAttempt = 1 }) {
   const summaryFiles = [
     path.join(ROOT, `${MODEL_NAME}-${attemptLabel}.${verifier.run_id}.json`),
     path.join(ROOT, `${MODEL_NAME}-round-${round}.${verifier.run_id}.json`),
@@ -1072,6 +1155,7 @@ function summarizeRound({ instance, round, skillPath, predPath, patch, llm, veri
   }
   const instanceReport = findInstanceReport(verifier.run_id, instance.instance_id);
   const verifierReportFound = Boolean(reportSummary || instanceReport);
+  const verifierErrorInstances = Number(reportSummary?.error_instances || 0);
   if (instanceReport?.resolved === true) resolved = true;
   if (instanceReport?.patch_is_None === true || instanceReport?.patch_exists === false) emptyPatch = true;
   const logPatchApplySuccess = inferPatchApplySuccessFromLogs(verifier.run_id, instance.instance_id);
@@ -1121,8 +1205,11 @@ function summarizeRound({ instance, round, skillPath, predPath, patch, llm, veri
     patch_chars: patch.length,
     patch_summary: summarizePatch(patch),
     verifier_status: verifier.status,
+    verifier_attempt: verifierAttempt,
+    verifier_log_file: verifier.log_file ? path.relative(RUN_DIR, verifier.log_file) : null,
     verifier_report_found: verifierReportFound,
-    verifier_infrastructure_ok: verifier.status === 0 && verifierReportFound,
+    verifier_error_instances: verifierErrorInstances,
+    verifier_infrastructure_ok: verifier.status === 0 && verifierReportFound && verifierErrorInstances === 0,
     verifier_skipped_by_patch_gate: false,
     verifier_stdout: String(verifier.stdout || "").slice(-4000),
     verifier_stderr: String(verifier.stderr || "").slice(-4000),

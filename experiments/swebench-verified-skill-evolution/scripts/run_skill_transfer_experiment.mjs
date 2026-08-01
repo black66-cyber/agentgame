@@ -9,6 +9,10 @@ const manifest = readJson(manifestPath);
 const stage = arg("--stage") || "all";
 const runId = arg("--run-id") || "skill_transfer_" + timestamp();
 const parallelInstances = Number(arg("--parallel-instances") || manifest.runtime?.parallel_instances || 2);
+const verifierMaxAttempts = Number(arg("--verifier-max-attempts") || manifest.runtime?.verifier_max_attempts || process.env.SWEBENCH_VERIFIER_MAX_ATTEMPTS || 3);
+const verifierRetryDelaySeconds = Number(arg("--verifier-retry-delay-seconds") || manifest.runtime?.verifier_retry_delay_seconds || process.env.SWEBENCH_VERIFIER_RETRY_DELAY_SECONDS || 30);
+const jobMaxAttempts = Number(arg("--job-max-attempts") || manifest.runtime?.job_max_attempts || process.env.SWEBENCH_JOB_MAX_ATTEMPTS || 2);
+const jobRetryDelaySeconds = Number(arg("--job-retry-delay-seconds") || manifest.runtime?.job_retry_delay_seconds || process.env.SWEBENCH_JOB_RETRY_DELAY_SECONDS || 30);
 const dryRun = flag("--dry-run");
 const resume = flag("--resume");
 const smokeTest = flag("--smoke-test");
@@ -49,6 +53,10 @@ function runTrain() {
     "--patch-gate-max-attempts", String(manifest.runtime.patch_gate_max_attempts || 1),
     "--value-gate-max-attempts", String(manifest.runtime.value_gate_max_attempts || 1),
     "--agent-timeout", String(manifest.runtime.agent_timeout_seconds || 0),
+    "--verifier-max-attempts", String(verifierMaxAttempts),
+    "--verifier-retry-delay-seconds", String(verifierRetryDelaySeconds),
+    "--job-max-attempts", String(jobMaxAttempts),
+    "--job-retry-delay-seconds", String(jobRetryDelaySeconds),
     ...(resume ? ["--resume"] : []),
     ...(dryRun ? ["--dry-run"] : []),
   ], "train");
@@ -81,6 +89,10 @@ function runTestBase() {
     "--patch-gate-max-attempts", String(manifest.runtime.patch_gate_max_attempts || 1),
     "--value-gate-max-attempts", String(manifest.runtime.value_gate_max_attempts || 1),
     "--agent-timeout", String(manifest.runtime.agent_timeout_seconds || 0),
+    "--verifier-max-attempts", String(verifierMaxAttempts),
+    "--verifier-retry-delay-seconds", String(verifierRetryDelaySeconds),
+    "--job-max-attempts", String(jobMaxAttempts),
+    "--job-retry-delay-seconds", String(jobRetryDelaySeconds),
     ...(resume ? ["--resume"] : []),
     ...(dryRun ? ["--dry-run"] : []),
   ], "test-base");
@@ -102,6 +114,10 @@ function runTestTransfer(label, seedSkillFile) {
     "--patch-gate-max-attempts", String(manifest.runtime.patch_gate_max_attempts || 1),
     "--value-gate-max-attempts", String(manifest.runtime.value_gate_max_attempts || 1),
     "--agent-timeout", String(manifest.runtime.agent_timeout_seconds || 0),
+    "--verifier-max-attempts", String(verifierMaxAttempts),
+    "--verifier-retry-delay-seconds", String(verifierRetryDelaySeconds),
+    "--job-max-attempts", String(jobMaxAttempts),
+    "--job-retry-delay-seconds", String(jobRetryDelaySeconds),
     ...(resume ? ["--resume"] : []),
     ...(dryRun ? ["--dry-run"] : []),
   ], "test-" + label);
@@ -132,9 +148,7 @@ function runNode(file, args, label) {
   console.log("[stage] " + new Date().toISOString() + " start " + label);
   console.log("[stage] command node " + [file, ...args].map(shellQuote).join(" "));
   const startedAt = Date.now();
-  const result = spawnSync(process.execPath, [file, ...args], { cwd: path.resolve("."), env: process.env, encoding: "utf8", maxBuffer: 1024 * 1024 * 100 });
-  if (result.stdout) process.stdout.write(result.stdout);
-  if (result.stderr) process.stderr.write(result.stderr);
+  const result = spawnSync(process.execPath, [file, ...args], { cwd: path.resolve("."), env: process.env, stdio: ["ignore", "inherit", "inherit"] });
   const seconds = ((Date.now() - startedAt) / 1000).toFixed(2);
   console.log("[stage] " + new Date().toISOString() + " finish " + label + " exit=" + result.status + " seconds=" + seconds);
   if (result.status !== 0) throw new Error(label + " failed with exit code " + result.status);
@@ -221,6 +235,10 @@ function writeExperimentManifest() {
     smoke_test: smokeTest,
     resume,
     parallel_instances: parallelInstances,
+    verifier_max_attempts: verifierMaxAttempts,
+    verifier_retry_delay_seconds: verifierRetryDelaySeconds,
+    job_max_attempts: jobMaxAttempts,
+    job_retry_delay_seconds: jobRetryDelaySeconds,
     run_dirs: {
       train: path.join(ROOT, "runs", runId, "train"),
       test_base: path.join(ROOT, "runs", runId, "test-base"),

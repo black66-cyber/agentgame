@@ -1,0 +1,108 @@
+{
+  "schema_version": "swebench_skill_transfer_v1",
+  "benchmark": "SWE-bench Verified",
+  "purpose": "Stable 20/20 real-run manifest for SWE-bench skill transfer: disjoint train/test sets with matched repository counts, biased toward lightweight pure-Python repositories, short gold patches, small FAIL_TO_PASS sets, and instances without known local eval-image build failures.",
+  "selection_policy": {
+    "dataset": "SWE-bench/SWE-bench_Verified",
+    "split": "test",
+    "train_count": 20,
+    "test_count": 20,
+    "pairing": "Disjoint train/test sets with exactly matched repository counts. Each side contains 4 instances from each selected repository.",
+    "stability_criteria": [
+      "Prefer repositories with lighter Docker/env/test footprints over native-extension-heavy stacks.",
+      "Prefer short gold patches as a proxy for localized fixes and lower repair complexity.",
+      "Prefer tasks labeled <15 min fix or 15 min - 1 hour.",
+      "Prefer small FAIL_TO_PASS counts and avoid candidates with known local eval-image build failures when alternatives exist.",
+      "Keep train/test repository counts identical so transfer comparisons are type matched."
+    ],
+    "excluded_for_stability": {
+      "astropy/astropy": "Recent eval build failures and heavier scientific stack; useful for stress tests but less suitable for a first stable 20/20 run.",
+      "matplotlib/matplotlib": "Heavier graphical/scientific dependency stack and large PASS_TO_PASS sets.",
+      "scikit-learn/scikit-learn": "Native/scientific dependency stack; several tasks are simple but env/test cost is higher than the selected pure-Python repos.",
+      "pydata/xarray": "Many candidates have very large PASS_TO_PASS sets; good coverage later, less ideal for first stable run.",
+      "pallets/flask": "Only one SWE-bench Verified instance, so it cannot support matched train/test counts.",
+      "mwaskom/seaborn": "Only two SWE-bench Verified instances, so it cannot support matched train/test counts."
+    },
+    "repository_counts": {
+      "django/django": 4,
+      "psf/requests": 4,
+      "pytest-dev/pytest": 4,
+      "sphinx-doc/sphinx": 4,
+      "sympy/sympy": 4
+    }
+  },
+  "runtime": {
+    "patch_backend": "direct_llm",
+    "train_arm": "evolving_skill",
+    "test_base_arm": "no_skill",
+    "test_transfer_arm": "frozen_skill",
+    "train_rounds": 5,
+    "test_rounds": 1,
+    "export_skill_rounds": [
+      1,
+      5
+    ],
+    "parallel_instances": 2,
+    "patch_gate_max_attempts": 1,
+    "value_gate_max_attempts": 1,
+    "verifier_max_attempts": 3,
+    "verifier_retry_delay_seconds": 30,
+    "job_max_attempts": 2,
+    "job_retry_delay_seconds": 30,
+    "agent_timeout_seconds": 0
+  },
+  "skill_budget": {
+    "max_rules": 60,
+    "max_chars": 12000,
+    "priority": [
+      "support_count_desc",
+      "source_order_asc",
+      "rule_text_asc"
+    ],
+    "strip_task_specifics": true
+  },
+  "train_instances": [
+    "django__django-16429",
+    "django__django-14534",
+    "django__django-16333",
+    "django__django-14915",
+    "psf__requests-1921",
+    "psf__requests-1766",
+    "psf__requests-6028",
+    "psf__requests-2317",
+    "pytest-dev__pytest-6202",
+    "pytest-dev__pytest-7982",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-5809",
+    "sphinx-doc__sphinx-8621",
+    "sphinx-doc__sphinx-9591",
+    "sphinx-doc__sphinx-8269",
+    "sphinx-doc__sphinx-9698",
+    "sympy__sympy-22914",
+    "sympy__sympy-13757",
+    "sympy__sympy-14711",
+    "sympy__sympy-20428"
+  ],
+  "test_instances": [
+    "django__django-13406",
+    "django__django-14089",
+    "django__django-12419",
+    "django__django-17029",
+    "psf__requests-5414",
+    "psf__requests-1142",
+    "psf__requests-2931",
+    "psf__requests-1724",
+    "pytest-dev__pytest-5262",
+    "pytest-dev__pytest-7521",
+    "pytest-dev__pytest-7205",
+    "pytest-dev__pytest-10081",
+    "sphinx-doc__sphinx-9230",
+    "sphinx-doc__sphinx-8721",
+    "sphinx-doc__sphinx-8595",
+    "sphinx-doc__sphinx-8638",
+    "sympy__sympy-23950",
+    "sympy__sympy-19040",
+    "sympy__sympy-17139",
+    "sympy__sympy-19637"
+  ]
+}

@@ -16,6 +16,11 @@ const exportSkillRounds = arg("--export-skill-rounds");
 const patchGateMaxAttempts = arg("--patch-gate-max-attempts");
 const valueGateMaxAttempts = arg("--value-gate-max-attempts");
 const agentTimeout = arg("--agent-timeout");
+const verifierMaxAttempts = arg("--verifier-max-attempts");
+const verifierRetryDelaySeconds = arg("--verifier-retry-delay-seconds");
+const jobMaxAttempts = Math.max(1, Number(arg("--job-max-attempts") || process.env.SWEBENCH_JOB_MAX_ATTEMPTS || 2));
+const jobRetryDelaySeconds = Math.max(0, Number(arg("--job-retry-delay-seconds") || process.env.SWEBENCH_JOB_RETRY_DELAY_SECONDS || 30));
+const abortOnFailure = flag("--abort-on-failure") || parseBoolean(process.env.SWEBENCH_ABORT_ON_FAILURE || "false");
 const dryRun = flag("--dry-run");
 const resume = flag("--resume");
 
@@ -41,6 +46,8 @@ const jobs = instanceIds.map((instanceId) => {
   addPair(args, "--patch-gate-max-attempts", patchGateMaxAttempts);
   addPair(args, "--value-gate-max-attempts", valueGateMaxAttempts);
   addPair(args, "--agent-timeout", agentTimeout);
+  addPair(args, "--verifier-max-attempts", verifierMaxAttempts);
+  addPair(args, "--verifier-retry-delay-seconds", verifierRetryDelaySeconds);
   return { instance_id: instanceId, child_run_id: childRunId, child_run_dir: childRunDir, args };
 });
 
@@ -50,6 +57,11 @@ fs.writeFileSync(path.join(parentDir, "parallel_manifest.json"), JSON.stringify(
   arm,
   rounds: Number(rounds),
   parallel_instances: parallelInstances,
+  job_max_attempts: jobMaxAttempts,
+  job_retry_delay_seconds: jobRetryDelaySeconds,
+  abort_on_failure: abortOnFailure,
+  verifier_max_attempts: verifierMaxAttempts ? Number(verifierMaxAttempts) : null,
+  verifier_retry_delay_seconds: verifierRetryDelaySeconds ? Number(verifierRetryDelaySeconds) : null,
   patch_backend: patchBackend || null,
   seed_skill_file: seedSkillFile ? path.resolve(seedSkillFile) : null,
   export_skill_rounds: exportSkillRounds || null,
@@ -81,8 +93,11 @@ async function worker() {
     const code = await runJob(job);
     if (code !== 0) {
       failures += 1;
-      requestAbortAfterFailure(job, code);
-      break;
+      if (abortOnFailure) {
+        requestAbortAfterFailure(job, code);
+        break;
+      }
+      console.error("[parallel] child failed after retries " + job.instance_id + " exit=" + code + "; continuing with remaining jobs");
     }
   }
 }
@@ -99,21 +114,36 @@ function requestAbortAfterFailure(failedJob, code) {
   }
 }
 
-function runJob(job) {
+async function runJob(job) {
+  let lastCode = 1;
+  for (let attempt = 1; attempt <= jobMaxAttempts; attempt += 1) {
+    lastCode = await runJobAttempt(job, attempt);
+    if (lastCode === 0) return 0;
+    if (attempt < jobMaxAttempts) {
+      console.error("[parallel] retry " + job.instance_id + " attempt=" + attempt + "/" + jobMaxAttempts + " exit=" + lastCode + " delay=" + jobRetryDelaySeconds + "s");
+      await delay(jobRetryDelaySeconds * 1000);
+    }
+  }
+  return lastCode;
+}
+
+function runJobAttempt(job, attempt) {
   return new Promise((resolve) => {
-    console.log("[parallel] start " + job.instance_id + " child_run_id=" + job.child_run_id + " dir=" + job.child_run_dir);
+    console.log("[parallel] start " + job.instance_id + " attempt=" + attempt + "/" + jobMaxAttempts + " child_run_id=" + job.child_run_id + " dir=" + job.child_run_dir);
     console.log("[parallel] command node " + job.args.map(shellQuote).join(" "));
     const child = spawn(process.execPath, job.args, { cwd: path.resolve("."), env: process.env, stdio: ["ignore", "pipe", "pipe"] });
     activeChildren.set(job.instance_id, child);
     const logDir = path.join(parentDir, "logs");
     fs.mkdirSync(logDir, { recursive: true });
-    const log = fs.createWriteStream(path.join(logDir, safe(job.instance_id) + ".log"), { flags: "a" });
+    const log = fs.createWriteStream(path.join(logDir, safe(job.instance_id) + `.attempt_${String(attempt).padStart(2, "0")}.log`), { flags: "a" });
+    log.write("[parallel] start " + new Date().toISOString() + " attempt=" + attempt + "/" + jobMaxAttempts + "\n");
     child.stdout.on("data", (chunk) => { process.stdout.write(chunk); log.write(chunk); });
     child.stderr.on("data", (chunk) => { process.stderr.write(chunk); log.write(chunk); });
     child.on("close", (code) => {
       activeChildren.delete(job.instance_id);
+      log.write("[parallel] finish " + new Date().toISOString() + " exit=" + (code || 0) + "\n");
       log.end();
-      console.log("[parallel] finish " + job.instance_id + " exit=" + code);
+      console.log("[parallel] finish " + job.instance_id + " attempt=" + attempt + "/" + jobMaxAttempts + " exit=" + code);
       resolve(code || 0);
     });
   });
@@ -150,6 +180,8 @@ function latestRows(rows) {
   return [...byId.values()];
 }
 
+function delay(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+function parseBoolean(value) { return ["1", "true", "yes", "on"].includes(String(value || "").trim().toLowerCase()); }
 function addPair(args, name, value) { if (value !== null && value !== undefined && String(value) !== "") args.push(name, String(value)); }
 function readJsonl(file) { return fs.readFileSync(file, "utf8").split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line)); }
 function sum(rows, key) { return rows.reduce((total, row) => total + Number(row[key] || 0), 0); }
