@@ -1,0 +1,22 @@
+FROM sweb.base.py.x86_64:before-mirror-20260801
+
+RUN mkdir -p /root/.pip && \
+    printf '%s\n' \
+    'channels:' \
+    '  - defaults' \
+    'show_channel_urls: true' \
+    'default_channels:' \
+    '  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main' \
+    '  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r' \
+    'custom_channels:' \
+    '  conda-forge: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud' \
+    > /root/.condarc && \
+    printf '%s\n' \
+    '[global]' \
+    'index-url = https://pypi.tuna.tsinghua.edu.cn/simple' \
+    'trusted-host = pypi.tuna.tsinghua.edu.cn' \
+    > /root/.pip/pip.conf && \
+    git config --global http.version HTTP/1.1 && \
+    git config --global http.lowSpeedLimit 0 && \
+    git config --global http.lowSpeedTime 999999 && \
+    git config --global http.postBuffer 524288000

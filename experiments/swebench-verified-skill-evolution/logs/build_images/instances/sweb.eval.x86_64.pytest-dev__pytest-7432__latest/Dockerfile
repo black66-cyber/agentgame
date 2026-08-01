@@ -1,4 +1,4 @@
-FROM --platform=linux/x86_64 sweb.env.py.x86_64.5d1fda9d55d65d8a4e5bdb:latest
+FROM --platform=linux/x86_64 sweb.env.py.x86_64.a99632ffcb5b4c66d5ad99:latest
 
 COPY ./setup_repo.sh /root/
 RUN sed -i -e 's/\r$//' /root/setup_repo.sh
