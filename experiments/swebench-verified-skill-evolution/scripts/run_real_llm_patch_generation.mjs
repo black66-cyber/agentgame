@@ -78,6 +78,7 @@ const manifest = {
     },
     value_gate_failure_policy: "Evaluate one candidate by default. Verifier is authoritative for patch format/apply and behavioral failures; if ValueGate rejects a candidate, keep the previous accepted round result for scoring, but retain a separately reviewed failure-derived Skill Patch for the next round when eligible.",
     patch_diagnostics_policy: "The local format check is diagnostic-only. Every generated repair_diff is sent to the official Verifier, including malformed or non-applying diffs, so the Verifier feedback can drive a skill_patch.",
+    verifier_retry_classification: "Retry infrastructure/ambiguous verifier failures only. Deterministic patch application failures, such as Patch Apply Failed or failed hunks, are recorded as patch_apply_failed without rerunning the same prediction.",
   },
   skill_patch_operations: {
     append: "Append new rules, workflow steps, or notes to the end of the skill document.",
@@ -652,6 +653,8 @@ async function materializeCandidate({ instance, round, skill, skillPath, feedbac
     });
     row.verifier_attempt = verifierAttempt;
     row.verifier_attempt_count = verifierAttempt;
+    row.verifier_retryable = decision.retryable;
+    row.verifier_outcome_reason = decision.reason;
     row.verifier_attempts = verifierAttempts.slice();
     finalRow = row;
     finalVerifier = verifier;
@@ -1183,18 +1186,29 @@ function runStreaming(cmd, args, options = {}, logFile = null) {
 function classifyVerifierOutcome(row, verifier) {
   const text = `${verifier?.stdout || ""}
 ${verifier?.stderr || ""}`;
+  if (isDeterministicPatchApplyFailure(row, verifier)) {
+    return { retryable: false, reason: "patch_apply_failed" };
+  }
   if (Number(verifier?.status) !== 0) return { retryable: true, reason: `nonzero_status_${verifier?.status}` };
   if (!row?.verifier_report_found) return { retryable: true, reason: "missing_verifier_report" };
-  if (Number(row?.verifier_summary?.error_instances || 0) > 0) return { retryable: true, reason: "verifier_error_instances" };
   if (/Error building image|docker\.errors\.BuildError|CondaHTTPError|gnutls_handshake|TLS connection|Could not resolve host|Connection failed|timed out|HTTP 000|Cannot connect to the Docker daemon/i.test(text)) {
     return { retryable: true, reason: "retryable_infrastructure_log_signal" };
   }
+  if (Number(row?.verifier_summary?.error_instances || 0) > 0) return { retryable: true, reason: "verifier_error_instances" };
   return { retryable: false, reason: "completed" };
+}
+
+function isDeterministicPatchApplyFailure(row, verifier) {
+  if (Number(verifier?.status) !== 0) return false;
+  const text = `${verifier?.stdout || ""}
+${verifier?.stderr || ""}`;
+  return row?.patch_apply_success === false
+    || /Patch Apply Failed|patch application failed|patch does not apply|Hunk #\d+ FAILED|saving rejects to file|corrupt patch|malformed patch/i.test(text);
 }
 
 function assertVerifierCompletedOrThrow({ row, verifier, instance, predictionPath, attemptLabel }) {
   const verifierCompleted = row.verifier_infrastructure_ok === true;
-  if (verifierCompleted) return;
+  if (verifierCompleted || isDeterministicPatchApplyFailure(row, verifier)) return;
 
   const stdout = String(verifier.stdout || "").trim();
   const stderr = String(verifier.stderr || "").trim();
