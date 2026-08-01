@@ -161,10 +161,17 @@ function reusableSection(section) {
   return ["Execution Rules", "Efficient Trace Rules", "Steps", "Pre-Checks", "Pitfalls", "Transfer Rules"].includes(section);
 }
 
+function repositoryCountRepos(repositoryCounts) {
+  if (!repositoryCounts || typeof repositoryCounts !== "object") return [];
+  const nested = [repositoryCounts.train, repositoryCounts.test].filter((value) => value && typeof value === "object");
+  const source = nested.length ? Object.assign({}, ...nested) : repositoryCounts;
+  return Object.keys(source);
+}
+
 function sanitizeRule(rule, instanceId) {
   let value = String(rule || "");
   value = value.replace(new RegExp(escapeRegExp(instanceId), "g"), "this instance");
-  for (const repo of Object.keys(manifest.selection_policy?.repository_counts || {})) {
+  for (const repo of repositoryCountRepos(manifest.selection_policy?.repository_counts || {})) {
     const shortName = repo.split("/").pop();
     value = value.replace(new RegExp(escapeRegExp(repo), "gi"), "the target repository");
     value = value.replace(new RegExp("\\b" + escapeRegExp(shortName) + "\\b", "gi"), "the target package");

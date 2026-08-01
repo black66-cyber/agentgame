@@ -222,9 +222,14 @@ function validateManifest(data) {
   assertUnique(test, "test_instances");
   const overlap = train.filter((id) => new Set(test).has(id));
   if (overlap.length) throw new Error("manifest train/test overlap: " + overlap.join(","));
-  const expected = data.selection_policy?.repository_counts || {};
-  assertCounts(repoCounts(train), expected, "train_instances");
-  assertCounts(repoCounts(test), expected, "test_instances");
+  const repositoryCounts = data.selection_policy?.repository_counts || {};
+  assertCounts(repoCounts(train), repositoryCountExpectation(repositoryCounts, "train"), "train_instances");
+  assertCounts(repoCounts(test), repositoryCountExpectation(repositoryCounts, "test"), "test_instances");
+}
+
+function repositoryCountExpectation(repositoryCounts, split) {
+  if (repositoryCounts && typeof repositoryCounts === "object" && repositoryCounts[split]) return repositoryCounts[split];
+  return repositoryCounts || {};
 }
 
 function writeExperimentManifest() {
