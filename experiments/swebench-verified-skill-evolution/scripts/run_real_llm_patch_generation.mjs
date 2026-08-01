@@ -673,7 +673,7 @@ async function generatePatch(args) {
 }
 
 function buildPatchPrompt({ instance, skill, previousFeedback, round, valueAttempt = 1, patchAttempt = 1 }) {
-  return [
+  const fullPrompt = [
     "You are a software repair agent participating in SWE-bench Verified.",
     "Generate a minimal unified diff patch that resolves the issue.",
     "Output ONLY the unified diff. No markdown fences, no commentary.",
@@ -700,16 +700,36 @@ function buildPatchPrompt({ instance, skill, previousFeedback, round, valueAttem
     `ValueGate attempt: ${valueAttempt}/${VALUE_GATE_MAX_ATTEMPTS}`,
     `repair_diff attempt: ${patchAttempt}`,
   ].join("\n");
+  return applyPromptCharLimit(fullPrompt);
+}
+
+function applyPromptCharLimit(prompt) {
+  const maxChars = Number(process.env.LLM_PROMPT_MAX_CHARS || 0);
+  if (!Number.isFinite(maxChars) || maxChars <= 0 || prompt.length <= maxChars) {
+    return { text: prompt, original_chars: prompt.length, final_chars: prompt.length, truncated: false, max_chars: maxChars || null };
+  }
+  const marker = `\n\n[... prompt truncated by LLM_PROMPT_MAX_CHARS=${maxChars}; kept beginning and ending context ...]\n\n`;
+  const budget = Math.max(1000, maxChars - marker.length);
+  const headChars = Math.floor(budget * 0.7);
+  const tailChars = budget - headChars;
+  return {
+    text: prompt.slice(0, headChars) + marker + prompt.slice(-tailChars),
+    original_chars: prompt.length,
+    final_chars: maxChars,
+    truncated: true,
+    max_chars: maxChars,
+  };
 }
 
 async function generatePatchWithDirectLlm({ instance, skill, previousFeedback, round, valueAttempt = 1, patchAttempt = 1, attemptLabel = "" }) {
-  const prompt = buildPatchPrompt({ instance, skill, previousFeedback, round, valueAttempt, patchAttempt });
+  const promptInfo = buildPatchPrompt({ instance, skill, previousFeedback, round, valueAttempt, patchAttempt });
+  const prompt = promptInfo.text;
   const start = Date.now();
   const maxRetries = Number(process.env.SWEBENCH_LLM_MAX_RETRIES || 3);
   let result = null;
   const errors = [];
   for (let retry = 0; retry <= maxRetries; retry += 1) {
-    console.log(`[llm] ${new Date().toISOString()} ${instance.instance_id} ${attemptLabel} request retry=${retry}/${maxRetries}`);
+    console.log(`[llm] ${new Date().toISOString()} ${instance.instance_id} ${attemptLabel} request retry=${retry}/${maxRetries} prompt_chars=${promptInfo.final_chars}/${promptInfo.original_chars} prompt_truncated=${promptInfo.truncated} max_tokens=${Number(projectEnv.llm.maxTokens || 0) || "default"}`);
     result = await llmAdapter.generateText({
       purpose: "swebench_verified_patch_generation",
       system: [
@@ -756,12 +776,20 @@ async function generatePatchWithDirectLlm({ instance, skill, previousFeedback, r
       error: result.error || null,
       usage: result.usage || null,
       retry_errors: errors,
+      prompt_chars: promptInfo.final_chars,
+      prompt_original_chars: promptInfo.original_chars,
+      prompt_truncated: promptInfo.truncated,
+      max_tokens: Number(projectEnv.llm.maxTokens || 0) || null,
       text_preview: String(result.text || "").slice(0, 2000),
     }),
     backend: "direct_llm",
     provider: result.provider,
     model: result.model,
     retry_errors: errors,
+    prompt_chars: promptInfo.final_chars,
+    prompt_original_chars: promptInfo.original_chars,
+    prompt_truncated: promptInfo.truncated,
+    max_tokens: Number(projectEnv.llm.maxTokens || 0) || null,
     session_key: null,
     session_id: null,
     attempt_label: attemptLabel,

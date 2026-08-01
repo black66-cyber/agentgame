@@ -31,14 +31,13 @@ export class LlmAdapter {
           Authorization: `Bearer ${this.config.apiKey}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          model: this.config.model,
+        body: JSON.stringify(this.requestBody({
           messages: [
             { role: "system", content: system },
             { role: "user", content: prompt },
           ],
           temperature,
-        }),
+        })),
         signal: timeoutSignal(this.config.timeoutMs),
       });
       if (!response.ok) throw new Error(`LLM ${response.status}: ${await response.text()}`);
@@ -72,6 +71,17 @@ export class LlmAdapter {
     }
   }
 
+  requestBody({ messages, temperature }) {
+    const body = {
+      model: this.config.model,
+      messages,
+      temperature,
+    };
+    const maxTokens = Number(this.config.maxTokens || 0);
+    if (Number.isFinite(maxTokens) && maxTokens > 0) body.max_tokens = maxTokens;
+    return body;
+  }
+
   async generateJson({ purpose, system, input, fallback }) {
     if (!this.isEnabled()) {
       return { used_llm: false, provider: "local", data: await valueOf(fallback) };
@@ -84,14 +94,13 @@ export class LlmAdapter {
           Authorization: `Bearer ${this.config.apiKey}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          model: this.config.model,
+        body: JSON.stringify(this.requestBody({
           messages: [
             { role: "system", content: `${system}\n\nReturn strict JSON only. Do not wrap it in markdown.` },
             { role: "user", content: JSON.stringify(input, null, 2) },
           ],
           temperature: 0.2,
-        }),
+        })),
         signal: timeoutSignal(this.config.timeoutMs),
       });
       if (!response.ok) throw new Error(`LLM ${response.status}: ${await response.text()}`);

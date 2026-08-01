@@ -58,6 +58,7 @@ function configureEnvironmentFromArgs() {
   setEnvFromArg("--base-url", "LLM_BASE_URL");
   setEnvFromArg("--model", "LLM_MODEL");
   setEnvFromArg("--timeout-ms", "LLM_TIMEOUT_MS");
+  setEnvFromArg("--max-tokens", "LLM_MAX_TOKENS");
   const apiKeyEnv = arg("--api-key-env");
   if (apiKeyEnv) {
     const key = process.env[apiKeyEnv];
@@ -78,6 +79,7 @@ function printConfig(mode) {
     baseUrl: env.llm.baseUrl,
     model: env.llm.model,
     timeoutMs: env.llm.timeoutMs,
+    maxTokens: env.llm.maxTokens || null,
     hasApiKey: Boolean(env.llm.apiKey),
   }));
 }

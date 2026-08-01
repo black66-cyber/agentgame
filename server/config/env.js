@@ -25,6 +25,7 @@ export const env = {
     baseUrl: (process.env.LLM_BASE_URL || process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, ""),
     model: process.env.LLM_MODEL || process.env.OPENAI_MODEL || "gpt-4.1-mini",
     timeoutMs: Number(process.env.LLM_TIMEOUT_MS || 0),
+    maxTokens: Number(process.env.LLM_MAX_TOKENS || 0),
   },
   openclaw: {
     executeUrl: process.env.OPENCLAW_EXECUTE_URL || "",
