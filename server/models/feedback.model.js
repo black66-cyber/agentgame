@@ -4,6 +4,7 @@ export function createFeedback({
   taskId,
   subtaskId,
   executionId,
+  selectedSkillId = null,
   rating,
   reasons = [],
   comment = "",
@@ -31,6 +32,9 @@ export function createFeedback({
     task_id: taskId,
     subtask_id: subtaskId,
     execution_id: executionId,
+    // Immutable attribution for recommendation evidence. A subtask may later
+    // select another Skill during repair, so its current field is not reliable.
+    selected_skill_id: selectedSkillId,
     rating,
     reasons,
     comment,

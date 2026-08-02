@@ -16,20 +16,20 @@ export class TaskController {
     sendJson(res, this.sessionService.taskDetail(params.taskId));
   };
 
-  editPlan = ({ res, params, body }) => {
-    sendJson(res, this.sessionService.editExecutionPlan(params.taskId, requirePlanText(body)));
+  editPlan = async ({ res, params, body }) => {
+    sendJson(res, await this.sessionService.editExecutionPlan(params.taskId, requirePlanText(body)));
   };
 
   terminateTask = ({ res, params, body }) => {
     sendJson(res, this.sessionService.terminateTask(params.taskId, body));
   };
 
-  recommendations = ({ res, params }) => {
-    sendJson(res, { recommendations: this.sessionService.recommendForSubtask(params.subtaskId) });
+  recommendations = async ({ res, params }) => {
+    sendJson(res, { recommendations: await this.sessionService.recommendForSubtask(params.subtaskId) });
   };
 
-  selectSkill = ({ res, params, body }) => {
-    sendJson(res, { subtask: this.sessionService.selectSkill(params.subtaskId, body.skill_id) });
+  selectSkill = async ({ res, params, body }) => {
+    sendJson(res, { subtask: await this.sessionService.selectSkill(params.subtaskId, body.skill_id) });
   };
 
   updateSkillUsage = ({ res, params, body }) => {
