@@ -227,7 +227,7 @@ function parseTransferRunDirs(value) {
   return raw.split(",").map((item) => {
     const [label, ...dirParts] = item.split("=");
     const dir = dirParts.join("=");
-    if (!/^s\d+$/.test(label || "") || !dir) throw new Error("Invalid --transfer-run-dirs entry: " + item);
+    if (!/^s\d+(?:-[a-z0-9-]+)?$/.test(label || "") || !dir) throw new Error("Invalid --transfer-run-dirs entry: " + item);
     return { label, dir: path.resolve(dir) };
   });
 }

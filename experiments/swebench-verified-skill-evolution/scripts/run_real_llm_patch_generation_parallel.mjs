@@ -12,6 +12,9 @@ const runId = arg("--run-id") || "parallel_" + timestamp();
 const parallelInstances = Math.max(1, Number(arg("--parallel-instances") || 1));
 const patchBackend = arg("--patch-backend");
 const seedSkillFile = arg("--seed-skill-file");
+const seedSkillFileMap = readOptionalJson(arg("--seed-skill-file-map"));
+const armMap = readOptionalJson(arg("--arm-map"));
+const skillSelectionJsonMap = readOptionalJson(arg("--skill-selection-json-map"));
 const exportSkillRounds = arg("--export-skill-rounds");
 const patchGateMaxAttempts = arg("--patch-gate-max-attempts");
 const valueGateMaxAttempts = arg("--value-gate-max-attempts");
@@ -30,18 +33,22 @@ const childBase = path.join(parentDir, "children");
 fs.mkdirSync(childBase, { recursive: true });
 
 const jobs = instanceIds.map((instanceId) => {
-  const childRunId = runId + "/children/" + safe(instanceId) + "__" + safe(arm);
+  const jobArm = armMap?.[instanceId] || arm;
+  const jobSeedSkillFile = seedSkillFileMap?.[instanceId] || seedSkillFile;
+  const jobSkillSelectionJson = skillSelectionJsonMap?.[instanceId] || null;
+  const childRunId = runId + "/children/" + safe(instanceId) + "__" + safe(jobArm);
   const childRunDir = path.join(ROOT, "runs", childRunId);
   const args = [
     runner,
     "--instance-ids", instanceId,
     "--instance-count", "1",
     "--rounds", rounds,
-    "--arm", arm,
+    "--arm", jobArm,
     "--run-id", childRunId,
   ];
   addPair(args, "--patch-backend", patchBackend);
-  addPair(args, "--seed-skill-file", seedSkillFile);
+  addPair(args, "--seed-skill-file", jobSeedSkillFile);
+  addPair(args, "--skill-selection-json", jobSkillSelectionJson);
   addPair(args, "--export-skill-rounds", exportSkillRounds);
   addPair(args, "--patch-gate-max-attempts", patchGateMaxAttempts);
   addPair(args, "--value-gate-max-attempts", valueGateMaxAttempts);
@@ -65,8 +72,11 @@ fs.writeFileSync(path.join(parentDir, "parallel_manifest.json"), JSON.stringify(
   verifier_retry_delay_seconds: verifierRetryDelaySeconds ? Number(verifierRetryDelaySeconds) : null,
   patch_backend: patchBackend || null,
   seed_skill_file: seedSkillFile ? path.resolve(seedSkillFile) : null,
+  seed_skill_file_map: seedSkillFileMap,
+  arm_map: armMap,
+  skill_selection_json_map: skillSelectionJsonMap,
   export_skill_rounds: exportSkillRounds || null,
-  child_runs: jobs.map((job) => ({ instance_id: job.instance_id, child_run_id: job.child_run_id, child_run_dir: job.child_run_dir })),
+  child_runs: jobs.map((job) => ({ instance_id: job.instance_id, child_run_id: job.child_run_id, child_run_dir: job.child_run_dir, arm: armMap?.[job.instance_id] || arm, seed_skill_file: seedSkillFileMap?.[job.instance_id] || seedSkillFile || null, skill_selection_json: skillSelectionJsonMap?.[job.instance_id] || null })),
 }, null, 2) + "\n", "utf8");
 
 if (dryRun) {
@@ -168,7 +178,7 @@ function summarizeChildren(jobs) {
     final_pass_rate: finalRows.length ? finalRows.filter((row) => row.resolved === true || Number(row.Q) === 1).length / finalRows.length : 0,
     total_agent_execution_time_seconds: sum(rows, "agent_execution_time_seconds"),
     total_agent_execution_token_count: sum(rows, "agent_execution_token_count"),
-    child_runs: jobs.map((job) => ({ instance_id: job.instance_id, child_run_id: job.child_run_id, child_run_dir: job.child_run_dir })),
+    child_runs: jobs.map((job) => ({ instance_id: job.instance_id, child_run_id: job.child_run_id, child_run_dir: job.child_run_dir, arm: armMap?.[job.instance_id] || arm, seed_skill_file: seedSkillFileMap?.[job.instance_id] || seedSkillFile || null, skill_selection_json: skillSelectionJsonMap?.[job.instance_id] || null })),
   };
 }
 
@@ -183,6 +193,7 @@ function latestRows(rows) {
 
 function delay(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
 function parseBoolean(value) { return ["1", "true", "yes", "on"].includes(String(value || "").trim().toLowerCase()); }
+function readOptionalJson(file) { return file ? JSON.parse(fs.readFileSync(path.resolve(file), "utf8")) : null; }
 function addPair(args, name, value) { if (value !== null && value !== undefined && String(value) !== "") args.push(name, String(value)); }
 function readJsonl(file) { return fs.readFileSync(file, "utf8").split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line)); }
 function sum(rows, key) { return rows.reduce((total, row) => total + Number(row[key] || 0), 0); }

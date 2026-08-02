@@ -10,6 +10,7 @@ const outputDir = path.resolve(required("--output-dir"));
 const rounds = csv(arg("--rounds") || (manifest.runtime?.export_skill_rounds || [1, 5]).join(",")).map(Number);
 const maxRules = Number(arg("--max-rules") || manifest.skill_budget?.max_rules || 60);
 const maxChars = Number(arg("--max-chars") || manifest.skill_budget?.max_chars || 12000);
+const emitSkillPool = !flag("--no-skill-pool");
 
 if (!rounds.length || rounds.some((round) => !Number.isInteger(round) || round <= 0)) throw new Error("--rounds must contain positive integers");
 if (!Number.isInteger(maxRules) || maxRules <= 0) throw new Error("--max-rules must be positive");
@@ -42,7 +43,34 @@ for (const round of rounds) {
     kept_rules: result.kept.map(auditRule),
     dropped_rules: result.dropped.map(auditRule),
   }, null, 2) + "\n", "utf8");
-  results.push({ label, skillPath, auditPath, keptRuleCount: result.kept.length, droppedRuleCount: result.dropped.length });
+  let poolDir = null;
+  let poolSkillCount = 0;
+  if (emitSkillPool) {
+    const pool = buildRoundSkillPool({ round, sourceFiles });
+    poolDir = path.join(outputDir, label + ".pool");
+    fs.rmSync(poolDir, { recursive: true, force: true });
+    fs.mkdirSync(poolDir, { recursive: true });
+    for (const item of pool.skills) {
+      fs.writeFileSync(path.join(poolDir, safeFileName(item.instanceId) + ".SKILL.md"), renderPoolSkill({ label, round, ...item }), "utf8");
+    }
+    fs.writeFileSync(path.join(poolDir, "pool.manifest.json"), JSON.stringify({
+      schema_version: "swebench_transfer_skill_pool_v1",
+      manifest: manifestPath,
+      source_run_dir: sourceRunDir,
+      round,
+      label,
+      pool_dir: poolDir,
+      max_rules_per_skill: maxRules,
+      max_chars_per_skill: maxChars,
+      skill_count: pool.skills.length,
+      skipped_count: pool.skipped.length,
+      skills: pool.skills.map((item) => ({ instance_id: item.instanceId, source_file: item.sourceFile, kept_rule_count: item.rules.length })),
+      skipped: pool.skipped,
+    }, null, 2) + "\n", "utf8");
+    poolSkillCount = pool.skills.length;
+    console.log("Wrote " + poolDir + " with " + poolSkillCount + " per-instance skills");
+  }
+  results.push({ label, skillPath, auditPath, poolDir, poolSkillCount, keptRuleCount: result.kept.length, droppedRuleCount: result.dropped.length });
   console.log("Wrote " + skillPath + " with " + result.kept.length + " rules");
 }
 
@@ -129,6 +157,58 @@ function buildRoundSkillSet({ round, sourceFiles }) {
   return { kept, dropped, snapshotCount: snapshots.length, candidateRuleCount: candidates.length };
 }
 
+function buildRoundSkillPool({ round, sourceFiles }) {
+  const suffix = "__after_round_" + pad(round) + ".SKILL.md";
+  const snapshots = sourceFiles.filter((file) => path.basename(file).endsWith(suffix));
+  if (!snapshots.length) throw new Error("No exported Skill snapshots for round " + round + " under " + sourceRunDir);
+  const trainSet = new Set(manifest.train_instances || []);
+  const skills = [];
+  const skipped = [];
+
+  for (const file of snapshots.sort()) {
+    const instanceId = path.basename(file).slice(0, -suffix.length);
+    const sourceOrder = (manifest.train_instances || []).indexOf(instanceId);
+    const sourceRank = sourceOrder < 0 ? Number.MAX_SAFE_INTEGER : sourceOrder;
+    if (trainSet.size && !trainSet.has(instanceId)) {
+      skipped.push({ instance_id: instanceId, source_file: file, reason: "not_in_train_manifest" });
+      continue;
+    }
+    const text = fs.readFileSync(file, "utf8");
+    const dropped = [];
+    const rules = [];
+    let usedChars = poolSkillHeader({ round, instanceId }).length;
+    const byKey = new Set();
+    for (const item of extractCandidateRules(text)) {
+      const sanitized = sanitizeRule(item.rule, instanceId);
+      const sourceEntry = source(instanceId, file, sourceRank, item.section);
+      if (!sanitized.trim()) {
+        dropped.push(ruleRecord({ rule: item.rule, sources: [sourceEntry], reason: "empty_after_task_specific_stripping" }));
+        continue;
+      }
+      if (looksTaskSpecific(sanitized)) {
+        dropped.push(ruleRecord({ rule: item.rule, sanitized_rule: sanitized, sources: [sourceEntry], reason: "task_specific_reference" }));
+        continue;
+      }
+      const key = normalizeRule(sanitized);
+      if (!key || byKey.has(key)) continue;
+      const lineChars = sanitized.length + 3;
+      if (rules.length >= maxRules || usedChars + lineChars > maxChars) {
+        dropped.push(ruleRecord({ rule: sanitized, sources: [sourceEntry], reason: "dropped_by_per_skill_budget" }));
+        continue;
+      }
+      byKey.add(key);
+      rules.push(ruleRecord({ rule: sanitized, sources: [sourceEntry], reason: "kept", support: 1, source_rank: sourceRank }));
+      usedChars += lineChars;
+    }
+    if (!rules.length) {
+      skipped.push({ instance_id: instanceId, source_file: file, reason: "no_reusable_rules_after_filtering", dropped_rule_count: dropped.length });
+      continue;
+    }
+    skills.push({ instanceId, sourceFile: file, sourceRank, rules, dropped });
+  }
+  if (!skills.length) throw new Error("No per-instance reusable skills remained for round " + round);
+  return { skills, skipped };
+}
 function findSkillSnapshots(rootDir) {
   const result = [];
   const stack = [rootDir];
@@ -185,6 +265,32 @@ function looksTaskSpecific(value) {
   return /[\w-]+__[\w-]+-\d+|\b[\w./-]+\.(?:py|js|json|md|rst|toml|yaml|yml|txt)\b|diff --git|@@\s+-\d+/i.test(value);
 }
 
+function renderPoolSkill({ label, round, instanceId, sourceFile, rules }) {
+  return poolSkillHeader({ label, round, instanceId, sourceFile }) + rules.map((entry) => "- " + entry.rule).join("\n") + "\n";
+}
+
+function poolSkillHeader({ label = "S", round, instanceId, sourceFile = "" }) {
+  return [
+    "# SWE-bench Transfer Code Repair " + label + " Pool Skill",
+    "",
+    "id: swebench_transfer_code_repair_r" + round + "_" + safeFileName(instanceId),
+    "name: SWE-bench Transfer Code Repair Round " + round + " Source " + instanceId,
+    "tags: swebench, code-repair, transferable-skill, round-" + round,
+    "skill_type: user_task",
+    "recommended_for_user_tasks: true",
+    "activation_condition: Use for a new SWE-bench Verified code repair task when this source skill is the best matcher result.",
+    "quality_score: 0.65",
+    "source_training_instance_id: " + instanceId,
+    sourceFile ? "source_snapshot_file: " + sourceFile : null,
+    "",
+    "## Purpose",
+    "",
+    "- Reuse verifier-grounded repair rules distilled from one training instance skill snapshot.",
+    "",
+    "## Transfer Rules",
+    "",
+  ].filter((line) => line !== null).join("\n");
+}
 function renderSkill({ label, round, rules }) {
   return skillHeader(round).replace("TRANSFER_LABEL", label) + rules.map((entry) => "- " + entry.rule).join("\n") + "\n";
 }
@@ -224,8 +330,10 @@ function source(instanceId, file, sourceRank, section = null) { return { instanc
 function ruleRecord(fields) { return { support: fields.support || new Set((fields.sources || []).map((entry) => entry.instance_id)).size, source_rank: fields.source_rank ?? Math.min(...(fields.sources || []).map((entry) => entry.source_rank || 0)), ...fields }; }
 function normalizeRule(value) { return String(value || "").toLowerCase().replace(/\s+/g, " ").trim(); }
 function escapeRegExp(value) { return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function safeFileName(value) { return String(value).replace(/[^A-Za-z0-9_.-]/g, "_"); }
 function pad(value) { return String(value).padStart(2, "0"); }
 function csv(value) { return String(value || "").split(",").map((item) => item.trim()).filter(Boolean); }
 function readJson(file) { return JSON.parse(fs.readFileSync(file, "utf8")); }
+function flag(name) { return process.argv.includes(name); }
 function arg(name) { const index = process.argv.indexOf(name); return index < 0 ? null : process.argv[index + 1]; }
 function required(name) { const value = arg(name); if (!value) throw new Error("Missing " + name); return value; }

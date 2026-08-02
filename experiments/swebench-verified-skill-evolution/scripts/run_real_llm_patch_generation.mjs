@@ -24,6 +24,7 @@ const AGENT_TIMEOUT_SECONDS = Number(arg("--agent-timeout") || process.env.SWEBE
 const PATCH_BACKEND = normalizePatchBackend(arg("--patch-backend") || process.env.SWEBENCH_PATCH_BACKEND || "direct_llm");
 const ARM = normalizeArm(arg("--arm") || process.env.SWEBENCH_SKILL_ARM || "evolving_skill");
 const SEED_SKILL_FILE = arg("--seed-skill-file");
+const SKILL_SELECTION_JSON = arg("--skill-selection-json");
 const RESUME = flag("--resume");
 const EXPORT_SKILL_ROUNDS = new Set(String(arg("--export-skill-rounds") || "").split(",")
   .map((item) => Number(item.trim()))
@@ -42,6 +43,7 @@ if (PATCH_BACKEND === "direct_llm" && !llmAdapter.isEnabled()) {
 fs.mkdirSync(RUN_DIR, { recursive: true });
 
 const instances = loadInstances(INSTANCE_COUNT, INSTANCE_IDS);
+const skillSelectionMetadata = SKILL_SELECTION_JSON ? readJson(path.resolve(SKILL_SELECTION_JSON)) : null;
 const seedSkillOverride = SEED_SKILL_FILE ? (() => {
   const sourceFile = path.resolve(SEED_SKILL_FILE);
   if (!fs.existsSync(sourceFile)) throw new Error(`--seed-skill-file does not exist: ${sourceFile}`);
@@ -57,6 +59,7 @@ const manifest = {
   patch_generation_model: PATCH_BACKEND === "direct_llm" ? projectEnv.llm.model : "openclaw-agent",
   instance_count: INSTANCE_COUNT,
   rounds: ROUNDS,
+  skill_selection: skillSelectionMetadata,
   seed_skill: seedSkillOverride
     ? { source_file: seedSkillOverride.sourceFile, sha256: seedSkillOverride.sha256 }
     : null,
@@ -90,6 +93,8 @@ const manifest = {
     no_skill: "Only a neutral no-skill placeholder is supplied; no repair guidance and no skill evolution are performed. This measures repeated LLM sampling plus verifier feedback without a skill scaffold.",
     frozen_skill: "The initial skill is supplied every round but never updated. This measures repeated LLM sampling plus a static skill scaffold.",
     evolving_skill: "Accepted traces and eligible failed traces update the skill with reviewed reusable workflow/pitfall rules; rejected task results roll back only the result ledger, not an independently accepted Skill Patch.",
+    matched_skill: "Transfer wrapper mode: per-instance matcher selects a frozen skill; this child runner executes the selected instance as frozen_skill.",
+    matched_skill_or_none: "Transfer wrapper mode: per-instance matcher selects a frozen skill or falls back to no_skill; this child runner records selection metadata.",
   },
   q_definition: "Q = 1 if official SWE-bench instance report has resolved=true else 0",
   value_gate_definition: "ResultGate: after baseline, require Q non-regression, resolved=true, no PASS_TO_PASS regression, and DeltaV > 0; Skill Patch eligibility is evaluated independently from this result gate.",
@@ -176,6 +181,7 @@ for (const instance of instances) {
     console.log(`[runner] ${new Date().toISOString()} ${instance.instance_id} round ${round}/${ROUNDS} result ready`);
     const row = roundResult.row;
     row.arm = ARM;
+    if (skillSelectionMetadata) attachSkillSelectionMetadata(row, skillSelectionMetadata, skill);
     skill = roundResult.skill;
     executionFeedback = roundResult.executionFeedback;
     baselineValueGate = roundResult.baselineValueGate;
@@ -216,6 +222,19 @@ function arg(name) {
 
 function flag(name) {
   return process.argv.includes(name);
+}
+
+function attachSkillSelectionMetadata(row, metadata, skillText) {
+  row.skill_selection = metadata;
+  row.selected_skill_id = metadata.selected_skill_id ?? null;
+  row.match_score_power = metadata.selected_match?.power ?? null;
+  row.match_score_m = metadata.selected_match?.m ?? null;
+  row.match_recall_threshold = metadata.recall_threshold ?? metadata.selected_match?.recall_threshold ?? null;
+  row.match_recall_pass = metadata.selected_match?.recall_pass ?? null;
+  row.match_activation_pass = metadata.selected_match?.activation_pass ?? null;
+  row.fallback_to_no_skill = metadata.fallback_to_no_skill === true;
+  row.skill_prompt_chars = metadata.skill_prompt_chars ?? String(skillText || "").length;
+  row.actual_current_skill_chars = String(skillText || "").length;
 }
 
 function parseBoolean(value) {
@@ -1946,6 +1965,7 @@ function summarize(rows) {
   };
 }
 
+function readJson(file) { return JSON.parse(fs.readFileSync(file, "utf8")); }
 function readJsonl(file) {
   if (!fs.existsSync(file)) return [];
   return fs.readFileSync(file, "utf8")
