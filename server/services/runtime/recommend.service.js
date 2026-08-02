@@ -6,8 +6,10 @@ import { traceToSkillPrompt } from "../../prompts/trace-to-skill.prompt.js";
 import { newId, nowIso } from "../../utils/ids.js";
 import { rankSkillsByPower, scoreSkillAgainstTask } from "./skill-match.service.js";
 import { compareEvolutionValue, ensureVer5SkillSchema, evaluateSkillCandidate } from "../trace/skill-value-gate.service.js";
+import { skillRerankPrompt } from "../../prompts/skill-rerank.prompt.js";
 
 const MATCH_RECALL_THRESHOLD = 0.12;
+const USER_EVIDENCE_GAMMA = 1;
 export const NO_SKILL_ID = "__no_skill__";
 
 export class RecommendService {
@@ -260,6 +262,91 @@ export class RecommendService {
       })),
       noSkillCard,
     ];
+  }
+
+  // Stage 1 is deliberately permissive: it only filters by hard activation
+  // conditions and non-zero lightweight keyword/concept overlap. Stage 2 below
+  // is responsible for judging the full procedural documents.
+  retrieveCandidates(goal, { taskId = null, limit = 12 } = {}) {
+    const candidates = taskId ? this.taskSkills(taskId) : this.allSkills().filter((skill) => skill.scope === "global_seed" && isRecommendableUserTaskSkill(skill));
+    return candidates
+      .map((skill) => ({
+        skill,
+        // Retrieval deliberately excludes the potentially long Skill body;
+        // complete procedural text is reserved for the LLM reranking stage.
+        match: scoreSkillAgainstTask(goal, { ...skill, content: "" }, { recallThreshold: 0 }),
+      }))
+      .filter(({ match }) => match.activation_pass && match.m > 0)
+      .sort((a, b) => b.match.m - a.match.m || a.skill.id.localeCompare(b.skill.id))
+      .slice(0, limit);
+  }
+
+  positiveUserEvidence(skillId) {
+    let acceptedSelections = 0;
+    for (const feedback of this.repo.list("feedback")) {
+      if (!feedback.accepted) continue;
+      const selectedAtFeedback = feedback.selected_skill_id
+        // Compatibility for feedback created before immutable attribution was
+        // added. New records always use selected_skill_id above.
+        ?? this.repo.get("subtasks", feedback.subtask_id)?.selected_skill_id;
+      if (selectedAtFeedback === skillId) acceptedSelections += 1;
+    }
+    return { n_positive: acceptedSelections, gamma: USER_EVIDENCE_GAMMA, U: 1 + USER_EVIDENCE_GAMMA * acceptedSelections };
+  }
+
+  async recommendWithLlm(goal, { taskId = null, limit = 3, candidateLimit = 12 } = {}) {
+    const retrieved = this.retrieveCandidates(goal, { taskId, limit: candidateLimit });
+    if (!retrieved.length) return this.recommend(goal, { taskId, limit });
+    const fallbackIds = retrieved.map(({ skill }) => skill.id);
+    const input = {
+      subtask: goal,
+      candidates: retrieved.map(({ skill, match }) => ({
+        id: skill.id,
+        name: skill.name,
+        description: skill.description,
+        tags: skill.tags || [],
+        activation_condition: skill.activation_condition || "",
+        keyword_match: match.m,
+        user_evidence: this.positiveUserEvidence(skill.id),
+        complete_skill_document: skill.content || "",
+      })),
+    };
+    const result = await this.llmAdapter?.generateJson({
+      purpose: "skill_reranking",
+      system: skillRerankPrompt,
+      input,
+      fallback: { ranked_skill_ids: fallbackIds, rationale_by_id: {}, no_skill_recommended: false },
+    }) || { used_llm: false, data: { ranked_skill_ids: fallbackIds, rationale_by_id: {}, no_skill_recommended: false } };
+    const returnedIds = Array.isArray(result.data?.ranked_skill_ids) ? result.data.ranked_skill_ids : [];
+    const validIds = [...new Set(returnedIds.filter((id) => fallbackIds.includes(id)))];
+    const orderedIds = [...validIds, ...fallbackIds.filter((id) => !validIds.includes(id))];
+    const byId = new Map(retrieved.map((entry) => [entry.skill.id, entry]));
+    const ranked = orderedIds.slice(0, limit).map((id, index) => {
+      const { skill, match } = byId.get(id);
+      const evidence = this.positiveUserEvidence(id);
+      return {
+        ...skill,
+        recommendation_score: limit - index,
+        recommendation_similarity: match,
+        recommendation_reason: result.data?.rationale_by_id?.[id] || `LLM rerank position ${index + 1}; lightweight keyword match=${match.m}.`,
+        rerank_source: result.used_llm ? "llm" : "deterministic_fallback",
+        user_evidence: evidence,
+        skill_value: { ...skillValueForRecommendation(match, skill), user_evidence: evidence },
+        skill_index: this.buildSkillIndex(taskId),
+      };
+    });
+    const noSkill = this.ensureNoSkill();
+    const noSkillCard = {
+      ...noSkill,
+      is_no_skill: true,
+      recommendation_score: 0,
+      rerank_source: result.used_llm ? "llm" : "deterministic_fallback",
+      recommendation_reason: result.data?.no_skill_recommended
+        ? "LLM judged that the retrieved skills do not provide sufficient procedural guidance."
+        : "No-skill fallback: execute without a procedural skill when the selected skills are unsuitable.",
+      skill_index: this.buildSkillIndex(taskId),
+    };
+    return result.data?.no_skill_recommended ? [noSkillCard, ...ranked] : [...ranked, noSkillCard];
   }
 
   findGeneratedSkill(taskId, goal) {

@@ -110,6 +110,7 @@ export class TraceService {
       taskId: subtask.task_id,
       subtaskId,
       executionId,
+      selectedSkillId: subtask.selected_skill_id || null,
       rating: payload.rating || "normal",
       reasons: payload.reasons || [],
       comment: payload.comment || "",

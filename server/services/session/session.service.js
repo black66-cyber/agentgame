@@ -23,7 +23,7 @@ export class SessionService {
     this.recommendService.prepareTaskWorkspace(task.id, clean);
     const goals = await this.plannerService.plan(clean);
     const revision = this.planRevisionService.create({ taskId: task.id, source: "planner", goals });
-    const subtasks = this.createSubtasksForPlan(task.id, revision.id, goals);
+    const subtasks = await this.createSubtasksForPlan(task.id, revision.id, goals);
     this.repo.update("tasks", task.id, {
       subtask_ids: subtasks.map((subtask) => subtask.id),
       current_plan_revision_id: revision.id,
@@ -54,6 +54,7 @@ export class SessionService {
   }
 
   candidateSkillsForSubtask(subtask) {
+    if (Array.isArray(subtask.recommendation_cards) && subtask.recommendation_cards.length) return subtask.recommendation_cards;
     const recommendations = this.recommendService.recommend(subtask.goal, { taskId: subtask.task_id });
     const recommendationById = new Map(recommendations.map((skill) => [skill.id, skill]));
     return (subtask.candidate_skill_ids || recommendations.map((skill) => skill.id))
@@ -61,7 +62,7 @@ export class SessionService {
       .filter(Boolean);
   }
 
-  editExecutionPlan(taskId, planText) {
+  async editExecutionPlan(taskId, planText) {
     const task = this.require("tasks", taskId);
     const goals = this.plannerService.parsePlanText(planText);
     if (!goals.length) throw new Error("plan_text must include at least one subtask");
@@ -72,7 +73,7 @@ export class SessionService {
         this.repo.update("subtasks", subtask.id, { status: "superseded", updated_at: nowIso() });
       }
     }
-    const subtasks = this.createSubtasksForPlan(taskId, revision.id, goals);
+    const subtasks = await this.createSubtasksForPlan(taskId, revision.id, goals);
     this.repo.update("tasks", taskId, {
       subtask_ids: subtasks.map((subtask) => subtask.id),
       current_plan_revision_id: revision.id,
@@ -83,25 +84,26 @@ export class SessionService {
     return this.taskDetail(taskId);
   }
 
-  createSubtasksForPlan(taskId, planRevisionId, goals) {
-    return goals.map((goal, index) => {
+  async createSubtasksForPlan(taskId, planRevisionId, goals) {
+    return Promise.all(goals.map(async (goal, index) => {
       const subtask = createSubtask({ taskId, index: index + 1, goal, planRevisionId, status: index === 0 ? "skill_selection" : "pending" });
-      const recommendations = this.recommendService.recommend(goal, { taskId });
+      const recommendations = await this.recommendService.recommendWithLlm(goal, { taskId });
       subtask.candidate_skill_ids = recommendations.map((skill) => skill.id);
+      subtask.recommendation_cards = recommendations;
       return this.repo.upsert("subtasks", subtask);
-    });
+    }));
   }
 
-  recommendForSubtask(subtaskId) {
+  async recommendForSubtask(subtaskId) {
     const subtask = this.require("subtasks", subtaskId);
-    const recommendations = this.recommendService.recommend(subtask.goal, { taskId: subtask.task_id });
-    this.repo.update("subtasks", subtaskId, { candidate_skill_ids: recommendations.map((skill) => skill.id), status: "skill_selection", updated_at: nowIso() });
+    const recommendations = await this.recommendService.recommendWithLlm(subtask.goal, { taskId: subtask.task_id });
+    this.repo.update("subtasks", subtaskId, { candidate_skill_ids: recommendations.map((skill) => skill.id), recommendation_cards: recommendations, status: "skill_selection", updated_at: nowIso() });
     return recommendations;
   }
 
-  selectSkill(subtaskId, skillId = null) {
+  async selectSkill(subtaskId, skillId = null) {
     const subtask = this.require("subtasks", subtaskId);
-    const recommendations = this.recommendService.recommend(subtask.goal, { taskId: subtask.task_id });
+    const recommendations = await this.recommendService.recommendWithLlm(subtask.goal, { taskId: subtask.task_id });
     const selected = skillId || recommendations[0].id;
     const selectedRecommendation = recommendations.find((skill) => skill.id === selected);
     this.recommendService.snapshotSelectedSkill({
@@ -145,7 +147,7 @@ export class SessionService {
 
   async submitFeedback(subtaskId, payload) {
     const result = await this.traceService.submitFeedback(subtaskId, payload);
-    if (result.subtask.status === "completed") result.task = this.advanceTask(result.subtask.task_id);
+    if (result.subtask.status === "completed") result.task = await this.advanceTask(result.subtask.task_id);
     else result.task = this.require("tasks", result.subtask.task_id);
     return result;
   }
@@ -236,7 +238,7 @@ export class SessionService {
     });
   }
 
-  advanceTask(taskId) {
+  async advanceTask(taskId) {
     const task = this.require("tasks", taskId);
     const subtasks = this.currentSubtasks(task);
     const completed = subtasks.filter((subtask) => subtask.status === "completed");
@@ -246,8 +248,8 @@ export class SessionService {
     const nextIndex = completed.length;
     const next = subtasks[nextIndex];
     if (next) {
-      const recommendations = this.recommendService.recommend(next.goal, { taskId });
-      this.repo.update("subtasks", next.id, { status: "skill_selection", candidate_skill_ids: recommendations.map((skill) => skill.id), updated_at: nowIso() });
+      const recommendations = await this.recommendService.recommendWithLlm(next.goal, { taskId });
+      this.repo.update("subtasks", next.id, { status: "skill_selection", candidate_skill_ids: recommendations.map((skill) => skill.id), recommendation_cards: recommendations, updated_at: nowIso() });
     }
     return this.repo.update("tasks", taskId, { status: "running", current_subtask_index: nextIndex, updated_at: nowIso() });
   }
