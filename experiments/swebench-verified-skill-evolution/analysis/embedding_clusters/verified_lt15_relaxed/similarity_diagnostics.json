@@ -1,0 +1,245 @@
+{
+  "schema_version": "swebench_embedding_similarity_diagnostics_v1",
+  "hard_filters": {
+    "same_repo": true,
+    "same_difficulty": true
+  },
+  "pair_count_before_similarity_thresholds": 4962,
+  "quantiles": {
+    "problem_sim": {
+      "min": 0.127494,
+      "p25": 0.345673,
+      "p50": 0.393534,
+      "p75": 0.447079,
+      "p90": 0.502698,
+      "p95": 0.539287,
+      "p99": 0.624096,
+      "max": 0.760416
+    },
+    "patch_sim": {
+      "min": 0.375255,
+      "p25": 0.591657,
+      "p50": 0.628849,
+      "p75": 0.66781,
+      "p90": 0.711853,
+      "p95": 0.740509,
+      "p99": 0.79543,
+      "max": 0.980615
+    },
+    "source_area_sim": {
+      "min": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "combined_sim": {
+      "min": 0.28635,
+      "p25": 0.412494,
+      "p50": 0.450851,
+      "p75": 0.534954,
+      "p90": 0.632362,
+      "p95": 0.669814,
+      "p99": 0.731432,
+      "max": 0.867963
+    }
+  },
+  "current_thresholds": {
+    "same_repo": true,
+    "same_difficulty": true,
+    "problem_weight": 0.4,
+    "patch_weight": 0.45,
+    "source_weight": 0.15,
+    "min_problem_sim": 0.55,
+    "min_patch_sim": 0.6,
+    "min_combined_sim": 0.62,
+    "veto_problem_sim": 0.45,
+    "veto_patch_sim": 0.5,
+    "min_cluster_size": 3
+  },
+  "threshold_grid_near_120_edges": [
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.7,
+      "min_combined_sim": 0.58,
+      "edge_count": 120
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.65,
+      "min_combined_sim": 0.66,
+      "edge_count": 120
+    },
+    {
+      "min_problem_sim": 0.45,
+      "min_patch_sim": 0.65,
+      "min_combined_sim": 0.7,
+      "edge_count": 121
+    },
+    {
+      "min_problem_sim": 0.45,
+      "min_patch_sim": 0.6,
+      "min_combined_sim": 0.7,
+      "edge_count": 121
+    },
+    {
+      "min_problem_sim": 0.45,
+      "min_patch_sim": 0.55,
+      "min_combined_sim": 0.7,
+      "edge_count": 121
+    },
+    {
+      "min_problem_sim": 0.45,
+      "min_patch_sim": 0.5,
+      "min_combined_sim": 0.7,
+      "edge_count": 121
+    },
+    {
+      "min_problem_sim": 0.45,
+      "min_patch_sim": 0.7,
+      "min_combined_sim": 0.7,
+      "edge_count": 118
+    },
+    {
+      "min_problem_sim": 0.5,
+      "min_patch_sim": 0.65,
+      "min_combined_sim": 0.7,
+      "edge_count": 117
+    },
+    {
+      "min_problem_sim": 0.5,
+      "min_patch_sim": 0.6,
+      "min_combined_sim": 0.7,
+      "edge_count": 117
+    },
+    {
+      "min_problem_sim": 0.5,
+      "min_patch_sim": 0.55,
+      "min_combined_sim": 0.7,
+      "edge_count": 117
+    },
+    {
+      "min_problem_sim": 0.5,
+      "min_patch_sim": 0.5,
+      "min_combined_sim": 0.7,
+      "edge_count": 117
+    },
+    {
+      "min_problem_sim": 0.5,
+      "min_patch_sim": 0.7,
+      "min_combined_sim": 0.7,
+      "edge_count": 114
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.6,
+      "min_combined_sim": 0.66,
+      "edge_count": 126
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.55,
+      "min_combined_sim": 0.66,
+      "edge_count": 126
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.5,
+      "min_combined_sim": 0.66,
+      "edge_count": 126
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.65,
+      "min_combined_sim": 0.62,
+      "edge_count": 127
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.6,
+      "min_combined_sim": 0.62,
+      "edge_count": 133
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.55,
+      "min_combined_sim": 0.62,
+      "edge_count": 133
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.5,
+      "min_combined_sim": 0.62,
+      "edge_count": 133
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.7,
+      "min_combined_sim": 0.62,
+      "edge_count": 104
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.7,
+      "min_combined_sim": 0.66,
+      "edge_count": 97
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.65,
+      "min_combined_sim": 0.58,
+      "edge_count": 144
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.65,
+      "min_combined_sim": 0.7,
+      "edge_count": 93
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.6,
+      "min_combined_sim": 0.7,
+      "edge_count": 93
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.55,
+      "min_combined_sim": 0.7,
+      "edge_count": 93
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.5,
+      "min_combined_sim": 0.7,
+      "edge_count": 93
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.7,
+      "min_combined_sim": 0.7,
+      "edge_count": 90
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.6,
+      "min_combined_sim": 0.58,
+      "edge_count": 150
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.55,
+      "min_combined_sim": 0.58,
+      "edge_count": 150
+    },
+    {
+      "min_problem_sim": 0.55,
+      "min_patch_sim": 0.5,
+      "min_combined_sim": 0.58,
+      "edge_count": 150
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "swebench_content_matched_split_proposal_v1",
+  "selection_policy": {
+    "uses_only_original_swebench_fields": true,
+    "excluded_from_split_selection": [
+      "base_result",
+      "skill_result",
+      "tokens",
+      "agent_seconds",
+      "verifier_outcome"
+    ],
+    "min_family_size": 2,
+    "max_per_family_per_split": 3,
+    "target_train_count": 20,
+    "target_test_count": 20,
+    "note": "Review before running. This is a deterministic taxonomy-balanced draft, not an executed experiment manifest."
+  },
+  "train_instances": [
+    "django__django-12209",
+    "django__django-15851",
+    "django__django-12304",
+    "django__django-14373",
+    "django__django-14787",
+    "sphinx-doc__sphinx-9258",
+    "sphinx-doc__sphinx-8459",
+    "sphinx-doc__sphinx-8595",
+    "sympy__sympy-20916"
+  ],
+  "test_instances": [
+    "django__django-13023",
+    "django__django-13821",
+    "django__django-14539",
+    "django__django-10999",
+    "sphinx-doc__sphinx-9698",
+    "sphinx-doc__sphinx-8721",
+    "sphinx-doc__sphinx-7889",
+    "sympy__sympy-15345"
+  ],
+  "pair_groups": [
+    {
+      "task_family_label": "django/django | django/db | type guard / invalid input handling | tests:tests",
+      "family_size": 3,
+      "proposed_train_instances": [
+        "django__django-12209",
+        "django__django-15851"
+      ],
+      "proposed_test_instances": [
+        "django__django-13023"
+      ],
+      "selected_train_instances": [
+        "django__django-12209",
+        "django__django-15851"
+      ],
+      "selected_test_instances": [
+        "django__django-13023"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/db | string / formatting output behavior | tests:tests",
+      "family_size": 2,
+      "proposed_train_instances": [
+        "django__django-12304"
+      ],
+      "proposed_test_instances": [
+        "django__django-13821"
+      ],
+      "selected_train_instances": [
+        "django__django-12304"
+      ],
+      "selected_test_instances": [
+        "django__django-13821"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/utils | string / formatting output behavior | tests:tests",
+      "family_size": 2,
+      "proposed_train_instances": [
+        "django__django-14373"
+      ],
+      "proposed_test_instances": [
+        "django__django-14539"
+      ],
+      "selected_train_instances": [
+        "django__django-14373"
+      ],
+      "selected_test_instances": [
+        "django__django-14539"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/utils | type guard / invalid input handling | tests:tests",
+      "family_size": 2,
+      "proposed_train_instances": [
+        "django__django-14787"
+      ],
+      "proposed_test_instances": [
+        "django__django-10999"
+      ],
+      "selected_train_instances": [
+        "django__django-14787"
+      ],
+      "selected_test_instances": [
+        "django__django-10999"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/domains | type guard / invalid input handling | tests:tests",
+      "family_size": 2,
+      "proposed_train_instances": [
+        "sphinx-doc__sphinx-9258"
+      ],
+      "proposed_test_instances": [
+        "sphinx-doc__sphinx-9698"
+      ],
+      "selected_train_instances": [
+        "sphinx-doc__sphinx-9258"
+      ],
+      "selected_test_instances": [
+        "sphinx-doc__sphinx-9698"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | string / formatting output behavior | tests:tests",
+      "family_size": 2,
+      "proposed_train_instances": [
+        "sphinx-doc__sphinx-8459"
+      ],
+      "proposed_test_instances": [
+        "sphinx-doc__sphinx-8721"
+      ],
+      "selected_train_instances": [
+        "sphinx-doc__sphinx-8459"
+      ],
+      "selected_test_instances": [
+        "sphinx-doc__sphinx-8721"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | type guard / invalid input handling | tests:tests",
+      "family_size": 2,
+      "proposed_train_instances": [
+        "sphinx-doc__sphinx-8595"
+      ],
+      "proposed_test_instances": [
+        "sphinx-doc__sphinx-7889"
+      ],
+      "selected_train_instances": [
+        "sphinx-doc__sphinx-8595"
+      ],
+      "selected_test_instances": [
+        "sphinx-doc__sphinx-7889"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/printing | string / formatting output behavior",
+      "family_size": 2,
+      "proposed_train_instances": [
+        "sympy__sympy-20916"
+      ],
+      "proposed_test_instances": [
+        "sympy__sympy-15345"
+      ],
+      "selected_train_instances": [
+        "sympy__sympy-20916"
+      ],
+      "selected_test_instances": [
+        "sympy__sympy-15345"
+      ]
+    }
+  ],
+  "counts": {
+    "train": 9,
+    "test": 8,
+    "train_repos": {
+      "django/django": 5,
+      "sphinx-doc/sphinx": 3,
+      "sympy/sympy": 1
+    },
+    "test_repos": {
+      "django/django": 4,
+      "sphinx-doc/sphinx": 3,
+      "sympy/sympy": 1
+    }
+  }
+}

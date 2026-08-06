@@ -1,0 +1,18 @@
+left,right,repo,difficulty,problem_sim,patch_sim,source_area_sim,combined_sim
+psf__requests-1724,psf__requests-2317,psf/requests,<15 min fix,0.691716,0.980615,1.0,0.867963
+django__django-15104,django__django-15380,django/django,<15 min fix,0.752258,0.878701,1.0,0.846319
+django__django-12125,django__django-17087,django/django,<15 min fix,0.684396,0.930019,1.0,0.842267
+django__django-12125,django__django-14580,django/django,<15 min fix,0.726796,0.852559,1.0,0.82437
+sympy__sympy-12096,sympy__sympy-13372,sympy/sympy,<15 min fix,0.682527,0.890328,1.0,0.823659
+django__django-11239,django__django-15851,django/django,<15 min fix,0.711692,0.857432,1.0,0.820521
+django__django-11555,django__django-11820,django/django,<15 min fix,0.734053,0.830895,1.0,0.817524
+sphinx-doc__sphinx-10449,sphinx-doc__sphinx-8459,sphinx-doc/sphinx,<15 min fix,0.683804,0.849889,1.0,0.805971
+django__django-11555,django__django-13417,django/django,<15 min fix,0.654416,0.832627,1.0,0.786449
+matplotlib__matplotlib-13989,matplotlib__matplotlib-24177,matplotlib/matplotlib,<15 min fix,0.754694,0.721812,1.0,0.776693
+django__django-14580,django__django-15380,django/django,<15 min fix,0.68491,0.756177,1.0,0.764244
+sphinx-doc__sphinx-9591,sphinx-doc__sphinx-9698,sphinx-doc/sphinx,<15 min fix,0.665212,0.773623,1.0,0.764215
+django__django-14855,django__django-16139,django/django,<15 min fix,0.685667,0.753442,1.0,0.763316
+django__django-12308,django__django-13512,django/django,<15 min fix,0.681458,0.915926,0.5,0.75975
+django__django-12125,django__django-15380,django/django,<15 min fix,0.669562,0.747534,1.0,0.754215
+matplotlib__matplotlib-25311,matplotlib__matplotlib-25332,matplotlib/matplotlib,<15 min fix,0.704065,0.712323,1.0,0.752171
+django__django-12125,django__django-13112,django/django,<15 min fix,0.660754,0.744852,1.0,0.749485

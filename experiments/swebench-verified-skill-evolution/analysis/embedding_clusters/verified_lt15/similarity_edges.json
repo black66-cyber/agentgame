@@ -1,0 +1,327 @@
+{
+  "schema_version": "swebench_embedding_similarity_edges_v1",
+  "model": "qwen3.7-text-embedding",
+  "thresholds": {
+    "same_repo": true,
+    "same_difficulty": true,
+    "problem_weight": 0.4,
+    "patch_weight": 0.45,
+    "source_weight": 0.15,
+    "min_problem_sim": 0.65,
+    "min_patch_sim": 0.7,
+    "min_combined_sim": 0.72,
+    "veto_problem_sim": 0.55,
+    "veto_patch_sim": 0.6,
+    "min_cluster_size": 4
+  },
+  "edge_count": 17,
+  "edges": [
+    {
+      "left": "psf__requests-1724",
+      "right": "psf__requests-2317",
+      "repo": "psf/requests",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.691716,
+      "patch_sim": 0.980615,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.867963,
+      "left_summary": "Unicode method names cause UnicodeDecodeError for some requests in Python 2.7.2 The following example works fine: ``` files = {u'file': open(u'/usr/bin/diff', u'rb')} response = requests.request(method='POST', url=u'http://httpbin.org/post', files=files) ``` But the following example (using `method=u'POST'` instead of `method='POST'`) produces a UnicodeDecodeError: ``` files = {u'file': open(u'/usr/bin/diff', u'rb')} response = requests.request(method=u'POST', url=u'http://httpbin.org/post', files=files) ``` ``` Traceback (most recent call last): File \"/Users/hwkns/test_requests.py\", line 6, in <module> response = requests.request(method=u'POST', url=u'http://httpbin.org/post', files=files) \n[TRUNCATED]",
+      "right_summary": "method = builtin_str(method) problem In requests/sessions.py is a command: method = builtin_str(method) Converts method from b’GET’ to \"b'GET’\" Which is the literal string, no longer a binary string. When requests tries to use the method \"b'GET’”, it gets a 404 Not Found response.",
+      "left_patch_files": [
+        "requests/sessions.py"
+      ],
+      "right_patch_files": [
+        "requests/sessions.py"
+      ]
+    },
+    {
+      "left": "django__django-15104",
+      "right": "django__django-15380",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.752258,
+      "patch_sim": 0.878701,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.846319,
+      "left_summary": "KeyError with migration autodetector and FK field with hardcoded reference Description Hi, I encountered this issue on an old Django project (probably 10 years old) with tons of models and probably a lot of questionable design decisions. The symptom is that running our test suite in verbose mode doesn't work: $ python manage.py test -v 2 Creating test database for alias 'default' ('test_project')...",
+      "right_summary": "Migration autodetector crashes when renaming a model and field. Description Migration autodetector crashes when renaming a model and field in a single step: $ python manage.py makemigrations Did you rename the test_one.MyModel model to MyModel2?",
+      "left_patch_files": [
+        "django/db/migrations/autodetector.py"
+      ],
+      "right_patch_files": [
+        "django/db/migrations/autodetector.py"
+      ]
+    },
+    {
+      "left": "django__django-12125",
+      "right": "django__django-17087",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.684396,
+      "patch_sim": 0.930019,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.842267,
+      "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+      "right_summary": "Class methods from nested classes cannot be used as Field.default. Description (last modified by Mariusz Felisiak) Given the following model: class Profile(models.Model): class Capability(models.TextChoices): BASIC = (\"BASIC\", \"Basic\") PROFESSIONAL = (\"PROFESSIONAL\", \"Professional\") @classmethod def default(cls) -> list[str]: return [cls.BASIC] capabilities = ArrayField( models.CharField(choices=Capability.choices, max_length=30, blank=True), null=True, default=Capability.default ) The resulting migration contained the following: # ...",
+      "left_patch_files": [
+        "django/db/migrations/serializer.py"
+      ],
+      "right_patch_files": [
+        "django/db/migrations/serializer.py"
+      ]
+    },
+    {
+      "left": "django__django-12125",
+      "right": "django__django-14580",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.726796,
+      "patch_sim": 0.852559,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.82437,
+      "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+      "right_summary": "Missing import statement in generated migration (NameError: name 'models' is not defined) Description I found a bug in Django's latest release: 3.2.4. Given the following contents of models.py: from django.db import models class MyField(models.TextField): pass class MyBaseModel(models.Model): class Meta: abstract = True class MyMixin: pass class MyModel(MyMixin, MyBaseModel): name = MyField(primary_key=True) The makemigrations command will generate the following migration file: # Generated by Django 3.2.4 on 2021-06-30 19:13 import app.models from django.db import migrations class Migration(migrations.Migration): initial = True dependencies = [ ] operations = [ migrations.CreateModel( name='\n[TRUNCATED]",
+      "left_patch_files": [
+        "django/db/migrations/serializer.py"
+      ],
+      "right_patch_files": [
+        "django/db/migrations/serializer.py"
+      ]
+    },
+    {
+      "left": "sympy__sympy-12096",
+      "right": "sympy__sympy-13372",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.682527,
+      "patch_sim": 0.890328,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.823659,
+      "left_summary": "evalf does not call _imp_ recursively Example from https://stackoverflow.com/questions/41818842/why-cant-i-evaluate-a-composition-of-implemented-functions-in-sympy-at-a-point: ``` >>> from sympy.utilities.lambdify import implemented_function >>> f = implemented_function('f', lambda x: x ** 2) >>> g = implemented_function('g', lambda x: 2 * x) >>> print(f( 2 ).evalf()) 4.00000000000000 >>> print( g(2) .evalf()) 4.00000000000000 >>> print(f(g(2)).evalf()) f(g(2)) ``` The code for this is in `Function._eval_evalf`. It isn't calling evalf recursively on the return of `_imp_`.",
+      "right_summary": "UnboundLocalError in evalf ``` >>> Mul(x, Max(0, y), evaluate=False).evalf() x*Max(0, y) >>> Mul(Max(0, y), x, evaluate=False).evalf() Traceback (most recent call last): File \"./sympy/core/evalf.py\", line 1285, in evalf rf = evalf_table[x.func] KeyError: Max During handling of the above exception, another exception occurred: Traceback (most recent call last): File \"<stdin>\", line 1, in <module> File \"./sympy/core/evalf.py\", line 1394, in evalf result = evalf(self, prec + 4, options) File \"./sympy/core/evalf.py\", line 1286, in evalf r = rf(x, prec, options) File \"./sympy/core/evalf.py\", line 538, in evalf_mul arg = evalf(arg, prec, options) File \"./sympy/core/evalf.py\", line 1308, in evalf r \n[TRUNCATED]",
+      "left_patch_files": [
+        "sympy/core/function.py"
+      ],
+      "right_patch_files": [
+        "sympy/core/evalf.py"
+      ]
+    },
+    {
+      "left": "django__django-11239",
+      "right": "django__django-15851",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.711692,
+      "patch_sim": 0.857432,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.820521,
+      "left_summary": "Add support for postgresql client certificates and key to dbshell. Description This bug is very similar to the #28322 A common security procedure for DB access is to require mutual TLS for the DB connection.",
+      "right_summary": "dbshell additional parameters should be passed before dbname on PostgreSQL. Description psql expects all options to proceed the database name, if provided.",
+      "left_patch_files": [
+        "django/db/backends/postgresql/client.py"
+      ],
+      "right_patch_files": [
+        "django/db/backends/postgresql/client.py"
+      ]
+    },
+    {
+      "left": "django__django-11555",
+      "right": "django__django-11820",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.734053,
+      "patch_sim": 0.830895,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.817524,
+      "left_summary": "order_by() a parent model crash when Meta.ordering contains expressions. Description (last modified by Jonny Fuller) Hi friends, During testing I discovered a strange bug when using a query expression for ordering during multi-table inheritance.",
+      "right_summary": "models.E015 is raised when Meta.ordering contains \"pk\" of a related field. Description models.E015 is raised when Meta.ordering contains __pk of a related field, e.g.: test_app.SomeModel: (models.E015) 'ordering' refers to the nonexistent field, related field, or lookup 'option__pk'.",
+      "left_patch_files": [
+        "django/db/models/sql/compiler.py"
+      ],
+      "right_patch_files": [
+        "django/db/models/base.py"
+      ]
+    },
+    {
+      "left": "sphinx-doc__sphinx-10449",
+      "right": "sphinx-doc__sphinx-8459",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.683804,
+      "patch_sim": 0.849889,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.805971,
+      "left_summary": "`autodoc_typehints = \"description\"` causes autoclass to put a return type ### Describe the bug Using the `autodoc_typehints = \"description\"` option causes Sphinx's `autoclass` to include the class's \"return type\" for code such as this: ```py class Square: \"\"\"A class representing a square figure.\"\"\" def __init__(self, width: int, height: int) -> None: self.width = width self.height = height ``` ### How to Reproduce <details> <summary>Old repro, the repository no longer exists</summary> ``` $ git clone https://github.com/jack1142/sphinx-issue-9575 $ cd sphinx-issue-9575 $ pip install sphinx $ cd docs $ make html $ # open _build/html/index.html and see the issue ``` </details> 1. Create a folde\n[TRUNCATED]",
+      "right_summary": "autodoc_type_aliases doesn't work when autodoc_typehints is set to \"description\" **Describe the bug** autodoc_type_aliases doesn't work when autodoc_typehints is set to \"description\". **To Reproduce** types.py ```python from __future__ import annotations from typing import Any, Dict JSONObject = Dict[str, Any] def sphinx_doc(data: JSONObject) -> JSONObject: \"\"\"Does it work.",
+      "left_patch_files": [
+        "sphinx/ext/autodoc/typehints.py"
+      ],
+      "right_patch_files": [
+        "sphinx/ext/autodoc/typehints.py"
+      ]
+    },
+    {
+      "left": "django__django-11555",
+      "right": "django__django-13417",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.654416,
+      "patch_sim": 0.832627,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.786449,
+      "left_summary": "order_by() a parent model crash when Meta.ordering contains expressions. Description (last modified by Jonny Fuller) Hi friends, During testing I discovered a strange bug when using a query expression for ordering during multi-table inheritance.",
+      "right_summary": "QuerySet.ordered property is incorrect for GROUP BY queries on models with Meta.ordering. Description Using the annotate function on a queryset doesn't keep the default ordering set in model's meta class.",
+      "left_patch_files": [
+        "django/db/models/sql/compiler.py"
+      ],
+      "right_patch_files": [
+        "django/db/models/query.py"
+      ]
+    },
+    {
+      "left": "matplotlib__matplotlib-13989",
+      "right": "matplotlib__matplotlib-24177",
+      "repo": "matplotlib/matplotlib",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.754694,
+      "patch_sim": 0.721812,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.776693,
+      "left_summary": "hist() no longer respects range=... when density=True <!--To help us understand and resolve your issue, please fill out the form to the best of your ability.--> <!--You can feel free to delete the sections that do not apply.--> ### Bug report **Bug summary** <!--A short 1-2 sentences that succinctly describes the bug--> **Code for reproduction** <!--A minimum code snippet required to reproduce the bug.",
+      "right_summary": "[Bug]: ax.hist density not auto-scaled when using histtype='step' ### Bug summary I need to plot a histogram of some data (generated by `numpy.save` in binary format) from my work using the `matplotlib.axes.Axes.hist` function. I noted that the histogram's density axis (when setting `density=True`) is not automatically adjusted to fit the whole histogram.",
+      "left_patch_files": [
+        "lib/matplotlib/axes/_axes.py"
+      ],
+      "right_patch_files": [
+        "lib/matplotlib/axes/_base.py"
+      ]
+    },
+    {
+      "left": "django__django-14580",
+      "right": "django__django-15380",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.68491,
+      "patch_sim": 0.756177,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.764244,
+      "left_summary": "Missing import statement in generated migration (NameError: name 'models' is not defined) Description I found a bug in Django's latest release: 3.2.4. Given the following contents of models.py: from django.db import models class MyField(models.TextField): pass class MyBaseModel(models.Model): class Meta: abstract = True class MyMixin: pass class MyModel(MyMixin, MyBaseModel): name = MyField(primary_key=True) The makemigrations command will generate the following migration file: # Generated by Django 3.2.4 on 2021-06-30 19:13 import app.models from django.db import migrations class Migration(migrations.Migration): initial = True dependencies = [ ] operations = [ migrations.CreateModel( name='\n[TRUNCATED]",
+      "right_summary": "Migration autodetector crashes when renaming a model and field. Description Migration autodetector crashes when renaming a model and field in a single step: $ python manage.py makemigrations Did you rename the test_one.MyModel model to MyModel2?",
+      "left_patch_files": [
+        "django/db/migrations/serializer.py"
+      ],
+      "right_patch_files": [
+        "django/db/migrations/autodetector.py"
+      ]
+    },
+    {
+      "left": "sphinx-doc__sphinx-9591",
+      "right": "sphinx-doc__sphinx-9698",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.665212,
+      "patch_sim": 0.773623,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.764215,
+      "left_summary": "Cross-references don't work in property's type annotations ### Describe the bug A documented type in property's type annotation does not get cross-referenced: ```py from typing import Optional class Point: \"\"\" A class representing a point. Attributes: x: Position X.",
+      "right_summary": "An index entry with parens was registered for `py:method` directive with `:property:` option ### Describe the bug An index entry with parens was registered for `py:method` directive with `:property:` option. It should not have parens.",
+      "left_patch_files": [
+        "sphinx/domains/python.py"
+      ],
+      "right_patch_files": [
+        "sphinx/domains/python.py"
+      ]
+    },
+    {
+      "left": "django__django-14855",
+      "right": "django__django-16139",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.685667,
+      "patch_sim": 0.753442,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.763316,
+      "left_summary": "Wrong URL generated by get_admin_url for readonly field in custom Admin Site Description When a model containing a ForeignKey field is viewed (or edited) in a custom Admin Site, and that ForeignKey field is listed in readonly_fields, the url generated for the link is /admin/... instead of /custom-admin/....",
+      "right_summary": "Accessing UserAdmin via to_field leads to link to PasswordResetForm being broken (404) Description (last modified by Simon Kern) Accessing the UserAdmin via another model's Admin that has a reference to User (with to_field set, e.g., to_field=\"uuid\") leads to the UserAdmin being accessed via an url that looks similar to this one: .../user/22222222-3333-4444-5555-666677778888/change/?_to_field=uuid However the underlying form looks like this: Code highlighting: class UserChangeForm(forms.ModelForm): password = ReadOnlyPasswordHashField( label=_(\"Password\"), help_text=_( \"Raw passwords are not stored, so there is no way to see this \" \"user’s password, but you can change the password using \" '<\n[TRUNCATED]",
+      "left_patch_files": [
+        "django/contrib/admin/helpers.py"
+      ],
+      "right_patch_files": [
+        "django/contrib/auth/forms.py"
+      ]
+    },
+    {
+      "left": "django__django-12308",
+      "right": "django__django-13512",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.681458,
+      "patch_sim": 0.915926,
+      "source_area_sim": 0.5,
+      "combined_sim": 0.75975,
+      "left_summary": "JSONField are not properly displayed in admin when they are readonly. Description JSONField values are displayed as dict when readonly in the admin.",
+      "right_summary": "Admin doesn't display properly unicode chars in JSONFields. Description (last modified by ZhaoQi99) >>> import json >>> print json.dumps('中国') \"\\u4e2d\\u56fd\" json.dumps use ASCII encoding by default when serializing Chinese.",
+      "left_patch_files": [
+        "django/contrib/admin/utils.py"
+      ],
+      "right_patch_files": [
+        "django/contrib/admin/utils.py",
+        "django/forms/fields.py"
+      ]
+    },
+    {
+      "left": "django__django-12125",
+      "right": "django__django-15380",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.669562,
+      "patch_sim": 0.747534,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.754215,
+      "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+      "right_summary": "Migration autodetector crashes when renaming a model and field. Description Migration autodetector crashes when renaming a model and field in a single step: $ python manage.py makemigrations Did you rename the test_one.MyModel model to MyModel2?",
+      "left_patch_files": [
+        "django/db/migrations/serializer.py"
+      ],
+      "right_patch_files": [
+        "django/db/migrations/autodetector.py"
+      ]
+    },
+    {
+      "left": "matplotlib__matplotlib-25311",
+      "right": "matplotlib__matplotlib-25332",
+      "repo": "matplotlib/matplotlib",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.704065,
+      "patch_sim": 0.712323,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.752171,
+      "left_summary": "[Bug]: Unable to pickle figure with draggable legend ### Bug summary I am unable to pickle figure with draggable legend. Same error comes for draggable annotations.",
+      "right_summary": "[Bug]: Unable to pickle figure with aligned labels ### Bug summary Unable to pickle figure after calling `align_labels()` ### Code for reproduction ```python import matplotlib.pyplot as plt import pickle fig = plt.figure() ax1 = fig.add_subplot(211) ax2 = fig.add_subplot(212) time=[0,1,2,3,4] speed=[40000,4300,4500,4700,4800] acc=[10,11,12,13,14] ax1.plot(time,speed) ax1.set_ylabel('speed') ax2.plot(time,acc) ax2.set_ylabel('acc') fig.align_labels() ##pickling works after removing this line pickle.dumps(fig) plt.show() ``` ### Actual outcome ``` align.py\", line 16 pickle.dumps(fig) TypeError: cannot pickle 'weakref.ReferenceType' object ``` ### Expected outcome Pickling successful ### Additi\n[TRUNCATED]",
+      "left_patch_files": [
+        "lib/matplotlib/offsetbox.py"
+      ],
+      "right_patch_files": [
+        "lib/matplotlib/cbook.py"
+      ]
+    },
+    {
+      "left": "django__django-12125",
+      "right": "django__django-13112",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_sim": 0.660754,
+      "patch_sim": 0.744852,
+      "source_area_sim": 1.0,
+      "combined_sim": 0.749485,
+      "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+      "right_summary": "makemigrations crashes for ForeignKey with mixed-case app name. Description When i run \"python3 manage.py migrate\" on Django 3.1b1 shows me that error (Please, note that the code works well in 3.0) ValueError: The field DJ_RegLogin.Content.category was declared with a lazy reference to 'dj_reglogin.category', but app 'dj_reglogin' isn't installed.",
+      "left_patch_files": [
+        "django/db/migrations/serializer.py"
+      ],
+      "right_patch_files": [
+        "django/db/models/fields/related.py"
+      ]
+    }
+  ]
+}

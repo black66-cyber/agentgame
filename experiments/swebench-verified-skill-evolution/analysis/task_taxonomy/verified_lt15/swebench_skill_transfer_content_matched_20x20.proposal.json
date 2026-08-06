@@ -1,0 +1,281 @@
+{
+  "schema_version": "swebench_content_matched_split_proposal_v1",
+  "selection_policy": {
+    "uses_only_original_swebench_fields": true,
+    "excluded_from_split_selection": [
+      "base_result",
+      "skill_result",
+      "tokens",
+      "agent_seconds",
+      "verifier_outcome"
+    ],
+    "min_family_size": 2,
+    "max_per_family_per_split": 3,
+    "target_train_count": 20,
+    "target_test_count": 20,
+    "note": "Review before running. This is a deterministic taxonomy-balanced draft, not an executed experiment manifest."
+  },
+  "train_instances": [
+    "django__django-11179",
+    "django__django-15569",
+    "django__django-12125",
+    "matplotlib__matplotlib-13989",
+    "matplotlib__matplotlib-23476",
+    "matplotlib__matplotlib-25332",
+    "django__django-14493",
+    "django__django-16255",
+    "django__django-12308",
+    "django__django-11880",
+    "django__django-14534",
+    "django__django-12193",
+    "django__django-15741",
+    "django__django-14787",
+    "django__django-13794",
+    "sphinx-doc__sphinx-9258",
+    "sphinx-doc__sphinx-9591",
+    "sphinx-doc__sphinx-7440",
+    "django__django-16139",
+    "django__django-15127"
+  ],
+  "test_instances": [
+    "django__django-12209",
+    "django__django-11299",
+    "django__django-13023",
+    "matplotlib__matplotlib-26113",
+    "matplotlib__matplotlib-24149",
+    "matplotlib__matplotlib-26208",
+    "django__django-11451",
+    "django__django-15467",
+    "django__django-14404",
+    "django__django-11163",
+    "django__django-14915",
+    "django__django-16569",
+    "django__django-16429",
+    "django__django-14089",
+    "django__django-10999",
+    "sphinx-doc__sphinx-9698",
+    "sphinx-doc__sphinx-7454",
+    "sphinx-doc__sphinx-7462",
+    "django__django-16899",
+    "django__django-11099"
+  ],
+  "pair_groups": [
+    {
+      "task_family_label": "django/django | django/db | type guard / invalid input handling | tests:tests",
+      "family_size": 29,
+      "proposed_train_instances": [
+        "django__django-11179",
+        "django__django-15569",
+        "django__django-12125",
+        "django__django-13109",
+        "django__django-14580",
+        "django__django-15851",
+        "django__django-11555",
+        "django__django-15930",
+        "django__django-15315",
+        "django__django-14765",
+        "django__django-11964",
+        "django__django-15499",
+        "django__django-15368",
+        "django__django-11239",
+        "django__django-14376"
+      ],
+      "proposed_test_instances": [
+        "django__django-12209",
+        "django__django-11299",
+        "django__django-13023",
+        "django__django-13406",
+        "django__django-15104",
+        "django__django-17087",
+        "django__django-15277",
+        "django__django-13112",
+        "django__django-16595",
+        "django__django-11820",
+        "django__django-13807",
+        "django__django-13363",
+        "django__django-16801",
+        "django__django-14315"
+      ],
+      "selected_train_instances": [
+        "django__django-11179",
+        "django__django-15569",
+        "django__django-12125"
+      ],
+      "selected_test_instances": [
+        "django__django-12209",
+        "django__django-11299",
+        "django__django-13023"
+      ]
+    },
+    {
+      "task_family_label": "matplotlib/matplotlib | lib/matplotlib | type guard / invalid input handling",
+      "family_size": 12,
+      "proposed_train_instances": [
+        "matplotlib__matplotlib-13989",
+        "matplotlib__matplotlib-23476",
+        "matplotlib__matplotlib-25332",
+        "matplotlib__matplotlib-22719",
+        "matplotlib__matplotlib-20859",
+        "matplotlib__matplotlib-25287"
+      ],
+      "proposed_test_instances": [
+        "matplotlib__matplotlib-26113",
+        "matplotlib__matplotlib-24149",
+        "matplotlib__matplotlib-26208",
+        "matplotlib__matplotlib-25311",
+        "matplotlib__matplotlib-25122",
+        "matplotlib__matplotlib-25479"
+      ],
+      "selected_train_instances": [
+        "matplotlib__matplotlib-13989",
+        "matplotlib__matplotlib-23476",
+        "matplotlib__matplotlib-25332"
+      ],
+      "selected_test_instances": [
+        "matplotlib__matplotlib-26113",
+        "matplotlib__matplotlib-24149",
+        "matplotlib__matplotlib-26208"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/contrib | type guard / invalid input handling | tests:tests",
+      "family_size": 10,
+      "proposed_train_instances": [
+        "django__django-14493",
+        "django__django-16255",
+        "django__django-12308",
+        "django__django-14855",
+        "django__django-13551"
+      ],
+      "proposed_test_instances": [
+        "django__django-11451",
+        "django__django-15467",
+        "django__django-14404",
+        "django__django-16100",
+        "django__django-13512"
+      ],
+      "selected_train_instances": [
+        "django__django-14493",
+        "django__django-16255",
+        "django__django-12308"
+      ],
+      "selected_test_instances": [
+        "django__django-11451",
+        "django__django-15467",
+        "django__django-14404"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/forms | type guard / invalid input handling | tests:tests",
+      "family_size": 10,
+      "proposed_train_instances": [
+        "django__django-11880",
+        "django__django-14534",
+        "django__django-12193",
+        "django__django-13933",
+        "django__django-12276"
+      ],
+      "proposed_test_instances": [
+        "django__django-11163",
+        "django__django-14915",
+        "django__django-16569",
+        "django__django-11433",
+        "django__django-14608"
+      ],
+      "selected_train_instances": [
+        "django__django-11880",
+        "django__django-14534",
+        "django__django-12193"
+      ],
+      "selected_test_instances": [
+        "django__django-11163",
+        "django__django-14915",
+        "django__django-16569"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/utils | type guard / invalid input handling | tests:tests",
+      "family_size": 7,
+      "proposed_train_instances": [
+        "django__django-15741",
+        "django__django-14787",
+        "django__django-13794",
+        "django__django-14792"
+      ],
+      "proposed_test_instances": [
+        "django__django-16429",
+        "django__django-14089",
+        "django__django-10999"
+      ],
+      "selected_train_instances": [
+        "django__django-15741",
+        "django__django-14787",
+        "django__django-13794"
+      ],
+      "selected_test_instances": [
+        "django__django-16429",
+        "django__django-14089",
+        "django__django-10999"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/domains | type guard / invalid input handling | tests:tests",
+      "family_size": 6,
+      "proposed_train_instances": [
+        "sphinx-doc__sphinx-9258",
+        "sphinx-doc__sphinx-9591",
+        "sphinx-doc__sphinx-7440"
+      ],
+      "proposed_test_instances": [
+        "sphinx-doc__sphinx-9698",
+        "sphinx-doc__sphinx-7454",
+        "sphinx-doc__sphinx-7462"
+      ],
+      "selected_train_instances": [
+        "sphinx-doc__sphinx-9258",
+        "sphinx-doc__sphinx-9591",
+        "sphinx-doc__sphinx-7440"
+      ],
+      "selected_test_instances": [
+        "sphinx-doc__sphinx-9698",
+        "sphinx-doc__sphinx-7454",
+        "sphinx-doc__sphinx-7462"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/contrib | string / formatting output behavior | tests:tests",
+      "family_size": 5,
+      "proposed_train_instances": [
+        "django__django-16139",
+        "django__django-15127",
+        "django__django-13741"
+      ],
+      "proposed_test_instances": [
+        "django__django-16899",
+        "django__django-11099"
+      ],
+      "selected_train_instances": [
+        "django__django-16139",
+        "django__django-15127"
+      ],
+      "selected_test_instances": [
+        "django__django-16899",
+        "django__django-11099"
+      ]
+    }
+  ],
+  "counts": {
+    "train": 20,
+    "test": 20,
+    "train_repos": {
+      "django/django": 14,
+      "matplotlib/matplotlib": 3,
+      "sphinx-doc/sphinx": 3
+    },
+    "test_repos": {
+      "django/django": 14,
+      "matplotlib/matplotlib": 3,
+      "sphinx-doc/sphinx": 3
+    }
+  }
+}

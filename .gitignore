@@ -15,3 +15,9 @@ experiments/**/results/
 experiments/**/cache/
 experiments/swebench-verified-skill-evolution/*.json
 gold.*.json
+
+# Experiment local checkouts and generated analysis caches
+experiments/**/external/
+experiments/liveclawbench-skill-evolution/
+experiments/**/analysis/**/embedding_cache.jsonl
+experiments/**/analysis/**/generated_manifest_validation.json

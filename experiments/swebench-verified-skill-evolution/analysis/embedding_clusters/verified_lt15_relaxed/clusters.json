@@ -1,0 +1,1473 @@
+{
+  "schema_version": "swebench_embedding_clusters_v1",
+  "model": "qwen3.7-text-embedding",
+  "cluster_count": 12,
+  "clusters": [
+    {
+      "cluster_id": "C01",
+      "size": 4,
+      "repo_counts": {
+        "django/django": 4
+      },
+      "difficulty_counts": {
+        "<15 min fix": 4
+      },
+      "source_areas": {
+        "django/db/": 4
+      },
+      "avg_combined_sim": 0.786714,
+      "avg_patch_sim": 0.847635,
+      "edge_count": 5,
+      "instances": [
+        "django__django-11239",
+        "django__django-14315",
+        "django__django-14376",
+        "django__django-15851"
+      ],
+      "top_edges": [
+        {
+          "left": "django__django-11239",
+          "right": "django__django-15851",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.711692,
+          "patch_sim": 0.857432,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.820521,
+          "left_summary": "Add support for postgresql client certificates and key to dbshell. Description This bug is very similar to the #28322 A common security procedure for DB access is to require mutual TLS for the DB connection.",
+          "right_summary": "dbshell additional parameters should be passed before dbname on PostgreSQL. Description psql expects all options to proceed the database name, if provided.",
+          "left_patch_files": [
+            "django/db/backends/postgresql/client.py"
+          ],
+          "right_patch_files": [
+            "django/db/backends/postgresql/client.py"
+          ]
+        },
+        {
+          "left": "django__django-14315",
+          "right": "django__django-15851",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.631963,
+          "patch_sim": 0.926269,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.819606,
+          "left_summary": "database client runshell doesn't respect os.environ values in some cases Description (last modified by Konstantin Alekseev) postgresql client returns empty dict instead of None for env as a result os.environ is not used and empty env passed to subprocess. Bug introduced in ​https://github.com/django/django/commit/bbe6fbb8768e8fb1aecb96d51c049d7ceaf802d3#diff-e98866ed4d445fbc94bb60bedffd5d8cf07af55dca6e8ffa4945931486efc3eeR23-R26 PR ​https://github.com/django/django/pull/14315",
+          "right_summary": "dbshell additional parameters should be passed before dbname on PostgreSQL. Description psql expects all options to proceed the database name, if provided.",
+          "left_patch_files": [
+            "django/db/backends/base/client.py",
+            "django/db/backends/postgresql/client.py"
+          ],
+          "right_patch_files": [
+            "django/db/backends/postgresql/client.py"
+          ]
+        },
+        {
+          "left": "django__django-11239",
+          "right": "django__django-14315",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.635872,
+          "patch_sim": 0.874418,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.797837,
+          "left_summary": "Add support for postgresql client certificates and key to dbshell. Description This bug is very similar to the #28322 A common security procedure for DB access is to require mutual TLS for the DB connection.",
+          "right_summary": "database client runshell doesn't respect os.environ values in some cases Description (last modified by Konstantin Alekseev) postgresql client returns empty dict instead of None for env as a result os.environ is not used and empty env passed to subprocess. Bug introduced in ​https://github.com/django/django/commit/bbe6fbb8768e8fb1aecb96d51c049d7ceaf802d3#diff-e98866ed4d445fbc94bb60bedffd5d8cf07af55dca6e8ffa4945931486efc3eeR23-R26 PR ​https://github.com/django/django/pull/14315",
+          "left_patch_files": [
+            "django/db/backends/postgresql/client.py"
+          ],
+          "right_patch_files": [
+            "django/db/backends/base/client.py",
+            "django/db/backends/postgresql/client.py"
+          ]
+        },
+        {
+          "left": "django__django-11239",
+          "right": "django__django-14376",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.639919,
+          "patch_sim": 0.767698,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.751432,
+          "left_summary": "Add support for postgresql client certificates and key to dbshell. Description This bug is very similar to the #28322 A common security procedure for DB access is to require mutual TLS for the DB connection.",
+          "right_summary": "MySQL backend uses deprecated \"db\" and \"passwd\" kwargs. Description The \"db\" and \"passwd\" usage can be seen at ​https://github.com/django/django/blob/ca9872905559026af82000e46cde6f7dedc897b6/django/db/backends/mysql/base.py#L202-L205 in main.",
+          "left_patch_files": [
+            "django/db/backends/postgresql/client.py"
+          ],
+          "right_patch_files": [
+            "django/db/backends/mysql/base.py",
+            "django/db/backends/mysql/client.py"
+          ]
+        },
+        {
+          "left": "django__django-14315",
+          "right": "django__django-14376",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.571536,
+          "patch_sim": 0.812357,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.744175,
+          "left_summary": "database client runshell doesn't respect os.environ values in some cases Description (last modified by Konstantin Alekseev) postgresql client returns empty dict instead of None for env as a result os.environ is not used and empty env passed to subprocess. Bug introduced in ​https://github.com/django/django/commit/bbe6fbb8768e8fb1aecb96d51c049d7ceaf802d3#diff-e98866ed4d445fbc94bb60bedffd5d8cf07af55dca6e8ffa4945931486efc3eeR23-R26 PR ​https://github.com/django/django/pull/14315",
+          "right_summary": "MySQL backend uses deprecated \"db\" and \"passwd\" kwargs. Description The \"db\" and \"passwd\" usage can be seen at ​https://github.com/django/django/blob/ca9872905559026af82000e46cde6f7dedc897b6/django/db/backends/mysql/base.py#L202-L205 in main.",
+          "left_patch_files": [
+            "django/db/backends/base/client.py",
+            "django/db/backends/postgresql/client.py"
+          ],
+          "right_patch_files": [
+            "django/db/backends/mysql/base.py",
+            "django/db/backends/mysql/client.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C02",
+      "size": 3,
+      "repo_counts": {
+        "sympy/sympy": 3
+      },
+      "difficulty_counts": {
+        "<15 min fix": 3
+      },
+      "source_areas": {
+        "sympy/core/": 3
+      },
+      "avg_combined_sim": 0.768767,
+      "avg_patch_sim": 0.825268,
+      "edge_count": 2,
+      "instances": [
+        "sympy__sympy-12096",
+        "sympy__sympy-13372",
+        "sympy__sympy-19637"
+      ],
+      "top_edges": [
+        {
+          "left": "sympy__sympy-12096",
+          "right": "sympy__sympy-13372",
+          "repo": "sympy/sympy",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.682527,
+          "patch_sim": 0.890328,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.823659,
+          "left_summary": "evalf does not call _imp_ recursively Example from https://stackoverflow.com/questions/41818842/why-cant-i-evaluate-a-composition-of-implemented-functions-in-sympy-at-a-point: ``` >>> from sympy.utilities.lambdify import implemented_function >>> f = implemented_function('f', lambda x: x ** 2) >>> g = implemented_function('g', lambda x: 2 * x) >>> print(f( 2 ).evalf()) 4.00000000000000 >>> print( g(2) .evalf()) 4.00000000000000 >>> print(f(g(2)).evalf()) f(g(2)) ``` The code for this is in `Function._eval_evalf`. It isn't calling evalf recursively on the return of `_imp_`.",
+          "right_summary": "UnboundLocalError in evalf ``` >>> Mul(x, Max(0, y), evaluate=False).evalf() x*Max(0, y) >>> Mul(Max(0, y), x, evaluate=False).evalf() Traceback (most recent call last): File \"./sympy/core/evalf.py\", line 1285, in evalf rf = evalf_table[x.func] KeyError: Max During handling of the above exception, another exception occurred: Traceback (most recent call last): File \"<stdin>\", line 1, in <module> File \"./sympy/core/evalf.py\", line 1394, in evalf result = evalf(self, prec + 4, options) File \"./sympy/core/evalf.py\", line 1286, in evalf r = rf(x, prec, options) File \"./sympy/core/evalf.py\", line 538, in evalf_mul arg = evalf(arg, prec, options) File \"./sympy/core/evalf.py\", line 1308, in evalf r \n[TRUNCATED]",
+          "left_patch_files": [
+            "sympy/core/function.py"
+          ],
+          "right_patch_files": [
+            "sympy/core/evalf.py"
+          ]
+        },
+        {
+          "left": "sympy__sympy-13372",
+          "right": "sympy__sympy-19637",
+          "repo": "sympy/sympy",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.554451,
+          "patch_sim": 0.760208,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.713874,
+          "left_summary": "UnboundLocalError in evalf ``` >>> Mul(x, Max(0, y), evaluate=False).evalf() x*Max(0, y) >>> Mul(Max(0, y), x, evaluate=False).evalf() Traceback (most recent call last): File \"./sympy/core/evalf.py\", line 1285, in evalf rf = evalf_table[x.func] KeyError: Max During handling of the above exception, another exception occurred: Traceback (most recent call last): File \"<stdin>\", line 1, in <module> File \"./sympy/core/evalf.py\", line 1394, in evalf result = evalf(self, prec + 4, options) File \"./sympy/core/evalf.py\", line 1286, in evalf r = rf(x, prec, options) File \"./sympy/core/evalf.py\", line 538, in evalf_mul arg = evalf(arg, prec, options) File \"./sympy/core/evalf.py\", line 1308, in evalf r \n[TRUNCATED]",
+          "right_summary": "kernS: 'kern' referenced before assignment from sympy.core.sympify import kernS text = \"(2*x)/(x-1)\" expr = kernS(text) // hit = kern in s // UnboundLocalError: local variable 'kern' referenced before assignment",
+          "left_patch_files": [
+            "sympy/core/evalf.py"
+          ],
+          "right_patch_files": [
+            "sympy/core/sympify.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C03",
+      "size": 9,
+      "repo_counts": {
+        "django/django": 9
+      },
+      "difficulty_counts": {
+        "<15 min fix": 9
+      },
+      "source_areas": {
+        "django/contrib/": 9,
+        "django/forms/": 1
+      },
+      "avg_combined_sim": 0.726761,
+      "avg_patch_sim": 0.749261,
+      "edge_count": 12,
+      "instances": [
+        "django__django-12308",
+        "django__django-13512",
+        "django__django-13551",
+        "django__django-13741",
+        "django__django-14752",
+        "django__django-14855",
+        "django__django-15467",
+        "django__django-16139",
+        "django__django-16899"
+      ],
+      "top_edges": [
+        {
+          "left": "django__django-13741",
+          "right": "django__django-16139",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.641033,
+          "patch_sim": 0.815961,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.773596,
+          "left_summary": "Set disabled prop on ReadOnlyPasswordHashField Description Currently the django.contrib.auth.forms.UserChangeForm defines a clean_password method that returns the initial password value to prevent (accidental) changes to the password value. It is also documented that custom forms for the User model need to define this method: ​https://docs.djangoproject.com/en/3.1/topics/auth/customizing/#a-full-example A while ago the forms.Field base class gained the ​disabled argument to: [disable] a form field using the disabled HTML attribute so that it won’t be editable by users.",
+          "right_summary": "Accessing UserAdmin via to_field leads to link to PasswordResetForm being broken (404) Description (last modified by Simon Kern) Accessing the UserAdmin via another model's Admin that has a reference to User (with to_field set, e.g., to_field=\"uuid\") leads to the UserAdmin being accessed via an url that looks similar to this one: .../user/22222222-3333-4444-5555-666677778888/change/?_to_field=uuid However the underlying form looks like this: Code highlighting: class UserChangeForm(forms.ModelForm): password = ReadOnlyPasswordHashField( label=_(\"Password\"), help_text=_( \"Raw passwords are not stored, so there is no way to see this \" \"user’s password, but you can change the password using \" '<\n[TRUNCATED]",
+          "left_patch_files": [
+            "django/contrib/auth/forms.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/auth/forms.py"
+          ]
+        },
+        {
+          "left": "django__django-14855",
+          "right": "django__django-16139",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.685667,
+          "patch_sim": 0.753442,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.763316,
+          "left_summary": "Wrong URL generated by get_admin_url for readonly field in custom Admin Site Description When a model containing a ForeignKey field is viewed (or edited) in a custom Admin Site, and that ForeignKey field is listed in readonly_fields, the url generated for the link is /admin/... instead of /custom-admin/....",
+          "right_summary": "Accessing UserAdmin via to_field leads to link to PasswordResetForm being broken (404) Description (last modified by Simon Kern) Accessing the UserAdmin via another model's Admin that has a reference to User (with to_field set, e.g., to_field=\"uuid\") leads to the UserAdmin being accessed via an url that looks similar to this one: .../user/22222222-3333-4444-5555-666677778888/change/?_to_field=uuid However the underlying form looks like this: Code highlighting: class UserChangeForm(forms.ModelForm): password = ReadOnlyPasswordHashField( label=_(\"Password\"), help_text=_( \"Raw passwords are not stored, so there is no way to see this \" \"user’s password, but you can change the password using \" '<\n[TRUNCATED]",
+          "left_patch_files": [
+            "django/contrib/admin/helpers.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/auth/forms.py"
+          ]
+        },
+        {
+          "left": "django__django-12308",
+          "right": "django__django-13512",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.681458,
+          "patch_sim": 0.915926,
+          "source_area_sim": 0.5,
+          "combined_sim": 0.75975,
+          "left_summary": "JSONField are not properly displayed in admin when they are readonly. Description JSONField values are displayed as dict when readonly in the admin.",
+          "right_summary": "Admin doesn't display properly unicode chars in JSONFields. Description (last modified by ZhaoQi99) >>> import json >>> print json.dumps('中国') \"\\u4e2d\\u56fd\" json.dumps use ASCII encoding by default when serializing Chinese.",
+          "left_patch_files": [
+            "django/contrib/admin/utils.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/admin/utils.py",
+            "django/forms/fields.py"
+          ]
+        },
+        {
+          "left": "django__django-14855",
+          "right": "django__django-15467",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.581943,
+          "patch_sim": 0.7541,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.722122,
+          "left_summary": "Wrong URL generated by get_admin_url for readonly field in custom Admin Site Description When a model containing a ForeignKey field is viewed (or edited) in a custom Admin Site, and that ForeignKey field is listed in readonly_fields, the url generated for the link is /admin/... instead of /custom-admin/....",
+          "right_summary": "ModelAdmin with defined radio_fields override empty_label Description ModelAdmin drops my \"empty_label\" and set \"default_empty_label\". For example: class MyModelAdmin(ModelAdmin): radio_fields = 'myfield', def formfield_for_foreignkey(self, db_field, *args, **kwargs): if db_field.name == 'myfield': kwargs['empty_label'] = \"I WANT TO SET MY OWN EMPTY LABEL\" return super().formfield_for_foreignkey(db_field, *args, **kwargs) You get never the \"I WANT TO SET MY OWN EMPTY LABEL\" How to fix it: In django\\contrib\\admin\\options.py, row 234: kwargs['empty_label'] = _('None') if db_field.blank else None Should be changed on: kwargs['empty_label'] = (kwargs.get('empty_label') or _('None')) if db_field.\n[TRUNCATED]",
+          "left_patch_files": [
+            "django/contrib/admin/helpers.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/admin/options.py"
+          ]
+        },
+        {
+          "left": "django__django-12308",
+          "right": "django__django-16899",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.607451,
+          "patch_sim": 0.726869,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.720071,
+          "left_summary": "JSONField are not properly displayed in admin when they are readonly. Description JSONField values are displayed as dict when readonly in the admin.",
+          "right_summary": "ModelAdmin: Error message for readonly_fields's check does not include the field name Description When subclassing a ModelAdmin, the current error message for the readonly_fields would indicate the index of the value at fault but it will not include the field's name (from the test suite): The value of 'readonly_fields[0]' is not a callable, an attribute of 'CityInline', or an attribute of 'admin_checks.City'. Other fields like list_editable, raw_id_fields, list_display, etc.",
+          "left_patch_files": [
+            "django/contrib/admin/utils.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/admin/checks.py"
+          ]
+        },
+        {
+          "left": "django__django-12308",
+          "right": "django__django-14752",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.589594,
+          "patch_sim": 0.738749,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.718275,
+          "left_summary": "JSONField are not properly displayed in admin when they are readonly. Description JSONField values are displayed as dict when readonly in the admin.",
+          "right_summary": "Refactor AutocompleteJsonView to support extra fields in autocomplete response Description (last modified by mrts) Adding data attributes to items in ordinary non-autocomplete foreign key fields that use forms.widgets.Select-based widgets is relatively easy. This enables powerful and dynamic admin site customizations where fields from related models are updated immediately when users change the selected item.",
+          "left_patch_files": [
+            "django/contrib/admin/utils.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/admin/views/autocomplete.py"
+          ]
+        },
+        {
+          "left": "django__django-15467",
+          "right": "django__django-16899",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.578304,
+          "patch_sim": 0.746517,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.717254,
+          "left_summary": "ModelAdmin with defined radio_fields override empty_label Description ModelAdmin drops my \"empty_label\" and set \"default_empty_label\". For example: class MyModelAdmin(ModelAdmin): radio_fields = 'myfield', def formfield_for_foreignkey(self, db_field, *args, **kwargs): if db_field.name == 'myfield': kwargs['empty_label'] = \"I WANT TO SET MY OWN EMPTY LABEL\" return super().formfield_for_foreignkey(db_field, *args, **kwargs) You get never the \"I WANT TO SET MY OWN EMPTY LABEL\" How to fix it: In django\\contrib\\admin\\options.py, row 234: kwargs['empty_label'] = _('None') if db_field.blank else None Should be changed on: kwargs['empty_label'] = (kwargs.get('empty_label') or _('None')) if db_field.\n[TRUNCATED]",
+          "right_summary": "ModelAdmin: Error message for readonly_fields's check does not include the field name Description When subclassing a ModelAdmin, the current error message for the readonly_fields would indicate the index of the value at fault but it will not include the field's name (from the test suite): The value of 'readonly_fields[0]' is not a callable, an attribute of 'CityInline', or an attribute of 'admin_checks.City'. Other fields like list_editable, raw_id_fields, list_display, etc.",
+          "left_patch_files": [
+            "django/contrib/admin/options.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/admin/checks.py"
+          ]
+        },
+        {
+          "left": "django__django-13551",
+          "right": "django__django-16139",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.655415,
+          "patch_sim": 0.677375,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.716985,
+          "left_summary": "Changing user's email could invalidate password reset tokens Description Sequence: Have account with email address foo@… Password reset request for that email (unused) foo@… account changes their email address Password reset email is used The password reset email's token should be rejected at that point, but in fact it is allowed. The fix is to add the user's email address into ​PasswordResetTokenGenerator._make_hash_value() Nothing forces a user to even have an email as per AbstractBaseUser.",
+          "right_summary": "Accessing UserAdmin via to_field leads to link to PasswordResetForm being broken (404) Description (last modified by Simon Kern) Accessing the UserAdmin via another model's Admin that has a reference to User (with to_field set, e.g., to_field=\"uuid\") leads to the UserAdmin being accessed via an url that looks similar to this one: .../user/22222222-3333-4444-5555-666677778888/change/?_to_field=uuid However the underlying form looks like this: Code highlighting: class UserChangeForm(forms.ModelForm): password = ReadOnlyPasswordHashField( label=_(\"Password\"), help_text=_( \"Raw passwords are not stored, so there is no way to see this \" \"user’s password, but you can change the password using \" '<\n[TRUNCATED]",
+          "left_patch_files": [
+            "django/contrib/auth/tokens.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/auth/forms.py"
+          ]
+        },
+        {
+          "left": "django__django-14855",
+          "right": "django__django-16899",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.603639,
+          "patch_sim": 0.721131,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.715965,
+          "left_summary": "Wrong URL generated by get_admin_url for readonly field in custom Admin Site Description When a model containing a ForeignKey field is viewed (or edited) in a custom Admin Site, and that ForeignKey field is listed in readonly_fields, the url generated for the link is /admin/... instead of /custom-admin/....",
+          "right_summary": "ModelAdmin: Error message for readonly_fields's check does not include the field name Description When subclassing a ModelAdmin, the current error message for the readonly_fields would indicate the index of the value at fault but it will not include the field's name (from the test suite): The value of 'readonly_fields[0]' is not a callable, an attribute of 'CityInline', or an attribute of 'admin_checks.City'. Other fields like list_editable, raw_id_fields, list_display, etc.",
+          "left_patch_files": [
+            "django/contrib/admin/helpers.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/admin/checks.py"
+          ]
+        },
+        {
+          "left": "django__django-12308",
+          "right": "django__django-14855",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.581159,
+          "patch_sim": 0.729386,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.710687,
+          "left_summary": "JSONField are not properly displayed in admin when they are readonly. Description JSONField values are displayed as dict when readonly in the admin.",
+          "right_summary": "Wrong URL generated by get_admin_url for readonly field in custom Admin Site Description When a model containing a ForeignKey field is viewed (or edited) in a custom Admin Site, and that ForeignKey field is listed in readonly_fields, the url generated for the link is /admin/... instead of /custom-admin/....",
+          "left_patch_files": [
+            "django/contrib/admin/utils.py"
+          ],
+          "right_patch_files": [
+            "django/contrib/admin/helpers.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C04",
+      "size": 41,
+      "repo_counts": {
+        "django/django": 41
+      },
+      "difficulty_counts": {
+        "<15 min fix": 41
+      },
+      "source_areas": {
+        "django/db/": 30,
+        "django/template/": 1,
+        "django/forms/": 10
+      },
+      "avg_combined_sim": 0.721359,
+      "avg_patch_sim": 0.745295,
+      "edge_count": 72,
+      "instances": [
+        "django__django-10880",
+        "django__django-11163",
+        "django__django-11179",
+        "django__django-11299",
+        "django__django-11433",
+        "django__django-11490",
+        "django__django-11555",
+        "django__django-11603",
+        "django__django-11820",
+        "django__django-11880",
+        "django__django-11951",
+        "django__django-11964",
+        "django__django-12125",
+        "django__django-12193",
+        "django__django-12209",
+        "django__django-12276",
+        "django__django-12304",
+        "django__django-13023",
+        "django__django-13109",
+        "django__django-13112",
+        "django__django-13406",
+        "django__django-13417",
+        "django__django-13807",
+        "django__django-13821",
+        "django__django-13933",
+        "django__django-14534",
+        "django__django-14580",
+        "django__django-14608",
+        "django__django-14915",
+        "django__django-14999",
+        "django__django-15104",
+        "django__django-15277",
+        "django__django-15315",
+        "django__django-15368",
+        "django__django-15380",
+        "django__django-15569",
+        "django__django-15863",
+        "django__django-15930",
+        "django__django-16569",
+        "django__django-16801",
+        "django__django-17087"
+      ],
+      "top_edges": [
+        {
+          "left": "django__django-15104",
+          "right": "django__django-15380",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.752258,
+          "patch_sim": 0.878701,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.846319,
+          "left_summary": "KeyError with migration autodetector and FK field with hardcoded reference Description Hi, I encountered this issue on an old Django project (probably 10 years old) with tons of models and probably a lot of questionable design decisions. The symptom is that running our test suite in verbose mode doesn't work: $ python manage.py test -v 2 Creating test database for alias 'default' ('test_project')...",
+          "right_summary": "Migration autodetector crashes when renaming a model and field. Description Migration autodetector crashes when renaming a model and field in a single step: $ python manage.py makemigrations Did you rename the test_one.MyModel model to MyModel2?",
+          "left_patch_files": [
+            "django/db/migrations/autodetector.py"
+          ],
+          "right_patch_files": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "left": "django__django-12125",
+          "right": "django__django-17087",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.684396,
+          "patch_sim": 0.930019,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.842267,
+          "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+          "right_summary": "Class methods from nested classes cannot be used as Field.default. Description (last modified by Mariusz Felisiak) Given the following model: class Profile(models.Model): class Capability(models.TextChoices): BASIC = (\"BASIC\", \"Basic\") PROFESSIONAL = (\"PROFESSIONAL\", \"Professional\") @classmethod def default(cls) -> list[str]: return [cls.BASIC] capabilities = ArrayField( models.CharField(choices=Capability.choices, max_length=30, blank=True), null=True, default=Capability.default ) The resulting migration contained the following: # ...",
+          "left_patch_files": [
+            "django/db/migrations/serializer.py"
+          ],
+          "right_patch_files": [
+            "django/db/migrations/serializer.py"
+          ]
+        },
+        {
+          "left": "django__django-12125",
+          "right": "django__django-14580",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.726796,
+          "patch_sim": 0.852559,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.82437,
+          "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+          "right_summary": "Missing import statement in generated migration (NameError: name 'models' is not defined) Description I found a bug in Django's latest release: 3.2.4. Given the following contents of models.py: from django.db import models class MyField(models.TextField): pass class MyBaseModel(models.Model): class Meta: abstract = True class MyMixin: pass class MyModel(MyMixin, MyBaseModel): name = MyField(primary_key=True) The makemigrations command will generate the following migration file: # Generated by Django 3.2.4 on 2021-06-30 19:13 import app.models from django.db import migrations class Migration(migrations.Migration): initial = True dependencies = [ ] operations = [ migrations.CreateModel( name='\n[TRUNCATED]",
+          "left_patch_files": [
+            "django/db/migrations/serializer.py"
+          ],
+          "right_patch_files": [
+            "django/db/migrations/serializer.py"
+          ]
+        },
+        {
+          "left": "django__django-11555",
+          "right": "django__django-11820",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.734053,
+          "patch_sim": 0.830895,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.817524,
+          "left_summary": "order_by() a parent model crash when Meta.ordering contains expressions. Description (last modified by Jonny Fuller) Hi friends, During testing I discovered a strange bug when using a query expression for ordering during multi-table inheritance.",
+          "right_summary": "models.E015 is raised when Meta.ordering contains \"pk\" of a related field. Description models.E015 is raised when Meta.ordering contains __pk of a related field, e.g.: test_app.SomeModel: (models.E015) 'ordering' refers to the nonexistent field, related field, or lookup 'option__pk'.",
+          "left_patch_files": [
+            "django/db/models/sql/compiler.py"
+          ],
+          "right_patch_files": [
+            "django/db/models/base.py"
+          ]
+        },
+        {
+          "left": "django__django-10880",
+          "right": "django__django-11603",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.627216,
+          "patch_sim": 0.895614,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.803913,
+          "left_summary": "Query syntax error with condition and distinct combination Description A Count annotation containing both a Case condition and a distinct=True param produces a query error on Django 2.2 (whatever the db backend). A space is missing at least (...",
+          "right_summary": "Add DISTINCT support for Avg and Sum aggregates. Description As an extension of #28658, aggregates should be supported for other general aggregates such as Avg and Sum.",
+          "left_patch_files": [
+            "django/db/models/aggregates.py"
+          ],
+          "right_patch_files": [
+            "django/db/models/aggregates.py"
+          ]
+        },
+        {
+          "left": "django__django-11555",
+          "right": "django__django-13417",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.654416,
+          "patch_sim": 0.832627,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.786449,
+          "left_summary": "order_by() a parent model crash when Meta.ordering contains expressions. Description (last modified by Jonny Fuller) Hi friends, During testing I discovered a strange bug when using a query expression for ordering during multi-table inheritance.",
+          "right_summary": "QuerySet.ordered property is incorrect for GROUP BY queries on models with Meta.ordering. Description Using the annotate function on a queryset doesn't keep the default ordering set in model's meta class.",
+          "left_patch_files": [
+            "django/db/models/sql/compiler.py"
+          ],
+          "right_patch_files": [
+            "django/db/models/query.py"
+          ]
+        },
+        {
+          "left": "django__django-13933",
+          "right": "django__django-14915",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.638542,
+          "patch_sim": 0.815789,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.772522,
+          "left_summary": "ModelChoiceField does not provide value of invalid choice when raising ValidationError Description (last modified by Aaron Wiegel) Compared with ChoiceField and others, ModelChoiceField does not show the value of the invalid choice when raising a validation error. Passing in parameters with the invalid value and modifying the default error message for the code invalid_choice should fix this.",
+          "right_summary": "ModelChoiceIteratorValue is not hashable. Description Recently I migrated from Django 3.0 to Django 3.1.",
+          "left_patch_files": [
+            "django/forms/models.py"
+          ],
+          "right_patch_files": [
+            "django/forms/models.py"
+          ]
+        },
+        {
+          "left": "django__django-11964",
+          "right": "django__django-12304",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.614963,
+          "patch_sim": 0.833057,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.770861,
+          "left_summary": "The value of a TextChoices/IntegerChoices field has a differing type Description If we create an instance of a model having a CharField or IntegerField with the keyword choices pointing to IntegerChoices or TextChoices, the value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value). For example, this model: from django.db import models from django.utils.translation import gettext_lazy as _ class MyChoice(models.TextChoices): FIRST_CHOICE = \"first\", _(\"The first choice, it is\") SECOND_CHOICE = \"second\", _(\"The second choice, it is\") class MyObject(models.Model): my_str_value = models.CharField(max_length=10, choices=MyChoice.choices) Then t\n[TRUNCATED]",
+          "right_summary": "Enumeration Types are not usable in templates. Description (last modified by Mariusz Felisiak) The new ​enumeration types are great but can't be used in Django templates due to their being callable.",
+          "left_patch_files": [
+            "django/db/models/enums.py"
+          ],
+          "right_patch_files": [
+            "django/db/models/enums.py"
+          ]
+        },
+        {
+          "left": "django__django-14580",
+          "right": "django__django-15380",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.68491,
+          "patch_sim": 0.756177,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.764244,
+          "left_summary": "Missing import statement in generated migration (NameError: name 'models' is not defined) Description I found a bug in Django's latest release: 3.2.4. Given the following contents of models.py: from django.db import models class MyField(models.TextField): pass class MyBaseModel(models.Model): class Meta: abstract = True class MyMixin: pass class MyModel(MyMixin, MyBaseModel): name = MyField(primary_key=True) The makemigrations command will generate the following migration file: # Generated by Django 3.2.4 on 2021-06-30 19:13 import app.models from django.db import migrations class Migration(migrations.Migration): initial = True dependencies = [ ] operations = [ migrations.CreateModel( name='\n[TRUNCATED]",
+          "right_summary": "Migration autodetector crashes when renaming a model and field. Description Migration autodetector crashes when renaming a model and field in a single step: $ python manage.py makemigrations Did you rename the test_one.MyModel model to MyModel2?",
+          "left_patch_files": [
+            "django/db/migrations/serializer.py"
+          ],
+          "right_patch_files": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "left": "django__django-14999",
+          "right": "django__django-15380",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.578815,
+          "patch_sim": 0.834935,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.757247,
+          "left_summary": "RenameModel with db_table should be a noop. Description A RenameModel operation that already has db_table defined must be a noop.",
+          "right_summary": "Migration autodetector crashes when renaming a model and field. Description Migration autodetector crashes when renaming a model and field in a single step: $ python manage.py makemigrations Did you rename the test_one.MyModel model to MyModel2?",
+          "left_patch_files": [
+            "django/db/migrations/operations/models.py"
+          ],
+          "right_patch_files": [
+            "django/db/migrations/autodetector.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C05",
+      "size": 6,
+      "repo_counts": {
+        "matplotlib/matplotlib": 6
+      },
+      "difficulty_counts": {
+        "<15 min fix": 6
+      },
+      "source_areas": {
+        "lib/matplotlib/": 6
+      },
+      "avg_combined_sim": 0.719248,
+      "avg_patch_sim": 0.723642,
+      "edge_count": 5,
+      "instances": [
+        "matplotlib__matplotlib-13989",
+        "matplotlib__matplotlib-20676",
+        "matplotlib__matplotlib-22719",
+        "matplotlib__matplotlib-24149",
+        "matplotlib__matplotlib-24177",
+        "matplotlib__matplotlib-26208"
+      ],
+      "top_edges": [
+        {
+          "left": "matplotlib__matplotlib-13989",
+          "right": "matplotlib__matplotlib-24177",
+          "repo": "matplotlib/matplotlib",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.754694,
+          "patch_sim": 0.721812,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.776693,
+          "left_summary": "hist() no longer respects range=... when density=True <!--To help us understand and resolve your issue, please fill out the form to the best of your ability.--> <!--You can feel free to delete the sections that do not apply.--> ### Bug report **Bug summary** <!--A short 1-2 sentences that succinctly describes the bug--> **Code for reproduction** <!--A minimum code snippet required to reproduce the bug.",
+          "right_summary": "[Bug]: ax.hist density not auto-scaled when using histtype='step' ### Bug summary I need to plot a histogram of some data (generated by `numpy.save` in binary format) from my work using the `matplotlib.axes.Axes.hist` function. I noted that the histogram's density axis (when setting `density=True`) is not automatically adjusted to fit the whole histogram.",
+          "left_patch_files": [
+            "lib/matplotlib/axes/_axes.py"
+          ],
+          "right_patch_files": [
+            "lib/matplotlib/axes/_base.py"
+          ]
+        },
+        {
+          "left": "matplotlib__matplotlib-20676",
+          "right": "matplotlib__matplotlib-26208",
+          "repo": "matplotlib/matplotlib",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.603935,
+          "patch_sim": 0.740915,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.724986,
+          "left_summary": "interactive SpanSelector incorrectly forces axes limits to include 0 <!--To help us understand and resolve your issue, please fill out the form to the best of your ability.--> <!--You can feel free to delete the sections that do not apply.--> ### Bug report **Bug summary** **Code for reproduction** <!--A minimum code snippet required to reproduce the bug. Please make sure to minimize the number of dependencies required, and provide any necessary plotted data.",
+          "right_summary": "[Bug]: dataLims get replaced by inf for charts with twinx if ax1 is a stackplot ### Bug summary Bringing this over from Discourse https://discourse.matplotlib.org/t/datalims-get-replaced-by-inf-for-charts-with-twinx-if-ax1-is-a-stackplot/23887. In Matplotlib 3.4.0 and later versions, when using twin x-axis (two-y-axis charts), the data limits (dataLims) of the first axis (ax1) get changed to ±inf when plotting a stackplot on the second axis (ax2), which is unexpected.",
+          "left_patch_files": [
+            "lib/matplotlib/widgets.py"
+          ],
+          "right_patch_files": [
+            "lib/matplotlib/axes/_base.py"
+          ]
+        },
+        {
+          "left": "matplotlib__matplotlib-24149",
+          "right": "matplotlib__matplotlib-24177",
+          "repo": "matplotlib/matplotlib",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.565418,
+          "patch_sim": 0.740509,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.709396,
+          "left_summary": "[Bug]: ax.bar raises for all-nan data on matplotlib 3.6.1 ### Bug summary `ax.bar` raises an exception in 3.6.1 when passed only nan data. This irrevocably breaks seaborn's histogram function (which draws and then removes a \"phantom\" bar to trip the color cycle).",
+          "right_summary": "[Bug]: ax.hist density not auto-scaled when using histtype='step' ### Bug summary I need to plot a histogram of some data (generated by `numpy.save` in binary format) from my work using the `matplotlib.axes.Axes.hist` function. I noted that the histogram's density axis (when setting `density=True`) is not automatically adjusted to fit the whole histogram.",
+          "left_patch_files": [
+            "lib/matplotlib/axes/_axes.py"
+          ],
+          "right_patch_files": [
+            "lib/matplotlib/axes/_base.py"
+          ]
+        },
+        {
+          "left": "matplotlib__matplotlib-22719",
+          "right": "matplotlib__matplotlib-24149",
+          "repo": "matplotlib/matplotlib",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.568959,
+          "patch_sim": 0.70647,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.695495,
+          "left_summary": "[Bug]: Confusing deprecation warning when empty data passed to axis with category units ### Bug summary I'm seeing a `MatplotlibDeprecationWarning` when using calling axes methods on empty data structures for axes that are using string unit converters. I think this is either a false alarm or a non-actionable warning.",
+          "right_summary": "[Bug]: ax.bar raises for all-nan data on matplotlib 3.6.1 ### Bug summary `ax.bar` raises an exception in 3.6.1 when passed only nan data. This irrevocably breaks seaborn's histogram function (which draws and then removes a \"phantom\" bar to trip the color cycle).",
+          "left_patch_files": [
+            "lib/matplotlib/category.py"
+          ],
+          "right_patch_files": [
+            "lib/matplotlib/axes/_axes.py"
+          ]
+        },
+        {
+          "left": "matplotlib__matplotlib-24177",
+          "right": "matplotlib__matplotlib-26208",
+          "repo": "matplotlib/matplotlib",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.552113,
+          "patch_sim": 0.708503,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.689671,
+          "left_summary": "[Bug]: ax.hist density not auto-scaled when using histtype='step' ### Bug summary I need to plot a histogram of some data (generated by `numpy.save` in binary format) from my work using the `matplotlib.axes.Axes.hist` function. I noted that the histogram's density axis (when setting `density=True`) is not automatically adjusted to fit the whole histogram.",
+          "right_summary": "[Bug]: dataLims get replaced by inf for charts with twinx if ax1 is a stackplot ### Bug summary Bringing this over from Discourse https://discourse.matplotlib.org/t/datalims-get-replaced-by-inf-for-charts-with-twinx-if-ax1-is-a-stackplot/23887. In Matplotlib 3.4.0 and later versions, when using twin x-axis (two-y-axis charts), the data limits (dataLims) of the first axis (ax1) get changed to ±inf when plotting a stackplot on the second axis (ax2), which is unexpected.",
+          "left_patch_files": [
+            "lib/matplotlib/axes/_base.py"
+          ],
+          "right_patch_files": [
+            "lib/matplotlib/axes/_base.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C06",
+      "size": 4,
+      "repo_counts": {
+        "sympy/sympy": 4
+      },
+      "difficulty_counts": {
+        "<15 min fix": 4
+      },
+      "source_areas": {
+        "sympy/printing/": 4
+      },
+      "avg_combined_sim": 0.715983,
+      "avg_patch_sim": 0.737758,
+      "edge_count": 3,
+      "instances": [
+        "sympy__sympy-15345",
+        "sympy__sympy-16766",
+        "sympy__sympy-18763",
+        "sympy__sympy-20916"
+      ],
+      "top_edges": [
+        {
+          "left": "sympy__sympy-18763",
+          "right": "sympy__sympy-20916",
+          "repo": "sympy/sympy",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.616073,
+          "patch_sim": 0.767938,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.742001,
+          "left_summary": "Incorrect parenthesizing of Subs Here is an example. ```python >>> from sympy import Subs >>> from sympy.abc import x,y >>> 3*Subs(-x+y, (x,),(1,)) ``` LaTeX printing of this gives: ```python '3 \\\\left.",
+          "right_summary": "pprint unicode does not format subscripts on Greek letters Good: [ -t₀⋅w₀ -t₁⋅w₀ -t₂⋅w₀] Bad: [ -t₀⋅ω0 -t₁⋅ω0 -t₂⋅ω0]",
+          "left_patch_files": [
+            "sympy/printing/latex.py"
+          ],
+          "right_patch_files": [
+            "sympy/printing/conventions.py"
+          ]
+        },
+        {
+          "left": "sympy__sympy-15345",
+          "right": "sympy__sympy-18763",
+          "repo": "sympy/sympy",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.587667,
+          "patch_sim": 0.773187,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.733001,
+          "left_summary": "mathematica_code gives wrong output with Max If I run the code ``` x = symbols('x') mathematica_code(Max(x,2)) ``` then I would expect the output `'Max[x,2]'` which is valid Mathematica code but instead I get `'Max(2, x)'` which is not valid Mathematica code.",
+          "right_summary": "Incorrect parenthesizing of Subs Here is an example. ```python >>> from sympy import Subs >>> from sympy.abc import x,y >>> 3*Subs(-x+y, (x,),(1,)) ``` LaTeX printing of this gives: ```python '3 \\\\left.",
+          "left_patch_files": [
+            "sympy/printing/mathematica.py"
+          ],
+          "right_patch_files": [
+            "sympy/printing/latex.py"
+          ]
+        },
+        {
+          "left": "sympy__sympy-16766",
+          "right": "sympy__sympy-20916",
+          "repo": "sympy/sympy",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.551202,
+          "patch_sim": 0.672149,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.672948,
+          "left_summary": "PythonCodePrinter doesn't support Indexed I use `lambdify()` to generate some functions and save the code for further use. But the generated code for `Indexed` operation has some warnings which can be confirmed by following code; ``` from sympy import * p = IndexedBase(\"p\") pycode(p[0]) ``` the output is ``` # Not supported in Python: # Indexed p[0] ``` We should add following method to `PythonCodePrinter`: ``` def _print_Indexed(self, expr): base, *index = expr.args return \"{}[{}]\".format(str(base), \", \".join([self._print(ind) for ind in index])) ```",
+          "right_summary": "pprint unicode does not format subscripts on Greek letters Good: [ -t₀⋅w₀ -t₁⋅w₀ -t₂⋅w₀] Bad: [ -t₀⋅ω0 -t₁⋅ω0 -t₂⋅ω0]",
+          "left_patch_files": [
+            "sympy/printing/pycode.py"
+          ],
+          "right_patch_files": [
+            "sympy/printing/conventions.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C07",
+      "size": 4,
+      "repo_counts": {
+        "matplotlib/matplotlib": 4
+      },
+      "difficulty_counts": {
+        "<15 min fix": 4
+      },
+      "source_areas": {
+        "lib/matplotlib/": 4
+      },
+      "avg_combined_sim": 0.711692,
+      "avg_patch_sim": 0.702815,
+      "edge_count": 4,
+      "instances": [
+        "matplotlib__matplotlib-23476",
+        "matplotlib__matplotlib-24570",
+        "matplotlib__matplotlib-25311",
+        "matplotlib__matplotlib-25332"
+      ],
+      "top_edges": [
+        {
+          "left": "matplotlib__matplotlib-25311",
+          "right": "matplotlib__matplotlib-25332",
+          "repo": "matplotlib/matplotlib",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.704065,
+          "patch_sim": 0.712323,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.752171,
+          "left_summary": "[Bug]: Unable to pickle figure with draggable legend ### Bug summary I am unable to pickle figure with draggable legend. Same error comes for draggable annotations.",
+          "right_summary": "[Bug]: Unable to pickle figure with aligned labels ### Bug summary Unable to pickle figure after calling `align_labels()` ### Code for reproduction ```python import matplotlib.pyplot as plt import pickle fig = plt.figure() ax1 = fig.add_subplot(211) ax2 = fig.add_subplot(212) time=[0,1,2,3,4] speed=[40000,4300,4500,4700,4800] acc=[10,11,12,13,14] ax1.plot(time,speed) ax1.set_ylabel('speed') ax2.plot(time,acc) ax2.set_ylabel('acc') fig.align_labels() ##pickling works after removing this line pickle.dumps(fig) plt.show() ``` ### Actual outcome ``` align.py\", line 16 pickle.dumps(fig) TypeError: cannot pickle 'weakref.ReferenceType' object ``` ### Expected outcome Pickling successful ### Additi\n[TRUNCATED]",
+          "left_patch_files": [
+            "lib/matplotlib/offsetbox.py"
+          ],
+          "right_patch_files": [
+            "lib/matplotlib/cbook.py"
+          ]
+        },
+        {
+          "left": "matplotlib__matplotlib-23476",
+          "right": "matplotlib__matplotlib-25311",
+          "repo": "matplotlib/matplotlib",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.601529,
+          "patch_sim": 0.730952,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.71954,
+          "left_summary": "[Bug]: DPI of a figure is doubled after unpickling on M1 Mac ### Bug summary When a figure is unpickled, it's dpi is doubled. This behaviour happens every time and if done in a loop it can cause an `OverflowError`.",
+          "right_summary": "[Bug]: Unable to pickle figure with draggable legend ### Bug summary I am unable to pickle figure with draggable legend. Same error comes for draggable annotations.",
+          "left_patch_files": [
+            "lib/matplotlib/figure.py"
+          ],
+          "right_patch_files": [
+            "lib/matplotlib/offsetbox.py"
+          ]
+        },
+        {
+          "left": "matplotlib__matplotlib-23476",
+          "right": "matplotlib__matplotlib-25332",
+          "repo": "matplotlib/matplotlib",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.567298,
+          "patch_sim": 0.747481,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.713286,
+          "left_summary": "[Bug]: DPI of a figure is doubled after unpickling on M1 Mac ### Bug summary When a figure is unpickled, it's dpi is doubled. This behaviour happens every time and if done in a loop it can cause an `OverflowError`.",
+          "right_summary": "[Bug]: Unable to pickle figure with aligned labels ### Bug summary Unable to pickle figure after calling `align_labels()` ### Code for reproduction ```python import matplotlib.pyplot as plt import pickle fig = plt.figure() ax1 = fig.add_subplot(211) ax2 = fig.add_subplot(212) time=[0,1,2,3,4] speed=[40000,4300,4500,4700,4800] acc=[10,11,12,13,14] ax1.plot(time,speed) ax1.set_ylabel('speed') ax2.plot(time,acc) ax2.set_ylabel('acc') fig.align_labels() ##pickling works after removing this line pickle.dumps(fig) plt.show() ``` ### Actual outcome ``` align.py\", line 16 pickle.dumps(fig) TypeError: cannot pickle 'weakref.ReferenceType' object ``` ### Expected outcome Pickling successful ### Additi\n[TRUNCATED]",
+          "left_patch_files": [
+            "lib/matplotlib/figure.py"
+          ],
+          "right_patch_files": [
+            "lib/matplotlib/cbook.py"
+          ]
+        },
+        {
+          "left": "matplotlib__matplotlib-24570",
+          "right": "matplotlib__matplotlib-25332",
+          "repo": "matplotlib/matplotlib",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.581356,
+          "patch_sim": 0.620504,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.661769,
+          "left_summary": "[Bug]: `align` in `HPacker` is reversed ### Bug summary For the `align` parameter in `HPacker`, the options `top` and `bottom` seems reversed ### Code for reproduction ```python import matplotlib.pyplot as plt from matplotlib.offsetbox import DrawingArea, HPacker, VPacker, AnchoredOffsetbox, TextArea from matplotlib.patches import Rectangle da1 = DrawingArea(10, 20) rect1 = Rectangle((0, 0), 10, 20) da1.add_artist(rect1) da2 = DrawingArea(10, 30) rect2 = Rectangle((0, 0), 10, 30) da2.add_artist(rect2) align = \"bottom\" pack = HPacker(children=[da1, da2], pad=10, sep=10, align=align) title = TextArea(f\"align='{align}'\") pack = VPacker(children=[title, pack], sep=10, pad=10, align=\"center\") box\n[TRUNCATED]",
+          "right_summary": "[Bug]: Unable to pickle figure with aligned labels ### Bug summary Unable to pickle figure after calling `align_labels()` ### Code for reproduction ```python import matplotlib.pyplot as plt import pickle fig = plt.figure() ax1 = fig.add_subplot(211) ax2 = fig.add_subplot(212) time=[0,1,2,3,4] speed=[40000,4300,4500,4700,4800] acc=[10,11,12,13,14] ax1.plot(time,speed) ax1.set_ylabel('speed') ax2.plot(time,acc) ax2.set_ylabel('acc') fig.align_labels() ##pickling works after removing this line pickle.dumps(fig) plt.show() ``` ### Actual outcome ``` align.py\", line 16 pickle.dumps(fig) TypeError: cannot pickle 'weakref.ReferenceType' object ``` ### Expected outcome Pickling successful ### Additi\n[TRUNCATED]",
+          "left_patch_files": [
+            "lib/matplotlib/offsetbox.py"
+          ],
+          "right_patch_files": [
+            "lib/matplotlib/cbook.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C08",
+      "size": 8,
+      "repo_counts": {
+        "sphinx-doc/sphinx": 8
+      },
+      "difficulty_counts": {
+        "<15 min fix": 8
+      },
+      "source_areas": {
+        "sphinx/ext/": 3,
+        "sphinx/domains/": 4,
+        "sphinx/pycode/": 2
+      },
+      "avg_combined_sim": 0.710781,
+      "avg_patch_sim": 0.798752,
+      "edge_count": 9,
+      "instances": [
+        "sphinx-doc__sphinx-10449",
+        "sphinx-doc__sphinx-7454",
+        "sphinx-doc__sphinx-7462",
+        "sphinx-doc__sphinx-7889",
+        "sphinx-doc__sphinx-8459",
+        "sphinx-doc__sphinx-9367",
+        "sphinx-doc__sphinx-9591",
+        "sphinx-doc__sphinx-9698"
+      ],
+      "top_edges": [
+        {
+          "left": "sphinx-doc__sphinx-10449",
+          "right": "sphinx-doc__sphinx-8459",
+          "repo": "sphinx-doc/sphinx",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.683804,
+          "patch_sim": 0.849889,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.805971,
+          "left_summary": "`autodoc_typehints = \"description\"` causes autoclass to put a return type ### Describe the bug Using the `autodoc_typehints = \"description\"` option causes Sphinx's `autoclass` to include the class's \"return type\" for code such as this: ```py class Square: \"\"\"A class representing a square figure.\"\"\" def __init__(self, width: int, height: int) -> None: self.width = width self.height = height ``` ### How to Reproduce <details> <summary>Old repro, the repository no longer exists</summary> ``` $ git clone https://github.com/jack1142/sphinx-issue-9575 $ cd sphinx-issue-9575 $ pip install sphinx $ cd docs $ make html $ # open _build/html/index.html and see the issue ``` </details> 1. Create a folde\n[TRUNCATED]",
+          "right_summary": "autodoc_type_aliases doesn't work when autodoc_typehints is set to \"description\" **Describe the bug** autodoc_type_aliases doesn't work when autodoc_typehints is set to \"description\". **To Reproduce** types.py ```python from __future__ import annotations from typing import Any, Dict JSONObject = Dict[str, Any] def sphinx_doc(data: JSONObject) -> JSONObject: \"\"\"Does it work.",
+          "left_patch_files": [
+            "sphinx/ext/autodoc/typehints.py"
+          ],
+          "right_patch_files": [
+            "sphinx/ext/autodoc/typehints.py"
+          ]
+        },
+        {
+          "left": "sphinx-doc__sphinx-9591",
+          "right": "sphinx-doc__sphinx-9698",
+          "repo": "sphinx-doc/sphinx",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.665212,
+          "patch_sim": 0.773623,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.764215,
+          "left_summary": "Cross-references don't work in property's type annotations ### Describe the bug A documented type in property's type annotation does not get cross-referenced: ```py from typing import Optional class Point: \"\"\" A class representing a point. Attributes: x: Position X.",
+          "right_summary": "An index entry with parens was registered for `py:method` directive with `:property:` option ### Describe the bug An index entry with parens was registered for `py:method` directive with `:property:` option. It should not have parens.",
+          "left_patch_files": [
+            "sphinx/domains/python.py"
+          ],
+          "right_patch_files": [
+            "sphinx/domains/python.py"
+          ]
+        },
+        {
+          "left": "sphinx-doc__sphinx-7454",
+          "right": "sphinx-doc__sphinx-9591",
+          "repo": "sphinx-doc/sphinx",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.579797,
+          "patch_sim": 0.839897,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.759872,
+          "left_summary": "Inconsistent handling of None by `autodoc_typehints` **Describe the bug** With `autodoc_typehints='description'`, a function that returns `None` generates a clickable link to [None's documentation](https://docs.python.org/3/library/constants.html#None). With `autodoc_typehints='signature'`, the `None` in the signature is not clickable.",
+          "right_summary": "Cross-references don't work in property's type annotations ### Describe the bug A documented type in property's type annotation does not get cross-referenced: ```py from typing import Optional class Point: \"\"\" A class representing a point. Attributes: x: Position X.",
+          "left_patch_files": [
+            "sphinx/domains/python.py"
+          ],
+          "right_patch_files": [
+            "sphinx/domains/python.py"
+          ]
+        },
+        {
+          "left": "sphinx-doc__sphinx-7462",
+          "right": "sphinx-doc__sphinx-9367",
+          "repo": "sphinx-doc/sphinx",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.608644,
+          "patch_sim": 0.917154,
+          "source_area_sim": 0.5,
+          "combined_sim": 0.731177,
+          "left_summary": "`IndexError: pop from empty list` for empty tuple type annotation **Describe the bug** Following notation for empty tuple from [this mypy issue](https://github.com/python/mypy/issues/4211) like ```python from typing import Tuple def foo() -> Tuple[()]: \"\"\"Sample text.\"\"\" return () ``` I get ```bash File \"\\path\\to\\site-packages\\sphinx\\domains\\python.py\", line 112, in unparse result.pop() IndexError: pop from empty list ``` **To Reproduce** Steps to reproduce the behavior: 1. Write contents of snippet to module and set it to be explorable by sphinx.",
+          "right_summary": "1-element tuple rendered incorrectly **Describe the bug** This is a followup to #7964 which has been addressed in #8265. However the special case of a 1-element tuple is still not handled correctly.",
+          "left_patch_files": [
+            "sphinx/domains/python.py",
+            "sphinx/pycode/ast.py"
+          ],
+          "right_patch_files": [
+            "sphinx/pycode/ast.py"
+          ]
+        },
+        {
+          "left": "sphinx-doc__sphinx-7889",
+          "right": "sphinx-doc__sphinx-8459",
+          "repo": "sphinx-doc/sphinx",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.614645,
+          "patch_sim": 0.732437,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.725454,
+          "left_summary": "Autodoc extension's mock file throws TypeError for generic-typed classes. **Describe the bug** When building the docs for a generically-typed class, a TypeError is thrown as Autodoc's `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`.",
+          "right_summary": "autodoc_type_aliases doesn't work when autodoc_typehints is set to \"description\" **Describe the bug** autodoc_type_aliases doesn't work when autodoc_typehints is set to \"description\". **To Reproduce** types.py ```python from __future__ import annotations from typing import Any, Dict JSONObject = Dict[str, Any] def sphinx_doc(data: JSONObject) -> JSONObject: \"\"\"Does it work.",
+          "left_patch_files": [
+            "sphinx/ext/autodoc/mock.py"
+          ],
+          "right_patch_files": [
+            "sphinx/ext/autodoc/typehints.py"
+          ]
+        },
+        {
+          "left": "sphinx-doc__sphinx-10449",
+          "right": "sphinx-doc__sphinx-7889",
+          "repo": "sphinx-doc/sphinx",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.598054,
+          "patch_sim": 0.716298,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.711555,
+          "left_summary": "`autodoc_typehints = \"description\"` causes autoclass to put a return type ### Describe the bug Using the `autodoc_typehints = \"description\"` option causes Sphinx's `autoclass` to include the class's \"return type\" for code such as this: ```py class Square: \"\"\"A class representing a square figure.\"\"\" def __init__(self, width: int, height: int) -> None: self.width = width self.height = height ``` ### How to Reproduce <details> <summary>Old repro, the repository no longer exists</summary> ``` $ git clone https://github.com/jack1142/sphinx-issue-9575 $ cd sphinx-issue-9575 $ pip install sphinx $ cd docs $ make html $ # open _build/html/index.html and see the issue ``` </details> 1. Create a folde\n[TRUNCATED]",
+          "right_summary": "Autodoc extension's mock file throws TypeError for generic-typed classes. **Describe the bug** When building the docs for a generically-typed class, a TypeError is thrown as Autodoc's `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`.",
+          "left_patch_files": [
+            "sphinx/ext/autodoc/typehints.py"
+          ],
+          "right_patch_files": [
+            "sphinx/ext/autodoc/mock.py"
+          ]
+        },
+        {
+          "left": "sphinx-doc__sphinx-7454",
+          "right": "sphinx-doc__sphinx-7462",
+          "repo": "sphinx-doc/sphinx",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.586417,
+          "patch_sim": 0.734248,
+          "source_area_sim": 0.5,
+          "combined_sim": 0.639979,
+          "left_summary": "Inconsistent handling of None by `autodoc_typehints` **Describe the bug** With `autodoc_typehints='description'`, a function that returns `None` generates a clickable link to [None's documentation](https://docs.python.org/3/library/constants.html#None). With `autodoc_typehints='signature'`, the `None` in the signature is not clickable.",
+          "right_summary": "`IndexError: pop from empty list` for empty tuple type annotation **Describe the bug** Following notation for empty tuple from [this mypy issue](https://github.com/python/mypy/issues/4211) like ```python from typing import Tuple def foo() -> Tuple[()]: \"\"\"Sample text.\"\"\" return () ``` I get ```bash File \"\\path\\to\\site-packages\\sphinx\\domains\\python.py\", line 112, in unparse result.pop() IndexError: pop from empty list ``` **To Reproduce** Steps to reproduce the behavior: 1. Write contents of snippet to module and set it to be explorable by sphinx.",
+          "left_patch_files": [
+            "sphinx/domains/python.py"
+          ],
+          "right_patch_files": [
+            "sphinx/domains/python.py",
+            "sphinx/pycode/ast.py"
+          ]
+        },
+        {
+          "left": "sphinx-doc__sphinx-10449",
+          "right": "sphinx-doc__sphinx-9591",
+          "repo": "sphinx-doc/sphinx",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.637587,
+          "patch_sim": 0.835912,
+          "source_area_sim": 0.0,
+          "combined_sim": 0.631195,
+          "left_summary": "`autodoc_typehints = \"description\"` causes autoclass to put a return type ### Describe the bug Using the `autodoc_typehints = \"description\"` option causes Sphinx's `autoclass` to include the class's \"return type\" for code such as this: ```py class Square: \"\"\"A class representing a square figure.\"\"\" def __init__(self, width: int, height: int) -> None: self.width = width self.height = height ``` ### How to Reproduce <details> <summary>Old repro, the repository no longer exists</summary> ``` $ git clone https://github.com/jack1142/sphinx-issue-9575 $ cd sphinx-issue-9575 $ pip install sphinx $ cd docs $ make html $ # open _build/html/index.html and see the issue ``` </details> 1. Create a folde\n[TRUNCATED]",
+          "right_summary": "Cross-references don't work in property's type annotations ### Describe the bug A documented type in property's type annotation does not get cross-referenced: ```py from typing import Optional class Point: \"\"\" A class representing a point. Attributes: x: Position X.",
+          "left_patch_files": [
+            "sphinx/ext/autodoc/typehints.py"
+          ],
+          "right_patch_files": [
+            "sphinx/domains/python.py"
+          ]
+        },
+        {
+          "left": "sphinx-doc__sphinx-10449",
+          "right": "sphinx-doc__sphinx-7454",
+          "repo": "sphinx-doc/sphinx",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.681059,
+          "patch_sim": 0.789314,
+          "source_area_sim": 0.0,
+          "combined_sim": 0.627615,
+          "left_summary": "`autodoc_typehints = \"description\"` causes autoclass to put a return type ### Describe the bug Using the `autodoc_typehints = \"description\"` option causes Sphinx's `autoclass` to include the class's \"return type\" for code such as this: ```py class Square: \"\"\"A class representing a square figure.\"\"\" def __init__(self, width: int, height: int) -> None: self.width = width self.height = height ``` ### How to Reproduce <details> <summary>Old repro, the repository no longer exists</summary> ``` $ git clone https://github.com/jack1142/sphinx-issue-9575 $ cd sphinx-issue-9575 $ pip install sphinx $ cd docs $ make html $ # open _build/html/index.html and see the issue ``` </details> 1. Create a folde\n[TRUNCATED]",
+          "right_summary": "Inconsistent handling of None by `autodoc_typehints` **Describe the bug** With `autodoc_typehints='description'`, a function that returns `None` generates a clickable link to [None's documentation](https://docs.python.org/3/library/constants.html#None). With `autodoc_typehints='signature'`, the `None` in the signature is not clickable.",
+          "left_patch_files": [
+            "sphinx/ext/autodoc/typehints.py"
+          ],
+          "right_patch_files": [
+            "sphinx/domains/python.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C09",
+      "size": 7,
+      "repo_counts": {
+        "pytest-dev/pytest": 7
+      },
+      "difficulty_counts": {
+        "<15 min fix": 7
+      },
+      "source_areas": {
+        "src/_pytest/": 7
+      },
+      "avg_combined_sim": 0.703745,
+      "avg_patch_sim": 0.715623,
+      "edge_count": 6,
+      "instances": [
+        "pytest-dev__pytest-10081",
+        "pytest-dev__pytest-5262",
+        "pytest-dev__pytest-5809",
+        "pytest-dev__pytest-6202",
+        "pytest-dev__pytest-7205",
+        "pytest-dev__pytest-7432",
+        "pytest-dev__pytest-7521"
+      ],
+      "top_edges": [
+        {
+          "left": "pytest-dev__pytest-5262",
+          "right": "pytest-dev__pytest-7521",
+          "repo": "pytest-dev/pytest",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.610629,
+          "patch_sim": 0.816896,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.761855,
+          "left_summary": "_pytest.capture.EncodedFile mode should not include `b` (binary) <!-- Thanks for submitting an issue! Here's a quick checklist for what to provide: --> - [x] a detailed description of the bug or suggestion Exception when youtube-dl logs to pytest captured output.",
+          "right_summary": "pytest 6.0.0rc1: capfd.readouterr() converts \\r to \\n I am testing pytest 6.0.0rc1 with Fedora packages. This is the first failure I get, from borgbackup 1.1.13.",
+          "left_patch_files": [
+            "src/_pytest/capture.py"
+          ],
+          "right_patch_files": [
+            "src/_pytest/capture.py"
+          ]
+        },
+        {
+          "left": "pytest-dev__pytest-6202",
+          "right": "pytest-dev__pytest-7432",
+          "repo": "pytest-dev/pytest",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.571522,
+          "patch_sim": 0.76202,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.721518,
+          "left_summary": "'.[' replaced with '[' in the headline shown of the test report ``` bug.py F [100%] =================================== FAILURES =================================== _________________________________ test_boo[.[] _________________________________ a = '..[' @pytest.mark.parametrize(\"a\",[\"..[\"]) def test_boo(a): > assert 0 E assert 0 bug.py:6: AssertionError ============================== 1 failed in 0.06s =============================== ``` The `\"test_boo[..[]\"` replaced with `\"test_boo[.[]\"` in the headline shown with long report output. **The same problem also causing the vscode-python test discovery error.** ## What causing the problem I trace back the source code.",
+          "right_summary": "skipping: --runxfail breaks pytest.mark.skip location reporting pytest versions: 5.4.x, current master When `@pytest.mark.skip`/`skipif` marks are used to skip a test, for example ```py import pytest @pytest.mark.skip def test_skip_location() -> None: assert 0 ``` the expected skip location reported should point to the item itself, and this is indeed what happens when running with `pytest -rs`: ``` SKIPPED [1] test_it.py:3: unconditional skip ``` However, adding `pytest -rs --runxfail` breaks this: ``` SKIPPED [1] src/_pytest/skipping.py:238: unconditional skip ``` The `--runxfail` is only about xfail and should not affect this at all. --- Hint: the bug is in `src/_pytest/skipping.py`, the `\n[TRUNCATED]",
+          "left_patch_files": [
+            "src/_pytest/python.py"
+          ],
+          "right_patch_files": [
+            "src/_pytest/skipping.py"
+          ]
+        },
+        {
+          "left": "pytest-dev__pytest-10081",
+          "right": "pytest-dev__pytest-7432",
+          "repo": "pytest-dev/pytest",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.576472,
+          "patch_sim": 0.74218,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.71457,
+          "left_summary": "unittest.TestCase.tearDown executed for classes marked with `unittest.skip` when running --pdb <!-- Thanks for submitting an issue! Quick check-list while reporting bugs: --> - [x] a detailed description of the bug or problem you are having - [x] output of `pip list` from the virtual environment you are using - [x] pytest and operating system versions - [x] minimal example if possible Running `pytest --pdb` will run the `tearDown()` of `unittest.TestCase` classes that are decorated with `unittest.skip` on the class level.",
+          "right_summary": "skipping: --runxfail breaks pytest.mark.skip location reporting pytest versions: 5.4.x, current master When `@pytest.mark.skip`/`skipif` marks are used to skip a test, for example ```py import pytest @pytest.mark.skip def test_skip_location() -> None: assert 0 ``` the expected skip location reported should point to the item itself, and this is indeed what happens when running with `pytest -rs`: ``` SKIPPED [1] test_it.py:3: unconditional skip ``` However, adding `pytest -rs --runxfail` breaks this: ``` SKIPPED [1] src/_pytest/skipping.py:238: unconditional skip ``` The `--runxfail` is only about xfail and should not affect this at all. --- Hint: the bug is in `src/_pytest/skipping.py`, the `\n[TRUNCATED]",
+          "left_patch_files": [
+            "src/_pytest/unittest.py"
+          ],
+          "right_patch_files": [
+            "src/_pytest/skipping.py"
+          ]
+        },
+        {
+          "left": "pytest-dev__pytest-5262",
+          "right": "pytest-dev__pytest-7205",
+          "repo": "pytest-dev/pytest",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.585235,
+          "patch_sim": 0.661818,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.681912,
+          "left_summary": "_pytest.capture.EncodedFile mode should not include `b` (binary) <!-- Thanks for submitting an issue! Here's a quick checklist for what to provide: --> - [x] a detailed description of the bug or suggestion Exception when youtube-dl logs to pytest captured output.",
+          "right_summary": "BytesWarning when using --setup-show with bytes parameter With Python 3.8.2, pytest 5.4.1 (or latest master; stacktraces are from there) and this file: ```python import pytest @pytest.mark.parametrize('data', [b'Hello World']) def test_data(data): pass ``` when running `python3 -bb -m pytest --setup-show` (note the `-bb` to turn on ByteWarning and treat it as error), I get: ``` ___________________ ERROR at setup of test_data[Hello World] ___________________ cls = <class '_pytest.runner.CallInfo'> func = <function call_runtest_hook.<locals>.<lambda> at 0x7fb1f3e29d30> when = 'setup' reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>) @classmethod def from_call(cls, func, \n[TRUNCATED]",
+          "left_patch_files": [
+            "src/_pytest/capture.py"
+          ],
+          "right_patch_files": [
+            "src/_pytest/setuponly.py"
+          ]
+        },
+        {
+          "left": "pytest-dev__pytest-6202",
+          "right": "pytest-dev__pytest-7521",
+          "repo": "pytest-dev/pytest",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.569956,
+          "patch_sim": 0.66534,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.677386,
+          "left_summary": "'.[' replaced with '[' in the headline shown of the test report ``` bug.py F [100%] =================================== FAILURES =================================== _________________________________ test_boo[.[] _________________________________ a = '..[' @pytest.mark.parametrize(\"a\",[\"..[\"]) def test_boo(a): > assert 0 E assert 0 bug.py:6: AssertionError ============================== 1 failed in 0.06s =============================== ``` The `\"test_boo[..[]\"` replaced with `\"test_boo[.[]\"` in the headline shown with long report output. **The same problem also causing the vscode-python test discovery error.** ## What causing the problem I trace back the source code.",
+          "right_summary": "pytest 6.0.0rc1: capfd.readouterr() converts \\r to \\n I am testing pytest 6.0.0rc1 with Fedora packages. This is the first failure I get, from borgbackup 1.1.13.",
+          "left_patch_files": [
+            "src/_pytest/python.py"
+          ],
+          "right_patch_files": [
+            "src/_pytest/capture.py"
+          ]
+        },
+        {
+          "left": "pytest-dev__pytest-5262",
+          "right": "pytest-dev__pytest-5809",
+          "repo": "pytest-dev/pytest",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.561902,
+          "patch_sim": 0.645483,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.665228,
+          "left_summary": "_pytest.capture.EncodedFile mode should not include `b` (binary) <!-- Thanks for submitting an issue! Here's a quick checklist for what to provide: --> - [x] a detailed description of the bug or suggestion Exception when youtube-dl logs to pytest captured output.",
+          "right_summary": "Lexer \"python3\" in --pastebin feature causes HTTP errors The `--pastebin` option currently submits the output of `pytest` to `bpaste.net` using `lexer=python3`: https://github.com/pytest-dev/pytest/blob/d47b9d04d4cf824150caef46c9c888779c1b3f58/src/_pytest/pastebin.py#L68-L73 For some `contents`, this will raise a \"HTTP Error 400: Bad Request\". As an example: ~~~ >>> from urllib.request import urlopen >>> with open(\"data.txt\", \"rb\") as in_fh: ...",
+          "left_patch_files": [
+            "src/_pytest/capture.py"
+          ],
+          "right_patch_files": [
+            "src/_pytest/pastebin.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C10",
+      "size": 3,
+      "repo_counts": {
+        "pydata/xarray": 3
+      },
+      "difficulty_counts": {
+        "<15 min fix": 3
+      },
+      "source_areas": {
+        "xarray/core/": 3
+      },
+      "avg_combined_sim": 0.699205,
+      "avg_patch_sim": 0.710547,
+      "edge_count": 2,
+      "instances": [
+        "pydata__xarray-4075",
+        "pydata__xarray-4356",
+        "pydata__xarray-6461"
+      ],
+      "top_edges": [
+        {
+          "left": "pydata__xarray-4075",
+          "right": "pydata__xarray-6461",
+          "repo": "pydata/xarray",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.580448,
+          "patch_sim": 0.70691,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.700289,
+          "left_summary": "[bug] when passing boolean weights to weighted mean <!-- A short summary of the issue, if appropriate --> #### MCVE Code Sample <!-- In order for the maintainers to efficiently understand and prioritize issues, we ask you post a \"Minimal, Complete and Verifiable Example\" (MCVE): http://matthewrocklin.com/blog/work/2018/02/28/minimal-bug-reports --> ```python import numpy as np import xarray as xr dta = xr.DataArray([1., 1., 1.]) wgt = xr.DataArray(np.array([1, 1, 0], dtype=np.bool)) dta.weighted(wgt).mean() ``` Returns ``` <xarray.DataArray ()> array(2.) ``` #### Expected Output ``` <xarray.DataArray ()> array(1.) ``` #### Problem Description Passing a boolean array as weights to the weighte\n[TRUNCATED]",
+          "right_summary": "xr.where with scalar as second argument fails with keep_attrs=True ### What happened? ``` python import xarray as xr xr.where(xr.DataArray([1, 2, 3]) > 0, 1, 0) ``` fails with ``` 1809 if keep_attrs is True: 1810 # keep the attributes of x, the second parameter, by default to 1811 # be consistent with the `where` method of `DataArray` and `Dataset` -> 1812 keep_attrs = lambda attrs, context: attrs[1] 1814 # alignment for three arguments is complicated, so don't support it yet 1815 return apply_ufunc( 1816 duck_array_ops.where, 1817 cond, (...) 1823 keep_attrs=keep_attrs, 1824 ) IndexError: list index out of range ``` The workaround is to pass `keep_attrs=False` ### What did you expect to hap\n[TRUNCATED]",
+          "left_patch_files": [
+            "xarray/core/weighted.py"
+          ],
+          "right_patch_files": [
+            "xarray/core/computation.py"
+          ]
+        },
+        {
+          "left": "pydata__xarray-4075",
+          "right": "pydata__xarray-4356",
+          "repo": "pydata/xarray",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.566842,
+          "patch_sim": 0.714184,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.69812,
+          "left_summary": "[bug] when passing boolean weights to weighted mean <!-- A short summary of the issue, if appropriate --> #### MCVE Code Sample <!-- In order for the maintainers to efficiently understand and prioritize issues, we ask you post a \"Minimal, Complete and Verifiable Example\" (MCVE): http://matthewrocklin.com/blog/work/2018/02/28/minimal-bug-reports --> ```python import numpy as np import xarray as xr dta = xr.DataArray([1., 1., 1.]) wgt = xr.DataArray(np.array([1, 1, 0], dtype=np.bool)) dta.weighted(wgt).mean() ``` Returns ``` <xarray.DataArray ()> array(2.) ``` #### Expected Output ``` <xarray.DataArray ()> array(1.) ``` #### Problem Description Passing a boolean array as weights to the weighte\n[TRUNCATED]",
+          "right_summary": "sum: min_count is not available for reduction with more than one dimensions **Is your feature request related to a problem? Please describe.** `sum` with `min_count` errors when passing more than one dim: ```python import xarray as xr da = xr.DataArray([[1., 2, 3], [4, 5, 6]]) da.sum([\"dim_0\", \"dim_1\"], min_count=1) ``` **Describe the solution you'd like** The logic to calculate the number of valid elements is here: https://github.com/pydata/xarray/blob/1be777fe725a85b8cc0f65a2bc41f4bc2ba18043/xarray/core/nanops.py#L35 I *think* this can be fixed by replacing `mask.shape[axis]` with `np.take(a.shape, axis).prod()` **Additional context** Potentially relevant for #4351",
+          "left_patch_files": [
+            "xarray/core/weighted.py"
+          ],
+          "right_patch_files": [
+            "xarray/core/nanops.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C11",
+      "size": 4,
+      "repo_counts": {
+        "django/django": 4
+      },
+      "difficulty_counts": {
+        "<15 min fix": 4
+      },
+      "source_areas": {
+        "django/utils/": 3,
+        "django/db/": 1
+      },
+      "avg_combined_sim": 0.698334,
+      "avg_patch_sim": 0.795404,
+      "edge_count": 4,
+      "instances": [
+        "django__django-10999",
+        "django__django-13363",
+        "django__django-14792",
+        "django__django-16429"
+      ],
+      "top_edges": [
+        {
+          "left": "django__django-14792",
+          "right": "django__django-16429",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.641444,
+          "patch_sim": 0.790858,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.762464,
+          "left_summary": "Reverse time zone conversion in Trunc()/Extract() database functions. Description When using a time zone of \"Etc/GMT-10\" (or similar) for a Trunc class tzinfo, it appears there's a different behavior as of Django 3.2 in the resulting database query.",
+          "right_summary": "timesince() raises TypeError with USE_TZ=True and >1 month interval. Description (last modified by Sage Abdullah) As of 8d67e16493c903adc9d049141028bc0fff43f8c8, calling timesince() with a datetime object that's one month (or more) in the past and the USE_TZ setting is set to True results in the following crash: TypeError: can't subtract offset-naive and offset-aware datetimes Test: ...",
+          "left_patch_files": [
+            "django/utils/timezone.py"
+          ],
+          "right_patch_files": [
+            "django/utils/timesince.py"
+          ]
+        },
+        {
+          "left": "django__django-10999",
+          "right": "django__django-16429",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.56663,
+          "patch_sim": 0.764763,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.720795,
+          "left_summary": "Fix parse_duration() for some negative durations Description The ​https://docs.djangoproject.com/en/2.1/_modules/django/utils/dateparse/ defines: standard_duration_re = re.compile( r'^' r'(?:(?P<days>-?\\d+) (days?, )?)?' r'((?:(?P<hours>-?\\d+):)(?=\\d+:\\d+))?' r'(?:(?P<minutes>-?\\d+):)?' r'(?P<seconds>-?\\d+)' r'(?:\\.(?P<microseconds>\\d{1,6})\\d{0,6})?' r'$' ) that doesn't match to negative durations, because of the <hours> definition final (lookahead) part does not have '-?' in it. The following will work: r'((?:(?P<hours>-?\\d+):)(?=-?\\d+:-?\\d+))?' (Thanks to Konstantin Senichev for finding the fix.)",
+          "right_summary": "timesince() raises TypeError with USE_TZ=True and >1 month interval. Description (last modified by Sage Abdullah) As of 8d67e16493c903adc9d049141028bc0fff43f8c8, calling timesince() with a datetime object that's one month (or more) in the past and the USE_TZ setting is set to True results in the following crash: TypeError: can't subtract offset-naive and offset-aware datetimes Test: ...",
+          "left_patch_files": [
+            "django/utils/dateparse.py"
+          ],
+          "right_patch_files": [
+            "django/utils/timesince.py"
+          ]
+        },
+        {
+          "left": "django__django-13363",
+          "right": "django__django-14792",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.760416,
+          "patch_sim": 0.803145,
+          "source_area_sim": 0.0,
+          "combined_sim": 0.665581,
+          "left_summary": "Add support for tzinfo parameter to TruncDate() and TruncTime(). Description (last modified by Joe Jackson) Description TruncDate inherits from TruncBase, which includes the TimeZone mixin.",
+          "right_summary": "Reverse time zone conversion in Trunc()/Extract() database functions. Description When using a time zone of \"Etc/GMT-10\" (or similar) for a Trunc class tzinfo, it appears there's a different behavior as of Django 3.2 in the resulting database query.",
+          "left_patch_files": [
+            "django/db/models/functions/datetime.py"
+          ],
+          "right_patch_files": [
+            "django/utils/timezone.py"
+          ]
+        },
+        {
+          "left": "django__django-13363",
+          "right": "django__django-16429",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.685533,
+          "patch_sim": 0.822851,
+          "source_area_sim": 0.0,
+          "combined_sim": 0.644496,
+          "left_summary": "Add support for tzinfo parameter to TruncDate() and TruncTime(). Description (last modified by Joe Jackson) Description TruncDate inherits from TruncBase, which includes the TimeZone mixin.",
+          "right_summary": "timesince() raises TypeError with USE_TZ=True and >1 month interval. Description (last modified by Sage Abdullah) As of 8d67e16493c903adc9d049141028bc0fff43f8c8, calling timesince() with a datetime object that's one month (or more) in the past and the USE_TZ setting is set to True results in the following crash: TypeError: can't subtract offset-naive and offset-aware datetimes Test: ...",
+          "left_patch_files": [
+            "django/db/models/functions/datetime.py"
+          ],
+          "right_patch_files": [
+            "django/utils/timesince.py"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster_id": "C12",
+      "size": 3,
+      "repo_counts": {
+        "django/django": 3
+      },
+      "difficulty_counts": {
+        "<15 min fix": 3
+      },
+      "source_areas": {
+        "django/utils/": 3
+      },
+      "avg_combined_sim": 0.690338,
+      "avg_patch_sim": 0.667866,
+      "edge_count": 2,
+      "instances": [
+        "django__django-13794",
+        "django__django-14373",
+        "django__django-15741"
+      ],
+      "top_edges": [
+        {
+          "left": "django__django-13794",
+          "right": "django__django-15741",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.637464,
+          "patch_sim": 0.655033,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.69975,
+          "left_summary": "add filter is unable to concatenate strings with lazy string Description If you try to concatenate a string with a lazy string with the add template filter, the result is always the empty string because the add filter generates an exception (TypeError: can only concatenate str (not \"__proxy__\") to str).",
+          "right_summary": "django.utils.formats.get_format should allow lazy parameter Description Commit [659d2421c7adb] (fixing #20296) triggered a regression when the date template filter (possibly others are affected too) receives a lazy string, like in some_date|date:_('Y-m-d'). This fails with: TypeError: getattr(): attribute name must be string in django.utils.formats.get_format.",
+          "left_patch_files": [
+            "django/utils/functional.py"
+          ],
+          "right_patch_files": [
+            "django/utils/formats.py"
+          ]
+        },
+        {
+          "left": "django__django-14373",
+          "right": "django__django-15741",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.56153,
+          "patch_sim": 0.680699,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.680927,
+          "left_summary": "DateFormat.Y() is not zero-padded. Description The Y specifier for django.utils.dateformat.DateFormat is supposed to always return a four-digit year padded with zeros.",
+          "right_summary": "django.utils.formats.get_format should allow lazy parameter Description Commit [659d2421c7adb] (fixing #20296) triggered a regression when the date template filter (possibly others are affected too) receives a lazy string, like in some_date|date:_('Y-m-d'). This fails with: TypeError: getattr(): attribute name must be string in django.utils.formats.get_format.",
+          "left_patch_files": [
+            "django/utils/dateformat.py"
+          ],
+          "right_patch_files": [
+            "django/utils/formats.py"
+          ]
+        }
+      ]
+    }
+  ]
+}

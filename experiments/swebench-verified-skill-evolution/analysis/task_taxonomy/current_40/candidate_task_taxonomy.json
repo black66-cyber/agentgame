@@ -1,0 +1,1726 @@
+{
+  "schema_version": "swebench_task_taxonomy_v1",
+  "dataset": "SWE-bench/SWE-bench_Verified",
+  "split": "test",
+  "input_policy": {
+    "uses_only_original_swebench_fields": true,
+    "used_fields": [
+      "repo",
+      "instance_id",
+      "problem_statement",
+      "patch",
+      "test_patch",
+      "FAIL_TO_PASS",
+      "PASS_TO_PASS",
+      "difficulty"
+    ],
+    "excluded_from_clustering": [
+      "base_result",
+      "skill_result",
+      "tokens",
+      "agent_seconds",
+      "verifier_outcome"
+    ],
+    "filters": {
+      "ids": [
+        "django__django-10999",
+        "django__django-11119",
+        "django__django-12193",
+        "django__django-12209",
+        "django__django-12304",
+        "django__django-12308",
+        "django__django-12419",
+        "django__django-13023",
+        "django__django-13821",
+        "django__django-14373",
+        "django__django-14539",
+        "django__django-14787",
+        "django__django-15127",
+        "django__django-15851",
+        "django__django-15863",
+        "django__django-9296",
+        "pytest-dev__pytest-5809",
+        "pytest-dev__pytest-6202",
+        "pytest-dev__pytest-7432",
+        "pytest-dev__pytest-7982",
+        "sphinx-doc__sphinx-7889",
+        "sphinx-doc__sphinx-7910",
+        "sphinx-doc__sphinx-8269",
+        "sphinx-doc__sphinx-8459",
+        "sphinx-doc__sphinx-8595",
+        "sphinx-doc__sphinx-8721",
+        "sphinx-doc__sphinx-9258",
+        "sphinx-doc__sphinx-9320",
+        "sphinx-doc__sphinx-9367",
+        "sphinx-doc__sphinx-9698",
+        "sympy__sympy-12481",
+        "sympy__sympy-13480",
+        "sympy__sympy-14711",
+        "sympy__sympy-15345",
+        "sympy__sympy-15809",
+        "sympy__sympy-16766",
+        "sympy__sympy-16886",
+        "sympy__sympy-19637",
+        "sympy__sympy-20916",
+        "sympy__sympy-23534"
+      ],
+      "repos": [],
+      "difficulties": []
+    }
+  },
+  "task_count": 40,
+  "difficulty_counts": {
+    "<15 min fix": 40
+  },
+  "repo_counts": {
+    "django/django": 16,
+    "pytest-dev/pytest": 4,
+    "sphinx-doc/sphinx": 10,
+    "sympy/sympy": 10
+  },
+  "family_count": 31,
+  "families": [
+    {
+      "task_family_label": "django/django | django/db | type guard / invalid input handling | tests:tests",
+      "count": 3,
+      "repos": {
+        "django/django": 3
+      },
+      "difficulties": {
+        "<15 min fix": 3
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 3
+      },
+      "file_areas": {
+        "django/db/": 3
+      },
+      "instances": [
+        "django__django-12209",
+        "django__django-13023",
+        "django__django-15851"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/db | string / formatting output behavior | tests:tests",
+      "count": 2,
+      "repos": {
+        "django/django": 2
+      },
+      "difficulties": {
+        "<15 min fix": 2
+      },
+      "gold_patch_operations": {
+        "string / formatting output behavior": 2
+      },
+      "file_areas": {
+        "django/db/": 2
+      },
+      "instances": [
+        "django__django-12304",
+        "django__django-13821"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/utils | string / formatting output behavior | tests:tests",
+      "count": 2,
+      "repos": {
+        "django/django": 2
+      },
+      "difficulties": {
+        "<15 min fix": 2
+      },
+      "gold_patch_operations": {
+        "string / formatting output behavior": 2
+      },
+      "file_areas": {
+        "django/utils/": 2
+      },
+      "instances": [
+        "django__django-14373",
+        "django__django-14539"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/utils | type guard / invalid input handling | tests:tests",
+      "count": 2,
+      "repos": {
+        "django/django": 2
+      },
+      "difficulties": {
+        "<15 min fix": 2
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 2
+      },
+      "file_areas": {
+        "django/utils/": 2
+      },
+      "instances": [
+        "django__django-10999",
+        "django__django-14787"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/domains | type guard / invalid input handling | tests:tests",
+      "count": 2,
+      "repos": {
+        "sphinx-doc/sphinx": 2
+      },
+      "difficulties": {
+        "<15 min fix": 2
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 2
+      },
+      "file_areas": {
+        "sphinx/domains/": 2
+      },
+      "instances": [
+        "sphinx-doc__sphinx-9258",
+        "sphinx-doc__sphinx-9698"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | string / formatting output behavior | tests:tests",
+      "count": 2,
+      "repos": {
+        "sphinx-doc/sphinx": 2
+      },
+      "difficulties": {
+        "<15 min fix": 2
+      },
+      "gold_patch_operations": {
+        "string / formatting output behavior": 2
+      },
+      "file_areas": {
+        "sphinx/ext/": 2
+      },
+      "instances": [
+        "sphinx-doc__sphinx-8459",
+        "sphinx-doc__sphinx-8721"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | type guard / invalid input handling | tests:tests",
+      "count": 2,
+      "repos": {
+        "sphinx-doc/sphinx": 2
+      },
+      "difficulties": {
+        "<15 min fix": 2
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 2
+      },
+      "file_areas": {
+        "sphinx/ext/": 2
+      },
+      "instances": [
+        "sphinx-doc__sphinx-7889",
+        "sphinx-doc__sphinx-8595"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/printing | string / formatting output behavior",
+      "count": 2,
+      "repos": {
+        "sympy/sympy": 2
+      },
+      "difficulties": {
+        "<15 min fix": 2
+      },
+      "gold_patch_operations": {
+        "string / formatting output behavior": 2
+      },
+      "file_areas": {
+        "sympy/printing/": 2
+      },
+      "instances": [
+        "sympy__sympy-15345",
+        "sympy__sympy-20916"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/conf | type guard / invalid input handling | tests:tests",
+      "count": 1,
+      "repos": {
+        "django/django": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "django/conf/": 1
+      },
+      "instances": [
+        "django__django-12419"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/contrib | string / formatting output behavior | tests:tests",
+      "count": 1,
+      "repos": {
+        "django/django": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "string / formatting output behavior": 1
+      },
+      "file_areas": {
+        "django/contrib/": 1
+      },
+      "instances": [
+        "django__django-15127"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/contrib | type guard / invalid input handling | tests:tests",
+      "count": 1,
+      "repos": {
+        "django/django": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "django/contrib/": 1
+      },
+      "instances": [
+        "django__django-12308"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/core | localized API behavior change | tests:tests",
+      "count": 1,
+      "repos": {
+        "django/django": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "localized API behavior change": 1
+      },
+      "file_areas": {
+        "django/core/": 1
+      },
+      "instances": [
+        "django__django-9296"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/forms | type guard / invalid input handling | tests:tests",
+      "count": 1,
+      "repos": {
+        "django/django": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "django/forms/": 1
+      },
+      "instances": [
+        "django__django-12193"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/template | string / formatting output behavior | tests:tests",
+      "count": 1,
+      "repos": {
+        "django/django": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "string / formatting output behavior": 1
+      },
+      "file_areas": {
+        "django/template/": 1
+      },
+      "instances": [
+        "django__django-15863"
+      ]
+    },
+    {
+      "task_family_label": "django/django | django/template | type guard / invalid input handling | tests:tests",
+      "count": 1,
+      "repos": {
+        "django/django": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "django/template/": 1
+      },
+      "instances": [
+        "django__django-11119"
+      ]
+    },
+    {
+      "task_family_label": "pytest-dev/pytest | src/_pytest | string / formatting output behavior | tests:testing/test_collection.py",
+      "count": 1,
+      "repos": {
+        "pytest-dev/pytest": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "string / formatting output behavior": 1
+      },
+      "file_areas": {
+        "src/_pytest/": 1
+      },
+      "instances": [
+        "pytest-dev__pytest-6202"
+      ]
+    },
+    {
+      "task_family_label": "pytest-dev/pytest | src/_pytest | type guard / invalid input handling | tests:testing/test_collection.py",
+      "count": 1,
+      "repos": {
+        "pytest-dev/pytest": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "src/_pytest/": 1
+      },
+      "instances": [
+        "pytest-dev__pytest-7982"
+      ]
+    },
+    {
+      "task_family_label": "pytest-dev/pytest | src/_pytest | type guard / invalid input handling | tests:testing/test_pastebin.py",
+      "count": 1,
+      "repos": {
+        "pytest-dev/pytest": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "src/_pytest/": 1
+      },
+      "instances": [
+        "pytest-dev__pytest-5809"
+      ]
+    },
+    {
+      "task_family_label": "pytest-dev/pytest | src/_pytest | type guard / invalid input handling | tests:testing/test_skipping.py",
+      "count": 1,
+      "repos": {
+        "pytest-dev/pytest": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "src/_pytest/": 1
+      },
+      "instances": [
+        "pytest-dev__pytest-7432"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/builders | type guard / invalid input handling | tests:tests",
+      "count": 1,
+      "repos": {
+        "sphinx-doc/sphinx": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "sphinx/builders/": 1
+      },
+      "instances": [
+        "sphinx-doc__sphinx-8269"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/cmd | type guard / invalid input handling | tests:tests",
+      "count": 1,
+      "repos": {
+        "sphinx-doc/sphinx": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "sphinx/cmd/": 1
+      },
+      "instances": [
+        "sphinx-doc__sphinx-9320"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | type guard / invalid input handling | tests:sphinx/testing",
+      "count": 1,
+      "repos": {
+        "sphinx-doc/sphinx": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "sphinx/ext/": 1
+      },
+      "instances": [
+        "sphinx-doc__sphinx-7910"
+      ]
+    },
+    {
+      "task_family_label": "sphinx-doc/sphinx | sphinx/pycode | string / formatting output behavior | tests:tests",
+      "count": 1,
+      "repos": {
+        "sphinx-doc/sphinx": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "string / formatting output behavior": 1
+      },
+      "file_areas": {
+        "sphinx/pycode/": 1
+      },
+      "instances": [
+        "sphinx-doc__sphinx-9367"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/combinatorics | type guard / invalid input handling",
+      "count": 1,
+      "repos": {
+        "sympy/sympy": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "sympy/combinatorics/": 1
+      },
+      "instances": [
+        "sympy__sympy-12481"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/core | string / formatting output behavior",
+      "count": 1,
+      "repos": {
+        "sympy/sympy": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "string / formatting output behavior": 1
+      },
+      "file_areas": {
+        "sympy/core/": 1
+      },
+      "instances": [
+        "sympy__sympy-19637"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/core | type guard / invalid input handling",
+      "count": 1,
+      "repos": {
+        "sympy/sympy": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "sympy/core/": 1
+      },
+      "instances": [
+        "sympy__sympy-23534"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/crypto | small localized code change",
+      "count": 1,
+      "repos": {
+        "sympy/sympy": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "small localized code change": 1
+      },
+      "file_areas": {
+        "sympy/crypto/": 1
+      },
+      "instances": [
+        "sympy__sympy-16886"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/functions | parser / tokenizer edge case",
+      "count": 1,
+      "repos": {
+        "sympy/sympy": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "parser / tokenizer edge case": 1
+      },
+      "file_areas": {
+        "sympy/functions/": 1
+      },
+      "instances": [
+        "sympy__sympy-13480"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/functions | type guard / invalid input handling",
+      "count": 1,
+      "repos": {
+        "sympy/sympy": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "sympy/functions/": 1
+      },
+      "instances": [
+        "sympy__sympy-15809"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/physics | type guard / invalid input handling",
+      "count": 1,
+      "repos": {
+        "sympy/sympy": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "sympy/physics/": 1
+      },
+      "instances": [
+        "sympy__sympy-14711"
+      ]
+    },
+    {
+      "task_family_label": "sympy/sympy | sympy/printing | type guard / invalid input handling",
+      "count": 1,
+      "repos": {
+        "sympy/sympy": 1
+      },
+      "difficulties": {
+        "<15 min fix": 1
+      },
+      "gold_patch_operations": {
+        "type guard / invalid input handling": 1
+      },
+      "file_areas": {
+        "sympy/printing/": 1
+      },
+      "instances": [
+        "sympy__sympy-16766"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "instance_id": "django__django-12419",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Add secure default SECURE_REFERRER_POLICY / Referrer-policy header Description #29406 added the ability for the SECURE_REFERRER_POLICY setting to set Referrer-Policy, released in Django 3.0. I propose we change the default for this to \"same-origin\" to make Django applications leak less information to third party sites.",
+      "gold_patch_files": [
+        "django/conf/global_settings.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/conf/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 0,
+      "task_family_label": "django/django | django/conf | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-15127",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "LEVEL_TAGS not updated when using @override_settings Description When reading messages inside tests, new message tags created using @override_settings is not updated. That causes the django.contrib.messages.storage.base.Message.level_tag property results to be an empty string and not know the new tags.",
+      "gold_patch_files": [
+        "django/contrib/messages/apps.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/contrib/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 11,
+        "removed_lines": 0
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 1,
+      "task_family_label": "django/django | django/contrib | string / formatting output behavior | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-12308",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "JSONField are not properly displayed in admin when they are readonly. Description JSONField values are displayed as dict when readonly in the admin.",
+      "gold_patch_files": [
+        "django/contrib/admin/utils.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/contrib/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 5,
+        "removed_lines": 0
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 2,
+      "PASS_TO_PASS_count": 20,
+      "task_family_label": "django/django | django/contrib | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-9296",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Paginator just implement the __iter__ function Description (last modified by Alex Gaynor) Right now, when you want to iter into all the pages of a Paginator object you to use the page_range function. It would be more logical and naturel to use the normal python of doing that by implementing the iter function like that: def __iter__(self): for page_num in self.page_range: yield self.page(page_num)",
+      "gold_patch_files": [
+        "django/core/paginator.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/core/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 4,
+        "removed_lines": 0
+      },
+      "gold_patch_operation": "localized API behavior change",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 20,
+      "task_family_label": "django/django | django/core | localized API behavior change | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-12304",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Enumeration Types are not usable in templates. Description (last modified by Mariusz Felisiak) The new ​enumeration types are great but can't be used in Django templates due to their being callable.",
+      "gold_patch_files": [
+        "django/db/models/enums.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/db/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 0
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 17,
+      "task_family_label": "django/django | django/db | string / formatting output behavior | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-13821",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Drop support for SQLite < 3.9.0 Description (last modified by Tim Graham) Indexes on expressions (see #26167) and the SQLITE_ENABLE_JSON1 compile-time option are supported on ​SQLite 3.9.0+. Ubuntu Xenial ships with SQLite 3.11.0 (which will still by supported by Django) and will EOL in April 2021.",
+      "gold_patch_files": [
+        "django/db/backends/sqlite3/base.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/db/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 4,
+        "removed_lines": 2
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 14,
+      "task_family_label": "django/django | django/db | string / formatting output behavior | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-12209",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Change in behaviour when saving a model instance with an explcit pk value if the pk field has a default Description (last modified by Reupen Shah) Consider the following model: from uuid import uuid4 from django.db import models class Sample(models.Model): id = models.UUIDField(primary_key=True, default=uuid4) name = models.CharField(blank=True, max_length=100) In Django 2.2 and earlier, the following commands would result in an INSERT followed by an UPDATE: s0 = Sample.objects.create() s1 = Sam",
+      "gold_patch_files": [
+        "django/db/models/base.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/db/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 0
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 0,
+      "task_family_label": "django/django | django/db | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-13023",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "DecimalField.to_python() raises TypeError on dict values. Description A call to DecimalField.to_python() with a dictionary as the value parameter produces TypeError instead of ValidationError.",
+      "gold_patch_files": [
+        "django/db/models/fields/__init__.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/db/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 2,
+      "PASS_TO_PASS_count": 9,
+      "task_family_label": "django/django | django/db | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-15851",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "dbshell additional parameters should be passed before dbname on PostgreSQL. Description psql expects all options to proceed the database name, if provided.",
+      "gold_patch_files": [
+        "django/db/backends/postgresql/client.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/db/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 8,
+      "task_family_label": "django/django | django/db | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-12193",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "SplitArrayField with BooleanField always has widgets checked after the first True value. Description (last modified by Peter Andersen) When providing a SplitArrayField BooleanField with preexisting data, the final_attrs dict is updated to include 'checked': True after the for loop has reached the first True value in the initial data array.",
+      "gold_patch_files": [
+        "django/forms/widgets.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/forms/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 3
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 11,
+      "task_family_label": "django/django | django/forms | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-15863",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Filter floatformat drops precision in decimal numbers Description I discovered that floatformat template filter may drop precision when used for Decimal numbers. MWE: from decimal import Decimal from django import setup from django.conf import settings from django.template import Template, Context TEMPLATES = [ { 'BACKEND': 'django.template.backends.django.DjangoTemplates', }, ] settings.configure(TEMPLATES=TEMPLATES) setup() t = Template('{{ value|floatformat:20 }}') c = Context({'value': Decim",
+      "gold_patch_files": [
+        "django/template/defaultfilters.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/template/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 9,
+      "task_family_label": "django/django | django/template | string / formatting output behavior | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-11119",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Engine.render_to_string() should honor the autoescape attribute Description In Engine.render_to_string, a Context is created without specifying the engine autoescape attribute. So if you create en engine with autoescape=False and then call its render_to_string() method, the result will always be autoescaped.",
+      "gold_patch_files": [
+        "django/template/engine.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/template/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 7,
+      "task_family_label": "django/django | django/template | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-14373",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "DateFormat.Y() is not zero-padded. Description The Y specifier for django.utils.dateformat.DateFormat is supposed to always return a four-digit year padded with zeros.",
+      "gold_patch_files": [
+        "django/utils/dateformat.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/utils/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 2,
+        "removed_lines": 2
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 19,
+      "task_family_label": "django/django | django/utils | string / formatting output behavior | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-14539",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "urlize() does not handle html escaped string and trailing punctuation correctly Description Example: urlize('Search for google.com/?q=1&lt! and see.') # expected output 'Search for <a href=\"http://google.com/?q=1%3C\">google.com/?q=1&lt</a>!",
+      "gold_patch_files": [
+        "django/utils/html.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/utils/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 3,
+        "removed_lines": 2
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 2,
+      "PASS_TO_PASS_count": 14,
+      "task_family_label": "django/django | django/utils | string / formatting output behavior | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-10999",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Fix parse_duration() for some negative durations Description The ​https://docs.djangoproject.com/en/2.1/_modules/django/utils/dateparse/ defines: standard_duration_re = re.compile( r'^' r'(?:(?P<days>-?\\d+) (days?, )?)?' r'((?:(?P<hours>-?\\d+):)(?=\\d+:\\d+))?' r'(?:(?P<minutes>-?\\d+):)?' r'(?P<seconds>-?\\d+)' r'(?:\\.(?P<microseconds>\\d{1,6})\\d{0,6})?' r'$' ) that doesn't match to negative durations, because of the <hours> definition final (lookahead) part does not have '-?' in it. The following w",
+      "gold_patch_files": [
+        "django/utils/dateparse.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/utils/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 4,
+        "removed_lines": 3
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 2,
+      "PASS_TO_PASS_count": 10,
+      "task_family_label": "django/django | django/utils | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "django__django-14787",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "problem_summary": "method_decorator() should preserve wrapper assignments Description the function that is passed to the decorator is a partial object and does not have any of the attributes expected from a function i.e. __name__, __module__ etc...",
+      "gold_patch_files": [
+        "django/utils/decorators.py"
+      ],
+      "gold_patch_file_areas": [
+        "django/utils/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 20,
+      "task_family_label": "django/django | django/utils | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-6202",
+      "repo": "pytest-dev/pytest",
+      "difficulty": "<15 min fix",
+      "problem_summary": "'.[' replaced with '[' in the headline shown of the test report ``` bug.py F [100%] =================================== FAILURES =================================== _________________________________ test_boo[.[] _________________________________ a = '..[' @pytest.mark.parametrize(\"a\",[\"..[\"]) def test_boo(a): > assert 0 E assert 0 bug.py:6: AssertionError ============================== 1 failed in 0.06s =============================== ``` The `\"test_boo[..[]\"` replaced with `\"test_boo[.[]\"` in t",
+      "gold_patch_files": [
+        "src/_pytest/python.py"
+      ],
+      "gold_patch_file_areas": [
+        "src/_pytest/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 2
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "testing/test_collection.py/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 72,
+      "task_family_label": "pytest-dev/pytest | src/_pytest | string / formatting output behavior | tests:testing/test_collection.py",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7982",
+      "repo": "pytest-dev/pytest",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Symlinked directories not collected since pytest 6.1.0 When there is a symlink to a directory in a test directory, is is just skipped over, but it should be followed and collected as usual. This regressed in b473e515bc57ff1133fe650f1e7e6d7e22e5d841 (included in 6.1.0).",
+      "gold_patch_files": [
+        "src/_pytest/pathlib.py"
+      ],
+      "gold_patch_file_areas": [
+        "src/_pytest/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "testing/test_collection.py/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 78,
+      "task_family_label": "pytest-dev/pytest | src/_pytest | type guard / invalid input handling | tests:testing/test_collection.py",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5809",
+      "repo": "pytest-dev/pytest",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Lexer \"python3\" in --pastebin feature causes HTTP errors The `--pastebin` option currently submits the output of `pytest` to `bpaste.net` using `lexer=python3`: https://github.com/pytest-dev/pytest/blob/d47b9d04d4cf824150caef46c9c888779c1b3f58/src/_pytest/pastebin.py#L68-L73 For some `contents`, this will raise a \"HTTP Error 400: Bad Request\". As an example: ~~~ >>> from urllib.request import urlopen >>> with open(\"data.txt\", \"rb\") as in_fh: ...",
+      "gold_patch_files": [
+        "src/_pytest/pastebin.py"
+      ],
+      "gold_patch_file_areas": [
+        "src/_pytest/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 5
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "testing/test_pastebin.py/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 3,
+      "task_family_label": "pytest-dev/pytest | src/_pytest | type guard / invalid input handling | tests:testing/test_pastebin.py",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "repo": "pytest-dev/pytest",
+      "difficulty": "<15 min fix",
+      "problem_summary": "skipping: --runxfail breaks pytest.mark.skip location reporting pytest versions: 5.4.x, current master When `@pytest.mark.skip`/`skipif` marks are used to skip a test, for example ```py import pytest @pytest.mark.skip def test_skip_location() -> None: assert 0 ``` the expected skip location reported should point to the item itself, and this is indeed what happens when running with `pytest -rs`: ``` SKIPPED [1] test_it.py:3: unconditional skip ``` However, adding `pytest -rs --runxfail` breaks th",
+      "gold_patch_files": [
+        "src/_pytest/skipping.py"
+      ],
+      "gold_patch_file_areas": [
+        "src/_pytest/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 2,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "testing/test_skipping.py/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 77,
+      "task_family_label": "pytest-dev/pytest | src/_pytest | type guard / invalid input handling | tests:testing/test_skipping.py",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8269",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Linkcheck should report HTTP errors instead of Anchor not found **Describe the bug** The `linkcheck` command always reports that it was unable to find the anchor when [`linkcheck_anchors`](https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-linkcheck_workers) is `True`, even when the server replied with an error status code (e.g. 404, 500).",
+      "gold_patch_files": [
+        "sphinx/builders/linkcheck.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/builders/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 0
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 5,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/builders | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9320",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "`sphinx-quickstart` with existing conf.py doesn't exit easily **Describe the bug** I've attached a screenshot in the screenshots section which I think explains the bug better. - I'm running `sphinx-quickstart` in a folder with a conf.py already existing.",
+      "gold_patch_files": [
+        "sphinx/cmd/quickstart.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/cmd/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 2,
+        "added_lines": 7,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 9,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/cmd | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9258",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "[RFE] Support union types specification using | (vertical bar/pipe) Please add a support for specifying multiple types acceptable for a parameter/attribute/variable. Use case: Imagine that there is a function that accepts both `bytes` and `str`.",
+      "gold_patch_files": [
+        "sphinx/domains/python.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/domains/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 45,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/domains | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9698",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "An index entry with parens was registered for `py:method` directive with `:property:` option ### Describe the bug An index entry with parens was registered for `py:method` directive with `:property:` option. It should not have parens.",
+      "gold_patch_files": [
+        "sphinx/domains/python.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/domains/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 45,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/domains | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8459",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "autodoc_type_aliases doesn't work when autodoc_typehints is set to \"description\" **Describe the bug** autodoc_type_aliases doesn't work when autodoc_typehints is set to \"description\". **To Reproduce** types.py ```python from __future__ import annotations from typing import Any, Dict JSONObject = Dict[str, Any] def sphinx_doc(data: JSONObject) -> JSONObject: \"\"\"Does it work.",
+      "gold_patch_files": [
+        "sphinx/ext/autodoc/typehints.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/ext/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 17,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | string / formatting output behavior | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8721",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "viewcode creates pages for epub even if `viewcode_enable_epub=False` on `make html epub` **Describe the bug** viewcode creates pages for epub even if `viewcode_enable_epub=False` on `make html epub` **To Reproduce** ``` $ make html epub ``` **Expected behavior** module pages should not be created for epub by default. **Your project** No **Screenshots** No **Environment info** - OS: Mac - Python version: 3.9.1 - Sphinx version: HEAD of 3.x - Sphinx extensions: sphinx.ext.viewcode - Extra tools: N",
+      "gold_patch_files": [
+        "sphinx/ext/viewcode.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/ext/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 4,
+        "removed_lines": 0
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 3,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | string / formatting output behavior | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-7910",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Decorated __init__ doesn't show up in docs Subject: Decorated __init__ won't be documented. I'm working on [tensorpack](github.com/ppwwyyxx/tensorpack) ### Problem - I have `napoleon_include_init_with_doc = True`, so `__init__` will be documented.",
+      "gold_patch_files": [
+        "sphinx/ext/napoleon/__init__.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/ext/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 2,
+        "added_lines": 2,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "sphinx/testing/",
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 16,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | type guard / invalid input handling | tests:sphinx/testing",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-7889",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Autodoc extension's mock file throws TypeError for generic-typed classes. **Describe the bug** When building the docs for a generically-typed class, a TypeError is thrown as Autodoc's `mock._make_subclass` attempts to concatenate a `str` to a `TypeVar`.",
+      "gold_patch_files": [
+        "sphinx/ext/autodoc/mock.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/ext/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 2,
+        "removed_lines": 2
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 5,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8595",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "autodoc: empty __all__ attribute is ignored **Describe the bug** autodoc: empty `__all__` attribute is ignored **To Reproduce** ``` # example.py __all__ = [] def foo(): \"docstring\" def bar(): \"docstring\" def baz(): \"docstring\" ``` ``` # index.rst .. automodule:: example :members: ``` All foo, bar, and baz are shown.",
+      "gold_patch_files": [
+        "sphinx/ext/autodoc/__init__.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/ext/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 0,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/ext | type guard / invalid input handling | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9367",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "problem_summary": "1-element tuple rendered incorrectly **Describe the bug** This is a followup to #7964 which has been addressed in #8265. However the special case of a 1-element tuple is still not handled correctly.",
+      "gold_patch_files": [
+        "sphinx/pycode/ast.py"
+      ],
+      "gold_patch_file_areas": [
+        "sphinx/pycode/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 5,
+        "removed_lines": 3
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "tests/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 25,
+      "task_family_label": "sphinx-doc/sphinx | sphinx/pycode | string / formatting output behavior | tests:tests",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-12481",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": "`Permutation` constructor fails with non-disjoint cycles Calling `Permutation([[0,1],[0,1]])` raises a `ValueError` instead of constructing the identity permutation. If the cycles passed in are non-disjoint, they should be applied in left-to-right order and the resulting permutation should be returned.",
+      "gold_patch_files": [
+        "sympy/combinatorics/permutations.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/combinatorics/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 2,
+        "removed_lines": 6
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "sympy/combinatorics/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 7,
+      "task_family_label": "sympy/sympy | sympy/combinatorics | type guard / invalid input handling",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-19637",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": "kernS: 'kern' referenced before assignment from sympy.core.sympify import kernS text = \"(2*x)/(x-1)\" expr = kernS(text) // hit = kern in s // UnboundLocalError: local variable 'kern' referenced before assignment",
+      "gold_patch_files": [
+        "sympy/core/sympify.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/core/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 3,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "sympy/core/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 40,
+      "task_family_label": "sympy/sympy | sympy/core | string / formatting output behavior",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-23534",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Using symbols to create functions doesn't work if there is an extra layer of parentheses Sympy version == 1.10.1 Using `symbols` to create symbol-like objects like instances of `Function` as shown in the [documentation](https://docs.sympy.org/latest/modules/core.html?highlight=symbols#symbols) creates objects of class `Symbol` instead of `Function` if there is an extra layer of parentheses. The extra layer of parentheses are necessary to deconstruct the output as separate tuples.",
+      "gold_patch_files": [
+        "sympy/core/symbol.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/core/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "sympy/core/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 11,
+      "task_family_label": "sympy/sympy | sympy/core | type guard / invalid input handling",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-16886",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Morse encoding for \"1\" is not correct The current Morse mapping in simpy.crypto.crypto contains an incorrect mapping of `\"----\": \"1\"` The correct mapping is `\".----\": \"1\"`.",
+      "gold_patch_files": [
+        "sympy/crypto/crypto.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/crypto/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "small localized code change",
+      "test_patch_targets": [
+        "sympy/crypto/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 42,
+      "task_family_label": "sympy/sympy | sympy/crypto | small localized code change",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-13480",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": ".subs on coth(log(tan(x))) errors for certain integral values >>> from sympy import * >>> x = Symbol('x') >>> e = coth(log(tan(x))) >>> print(e.subs(x, 2)) ... File \"C:\\Users\\E\\Desktop\\sympy-master\\sympy\\functions\\elementary\\hyperbolic.py\", line 590, in eval if cotm is S.ComplexInfinity: NameError: name 'cotm' is not defined Fails for 2, 3, 5, 6, 8, 9, 11, 12, 13, 15, 18, ...",
+      "gold_patch_files": [
+        "sympy/functions/elementary/hyperbolic.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/functions/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "parser / tokenizer edge case",
+      "test_patch_targets": [
+        "sympy/functions/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 43,
+      "task_family_label": "sympy/sympy | sympy/functions | parser / tokenizer edge case",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-15809",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": "Zero-argument Min() and Max() Right now `Min()` and `Max()` with no arguments raise `ValueError: The Max/Min functions must have arguments.`. It might be mathematically more convenient to have them return `oo` and `-oo`, respectively.",
+      "gold_patch_files": [
+        "sympy/functions/elementary/miscellaneous.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/functions/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 0,
+        "removed_lines": 2
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "sympy/functions/"
+      ],
+      "FAIL_TO_PASS_count": 2,
+      "PASS_TO_PASS_count": 10,
+      "task_family_label": "sympy/sympy | sympy/functions | type guard / invalid input handling",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-14711",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": "vector add 0 error ```python from sympy.physics.vector import ReferenceFrame, Vector from sympy import symbols sum([N.x, (0 * N.x)]) ``` gives ``` --------------------------------------------------------------------------- TypeError Traceback (most recent call last) <ipython-input-1-0b9155eecc0e> in <module>() 2 from sympy import symbols 3 N = ReferenceFrame('N') ----> 4 sum([N.x, (0 * N.x)]) /usr/local/lib/python3.6/site-packages/sympy/physics/vector/vector.py in __add__(self, other) 59 \"\"\"The ",
+      "gold_patch_files": [
+        "sympy/physics/vector/vector.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/physics/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 2,
+        "removed_lines": 0
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "sympy/physics/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 2,
+      "task_family_label": "sympy/sympy | sympy/physics | type guard / invalid input handling",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-15345",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": "mathematica_code gives wrong output with Max If I run the code ``` x = symbols('x') mathematica_code(Max(x,2)) ``` then I would expect the output `'Max[x,2]'` which is valid Mathematica code but instead I get `'Max(2, x)'` which is not valid Mathematica code.",
+      "gold_patch_files": [
+        "sympy/printing/mathematica.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/printing/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 2,
+        "added_lines": 4,
+        "removed_lines": 1
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "sympy/printing/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 8,
+      "task_family_label": "sympy/sympy | sympy/printing | string / formatting output behavior",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-20916",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": "pprint unicode does not format subscripts on Greek letters Good: [ -t₀⋅w₀ -t₁⋅w₀ -t₂⋅w₀] Bad: [ -t₀⋅ω0 -t₁⋅ω0 -t₂⋅ω0]",
+      "gold_patch_files": [
+        "sympy/printing/conventions.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/printing/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 2,
+        "added_lines": 2,
+        "removed_lines": 2
+      },
+      "gold_patch_operation": "string / formatting output behavior",
+      "test_patch_targets": [
+        "sympy/printing/",
+        "sympy/testing/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 1,
+      "task_family_label": "sympy/sympy | sympy/printing | string / formatting output behavior",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    },
+    {
+      "instance_id": "sympy__sympy-16766",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "problem_summary": "PythonCodePrinter doesn't support Indexed I use `lambdify()` to generate some functions and save the code for further use. But the generated code for `Indexed` operation has some warnings which can be confirmed by following code; ``` from sympy import * p = IndexedBase(\"p\") pycode(p[0]) ``` the output is ``` # Not supported in Python: # Indexed p[0] ``` We should add following method to `PythonCodePrinter`: ``` def _print_Indexed(self, expr): base, *index = expr.args return \"{}[{}]\".format(str(b",
+      "gold_patch_files": [
+        "sympy/printing/pycode.py"
+      ],
+      "gold_patch_file_areas": [
+        "sympy/printing/"
+      ],
+      "gold_patch_size": {
+        "files": 1,
+        "hunks": 1,
+        "added_lines": 5,
+        "removed_lines": 0
+      },
+      "gold_patch_operation": "type guard / invalid input handling",
+      "test_patch_targets": [
+        "sympy/printing/"
+      ],
+      "FAIL_TO_PASS_count": 1,
+      "PASS_TO_PASS_count": 7,
+      "task_family_label": "sympy/sympy | sympy/printing | type guard / invalid input handling",
+      "taxonomy_basis": "repo + gold_patch_file_areas + gold_patch_operation + test_patch_targets + problem_statement sanity summary"
+    }
+  ]
+}

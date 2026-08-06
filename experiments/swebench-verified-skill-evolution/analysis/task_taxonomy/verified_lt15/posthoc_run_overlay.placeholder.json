@@ -1,0 +1,6 @@
+{
+  "schema_version": "swebench_task_taxonomy_posthoc_overlay_v1",
+  "purpose": "Populate this later from run summaries for diagnosis only. Do not use it for taxonomy or split selection.",
+  "participates_in_clustering": false,
+  "records": []
+}

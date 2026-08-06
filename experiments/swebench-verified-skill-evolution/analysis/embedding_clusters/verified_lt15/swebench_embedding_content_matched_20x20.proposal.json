@@ -1,0 +1,160 @@
+{
+  "schema_version": "swebench_embedding_content_matched_split_proposal_v1",
+  "selection_policy": {
+    "uses_only_original_swebench_fields": true,
+    "primary_clustering_fields": [
+      "problem_statement",
+      "patch"
+    ],
+    "thresholds": {
+      "same_repo": true,
+      "same_difficulty": true,
+      "problem_weight": 0.4,
+      "patch_weight": 0.45,
+      "source_weight": 0.15,
+      "min_problem_sim": 0.65,
+      "min_patch_sim": 0.7,
+      "min_combined_sim": 0.72,
+      "veto_problem_sim": 0.55,
+      "veto_patch_sim": 0.6,
+      "min_cluster_size": 4
+    },
+    "note": "Review before running. This split is generated from embedding similarity over problem_statement and gold patch text only."
+  },
+  "train_instances": [
+    "django__django-15104",
+    "django__django-12125"
+  ],
+  "test_instances": [
+    "django__django-15380",
+    "django__django-17087",
+    "django__django-14580",
+    "django__django-13112"
+  ],
+  "pair_groups": [
+    {
+      "cluster_id": "C01",
+      "cluster_size": 6,
+      "avg_combined_sim": 0.796817,
+      "avg_patch_sim": 0.818307,
+      "repo_counts": {
+        "django/django": 6
+      },
+      "source_areas": {
+        "django/db/": 6
+      },
+      "selected_train_instances": [
+        "django__django-15104",
+        "django__django-12125"
+      ],
+      "selected_test_instances": [
+        "django__django-15380",
+        "django__django-17087",
+        "django__django-14580",
+        "django__django-13112"
+      ],
+      "selected_pair_edges": [
+        {
+          "left": "django__django-15104",
+          "right": "django__django-15380",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.752258,
+          "patch_sim": 0.878701,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.846319,
+          "left_summary": "KeyError with migration autodetector and FK field with hardcoded reference Description Hi, I encountered this issue on an old Django project (probably 10 years old) with tons of models and probably a lot of questionable design decisions. The symptom is that running our test suite in verbose mode doesn't work: $ python manage.py test -v 2 Creating test database for alias 'default' ('test_project')...",
+          "right_summary": "Migration autodetector crashes when renaming a model and field. Description Migration autodetector crashes when renaming a model and field in a single step: $ python manage.py makemigrations Did you rename the test_one.MyModel model to MyModel2?",
+          "left_patch_files": [
+            "django/db/migrations/autodetector.py"
+          ],
+          "right_patch_files": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "left": "django__django-12125",
+          "right": "django__django-15380",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.669562,
+          "patch_sim": 0.747534,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.754215,
+          "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+          "right_summary": "Migration autodetector crashes when renaming a model and field. Description Migration autodetector crashes when renaming a model and field in a single step: $ python manage.py makemigrations Did you rename the test_one.MyModel model to MyModel2?",
+          "left_patch_files": [
+            "django/db/migrations/serializer.py"
+          ],
+          "right_patch_files": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "left": "django__django-12125",
+          "right": "django__django-17087",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.684396,
+          "patch_sim": 0.930019,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.842267,
+          "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+          "right_summary": "Class methods from nested classes cannot be used as Field.default. Description (last modified by Mariusz Felisiak) Given the following model: class Profile(models.Model): class Capability(models.TextChoices): BASIC = (\"BASIC\", \"Basic\") PROFESSIONAL = (\"PROFESSIONAL\", \"Professional\") @classmethod def default(cls) -> list[str]: return [cls.BASIC] capabilities = ArrayField( models.CharField(choices=Capability.choices, max_length=30, blank=True), null=True, default=Capability.default ) The resulting migration contained the following: # ...",
+          "left_patch_files": [
+            "django/db/migrations/serializer.py"
+          ],
+          "right_patch_files": [
+            "django/db/migrations/serializer.py"
+          ]
+        },
+        {
+          "left": "django__django-12125",
+          "right": "django__django-14580",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.726796,
+          "patch_sim": 0.852559,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.82437,
+          "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+          "right_summary": "Missing import statement in generated migration (NameError: name 'models' is not defined) Description I found a bug in Django's latest release: 3.2.4. Given the following contents of models.py: from django.db import models class MyField(models.TextField): pass class MyBaseModel(models.Model): class Meta: abstract = True class MyMixin: pass class MyModel(MyMixin, MyBaseModel): name = MyField(primary_key=True) The makemigrations command will generate the following migration file: # Generated by Django 3.2.4 on 2021-06-30 19:13 import app.models from django.db import migrations class Migration(migrations.Migration): initial = True dependencies = [ ] operations = [ migrations.CreateModel( name='\n[TRUNCATED]",
+          "left_patch_files": [
+            "django/db/migrations/serializer.py"
+          ],
+          "right_patch_files": [
+            "django/db/migrations/serializer.py"
+          ]
+        },
+        {
+          "left": "django__django-12125",
+          "right": "django__django-13112",
+          "repo": "django/django",
+          "difficulty": "<15 min fix",
+          "problem_sim": 0.660754,
+          "patch_sim": 0.744852,
+          "source_area_sim": 1.0,
+          "combined_sim": 0.749485,
+          "left_summary": "makemigrations produces incorrect path for inner classes Description When you define a subclass from django.db.models.Field as an inner class of some other class, and use this field inside a django.db.models.Model class, then when you run manage.py makemigrations, a migrations file is created which refers to the inner class as if it were a top-level class of the module it is in. To reproduce, create the following as your model: class Outer(object): class Inner(models.CharField): pass class A(models.Model): field = Outer.Inner(max_length=20) After running manage.py makemigrations, the generated migrations file contains the following: migrations.CreateModel( name='A', fields=[ ('id', models.Au\n[TRUNCATED]",
+          "right_summary": "makemigrations crashes for ForeignKey with mixed-case app name. Description When i run \"python3 manage.py migrate\" on Django 3.1b1 shows me that error (Please, note that the code works well in 3.0) ValueError: The field DJ_RegLogin.Content.category was declared with a lazy reference to 'dj_reglogin.category', but app 'dj_reglogin' isn't installed.",
+          "left_patch_files": [
+            "django/db/migrations/serializer.py"
+          ],
+          "right_patch_files": [
+            "django/db/models/fields/related.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "train": 2,
+    "test": 4,
+    "train_repos": {
+      "django/django": 2
+    },
+    "test_repos": {
+      "django/django": 4
+    }
+  }
+}
