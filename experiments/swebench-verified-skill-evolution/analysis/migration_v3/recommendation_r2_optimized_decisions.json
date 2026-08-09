@@ -1,0 +1,536 @@
+{
+  "source_round": 5,
+  "candidates": [
+    {
+      "id": "sympy__sympy-22914",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/real_llm_2short_5round_20260713__sympy__sympy-22914/skills/sympy__sympy-22914__round_05.SKILL.md"
+    },
+    {
+      "id": "sympy__sympy-23950",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_9short_evolving_5round_failure_distill_20260713__sympy__sympy-23950__evolving_skill/skills/sympy__sympy-23950__round_05.SKILL.md"
+    },
+    {
+      "id": "scikit-learn__scikit-learn-14141",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_9short_evolving_5round_failure_distill_20260713__scikit-learn__scikit-learn-14141__evolving_skill/skills/scikit-learn__scikit-learn-14141__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-16082",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_7short_evolving_5round_failure_distill_20260713__django__django-16082__evolving_skill/skills/django__django-16082__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-16429",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-13406",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_7short_evolving_5round_failure_distill_20260713__django__django-13406__evolving_skill/skills/django__django-13406__round_05.SKILL.md"
+    },
+    {
+      "id": "sympy__sympy-13757",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_7short_evolving_5round_failure_distill_20260713__sympy__sympy-13757__evolving_skill/skills/sympy__sympy-13757__round_05.SKILL.md"
+    },
+    {
+      "id": "sympy__sympy-23534",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_3remaining_evolving_5round_retry_20260713__sympy__sympy-23534__evolving_skill/skills/sympy__sympy-23534__round_05.SKILL.md"
+    },
+    {
+      "id": "sympy__sympy-19040",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/sympy__sympy-19040__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-14534",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_2remaining_evolving_5round_retry_fetch_20260713__django__django-14534__evolving_skill/skills/django__django-14534__round_05.SKILL.md"
+    },
+    {
+      "id": "psf__requests-1921",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__psf__requests-1921__evolving_skill/skills/psf__requests-1921__round_05.SKILL.md"
+    },
+    {
+      "id": "pallets__flask-5014",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/pallets__flask-5014__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-14089",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-14089__round_05.SKILL.md"
+    },
+    {
+      "id": "sympy__sympy-15875",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/sympy__sympy-15875__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-16333",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__django__django-16333__evolving_skill/skills/django__django-16333__round_05.SKILL.md"
+    },
+    {
+      "id": "pylint-dev__pylint-7080",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/pylint-dev__pylint-7080__round_05.SKILL.md"
+    },
+    {
+      "id": "sympy__sympy-20428",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__sympy__sympy-20428__evolving_skill/skills/sympy__sympy-20428__round_05.SKILL.md"
+    },
+    {
+      "id": "sympy__sympy-19637",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__sympy__sympy-19637__evolving_skill/skills/sympy__sympy-19637__round_05.SKILL.md"
+    },
+    {
+      "id": "pydata__xarray-3677",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/pydata__xarray-3677__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-17029",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-17029__evolving_skill/skills/django__django-17029__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-11880",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-11880__evolving_skill/skills/django__django-11880__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-15863",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-15863__evolving_skill/skills/django__django-15863__round_05.SKILL.md"
+    },
+    {
+      "id": "sympy__sympy-16886",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/sympy__sympy-16886__round_05.SKILL.md"
+    },
+    {
+      "id": "pytest-dev__pytest-6202",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/pytest-dev__pytest-6202__round_05.SKILL.md"
+    },
+    {
+      "id": "pytest-dev__pytest-5262",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__pytest-dev__pytest-5262__evolving_skill/skills/pytest-dev__pytest-5262__round_05.SKILL.md"
+    },
+    {
+      "id": "pytest-dev__pytest-7982",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/pytest-dev__pytest-7982__round_05.SKILL.md"
+    },
+    {
+      "id": "sympy__sympy-15349",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__sympy__sympy-15349__evolving_skill/skills/sympy__sympy-15349__round_05.SKILL.md"
+    },
+    {
+      "id": "pytest-dev__pytest-7521",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__pytest-dev__pytest-7521__evolving_skill/skills/pytest-dev__pytest-7521__round_05.SKILL.md"
+    },
+    {
+      "id": "django__django-16485",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__django__django-16485__evolving_skill/skills/django__django-16485__round_05.SKILL.md"
+    },
+    {
+      "id": "psf__requests-6028",
+      "path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_replacement_requests6028_20260715__psf__requests-6028__evolving_skill/skills/psf__requests-6028__round_05.SKILL.md"
+    }
+  ],
+  "decisions": [
+    {
+      "target_id": "django__django-10097",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers SWE-bench Verified Django code repair with a minimal unified diff output contract and no unrelated task-local patch shape to apply to django__django-10097."
+    },
+    {
+      "target_id": "django__django-10880",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers generating a minimal unified diff for a Django SWE-bench Verified code repair and includes general patch-format, production-code, and verifier-guided repair guidance without task-local file constraints from another issue."
+    },
+    {
+      "target_id": "django__django-10914",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers SWE-bench Verified Django patch repair with a minimal unified-diff output contract and general verifier-driven workflow without task-local constraints from another accepted fix."
+    },
+    {
+      "target_id": "django__django-10999",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers SWE-bench Verified Django code-repair tasks requiring a minimal unified diff and is comparatively generic without task-local file or test constraints from another issue."
+    },
+    {
+      "target_id": "django__django-12209",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers SWE-bench Verified Django code repair with a minimal unified diff output and has mostly generic workflow guidance rather than another instance's accepted patch shape."
+    },
+    {
+      "target_id": "django__django-15741",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers SWE-bench Verified Django code-repair tasks requiring a minimal unified diff, with concrete patch-format, production-code, verifier, and regression-preservation guidance and no task-local file constraint for a different accepted trace."
+    },
+    {
+      "target_id": "pytest-dev__pytest-7432",
+      "target_repo": "pytest-dev/pytest",
+      "source_round": 5,
+      "candidate_count": 4,
+      "retrieved_ids": [
+        "pytest-dev__pytest-6202",
+        "pytest-dev__pytest-7982",
+        "pytest-dev__pytest-5262",
+        "pytest-dev__pytest-7521"
+      ],
+      "selected_skill_id": "pytest-dev__pytest-6202",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/pytest-dev__pytest-6202__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "Directly covers SWE-bench Verified pytest patch repair with minimal unified diff requirements, production-code preference, verifier-driven iteration, and diff validity checks, though its task-local trace is for a different instance."
+    },
+    {
+      "target_id": "scikit-learn__scikit-learn-13439",
+      "target_repo": "scikit-learn/scikit-learn",
+      "source_round": 5,
+      "candidate_count": 1,
+      "retrieved_ids": [
+        "scikit-learn__scikit-learn-14141"
+      ],
+      "selected_skill_id": "scikit-learn__scikit-learn-14141",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_9short_evolving_5round_failure_distill_20260713__scikit-learn__scikit-learn-14141__evolving_skill/skills/scikit-learn__scikit-learn-14141__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers SWE-bench Verified scikit-learn issue repair with a minimal unified diff, including production-code focus, verifier-oriented workflow, and output-format constraints applicable to the subtask."
+    },
+    {
+      "target_id": "pylint-dev__pylint-4970",
+      "target_repo": "pylint-dev/pylint",
+      "source_round": 5,
+      "candidate_count": 1,
+      "retrieved_ids": [
+        "pylint-dev__pylint-7080"
+      ],
+      "selected_skill_id": "pylint-dev__pylint-7080",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/pylint-dev__pylint-7080__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "Applies directly because it provides a workflow and output rules for generating a minimal unified diff for SWE-bench Verified pylint code-repair issues, despite being traced from a different pylint instance."
+    },
+    {
+      "target_id": "sympy__sympy-13647",
+      "target_repo": "sympy/sympy",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "sympy__sympy-15349",
+        "sympy__sympy-15875",
+        "sympy__sympy-16886",
+        "sympy__sympy-19040",
+        "sympy__sympy-23950",
+        "sympy__sympy-13757",
+        "sympy__sympy-19637",
+        "sympy__sympy-20428",
+        "sympy__sympy-22914",
+        "sympy__sympy-23534"
+      ],
+      "selected_skill_id": "sympy__sympy-16886",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/sympy__sympy-16886__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers SWE-bench Verified SymPy patch repair with minimal unified diff output, production-code preference, verifier-driven iteration, and few instance-specific constraints."
+    },
+    {
+      "target_id": "astropy__astropy-14309",
+      "target_repo": "astropy/astropy",
+      "source_round": 5,
+      "candidate_count": 0,
+      "retrieved_ids": [],
+      "selected_skill_id": "__no_skill__",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/analysis/migration_v3/recommendation_no_skill.SKILL.md",
+      "rerank_source": "no_skill",
+      "used_llm": false,
+      "recommendation_reason": "No retrieved Skill passed the recommendation gate."
+    },
+    {
+      "target_id": "django__django-11951",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "Provides a directly applicable generic SWE-bench Verified Django repair workflow for producing a minimal unified diff without task-local constraints from another issue."
+    },
+    {
+      "target_id": "django__django-13417",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This is a broad SWE-bench Verified Django repair workflow requiring a minimal unified diff, production-code focus, verifier feedback use, and no task-local patch shape from another instance."
+    },
+    {
+      "target_id": "django__django-13512",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers generating a minimal unified diff for a Django SWE-bench Verified code repair and is relatively generic without task-local file-shape constraints from another resolved instance."
+    },
+    {
+      "target_id": "django__django-15368",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers SWE-bench Verified Django code repair with a minimal unified diff output and avoids unrelated task-local patch-shape instructions."
+    },
+    {
+      "target_id": "django__django-15930",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "Directly matches a Django SWE-bench Verified minimal patch task and provides the core workflow, output contract, and verifier-oriented rules without an unrelated task-local accepted patch shape."
+    },
+    {
+      "target_id": "django__django-16139",
+      "target_repo": "django/django",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "django__django-16429",
+        "django__django-11880",
+        "django__django-13406",
+        "django__django-14089",
+        "django__django-14534",
+        "django__django-15863",
+        "django__django-16082",
+        "django__django-16333",
+        "django__django-16485",
+        "django__django-17029"
+      ],
+      "selected_skill_id": "django__django-16429",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/django__django-16429__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers Django SWE-bench Verified minimal unified-diff repair and gives generic patch, verifier, and output-format guidance without task-local file constraints from another accepted instance."
+    },
+    {
+      "target_id": "psf__requests-1724",
+      "target_repo": "psf/requests",
+      "source_round": 5,
+      "candidate_count": 2,
+      "retrieved_ids": [
+        "psf__requests-1921",
+        "psf__requests-6028"
+      ],
+      "selected_skill_id": "psf__requests-1921",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__psf__requests-1921__evolving_skill/skills/psf__requests-1921__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers SWE-bench Verified minimal unified-diff repair for psf/requests and provides general patch-format, production-code, verifier, and regression-preservation guidance applicable to the current repair task."
+    },
+    {
+      "target_id": "psf__requests-2317",
+      "target_repo": "psf/requests",
+      "source_round": 5,
+      "candidate_count": 2,
+      "retrieved_ids": [
+        "psf__requests-1921",
+        "psf__requests-6028"
+      ],
+      "selected_skill_id": "psf__requests-1921",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10short_batch2_evolving_5round_direct_llm_20260714__psf__requests-1921__evolving_skill/skills/psf__requests-1921__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "Applicable because it targets minimal unified-diff production patches for SWE-bench Verified issues in psf/requests and includes verifier-aware repair, formatting, and regression-preservation rules."
+    },
+    {
+      "target_id": "sympy__sympy-16766",
+      "target_repo": "sympy/sympy",
+      "source_round": 5,
+      "candidate_count": 10,
+      "retrieved_ids": [
+        "sympy__sympy-15349",
+        "sympy__sympy-15875",
+        "sympy__sympy-16886",
+        "sympy__sympy-19040",
+        "sympy__sympy-23950",
+        "sympy__sympy-13757",
+        "sympy__sympy-19637",
+        "sympy__sympy-20428",
+        "sympy__sympy-22914",
+        "sympy__sympy-23534"
+      ],
+      "selected_skill_id": "sympy__sympy-16886",
+      "selected_source_path": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10redo_evolving_5round_nozero_20260719_retry/skills/sympy__sympy-16886__round_05.SKILL.md",
+      "rerank_source": "llm",
+      "used_llm": true,
+      "recommendation_reason": "This skill directly covers Sympy SWE-bench Verified minimal patch generation with unified-diff output and verifier-oriented repair rules while avoiding task-local patch-shape constraints from another resolved instance."
+    }
+  ]
+}

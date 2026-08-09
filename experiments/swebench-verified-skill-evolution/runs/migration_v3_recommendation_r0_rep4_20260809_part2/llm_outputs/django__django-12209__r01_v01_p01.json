@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/db/models/base.py b/django/db/models/base.py\nindex 2d9a8e2c7c..9f6b8f89aa 100644\n--- a/django/db/models/base.py\n+++ b/django/db/models/base.py\n@@ -1050,7 +1050,7 @@ class Model:\n         updated = False\n         # Skip an UPDATE when adding an instance and primary key has a default.\n         if (\n-            not raw and not force_insert and self._state.adding and meta.pk.default\n+            not raw and not force_insert and self._state.adding and not pk_set and meta.pk.default\n         ):\n             force_insert = True\n \n         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.",
+  "error": null,
+  "llm_patch_seconds": 53.83,
+  "usage": {
+    "input": 541,
+    "output": 2763,
+    "total": 3304
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":541,\"output\":2763,\"total\":3304},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/db/models/base.py b/django/db/models/base.py\\nindex 2d9a8e2c7c..9f6b8f89aa 100644\\n--- a/django/db/models/base.py\\n+++ b/django/db/models/base.py\\n@@ -1050,7 +1050,7 @@ class Model:\\n         updated = False\\n         # Skip an UPDATE when adding an instance and primary key has a default.\\n         if (\\n-            not raw and not force_insert and self._state.adding and meta.pk.default\\n+            not raw and not force_insert and self._state.adding and not pk_set and meta.pk.default\\n         ):\\n             force_insert = True\\n \\n         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/db/models/base.py b/django/db/models/base.py\nindex 2d9a8e2c7c..9f6b8f89aa 100644\n--- a/django/db/models/base.py\n+++ b/django/db/models/base.py\n@@ -1050,7 +1050,7 @@ class Model:\n         updated = False\n         # Skip an UPDATE when adding an instance and primary key has a default.\n         if (\n-            not raw and not force_insert and self._state.adding and meta.pk.default\n+            not raw and not force_insert and self._state.adding and not pk_set and meta.pk.default\n         ):\n             force_insert = True\n \n         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

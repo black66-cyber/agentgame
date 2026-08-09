@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "text": "*** Begin Patch\n*** Update File: django/contrib/auth/forms.py\n@@\n         super().__init__(*args, **kwargs)\n         password = self.fields.get(\"password\")\n         if password:\n-            password.help_text = password.help_text.format(\"../password/\")\n+            password.help_text = password.help_text.format(\n+                f\"../../{self.instance.pk}/password/\"\n+            )\n*** End Patch",
+  "error": null,
+  "llm_patch_seconds": 30.73,
+  "usage": {
+    "input": 1965,
+    "output": 1221,
+    "total": 3186
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1965,\"output\":1221,\"total\":3186},\"retry_errors\":[\"LLM 500: {\\\"error\\\":{\\\"code\\\":\\\"\\\",\\\"message\\\":\\\"Database error, please contact the administrator (request id: 202608081330078277570268268d9d6IuOwXTjz)\\\",\\\"type\\\":\\\"new_api_error\\\"}}\"],\"text_preview\":\"*** Begin Patch\\n*** Update File: django/contrib/auth/forms.py\\n@@\\n         super().__init__(*args, **kwargs)\\n         password = self.fields.get(\\\"password\\\")\\n         if password:\\n-            password.help_text = password.help_text.format(\\\"../password/\\\")\\n+            password.help_text = password.help_text.format(\\n+                f\\\"../../{self.instance.pk}/password/\\\"\\n+            )\\n*** End Patch\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [
+    "LLM 500: {\"error\":{\"code\":\"\",\"message\":\"Database error, please contact the administrator (request id: 202608081330078277570268268d9d6IuOwXTjz)\",\"type\":\"new_api_error\"}}"
+  ],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

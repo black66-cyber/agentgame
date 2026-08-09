@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "text": "diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\n--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -1,1 +1,1 @@\n-from __future__ import print_function, division\n+from __future__ import print_function, division\n",
+  "error": null,
+  "llm_patch_seconds": 122.23,
+  "usage": {
+    "input": 758,
+    "output": 1120,
+    "total": 1878
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":758,\"output\":1120,\"total\":1878},\"retry_errors\":[\"fetch failed\",\"fetch failed\",\"fetch failed\",\"fetch failed\"],\"text_preview\":\"diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\\n--- a/sympy/printing/pycode.py\\n+++ b/sympy/printing/pycode.py\\n@@ -1,1 +1,1 @@\\n-from __future__ import print_function, division\\n+from __future__ import print_function, division\\n\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed"
+  ],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\n--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -1,1 +1,1 @@\n-from __future__ import print_function, division\n+from __future__ import print_function, division\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

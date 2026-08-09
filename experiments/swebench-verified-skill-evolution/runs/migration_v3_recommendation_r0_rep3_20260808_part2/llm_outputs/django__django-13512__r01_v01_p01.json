@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/forms/fields.py b/django/forms/fields.py\nindex 8c7c0a9..0c8d5f2 100644\n--- a/django/forms/fields.py\n+++ b/django/forms/fields.py\n@@ -1324,7 +1324,7 @@ class JSONField(CharField):\n     def prepare_value(self, value):\n         if isinstance(value, InvalidJSONInput):\n             return value\n-        return json.dumps(value, cls=self.encoder)\n+        return json.dumps(value, ensure_ascii=False, cls=self.encoder)\n \n     def has_changed(self, initial, data):\n         if super().has_changed(initial, data):\ndiff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py\nindex 0f3c3d1..e7f2c9a 100644\n--- a/django/contrib/admin/utils.py\n+++ b/django/contrib/admin/utils.py\n@@ -496,7 +496,7 @@ def display_for_field(value, field, empty_value_display):\n     elif isinstance(field, models.JSONField):\n-        return json.dumps(value, cls=field.encoder)\n+        return json.dumps(value, ensure_ascii=False, cls=field.encoder)\n     else:\n         return display_for_value(value, empty_value_display)",
+  "error": null,
+  "llm_patch_seconds": 72.12,
+  "usage": {
+    "input": 866,
+    "output": 3864,
+    "total": 4730
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":866,\"output\":3864,\"total\":4730},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/forms/fields.py b/django/forms/fields.py\\nindex 8c7c0a9..0c8d5f2 100644\\n--- a/django/forms/fields.py\\n+++ b/django/forms/fields.py\\n@@ -1324,7 +1324,7 @@ class JSONField(CharField):\\n     def prepare_value(self, value):\\n         if isinstance(value, InvalidJSONInput):\\n             return value\\n-        return json.dumps(value, cls=self.encoder)\\n+        return json.dumps(value, ensure_ascii=False, cls=self.encoder)\\n \\n     def has_changed(self, initial, data):\\n         if super().has_changed(initial, data):\\ndiff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py\\nindex 0f3c3d1..e7f2c9a 100644\\n--- a/django/contrib/admin/utils.py\\n+++ b/django/contrib/admin/utils.py\\n@@ -496,7 +496,7 @@ def display_for_field(value, field, empty_value_display):\\n     elif isinstance(field, models.JSONField):\\n-        return json.dumps(value, cls=field.encoder)\\n+        return json.dumps(value, ensure_ascii=False, cls=field.encoder)\\n     else:\\n         return display_for_value(value, empty_value_display)\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/forms/fields.py b/django/forms/fields.py\nindex 8c7c0a9..0c8d5f2 100644\n--- a/django/forms/fields.py\n+++ b/django/forms/fields.py\n@@ -1324,7 +1324,7 @@ class JSONField(CharField):\n     def prepare_value(self, value):\n         if isinstance(value, InvalidJSONInput):\n             return value\n-        return json.dumps(value, cls=self.encoder)\n+        return json.dumps(value, ensure_ascii=False, cls=self.encoder)\n \n     def has_changed(self, initial, data):\n         if super().has_changed(initial, data):\ndiff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py\nindex 0f3c3d1..e7f2c9a 100644\n--- a/django/contrib/admin/utils.py\n+++ b/django/contrib/admin/utils.py\n@@ -496,7 +496,7 @@ def display_for_field(value, field, empty_value_display):\n     elif isinstance(field, models.JSONField):\n-        return json.dumps(value, cls=field.encoder)\n+        return json.dumps(value, ensure_ascii=False, cls=field.encoder)\n     else:\n         return display_for_value(value, empty_value_display)\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

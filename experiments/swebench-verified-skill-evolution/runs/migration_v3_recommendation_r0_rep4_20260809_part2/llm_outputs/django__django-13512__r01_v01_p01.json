@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py\nindex 1b327e0b1d..5d62572f08 100644\n--- a/django/contrib/admin/utils.py\n+++ b/django/contrib/admin/utils.py\n@@ -418,7 +418,7 @@ def display_for_field(value, field, empty_value_display):\n     elif isinstance(field, models.TimeField):\n         return formats.localize(value)\n     elif isinstance(field, models.JSONField):\n-        return json.dumps(value, cls=field.encoder)\n+        return json.dumps(value, ensure_ascii=False, cls=field.encoder)\n     else:\n         return display_for_value(value, empty_value_display)\n \ndiff --git a/django/forms/fields.py b/django/forms/fields.py\nindex 3c8b52f377..ac706462c4 100644\n--- a/django/forms/fields.py\n+++ b/django/forms/fields.py\n@@ -1255,7 +1255,7 @@ class JSONField(CharField):\n     def prepare_value(self, value):\n         if isinstance(value, InvalidJSONInput):\n             return value\n-        return json.dumps(value, cls=self.encoder)\n+        return json.dumps(value, ensure_ascii=False, cls=self.encoder)\n \n     def has_changed(self, initial, data):\n         if super().has_changed(initial, data):",
+  "error": null,
+  "llm_patch_seconds": 51.05,
+  "usage": {
+    "input": 866,
+    "output": 2726,
+    "total": 3592
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":866,\"output\":2726,\"total\":3592},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py\\nindex 1b327e0b1d..5d62572f08 100644\\n--- a/django/contrib/admin/utils.py\\n+++ b/django/contrib/admin/utils.py\\n@@ -418,7 +418,7 @@ def display_for_field(value, field, empty_value_display):\\n     elif isinstance(field, models.TimeField):\\n         return formats.localize(value)\\n     elif isinstance(field, models.JSONField):\\n-        return json.dumps(value, cls=field.encoder)\\n+        return json.dumps(value, ensure_ascii=False, cls=field.encoder)\\n     else:\\n         return display_for_value(value, empty_value_display)\\n \\ndiff --git a/django/forms/fields.py b/django/forms/fields.py\\nindex 3c8b52f377..ac706462c4 100644\\n--- a/django/forms/fields.py\\n+++ b/django/forms/fields.py\\n@@ -1255,7 +1255,7 @@ class JSONField(CharField):\\n     def prepare_value(self, value):\\n         if isinstance(value, InvalidJSONInput):\\n             return value\\n-        return json.dumps(value, cls=self.encoder)\\n+        return json.dumps(value, ensure_ascii=False, cls=self.encoder)\\n \\n     def has_changed(self, initial, data):\\n         if super().has_changed(initial, data):\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py\nindex 1b327e0b1d..5d62572f08 100644\n--- a/django/contrib/admin/utils.py\n+++ b/django/contrib/admin/utils.py\n@@ -418,7 +418,7 @@ def display_for_field(value, field, empty_value_display):\n     elif isinstance(field, models.TimeField):\n         return formats.localize(value)\n     elif isinstance(field, models.JSONField):\n-        return json.dumps(value, cls=field.encoder)\n+        return json.dumps(value, ensure_ascii=False, cls=field.encoder)\n     else:\n         return display_for_value(value, empty_value_display)\n \ndiff --git a/django/forms/fields.py b/django/forms/fields.py\nindex 3c8b52f377..ac706462c4 100644\n--- a/django/forms/fields.py\n+++ b/django/forms/fields.py\n@@ -1255,7 +1255,7 @@ class JSONField(CharField):\n     def prepare_value(self, value):\n         if isinstance(value, InvalidJSONInput):\n             return value\n-        return json.dumps(value, cls=self.encoder)\n+        return json.dumps(value, ensure_ascii=False, cls=self.encoder)\n \n     def has_changed(self, initial, data):\n         if super().has_changed(initial, data):\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

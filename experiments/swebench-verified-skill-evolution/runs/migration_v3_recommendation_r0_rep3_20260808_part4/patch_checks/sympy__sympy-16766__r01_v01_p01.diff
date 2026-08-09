@@ -1,0 +1,15 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index 6b07e933d4..b75f4b6f49 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -418,6 +418,10 @@ class PythonCodePrinter(AbstractPythonCodePrinter):
+     def _print_Not(self, expr):
+         return 'not %s' % self.parenthesize(expr.args[0], PRECEDENCE["Relational"])
+ 
++    def _print_Indexed(self, expr):
++        base, *index = expr.args
++        return "{}[{}]".format(str(base), ", ".join([self._print(ind) for ind in index]))
++
+     def _print_MatrixBase(self, expr):
+         func = self.known_functions.get(expr.__class__.__name__, None)
+         if func is None:

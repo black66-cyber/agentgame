@@ -1,0 +1,23 @@
+diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py
+--- a/django/contrib/admin/utils.py
++++ b/django/contrib/admin/utils.py
+@@ -426,7 +426,7 @@ def display_for_field(value, field, empty_value_display):
+     elif isinstance(field, models.DecimalField):
+         return formats.number_format(value, field.decimal_places)
+     elif isinstance(field, models.JSONField) and value:
+-        return json.dumps(value, cls=field.encoder)
++        return json.dumps(value, ensure_ascii=False, cls=field.encoder)
+     else:
+         return display_for_value(value, empty_value_display)
+ 
+diff --git a/django/forms/fields.py b/django/forms/fields.py
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -1254,7 +1254,7 @@ def prepare_value(self, value):
+         if isinstance(value, InvalidJSONInput):
+             return value
+-        return json.dumps(value, cls=self.encoder)
++        return json.dumps(value, ensure_ascii=False, cls=self.encoder)
+ 
+     def has_changed(self, initial, data):
+         if super().has_changed(initial, data):

@@ -1,0 +1,6 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -1,1 +1,1 @@
+-from __future__ import print_function, division
++from __future__ import print_function, division

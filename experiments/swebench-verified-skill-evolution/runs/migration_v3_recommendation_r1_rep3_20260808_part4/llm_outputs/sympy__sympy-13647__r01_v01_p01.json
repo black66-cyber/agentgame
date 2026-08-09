@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py\n--- a/sympy/matrices/common.py\n+++ b/sympy/matrices/common.py\n@@ -277,7 +277,7 @@ def entry(i, j):\n             elif pos <= j < pos + other.cols:\n                 return other[i, j - pos]\n             else:\n-                return self[i, j - pos - other.cols]\n+                return self[i, j - other.cols]\n \n         return self._new(self.rows, self.cols + other.cols,\n                          lambda i, j: entry(i, j))",
+  "error": null,
+  "llm_patch_seconds": 21.6,
+  "usage": {
+    "input": 1647,
+    "output": 947,
+    "total": 2594
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1647,\"output\":947,\"total\":2594},\"retry_errors\":[],\"text_preview\":\"diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py\\n--- a/sympy/matrices/common.py\\n+++ b/sympy/matrices/common.py\\n@@ -277,7 +277,7 @@ def entry(i, j):\\n             elif pos <= j < pos + other.cols:\\n                 return other[i, j - pos]\\n             else:\\n-                return self[i, j - pos - other.cols]\\n+                return self[i, j - other.cols]\\n \\n         return self._new(self.rows, self.cols + other.cols,\\n                          lambda i, j: entry(i, j))\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py\n--- a/sympy/matrices/common.py\n+++ b/sympy/matrices/common.py\n@@ -277,7 +277,7 @@ def entry(i, j):\n             elif pos <= j < pos + other.cols:\n                 return other[i, j - pos]\n             else:\n-                return self[i, j - pos - other.cols]\n+                return self[i, j - other.cols]\n \n         return self._new(self.rows, self.cols + other.cols,\n                          lambda i, j: entry(i, j))\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

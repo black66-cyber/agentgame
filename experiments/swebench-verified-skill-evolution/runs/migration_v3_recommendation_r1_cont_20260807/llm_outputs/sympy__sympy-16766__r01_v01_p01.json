@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\n--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -236,6 +236,11 @@ class PythonCodePrinter(AbstractPythonCodePrinter):\n     printmethod = \"_pythoncode\"\n     language = \"Python\"\n \n+    def _print_Indexed(self, expr):\n+        base = expr.args[0]\n+        index = expr.args[1:]\n+        return \"{}[{}]\".format(str(base), \", \".join([self._print(ind) for ind in index]))\n+\n     def _print_sign(self, e):\n         return \"0.0 if {0} == 0 else {1}\".format(\n             self._print(e.args[0]), super(PythonCodePrinter, self)._print_sign(e))",
+  "error": null,
+  "llm_patch_seconds": 42.21,
+  "usage": {
+    "input": 778,
+    "output": 2213,
+    "total": 2991
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":778,\"output\":2213,\"total\":2991},\"retry_errors\":[],\"text_preview\":\"diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\\n--- a/sympy/printing/pycode.py\\n+++ b/sympy/printing/pycode.py\\n@@ -236,6 +236,11 @@ class PythonCodePrinter(AbstractPythonCodePrinter):\\n     printmethod = \\\"_pythoncode\\\"\\n     language = \\\"Python\\\"\\n \\n+    def _print_Indexed(self, expr):\\n+        base = expr.args[0]\\n+        index = expr.args[1:]\\n+        return \\\"{}[{}]\\\".format(str(base), \\\", \\\".join([self._print(ind) for ind in index]))\\n+\\n     def _print_sign(self, e):\\n         return \\\"0.0 if {0} == 0 else {1}\\\".format(\\n             self._print(e.args[0]), super(PythonCodePrinter, self)._print_sign(e))\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\n--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -236,6 +236,11 @@ class PythonCodePrinter(AbstractPythonCodePrinter):\n     printmethod = \"_pythoncode\"\n     language = \"Python\"\n \n+    def _print_Indexed(self, expr):\n+        base = expr.args[0]\n+        index = expr.args[1:]\n+        return \"{}[{}]\".format(str(base), \", \".join([self._print(ind) for ind in index]))\n+\n     def _print_sign(self, e):\n         return \"0.0 if {0} == 0 else {1}\".format(\n             self._print(e.args[0]), super(PythonCodePrinter, self)._print_sign(e))\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

@@ -1,0 +1,12 @@
+--- a/django/conf/global_settings.py
++++ b/django/conf/global_settings.py
+@@ -310,7 +310,7 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 2621440  # i.e. 2.5 MB
+ # Maximum size, in bytes, of a request before it will be streamed to the
+ # file upload handlers.
+ FILE_UPLOAD_HANDLERS = [
+     'django.core.files.uploadhandler.MemoryFileUploadHandler',
+     'django.core.files.uploadhandler.TemporaryFileUploadHandler',
+ ]
+-FILE_UPLOAD_PERMISSIONS = None
++FILE_UPLOAD_PERMISSIONS = 0o644
+ FILE_UPLOAD_DIRECTORY_PERMISSIONS = None

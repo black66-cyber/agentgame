@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\n--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -236,7 +236,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[Non\n \n     # unittest special case, see setting of _store[xfailed_key] in pytest_runtest_setup\n     if item.config.option.runxfail:\n-        return\n+        pass\n     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):\n         assert call.excinfo.value.msg is not None\n         rep.wasxfail = \"reason: \" + call.excinfo.value.msg\n",
+  "error": null,
+  "llm_patch_seconds": 27.89,
+  "usage": {
+    "input": 2117,
+    "output": 1437,
+    "total": 3554
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2117,\"output\":1437,\"total\":3554},\"retry_errors\":[],\"text_preview\":\"diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\\n--- a/src/_pytest/skipping.py\\n+++ b/src/_pytest/skipping.py\\n@@ -236,7 +236,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[Non\\n \\n     # unittest special case, see setting of _store[xfailed_key] in pytest_runtest_setup\\n     if item.config.option.runxfail:\\n-        return\\n+        pass\\n     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):\\n         assert call.excinfo.value.msg is not None\\n         rep.wasxfail = \\\"reason: \\\" + call.excinfo.value.msg\\n\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\n--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -236,7 +236,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[Non\n \n     # unittest special case, see setting of _store[xfailed_key] in pytest_runtest_setup\n     if item.config.option.runxfail:\n-        return\n+        pass\n     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):\n         assert call.excinfo.value.msg is not None\n         rep.wasxfail = \"reason: \" + call.excinfo.value.msg\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

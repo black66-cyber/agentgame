@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "--- a/django/core/validators.py\n+++ b/django/core/validators.py\n@@ -80,7 +80,7 @@ class URLValidator(RegexValidator):\n     regex = re.compile(\n         r'^(?:[a-z0-9\\.\\-]*)://'  # scheme is validated separately\n-        r'(?:\\S+(?::\\S*)?@)?'\n+        r'(?:[^:/@\\s]+(?::[^:/@\\s]*)?@)?'\n         r'(?:'\n         r'(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])'\n         r'(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){3}|'",
+  "error": null,
+  "llm_patch_seconds": 50.57,
+  "usage": {
+    "input": 31841,
+    "output": 2551,
+    "total": 34392
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":31841,\"output\":2551,\"total\":34392},\"retry_errors\":[],\"text_preview\":\"--- a/django/core/validators.py\\n+++ b/django/core/validators.py\\n@@ -80,7 +80,7 @@ class URLValidator(RegexValidator):\\n     regex = re.compile(\\n         r'^(?:[a-z0-9\\\\.\\\\-]*)://'  # scheme is validated separately\\n-        r'(?:\\\\S+(?::\\\\S*)?@)?'\\n+        r'(?:[^:/@\\\\s]+(?::[^:/@\\\\s]*)?@)?'\\n         r'(?:'\\n         r'(?:[1-9]\\\\d?|1\\\\d\\\\d|2[01]\\\\d|22[0-3])'\\n         r'(?:\\\\.(?:1?\\\\d{1,2}|2[0-4]\\\\d|25[0-5])){3}|'\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "--- a/django/core/validators.py\n+++ b/django/core/validators.py\n@@ -80,7 +80,7 @@ class URLValidator(RegexValidator):\n     regex = re.compile(\n         r'^(?:[a-z0-9\\.\\-]*)://'  # scheme is validated separately\n-        r'(?:\\S+(?::\\S*)?@)?'\n+        r'(?:[^:/@\\s]+(?::[^:/@\\s]*)?@)?'\n         r'(?:'\n         r'(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])'\n         r'(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){3}|'\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

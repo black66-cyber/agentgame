@@ -1,0 +1,12 @@
+diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py
+--- a/src/_pytest/skipping.py
++++ b/src/_pytest/skipping.py
+@@ -235,9 +235,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[None, TestReport, TestReport]:
+     outcome = yield
+     rep = outcome.get_result()
+-    if item.config.option.runxfail:
+-        return
+     xfailed = item.stash.get(xfailed_key, None)
+ 
+     if xfailed is None:
+         return

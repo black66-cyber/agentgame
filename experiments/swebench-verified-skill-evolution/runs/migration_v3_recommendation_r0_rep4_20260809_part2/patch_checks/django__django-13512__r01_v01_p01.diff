@@ -1,0 +1,26 @@
+diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py
+index 1b327e0b1d..5d62572f08 100644
+--- a/django/contrib/admin/utils.py
++++ b/django/contrib/admin/utils.py
+@@ -418,7 +418,7 @@ def display_for_field(value, field, empty_value_display):
+     elif isinstance(field, models.TimeField):
+         return formats.localize(value)
+     elif isinstance(field, models.JSONField):
+-        return json.dumps(value, cls=field.encoder)
++        return json.dumps(value, ensure_ascii=False, cls=field.encoder)
+     else:
+         return display_for_value(value, empty_value_display)
+ 
+diff --git a/django/forms/fields.py b/django/forms/fields.py
+index 3c8b52f377..ac706462c4 100644
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -1255,7 +1255,7 @@ class JSONField(CharField):
+     def prepare_value(self, value):
+         if isinstance(value, InvalidJSONInput):
+             return value
+-        return json.dumps(value, cls=self.encoder)
++        return json.dumps(value, ensure_ascii=False, cls=self.encoder)
+ 
+     def has_changed(self, initial, data):
+         if super().has_changed(initial, data):

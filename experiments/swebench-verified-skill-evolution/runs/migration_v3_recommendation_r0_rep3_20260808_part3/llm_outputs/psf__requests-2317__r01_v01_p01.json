@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -423,7 +423,9 @@\n-        method = builtin_str(method)\n+        if isinstance(method, bytes):\n+            method = method.decode('ascii')\n+        method = builtin_str(method)\n \n         # Create the Request.\n         req = Request(",
+  "error": null,
+  "llm_patch_seconds": 74.72,
+  "usage": {
+    "input": 2692,
+    "output": 4031,
+    "total": 6723
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2692,\"output\":4031,\"total\":6723},\"retry_errors\":[],\"text_preview\":\"--- a/requests/sessions.py\\n+++ b/requests/sessions.py\\n@@ -423,7 +423,9 @@\\n-        method = builtin_str(method)\\n+        if isinstance(method, bytes):\\n+            method = method.decode('ascii')\\n+        method = builtin_str(method)\\n \\n         # Create the Request.\\n         req = Request(\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -423,7 +423,9 @@\n-        method = builtin_str(method)\n+        if isinstance(method, bytes):\n+            method = method.decode('ascii')\n+        method = builtin_str(method)\n \n         # Create the Request.\n         req = Request(\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

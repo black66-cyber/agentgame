@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -441,7 +441,10 @@ class Session(SessionRedirectMixin):\n         :param cert: (optional) if String, path to ssl client cert file (.pem).\n             If Tuple, ('cert', 'key') pair.\n         \"\"\"\n-        method = builtin_str(method)\n+        if isinstance(method, bytes) and not isinstance(method, builtin_str):\n+            method = method.decode('ascii')\n+        else:\n+            method = builtin_str(method)\n \n         # Create the Request.\n         req = Request(",
+  "error": null,
+  "llm_patch_seconds": 51.84,
+  "usage": {
+    "input": 2973,
+    "output": 2733,
+    "total": 5706
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2973,\"output\":2733,\"total\":5706},\"retry_errors\":[],\"text_preview\":\"diff --git a/requests/sessions.py b/requests/sessions.py\\n--- a/requests/sessions.py\\n+++ b/requests/sessions.py\\n@@ -441,7 +441,10 @@ class Session(SessionRedirectMixin):\\n         :param cert: (optional) if String, path to ssl client cert file (.pem).\\n             If Tuple, ('cert', 'key') pair.\\n         \\\"\\\"\\\"\\n-        method = builtin_str(method)\\n+        if isinstance(method, bytes) and not isinstance(method, builtin_str):\\n+            method = method.decode('ascii')\\n+        else:\\n+            method = builtin_str(method)\\n \\n         # Create the Request.\\n         req = Request(\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -441,7 +441,10 @@ class Session(SessionRedirectMixin):\n         :param cert: (optional) if String, path to ssl client cert file (.pem).\n             If Tuple, ('cert', 'key') pair.\n         \"\"\"\n-        method = builtin_str(method)\n+        if isinstance(method, bytes) and not isinstance(method, builtin_str):\n+            method = method.decode('ascii')\n+        else:\n+            method = builtin_str(method)\n \n         # Create the Request.\n         req = Request(\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

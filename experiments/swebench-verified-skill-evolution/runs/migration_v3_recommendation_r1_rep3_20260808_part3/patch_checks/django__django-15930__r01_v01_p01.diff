@@ -1,0 +1,14 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 2c3d8f3f9c..6d9bb2c7d2 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -1567,6 +1567,9 @@ class When(Expression):
+     def as_sql(self, compiler, connection, template=None, **extra_context):
+         connection.ops.check_expression_support(self)
+         condition_sql, condition_params = compiler.compile(self.condition)
++        if not condition_sql:
++            condition_sql = "1=1"
++            condition_params = []
+         result_sql, result_params = compiler.compile(self.result)
+         template = template or self.template
+         return template % {"condition": condition_sql, "result": result_sql}, condition_params + result_params

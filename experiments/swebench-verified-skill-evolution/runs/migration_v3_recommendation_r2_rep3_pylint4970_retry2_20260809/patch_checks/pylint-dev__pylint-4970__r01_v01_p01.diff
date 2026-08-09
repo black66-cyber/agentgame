@@ -1,0 +1,12 @@
+diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py
+--- a/pylint/checkers/symilar.py
++++ b/pylint/checkers/symilar.py
+@@ -347,6 +347,8 @@ def _get_map_data(
+     hash2index: Dict[int, List[int]] = defaultdict(list)
+     index2lines: Dict[int, Tuple[str, ...]] = {}
+     lines = tuple(x.text for x in lineset.stripped_lines)
++    if min_common_lines <= 0:
++        return hash2index, index2lines
+     for i in range(len(lines) - min_common_lines + 1):
+         successive_lines = lines[i : i + min_common_lines]
+         hash2index[hash(successive_lines)].append(i)

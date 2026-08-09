@@ -1,0 +1,13 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -321,6 +321,11 @@ class PythonCodePrinter(AbstractPythonCodePrinter):
+     printmethod = "_pythoncode"
+     language = "Python"
+ 
++    def _print_Indexed(self, expr):
++        base, *index = expr.args
++        return "{}[{}]".format(str(base),
++                              ", ".join([self._print(ind) for ind in index]))
++
+     def _print_sign(self, e):

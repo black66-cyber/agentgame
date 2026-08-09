@@ -1,0 +1,13 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 0acdd1d8f7..d840106f3f 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -1505,7 +1505,7 @@ class When(Expression):
+         try:
+             condition_sql, condition_params = compiler.compile(self.condition)
+         except FullResultSet:
+-            condition_sql, condition_params = "", []
++            condition_sql, condition_params = "1 = 1", []
+         template_params["condition"] = condition_sql
+         result_sql, result_params = compiler.compile(self.result)
+         template_params["result"] = result_sql

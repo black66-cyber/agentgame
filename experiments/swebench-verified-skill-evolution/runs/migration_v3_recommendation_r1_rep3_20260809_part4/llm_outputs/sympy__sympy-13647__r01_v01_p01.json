@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/sympy/matrices/matrixbase.py b/sympy/matrices/matrixbase.py\nindex 3f5f7a1..c3b5c5e 100644\n--- a/sympy/matrices/matrixbase.py\n+++ b/sympy/matrices/matrixbase.py\n@@ -2771,7 +2771,7 @@ class MatrixBase:\n         if pos == 0:\n             return other.row_join(self)\n         elif pos == self.cols:\n             return self.row_join(other)\n-        return self[:, :pos].row_join(other).row_join(self[:, :pos])\n+        return self[:, :pos].row_join(other).row_join(self[:, pos:])",
+  "error": null,
+  "llm_patch_seconds": 116.34,
+  "usage": {
+    "input": 1647,
+    "output": 6310,
+    "total": 7957
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1647,\"output\":6310,\"total\":7957},\"retry_errors\":[],\"text_preview\":\"diff --git a/sympy/matrices/matrixbase.py b/sympy/matrices/matrixbase.py\\nindex 3f5f7a1..c3b5c5e 100644\\n--- a/sympy/matrices/matrixbase.py\\n+++ b/sympy/matrices/matrixbase.py\\n@@ -2771,7 +2771,7 @@ class MatrixBase:\\n         if pos == 0:\\n             return other.row_join(self)\\n         elif pos == self.cols:\\n             return self.row_join(other)\\n-        return self[:, :pos].row_join(other).row_join(self[:, :pos])\\n+        return self[:, :pos].row_join(other).row_join(self[:, pos:])\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/sympy/matrices/matrixbase.py b/sympy/matrices/matrixbase.py\nindex 3f5f7a1..c3b5c5e 100644\n--- a/sympy/matrices/matrixbase.py\n+++ b/sympy/matrices/matrixbase.py\n@@ -2771,7 +2771,7 @@ class MatrixBase:\n         if pos == 0:\n             return other.row_join(self)\n         elif pos == self.cols:\n             return self.row_join(other)\n-        return self[:, :pos].row_join(other).row_join(self[:, :pos])\n+        return self[:, :pos].row_join(other).row_join(self[:, pos:])\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

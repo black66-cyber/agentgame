@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py\nindex 0f3a285bc5..a1df0f2f52 100644\n--- a/django/conf/global_settings.py\n+++ b/django/conf/global_settings.py\n@@ -306,7 +306,7 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 2621440  # i.e. 2.5 MB\n FILE_UPLOAD_TEMP_DIR = None\n \n # The numeric mode to set newly-uploaded files to. The value should be a mode\n-# you'd pass directly to os.chmod; see https://docs.python.org/library/os.html#files-and-directories.\n-FILE_UPLOAD_PERMISSIONS = None\n+# you'd pass directly to os.chmod; see https://docs.python.org/library/os.html#files-and-directories.\n+FILE_UPLOAD_PERMISSIONS = 0o644\n \n # The numeric mode to assign to newly-created directories, when uploading files. \n FILE_UPLOAD_DIRECTORY_PERMISSIONS = None",
+  "error": null,
+  "llm_patch_seconds": 14.14,
+  "usage": {
+    "input": 2208,
+    "output": 567,
+    "total": 2775
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2208,\"output\":567,\"total\":2775},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py\\nindex 0f3a285bc5..a1df0f2f52 100644\\n--- a/django/conf/global_settings.py\\n+++ b/django/conf/global_settings.py\\n@@ -306,7 +306,7 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 2621440  # i.e. 2.5 MB\\n FILE_UPLOAD_TEMP_DIR = None\\n \\n # The numeric mode to set newly-uploaded files to. The value should be a mode\\n-# you'd pass directly to os.chmod; see https://docs.python.org/library/os.html#files-and-directories.\\n-FILE_UPLOAD_PERMISSIONS = None\\n+# you'd pass directly to os.chmod; see https://docs.python.org/library/os.html#files-and-directories.\\n+FILE_UPLOAD_PERMISSIONS = 0o644\\n \\n # The numeric mode to assign to newly-created directories, when uploading files. \\n FILE_UPLOAD_DIRECTORY_PERMISSIONS = None\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py\nindex 0f3a285bc5..a1df0f2f52 100644\n--- a/django/conf/global_settings.py\n+++ b/django/conf/global_settings.py\n@@ -306,7 +306,7 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 2621440  # i.e. 2.5 MB\n FILE_UPLOAD_TEMP_DIR = None\n \n # The numeric mode to set newly-uploaded files to. The value should be a mode\n-# you'd pass directly to os.chmod; see https://docs.python.org/library/os.html#files-and-directories.\n-FILE_UPLOAD_PERMISSIONS = None\n+# you'd pass directly to os.chmod; see https://docs.python.org/library/os.html#files-and-directories.\n+FILE_UPLOAD_PERMISSIONS = 0o644\n \n # The numeric mode to assign to newly-created directories, when uploading files. \n FILE_UPLOAD_DIRECTORY_PERMISSIONS = None\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

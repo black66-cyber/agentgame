@@ -1,0 +1,12 @@
+diff --git a/requests/sessions.py b/requests/sessions.py
+--- a/requests/sessions.py
++++ b/requests/sessions.py
+@@ -310,7 +310,7 @@ class Session(SessionRedirectMixin):
+ 
+         # Create the Request.
+         req = Request()
+-        req.method = method.upper()
++        req.method = to_native_string(method.upper())
+         req.url = url
+         req.headers = headers
+         req.files = files

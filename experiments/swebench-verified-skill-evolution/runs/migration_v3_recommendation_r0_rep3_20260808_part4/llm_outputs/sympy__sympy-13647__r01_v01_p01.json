@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "--- a/sympy/matrices/matrixbase.py\n+++ b/sympy/matrices/matrixbase.py\n@@ -1,7 +1,7 @@\n         if pos < 0 or pos > self.cols:\n             raise IndexError(\"Column index out of range\")\n         if pos == 0:\n             return other.row_join(self)\n         if pos == self.cols:\n             return self.row_join(other)\n-        return self._eval_col_insert(pos, other)\n+        return self.T.row_insert(pos, other.T).T",
+  "error": null,
+  "llm_patch_seconds": 181.49,
+  "usage": {
+    "input": 1336,
+    "output": 9914,
+    "total": 11250
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1336,\"output\":9914,\"total\":11250},\"retry_errors\":[],\"text_preview\":\"--- a/sympy/matrices/matrixbase.py\\n+++ b/sympy/matrices/matrixbase.py\\n@@ -1,7 +1,7 @@\\n         if pos < 0 or pos > self.cols:\\n             raise IndexError(\\\"Column index out of range\\\")\\n         if pos == 0:\\n             return other.row_join(self)\\n         if pos == self.cols:\\n             return self.row_join(other)\\n-        return self._eval_col_insert(pos, other)\\n+        return self.T.row_insert(pos, other.T).T\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "--- a/sympy/matrices/matrixbase.py\n+++ b/sympy/matrices/matrixbase.py\n@@ -1,7 +1,7 @@\n         if pos < 0 or pos > self.cols:\n             raise IndexError(\"Column index out of range\")\n         if pos == 0:\n             return other.row_join(self)\n         if pos == self.cols:\n             return self.row_join(other)\n-        return self._eval_col_insert(pos, other)\n+        return self.T.row_insert(pos, other.T).T\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

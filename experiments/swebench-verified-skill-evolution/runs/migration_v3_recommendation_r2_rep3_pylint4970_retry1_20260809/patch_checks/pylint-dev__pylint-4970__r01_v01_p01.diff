@@ -1,0 +1,9 @@
+diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py
+--- a/pylint/checkers/symilar.py
++++ b/pylint/checkers/symilar.py
+@@ -181,4 +181,6 @@ def _iter_sims(lineset1, lineset2, min_lines):
+     """iterate on similarities among all files, by making a cartesian product"""
++    if min_lines <= 0:
++        return
+     lines1 = lineset1.stripped_lines
+     lines2 = lineset2.stripped_lines

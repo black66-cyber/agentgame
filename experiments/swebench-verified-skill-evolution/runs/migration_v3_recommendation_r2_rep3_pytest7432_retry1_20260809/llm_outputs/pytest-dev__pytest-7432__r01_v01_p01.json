@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\nindex 7bd975e62..2f9c51b7a 100644\n--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -272,6 +272,19 @@ def pytest_runtest_makereport(\n     outcome = yield\n     rep = outcome.get_result()\n     xfailed = item._store.get(xfailed_key, None)\n+    if (\n+        item.config.option.runxfail\n+        and rep.skipped\n+        and call.excinfo\n+        and isinstance(call.excinfo.value, skip.Exception)\n+        and call.excinfo.value._use_item_location\n+    ):\n+        assert isinstance(rep.longrepr, tuple)\n+        _, _, reason = rep.longrepr\n+        filename, lineno, _ = item.location\n+        assert lineno is not None\n+        rep.longrepr = filename, lineno + 1, reason\n+\n     # unittest special case, see setting of unexpectedsuccess_key\n     if unexpectedsuccess_key in item._store and rep.when == \"call\":\n         reason = item._store[unexpectedsuccess_key]",
+  "error": null,
+  "llm_patch_seconds": 101.54,
+  "usage": {
+    "input": 2126,
+    "output": 5479,
+    "total": 7605
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2126,\"output\":5479,\"total\":7605},\"retry_errors\":[],\"text_preview\":\"diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\\nindex 7bd975e62..2f9c51b7a 100644\\n--- a/src/_pytest/skipping.py\\n+++ b/src/_pytest/skipping.py\\n@@ -272,6 +272,19 @@ def pytest_runtest_makereport(\\n     outcome = yield\\n     rep = outcome.get_result()\\n     xfailed = item._store.get(xfailed_key, None)\\n+    if (\\n+        item.config.option.runxfail\\n+        and rep.skipped\\n+        and call.excinfo\\n+        and isinstance(call.excinfo.value, skip.Exception)\\n+        and call.excinfo.value._use_item_location\\n+    ):\\n+        assert isinstance(rep.longrepr, tuple)\\n+        _, _, reason = rep.longrepr\\n+        filename, lineno, _ = item.location\\n+        assert lineno is not None\\n+        rep.longrepr = filename, lineno + 1, reason\\n+\\n     # unittest special case, see setting of unexpectedsuccess_key\\n     if unexpectedsuccess_key in item._store and rep.when == \\\"call\\\":\\n         reason = item._store[unexpectedsuccess_key]\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\nindex 7bd975e62..2f9c51b7a 100644\n--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -272,6 +272,19 @@ def pytest_runtest_makereport(\n     outcome = yield\n     rep = outcome.get_result()\n     xfailed = item._store.get(xfailed_key, None)\n+    if (\n+        item.config.option.runxfail\n+        and rep.skipped\n+        and call.excinfo\n+        and isinstance(call.excinfo.value, skip.Exception)\n+        and call.excinfo.value._use_item_location\n+    ):\n+        assert isinstance(rep.longrepr, tuple)\n+        _, _, reason = rep.longrepr\n+        filename, lineno, _ = item.location\n+        assert lineno is not None\n+        rep.longrepr = filename, lineno + 1, reason\n+\n     # unittest special case, see setting of unexpectedsuccess_key\n     if unexpectedsuccess_key in item._store and rep.when == \"call\":\n         reason = item._store[unexpectedsuccess_key]\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

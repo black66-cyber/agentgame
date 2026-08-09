@@ -1,0 +1,15 @@
+diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py
+index 8c4b81d5d..6f8f9b0d9 100644
+--- a/src/_pytest/skipping.py
++++ b/src/_pytest/skipping.py
+@@ -276,7 +276,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[Non
+                 rep.outcome = "failed"
+                 rep.longrepr = "[XPASS(strict)] " + xfailed.reason
+             else:
+                 rep.outcome = "passed"
+                 rep.wasxfail = xfailed.reason
+-    elif (
++    if (
+         item._store.get(skipped_by_mark_key, True)
+         and rep.skipped
+         and type(call.excinfo.value) is skip.Exception

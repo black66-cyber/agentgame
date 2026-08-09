@@ -1,0 +1,11 @@
+diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py
+--- a/pylint/checkers/symilar.py
++++ b/pylint/checkers/symilar.py
+@@ -528,6 +528,8 @@ def similarities(
+ ) -> Generator[Tuple[int, Set["LinesChunk"]], None, None]:
+     """Compute similarities in linesets."""
++    if min_lines == 0:
++        return
+     no_duplicates: Set[LinesChunk] = set()
+     for idx, lineset in enumerate(linesets[:-1]):
+         for lineset2 in linesets[idx + 1 :]:

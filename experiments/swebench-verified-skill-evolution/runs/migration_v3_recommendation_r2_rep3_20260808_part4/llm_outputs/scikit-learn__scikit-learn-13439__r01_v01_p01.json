@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py\n--- a/sklearn/pipeline.py\n+++ b/sklearn/pipeline.py\n@@ -186,6 +186,9 @@ def _final_estimator(self):\n             return 'passthrough'\n         return self.steps[-1][1]\n \n+    def __len__(self):\n+        return len(self.steps)\n+\n     def __getitem__(self, ind):\n         \"\"\"Returns a sub-pipeline or a single esimtator in the pipeline\n ",
+  "error": null,
+  "llm_patch_seconds": 11.12,
+  "usage": {
+    "input": 1543,
+    "output": 463,
+    "total": 2006
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1543,\"output\":463,\"total\":2006},\"retry_errors\":[],\"text_preview\":\"diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py\\n--- a/sklearn/pipeline.py\\n+++ b/sklearn/pipeline.py\\n@@ -186,6 +186,9 @@ def _final_estimator(self):\\n             return 'passthrough'\\n         return self.steps[-1][1]\\n \\n+    def __len__(self):\\n+        return len(self.steps)\\n+\\n     def __getitem__(self, ind):\\n         \\\"\\\"\\\"Returns a sub-pipeline or a single esimtator in the pipeline\\n \"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py\n--- a/sklearn/pipeline.py\n+++ b/sklearn/pipeline.py\n@@ -186,6 +186,9 @@ def _final_estimator(self):\n             return 'passthrough'\n         return self.steps[-1][1]\n \n+    def __len__(self):\n+        return len(self.steps)\n+\n     def __getitem__(self, ind):\n         \"\"\"Returns a sub-pipeline or a single esimtator in the pipeline\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

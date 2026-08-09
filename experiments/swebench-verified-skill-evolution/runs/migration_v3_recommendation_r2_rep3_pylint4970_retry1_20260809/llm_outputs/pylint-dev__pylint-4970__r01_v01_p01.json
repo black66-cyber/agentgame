@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py\n--- a/pylint/checkers/symilar.py\n+++ b/pylint/checkers/symilar.py\n@@ -181,4 +181,6 @@ def _iter_sims(lineset1, lineset2, min_lines):\n     \"\"\"iterate on similarities among all files, by making a cartesian product\"\"\"\n+    if min_lines <= 0:\n+        return\n     lines1 = lineset1.stripped_lines\n     lines2 = lineset2.stripped_lines\n    ",
+  "error": null,
+  "llm_patch_seconds": 66.4,
+  "usage": {
+    "input": 1011,
+    "output": 3238,
+    "total": 4249
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1011,\"output\":3238,\"total\":4249},\"retry_errors\":[],\"text_preview\":\"diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py\\n--- a/pylint/checkers/symilar.py\\n+++ b/pylint/checkers/symilar.py\\n@@ -181,4 +181,6 @@ def _iter_sims(lineset1, lineset2, min_lines):\\n     \\\"\\\"\\\"iterate on similarities among all files, by making a cartesian product\\\"\\\"\\\"\\n+    if min_lines <= 0:\\n+        return\\n     lines1 = lineset1.stripped_lines\\n     lines2 = lineset2.stripped_lines\\n    \"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py\n--- a/pylint/checkers/symilar.py\n+++ b/pylint/checkers/symilar.py\n@@ -181,4 +181,6 @@ def _iter_sims(lineset1, lineset2, min_lines):\n     \"\"\"iterate on similarities among all files, by making a cartesian product\"\"\"\n+    if min_lines <= 0:\n+        return\n     lines1 = lineset1.stripped_lines\n     lines2 = lineset2.stripped_lines\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

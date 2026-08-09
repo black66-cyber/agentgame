@@ -1,0 +1,13 @@
+diff --git a/django/core/validators.py b/django/core/validators.py
+index 5724d88a34..f61117f54d 100644
+--- a/django/core/validators.py
++++ b/django/core/validators.py
+@@ -93,7 +93,7 @@ class URLValidator(RegexValidator):
+     regex = _lazy_re_compile(
+         r'^(?:[a-z0-9\.\-\+]*)://'  # scheme is validated separately
+         r'(?:\S+(?::\S*)?@)?'  # user:pass authentication
+-        r'(?:'
++        r'(?:'
+         r'(?P<ipv4>(?:[0-9]{1,3}\.){3}[0-9]{1,3})|'  # ipv4
+         r'(?P<ipv6>\[[0-9a-f:\.]+\])|'  # ipv6
+         r'(?P<host>[^/?#:]*)'  # domain or localhost

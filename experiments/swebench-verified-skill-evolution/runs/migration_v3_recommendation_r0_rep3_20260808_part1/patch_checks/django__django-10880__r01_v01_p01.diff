@@ -1,0 +1,11 @@
+diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py
+index 7f0d6c2..c9b5d8a 100644
+--- a/django/db/models/aggregates.py
++++ b/django/db/models/aggregates.py
+@@ -24,7 +24,7 @@ class Aggregate(Func):
+     def as_sql(self, compiler, connection, **extra_context):
+-        extra_context['distinct'] = 'DISTINCT' if self.distinct else ''
++        extra_context['distinct'] = 'DISTINCT ' if self.distinct else ''
+         if self.filter is not None:
+             if connection.features.supports_aggregate_filter_clause:
+                 try:

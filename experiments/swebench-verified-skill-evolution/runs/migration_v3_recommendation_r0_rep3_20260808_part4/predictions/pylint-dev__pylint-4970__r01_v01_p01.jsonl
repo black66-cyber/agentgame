@@ -1,0 +1,1 @@
+{"instance_id":"pylint-dev__pylint-4970","model_name_or_path":"openclaw-real-llm-patch-generation-r01_v01_p01","model_patch":"--- a/pylint/checkers/similar.py\n+++ b/pylint/checkers/similar.py\n@@ -339,1 +339,3 @@\n+        if self.linter.config.min_similarity_lines <= 0:\n+            return\n         if len(self._files) < 2:\n"}

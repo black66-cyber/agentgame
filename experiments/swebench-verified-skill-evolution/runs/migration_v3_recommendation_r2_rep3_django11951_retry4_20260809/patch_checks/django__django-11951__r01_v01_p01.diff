@@ -1,0 +1,12 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -1194,7 +1194,7 @@ def _batched_insert(self, objs, fields, batch_size, ignore_conflicts=False):
+         """
+         ops = connections[self.db].ops
+         max_batch_size = max(ops.bulk_batch_size(fields, objs), 1)
+-        batch_size = batch_size or max_batch_size
++        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size
+         inserted_rows = []
+         bulk_return = connections[self.db].features.can_return_rows_from_bulk_insert
+         for item in [objs[i:i + batch_size] for i in range(0, len(objs), batch_size)]:

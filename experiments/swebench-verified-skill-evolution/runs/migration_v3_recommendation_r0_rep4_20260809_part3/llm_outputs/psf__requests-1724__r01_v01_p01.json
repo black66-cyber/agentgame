@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -310,7 +310,7 @@ class Session(SessionRedirectMixin):\n \n         # Create the Request.\n         req = Request()\n-        req.method = method.upper()\n+        req.method = to_native_string(method.upper())\n         req.url = url\n         req.headers = headers\n         req.files = files",
+  "error": null,
+  "llm_patch_seconds": 69.92,
+  "usage": {
+    "input": 3702,
+    "output": 3726,
+    "total": 7428
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":3702,\"output\":3726,\"total\":7428},\"retry_errors\":[],\"text_preview\":\"diff --git a/requests/sessions.py b/requests/sessions.py\\n--- a/requests/sessions.py\\n+++ b/requests/sessions.py\\n@@ -310,7 +310,7 @@ class Session(SessionRedirectMixin):\\n \\n         # Create the Request.\\n         req = Request()\\n-        req.method = method.upper()\\n+        req.method = to_native_string(method.upper())\\n         req.url = url\\n         req.headers = headers\\n         req.files = files\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -310,7 +310,7 @@ class Session(SessionRedirectMixin):\n \n         # Create the Request.\n         req = Request()\n-        req.method = method.upper()\n+        req.method = to_native_string(method.upper())\n         req.url = url\n         req.headers = headers\n         req.files = files\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

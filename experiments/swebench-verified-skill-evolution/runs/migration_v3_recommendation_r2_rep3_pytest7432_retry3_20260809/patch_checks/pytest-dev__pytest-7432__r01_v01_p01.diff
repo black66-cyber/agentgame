@@ -1,0 +1,12 @@
+diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py
+--- a/src/_pytest/skipping.py
++++ b/src/_pytest/skipping.py
+@@ -235,7 +235,7 @@ def pytest_runtest_makereport(item, call):
+         rep.outcome = "skipped"
+         rep.wasxfail = xfailed.reason
+     elif item.config.option.runxfail:
+-        pass  # don't interfere
++        return
+     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):
+         assert call.excinfo.value.msg is not None
+         rep.wasxfail = "reason: " + call.excinfo.value.msg

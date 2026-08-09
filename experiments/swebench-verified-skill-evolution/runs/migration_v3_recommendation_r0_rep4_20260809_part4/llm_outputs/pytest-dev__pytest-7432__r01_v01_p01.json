@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\nindex 7bd975e5f..a3f7d76bc 100644\n--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -235,7 +235,7 @@ def pytest_runtest_setup(item: Item) -> None:\n     item._store[xfailed_key] = xfailed\n \n     if item.config.option.runxfail:\n-        return\n+        xfailed = None\n \n     if xfailed and not item.config.option.runxfail and not xfailed.run:\n         xfail(\"[NOTRUN] \" + xfailed.reason)",
+  "error": null,
+  "llm_patch_seconds": 12.51,
+  "usage": {
+    "input": 1825,
+    "output": 161,
+    "total": 1986
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1825,\"output\":161,\"total\":1986},\"retry_errors\":[],\"text_preview\":\"diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\\nindex 7bd975e5f..a3f7d76bc 100644\\n--- a/src/_pytest/skipping.py\\n+++ b/src/_pytest/skipping.py\\n@@ -235,7 +235,7 @@ def pytest_runtest_setup(item: Item) -> None:\\n     item._store[xfailed_key] = xfailed\\n \\n     if item.config.option.runxfail:\\n-        return\\n+        xfailed = None\\n \\n     if xfailed and not item.config.option.runxfail and not xfailed.run:\\n         xfail(\\\"[NOTRUN] \\\" + xfailed.reason)\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\nindex 7bd975e5f..a3f7d76bc 100644\n--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -235,7 +235,7 @@ def pytest_runtest_setup(item: Item) -> None:\n     item._store[xfailed_key] = xfailed\n \n     if item.config.option.runxfail:\n-        return\n+        xfailed = None\n \n     if xfailed and not item.config.option.runxfail and not xfailed.run:\n         xfail(\"[NOTRUN] \" + xfailed.reason)\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

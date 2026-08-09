@@ -1,0 +1,23 @@
+diff --git a/django/forms/fields.py b/django/forms/fields.py
+index 8c7c0a9..0c8d5f2 100644
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -1324,7 +1324,7 @@ class JSONField(CharField):
+     def prepare_value(self, value):
+         if isinstance(value, InvalidJSONInput):
+             return value
+-        return json.dumps(value, cls=self.encoder)
++        return json.dumps(value, ensure_ascii=False, cls=self.encoder)
+ 
+     def has_changed(self, initial, data):
+         if super().has_changed(initial, data):
+diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py
+index 0f3c3d1..e7f2c9a 100644
+--- a/django/contrib/admin/utils.py
++++ b/django/contrib/admin/utils.py
+@@ -496,7 +496,7 @@ def display_for_field(value, field, empty_value_display):
+     elif isinstance(field, models.JSONField):
+-        return json.dumps(value, cls=field.encoder)
++        return json.dumps(value, ensure_ascii=False, cls=field.encoder)
+     else:
+         return display_for_value(value, empty_value_display)

@@ -1,0 +1,24 @@
+diff --git a/requests/sessions.py b/requests/sessions.py
+--- a/requests/sessions.py
++++ b/requests/sessions.py
+@@ -12,7 +12,7 @@ import sys
+ import time
+ from datetime import datetime
+ 
+-from .compat import cookielib, OrderedDict, urljoin, urlparse, builtin_str
++from .compat import cookielib, OrderedDict, urljoin, urlparse, builtin_str, bytes
+ from .auth import _basic_auth_str
+ from .cookies import (
+     cookiejar_from_dict, extract_cookies_to_jar, RequestsCookieJar, merge_cookies)
+@@ -456,7 +456,10 @@ class Session(SessionRedirectMixin):
+         :param cert: (optional) if String, path to ssl client cert file (.pem).
+         """
+ 
+-        method = builtin_str(method)
++        if isinstance(method, bytes):
++            method = method.decode('ascii')
++        else:
++            method = builtin_str(method)
+ 
+         # Create the Request.
+         req = Request(

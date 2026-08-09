@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py\n--- a/pylint/checkers/symilar.py\n+++ b/pylint/checkers/symilar.py\n@@ -504,6 +504,8 @@ class Similar:\n     def run(self):\n         \"\"\"start looking for similarities and display results on stdout\"\"\"\n+        if self.namespace.min_similarity_lines <= 0:\n+            return\n         self._compute_sims()\n         if self.namespace.output:\n             self._display_sims()",
+  "error": null,
+  "llm_patch_seconds": 31.93,
+  "usage": {
+    "input": 1011,
+    "output": 1672,
+    "total": 2683
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1011,\"output\":1672,\"total\":2683},\"retry_errors\":[],\"text_preview\":\"diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py\\n--- a/pylint/checkers/symilar.py\\n+++ b/pylint/checkers/symilar.py\\n@@ -504,6 +504,8 @@ class Similar:\\n     def run(self):\\n         \\\"\\\"\\\"start looking for similarities and display results on stdout\\\"\\\"\\\"\\n+        if self.namespace.min_similarity_lines <= 0:\\n+            return\\n         self._compute_sims()\\n         if self.namespace.output:\\n             self._display_sims()\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py\n--- a/pylint/checkers/symilar.py\n+++ b/pylint/checkers/symilar.py\n@@ -504,6 +504,8 @@ class Similar:\n     def run(self):\n         \"\"\"start looking for similarities and display results on stdout\"\"\"\n+        if self.namespace.min_similarity_lines <= 0:\n+            return\n         self._compute_sims()\n         if self.namespace.output:\n             self._display_sims()\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

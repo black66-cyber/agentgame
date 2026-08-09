@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\nindex 6b07e933d4..b75f4b6f49 100644\n--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -418,6 +418,10 @@ class PythonCodePrinter(AbstractPythonCodePrinter):\n     def _print_Not(self, expr):\n         return 'not %s' % self.parenthesize(expr.args[0], PRECEDENCE[\"Relational\"])\n \n+    def _print_Indexed(self, expr):\n+        base, *index = expr.args\n+        return \"{}[{}]\".format(str(base), \", \".join([self._print(ind) for ind in index]))\n+\n     def _print_MatrixBase(self, expr):\n         func = self.known_functions.get(expr.__class__.__name__, None)\n         if func is None:",
+  "error": null,
+  "llm_patch_seconds": 19.61,
+  "usage": {
+    "input": 467,
+    "output": 726,
+    "total": 1193
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":467,\"output\":726,\"total\":1193},\"retry_errors\":[],\"text_preview\":\"diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\\nindex 6b07e933d4..b75f4b6f49 100644\\n--- a/sympy/printing/pycode.py\\n+++ b/sympy/printing/pycode.py\\n@@ -418,6 +418,10 @@ class PythonCodePrinter(AbstractPythonCodePrinter):\\n     def _print_Not(self, expr):\\n         return 'not %s' % self.parenthesize(expr.args[0], PRECEDENCE[\\\"Relational\\\"])\\n \\n+    def _print_Indexed(self, expr):\\n+        base, *index = expr.args\\n+        return \\\"{}[{}]\\\".format(str(base), \\\", \\\".join([self._print(ind) for ind in index]))\\n+\\n     def _print_MatrixBase(self, expr):\\n         func = self.known_functions.get(expr.__class__.__name__, None)\\n         if func is None:\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\nindex 6b07e933d4..b75f4b6f49 100644\n--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -418,6 +418,10 @@ class PythonCodePrinter(AbstractPythonCodePrinter):\n     def _print_Not(self, expr):\n         return 'not %s' % self.parenthesize(expr.args[0], PRECEDENCE[\"Relational\"])\n \n+    def _print_Indexed(self, expr):\n+        base, *index = expr.args\n+        return \"{}[{}]\".format(str(base), \", \".join([self._print(ind) for ind in index]))\n+\n     def _print_MatrixBase(self, expr):\n         func = self.known_functions.get(expr.__class__.__name__, None)\n         if func is None:\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

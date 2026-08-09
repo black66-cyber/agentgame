@@ -1,0 +1,14 @@
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -888,8 +888,6 @@ class Model(AltersData, metaclass=ModelBase):
+         if update_fields is not None:
+             non_pks_non_generated = [
+                 f
+                 for f in non_pks_non_generated
+                 if f.name in update_fields or f.attname in update_fields
+             ]
+-        if self._state.adding and meta.pk.default is not NOT_PROVIDED:
+-            force_insert = True
+ 
+         if not meta.auto_created:
+             updated = self._do_update(

@@ -1,0 +1,22 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -866,7 +866,8 @@ def _save_table(self, raw=False, cls=None, force_insert=False,
+                        for f in non_pks]
+ 
+         pk_val = self._get_pk_val(meta)
+-        if pk_val is None:
++        pk_set_before_save = pk_val is not None
++        if not pk_set_before_save:
+             pk_val = meta.pk.get_pk_value_on_save(self)
+             setattr(self, meta.pk.attname, pk_val)
+         pk_set = pk_val is not None
+@@ -877,7 +878,7 @@ def _save_table(self, raw=False, cls=None, force_insert=False,
+         updated = False
+         # Skip an UPDATE when adding an instance and primary key has a default.
+         if (not raw and not force_insert and self._state.adding and
+-                meta.pk.default and meta.pk.default is not NOT_PROVIDED):
++                not pk_set_before_save and meta.pk.default and meta.pk.default is not NOT_PROVIDED):
+             force_insert = True
+         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.
+         if pk_set and not force_insert:

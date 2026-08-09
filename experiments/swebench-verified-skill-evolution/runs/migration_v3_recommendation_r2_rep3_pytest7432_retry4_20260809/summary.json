@@ -1,0 +1,163 @@
+{
+  "benchmark": "SWE-bench Verified",
+  "run_id": "migration_v3_recommendation_r2_rep3_pytest7432_retry4_20260809",
+  "accounting": {
+    "agent_execution_time_seconds": "Attempt-level cost: sum of direct project LLM adapter wall time for every actual repair_diff generation attempt in an instance-round, including malformed diffs sent to Verifier.",
+    "agent_execution_token_count": "Attempt-level cost: sum of direct project LLM adapter chat/completions usage for every actual repair_diff generation attempt in an instance-round, including malformed diffs sent to Verifier.",
+    "tool_call_count": "Tool calls reported by the direct LLM adapter response; this direct patch-generation prompt does not register tools, so the value is 0 unless the provider returns tool_calls.",
+    "accepted_round_metrics": "Q, verifier result, patch/skill decisions, and carried-forward accepted result are read from rounds.jsonl; failed-without-previous-result rows can contain zero placeholders for cost fields.",
+    "verifier_harness_seconds": "Official SWE-bench Docker verifier wall time; logged separately and excluded from value gate.",
+    "excluded": "Trace analysis, feedback analysis, skill patch generation, candidate patch selection, internal repair decisions, safety/generalization checks, value comparison, and verifier execution are excluded from agent execution cost."
+  },
+  "rows": [
+    {
+      "arm": "frozen_skill",
+      "instance_id": "pytest-dev__pytest-7432",
+      "repo": "pytest-dev/pytest",
+      "round": 1,
+      "accepted_metric_available": true,
+      "value_attempt": 1,
+      "patch_attempt": 1,
+      "attempt_label": "r01_v01_p01",
+      "Q": 0,
+      "resolved": false,
+      "empty_patch": false,
+      "patch_diagnostics": {
+        "status": "diagnostic_failed_syntax",
+        "enforcement": "report_only",
+        "should_run_verifier": true,
+        "patch_apply_success": null,
+        "patch_check_tool": "unified_diff_parser",
+        "patch_check_file": "patch_checks/pytest-dev__pytest-7432__r01_v01_p01.diff",
+        "worktree": null,
+        "diagnostics": [
+          "hunk_line_count_mismatch:@@ -235,9 +235,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[None, TestReport, TestReport]::expected_old=9,seen_old=8,expected_new=7,seen_new=6"
+        ]
+      },
+      "patch_format_gate": {
+        "status": "diagnostic_failed_syntax",
+        "enforcement": "report_only",
+        "should_run_verifier": true,
+        "patch_apply_success": null,
+        "patch_check_tool": "unified_diff_parser",
+        "patch_check_file": "patch_checks/pytest-dev__pytest-7432__r01_v01_p01.diff",
+        "worktree": null,
+        "diagnostics": [
+          "hunk_line_count_mismatch:@@ -235,9 +235,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[None, TestReport, TestReport]::expected_old=9,seen_old=8,expected_new=7,seen_new=6"
+        ]
+      },
+      "patch_apply_success": true,
+      "patch_generation_backend": "direct_llm",
+      "patch_generation_provider": "custom-xiaoai-plus",
+      "patch_generation_model": "gpt-5.5",
+      "llm_patch_seconds": 176.85,
+      "agent_execution_time_seconds": 176.85,
+      "verifier_harness_seconds": 94.75,
+      "task_time_seconds_deprecated": 271.6,
+      "token_input": 2126,
+      "token_output": 8866,
+      "token_total": 10992,
+      "agent_execution_token_count": 10992,
+      "tool_call_count": 0,
+      "tool_call_names": [],
+      "tool_call_source": "llm_adapter_response",
+      "token_source": "Project LLM adapter chat/completions usage for task-execution patch generation only",
+      "skill_file": "skills/pytest-dev__pytest-7432__round_01.SKILL.md",
+      "prediction_file": "predictions/pytest-dev__pytest-7432__r01_v01_p01.jsonl",
+      "patch_chars": 449,
+      "patch_summary": {
+        "files": [
+          "src/_pytest/skipping.py"
+        ],
+        "file_count": 1,
+        "hunks": 1,
+        "added_lines": 0,
+        "removed_lines": 2,
+        "total_changed_lines": 2
+      },
+      "verifier_status": 0,
+      "verifier_skipped_by_patch_gate": false,
+      "verifier_stdout": "Base image sweb.base.py.x86_64:latest already exists, skipping build.\nBase images built successfully.\nNo environment images need to be built.\nRunning 1 instances...\nAll instances run.\nCleaning cached images...\nRemoved 0 images.\nTotal instances: 1\nInstances submitted: 1\nInstances completed: 1\nInstances incomplete: 0\nInstances resolved: 0\nInstances unresolved: 1\nInstances with empty patches: 0\nInstances with errors: 0\nUnstopped containers: 0\nUnremoved images: 0\nReport written to openclaw-real-llm-patch-generation-r01_v01_p01.migration_v3_recommendation_r2_rep3_pytest7432_retry4_20260809_r01_v01_p01_pytest-dev__pytest-7432.json\n",
+      "verifier_stderr": "<frozen runpy>:128: RuntimeWarning: 'swebench.harness.run_evaluation' found in sys.modules after import of package 'swebench.harness', but prior to execution of 'swebench.harness.run_evaluation'; this may result in unpredictable behaviour\nUsing the latest cached version of the dataset since SWE-bench/SWE-bench_Verified couldn't be found on the Hugging Face Hub (offline mode is enabled).\n2026-08-09 17:31:04,985 - datasets.load - WARNING - Using the latest cached version of the dataset since SWE-bench/SWE-bench_Verified couldn't be found on the Hugging Face Hub (offline mode is enabled).\nFound the latest cached dataset configuration 'default' at /Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/cache/hf/datasets/SWE-bench___swe-bench_verified/default/0.0.0/91aa3ed51b709be6457e12d00300a6a596d4c6a3 (last modified on Sun Jul 12 13:12:12 2026).\n2026-08-09 17:31:04,985 - datasets.packaged_modules.cache.cache - WARNING - Found the latest cached dataset configuration 'default' at /Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/cache/hf/datasets/SWE-bench___swe-bench_verified/default/0.0.0/91aa3ed51b709be6457e12d00300a6a596d4c6a3 (last modified on Sun Jul 12 13:12:12 2026).\nUsing the latest cached version of the dataset since SWE-bench/SWE-bench_Verified couldn't be found on the Hugging Face Hub (offline mode is enabled).\n2026-08-09 17:31:05,035 - datasets.load - WARNING - Using the latest cached version of the dataset since SWE-bench/SWE-bench_Verified couldn't be found on the Hugging Face Hub (offline mode is enabled).\nFound the latest cached dataset configuration 'default' at /Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/cache/hf/datasets/SWE-bench___swe-bench_verified/default/0.0.0/91aa3ed51b709be6457e12d00300a6a596d4c6a3 (last modified on Sun Jul 12 13:12:12 2026).\n2026-08-09 17:31:05,036 - datasets.packaged_modules.cache.cache - WARNING - Found the latest cached dataset configuration 'default' at /Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/cache/hf/datasets/SWE-bench___swe-bench_verified/default/0.0.0/91aa3ed51b709be6457e12d00300a6a596d4c6a3 (last modified on Sun Jul 12 13:12:12 2026).\n\rEvaluation:   0%|          | 0/1 [00:00<?, ?it/s, error=0, ✓=0, ✖=0]\rEvaluation:   0%|          | 0/1 [01:14<?, ?it/s, ✓=0, ✖=1, error=0]\rEvaluation: 100%|██████████| 1/1 [01:14<00:00, 74.79s/it, ✓=0, ✖=1, error=0]\rEvaluation: 100%|██████████| 1/1 [01:14<00:00, 74.79s/it, ✓=0, ✖=1, error=0]\n",
+      "verifier_summary": {
+        "completed_instances": 1,
+        "resolved_instances": 0,
+        "unresolved_instances": 1,
+        "error_instances": 0,
+        "empty_patch_instances": 0
+      },
+      "fail_to_pass_success": [],
+      "fail_to_pass_failure": [
+        "testing/test_skipping.py::TestXFail::test_xfail_run_with_skip_mark[test_input1-expected1]"
+      ],
+      "fail_to_pass_passed_count": 0,
+      "fail_to_pass_failed_count": 1,
+      "pass_to_pass_failure": [],
+      "pass_to_pass_regression_count": 0,
+      "value_gate": {
+        "formula": "V=alpha*Q+log((c_time(base)+epsilon)/(c_time(k)+epsilon))+log((c_token(base)+epsilon)/(c_token(k)+epsilon))",
+        "alpha": 0.6,
+        "epsilon": 0.000001,
+        "Q": 0,
+        "c_time_base": 176.85,
+        "c_time": 176.85,
+        "c_token_base": 10992,
+        "c_token": 10992,
+        "time_term": 0,
+        "token_term": 0,
+        "V": 0,
+        "cost_scope": "agent_execution_only"
+      },
+      "value_comparison": null,
+      "value_gate_candidate_pass": null,
+      "value_gate_decision_reason": "frozen_skill_control_arm_value_gate_not_applied",
+      "patch_generation_attempts_used": 1,
+      "skill_update_committed": false,
+      "skill_update_policy": "frozen_skill control arm: record the actual round result; do not apply ValueGate rollback or skill evolution.",
+      "skill_patch_operations": [],
+      "skill_patch_review": null,
+      "final_decision": "observed_control_baseline",
+      "skill_post_round_file": "skills_post_round/pytest-dev__pytest-7432__after_round_01.SKILL.md"
+    }
+  ],
+  "attempt_cost_rows": [
+    {
+      "round": 1,
+      "instance_id": "pytest-dev__pytest-7432",
+      "agent_execution_time_seconds": 176.85,
+      "agent_execution_token_count": 10992,
+      "attempt_count": 1,
+      "tool_call_count": 0,
+      "tool_calls_observed": true
+    }
+  ],
+  "by_round": [
+    {
+      "round": 1,
+      "n": 1,
+      "pass_count": 0,
+      "Q_mean": 0,
+      "Q_std": 0,
+      "pass_rate": 0,
+      "fail_rate": 1,
+      "agent_execution_time_mean": 176.85,
+      "agent_execution_time_std": 0,
+      "agent_execution_cost_n": 1,
+      "accepted_round_agent_execution_time_mean": 176.85,
+      "accepted_round_agent_execution_time_std": 0,
+      "verifier_harness_seconds_mean": 94.75,
+      "agent_execution_token_mean": 10992,
+      "agent_execution_token_std": 0,
+      "tool_call_mean": 0,
+      "tool_call_std": 0,
+      "accepted_round_agent_execution_token_mean": 10992,
+      "accepted_round_agent_execution_token_std": 0,
+      "accepted_round_tool_call_mean": 0,
+      "accepted_round_tool_call_std": 0,
+      "accepted_cost_n": 1,
+      "patch_apply_success_rate": 1,
+      "fail_to_pass_passed_mean": 0,
+      "pass_to_pass_regression_mean": 0
+    }
+  ]
+}

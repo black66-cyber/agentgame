@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/db/models/query.py b/django/db/models/query.py\nindex 3c6f7d0f2d..a7fd2f1f0f 100644\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1194,7 +1194,7 @@ class QuerySet:\n         \"\"\"\n         connection = connections[self.db]\n         max_batch_size = connection.ops.bulk_batch_size(fields, objs)\n-        batch_size = batch_size or max_batch_size\n+        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\n         inserted_rows = []\n         bulk_return = connection.features.can_return_rows_from_bulk_insert\n         for item in [objs[i:i + batch_size] for i in range(0, len(objs), batch_size)]:",
+  "error": null,
+  "llm_patch_seconds": 29.84,
+  "usage": {
+    "input": 1037,
+    "output": 1423,
+    "total": 2460
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1037,\"output\":1423,\"total\":2460},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/db/models/query.py b/django/db/models/query.py\\nindex 3c6f7d0f2d..a7fd2f1f0f 100644\\n--- a/django/db/models/query.py\\n+++ b/django/db/models/query.py\\n@@ -1194,7 +1194,7 @@ class QuerySet:\\n         \\\"\\\"\\\"\\n         connection = connections[self.db]\\n         max_batch_size = connection.ops.bulk_batch_size(fields, objs)\\n-        batch_size = batch_size or max_batch_size\\n+        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\\n         inserted_rows = []\\n         bulk_return = connection.features.can_return_rows_from_bulk_insert\\n         for item in [objs[i:i + batch_size] for i in range(0, len(objs), batch_size)]:\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/db/models/query.py b/django/db/models/query.py\nindex 3c6f7d0f2d..a7fd2f1f0f 100644\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1194,7 +1194,7 @@ class QuerySet:\n         \"\"\"\n         connection = connections[self.db]\n         max_batch_size = connection.ops.bulk_batch_size(fields, objs)\n-        batch_size = batch_size or max_batch_size\n+        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\n         inserted_rows = []\n         bulk_return = connection.features.can_return_rows_from_bulk_insert\n         for item in [objs[i:i + batch_size] for i in range(0, len(objs), batch_size)]:\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

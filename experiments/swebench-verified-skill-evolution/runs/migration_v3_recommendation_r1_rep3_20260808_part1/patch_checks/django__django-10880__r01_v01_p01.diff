@@ -1,0 +1,10 @@
+diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py
+--- a/django/db/models/aggregates.py
++++ b/django/db/models/aggregates.py
+@@ -47,7 +47,7 @@ class Aggregate(Func):
+         if 'distinct' not in extra_context:
+-            extra_context['distinct'] = 'DISTINCT'
++            extra_context['distinct'] = 'DISTINCT '
+         if function is not None:
+             extra_context['function'] = function
+         if template is not None:

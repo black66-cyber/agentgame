@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py\n--- a/pylint/checkers/symilar.py\n+++ b/pylint/checkers/symilar.py\n@@ -528,6 +528,8 @@ def similarities(\n ) -> Generator[Tuple[int, Set[\"LinesChunk\"]], None, None]:\n     \"\"\"Compute similarities in linesets.\"\"\"\n+    if min_lines == 0:\n+        return\n     no_duplicates: Set[LinesChunk] = set()\n     for idx, lineset in enumerate(linesets[:-1]):\n         for lineset2 in linesets[idx + 1 :]:",
+  "error": null,
+  "llm_patch_seconds": 70.02,
+  "usage": {
+    "input": 1011,
+    "output": 3768,
+    "total": 4779
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1011,\"output\":3768,\"total\":4779},\"retry_errors\":[],\"text_preview\":\"diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py\\n--- a/pylint/checkers/symilar.py\\n+++ b/pylint/checkers/symilar.py\\n@@ -528,6 +528,8 @@ def similarities(\\n ) -> Generator[Tuple[int, Set[\\\"LinesChunk\\\"]], None, None]:\\n     \\\"\\\"\\\"Compute similarities in linesets.\\\"\\\"\\\"\\n+    if min_lines == 0:\\n+        return\\n     no_duplicates: Set[LinesChunk] = set()\\n     for idx, lineset in enumerate(linesets[:-1]):\\n         for lineset2 in linesets[idx + 1 :]:\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/pylint/checkers/symilar.py b/pylint/checkers/symilar.py\n--- a/pylint/checkers/symilar.py\n+++ b/pylint/checkers/symilar.py\n@@ -528,6 +528,8 @@ def similarities(\n ) -> Generator[Tuple[int, Set[\"LinesChunk\"]], None, None]:\n     \"\"\"Compute similarities in linesets.\"\"\"\n+    if min_lines == 0:\n+        return\n     no_duplicates: Set[LinesChunk] = set()\n     for idx, lineset in enumerate(linesets[:-1]):\n         for lineset2 in linesets[idx + 1 :]:\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

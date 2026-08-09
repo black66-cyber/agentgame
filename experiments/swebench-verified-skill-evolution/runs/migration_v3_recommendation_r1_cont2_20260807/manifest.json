@@ -1,0 +1,96 @@
+{
+  "benchmark": "SWE-bench Verified",
+  "run_id": "migration_v3_recommendation_r1_cont2_20260807",
+  "arm": "frozen_skill",
+  "patch_generation_backend": "direct_llm",
+  "patch_generation_model": "gpt-5.5",
+  "instance_count": 10,
+  "rounds": 1,
+  "retry_policy": {
+    "patch_gate_max_attempts": 1,
+    "patch_gate_attempts_count_toward_value_gate": false,
+    "patch_gate_enforcement": "disabled; retained only as a backwards-compatible manifest field",
+    "value_gate_max_attempts": 1,
+    "agent_timeout_seconds": 0,
+    "first_round_record_policy": {
+      "enabled": false,
+      "required_fields": [
+        "agent_execution_time_seconds>0",
+        "agent_execution_token_count>0",
+        "Q∈{0,1}",
+        "verifier_status",
+        "verifier_harness_seconds>0"
+      ],
+      "max_retries": 12,
+      "invalid_record_action": "Do not append the placeholder to rounds.jsonl; retry the same Round 1 with the same Skill state.",
+      "actual_attempt_audit": "The underlying API/verifier attempt remains in attempts.jsonl for cost auditing."
+    },
+    "value_gate_failure_policy": "Evaluate one candidate by default. Verifier is authoritative for patch format/apply and behavioral failures; if ValueGate rejects a candidate, keep the previous accepted round result for scoring, but retain a separately reviewed failure-derived Skill Patch for the next round when eligible.",
+    "patch_diagnostics_policy": "The local format check is diagnostic-only. Every generated repair_diff is sent to the official Verifier, including malformed or non-applying diffs, so the Verifier feedback can drive a skill_patch."
+  },
+  "skill_patch_operations": {
+    "append": "Append new rules, workflow steps, or notes to the end of the skill document.",
+    "insert_after": "Insert new content after an explicit target text, heading, or existing rule in the skill document.",
+    "replace": "Replace an existing skill text span with a new text span.",
+    "delete": "Delete an existing skill text span from the skill document."
+  },
+  "arms": {
+    "no_skill": "Only a neutral no-skill placeholder is supplied; no repair guidance and no skill evolution are performed. This measures repeated LLM sampling plus verifier feedback without a skill scaffold.",
+    "frozen_skill": "The initial skill is supplied every round but never updated. This measures repeated LLM sampling plus a static skill scaffold.",
+    "evolving_skill": "Accepted traces and eligible failed traces update the skill with reviewed reusable workflow/pitfall rules; rejected task results roll back only the result ledger, not an independently accepted Skill Patch."
+  },
+  "q_definition": "Q = 1 if official SWE-bench instance report has resolved=true else 0",
+  "value_gate_definition": "ResultGate: after baseline, require Q non-regression, resolved=true, no PASS_TO_PASS regression, and DeltaV > 0; Skill Patch eligibility is evaluated independently from this result gate.",
+  "accounting": {
+    "agent_execution_time_seconds": "Attempt-level cost: sum of direct project LLM adapter wall time for every actual repair_diff generation attempt in an instance-round, including malformed diffs sent to Verifier.",
+    "agent_execution_token_count": "Attempt-level cost: sum of direct project LLM adapter chat/completions usage for every actual repair_diff generation attempt in an instance-round, including malformed diffs sent to Verifier.",
+    "tool_call_count": "Tool calls reported by the direct LLM adapter response; this direct patch-generation prompt does not register tools, so the value is 0 unless the provider returns tool_calls.",
+    "accepted_round_metrics": "Q, verifier result, patch/skill decisions, and carried-forward accepted result are read from rounds.jsonl; failed-without-previous-result rows can contain zero placeholders for cost fields.",
+    "verifier_harness_seconds": "Official SWE-bench Docker verifier wall time; logged separately and excluded from value gate.",
+    "excluded": "Trace analysis, feedback analysis, skill patch generation, candidate patch selection, internal repair decisions, safety/generalization checks, value comparison, and verifier execution are excluded from agent execution cost."
+  },
+  "instances": [
+    {
+      "instance_id": "django__django-16139",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "patch_chars_gold": 697
+    },
+    {
+      "instance_id": "psf__requests-2317",
+      "repo": "psf/requests",
+      "difficulty": "<15 min fix",
+      "patch_chars_gold": 763
+    },
+    {
+      "instance_id": "django__django-15930",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "patch_chars_gold": 857
+    },
+    {
+      "instance_id": "psf__requests-1724",
+      "repo": "psf/requests",
+      "difficulty": "<15 min fix",
+      "patch_chars_gold": 863
+    },
+    {
+      "instance_id": "django__django-11951",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "patch_chars_gold": 901
+    },
+    {
+      "instance_id": "django__django-15368",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "patch_chars_gold": 1214
+    },
+    {
+      "instance_id": "django__django-13512",
+      "repo": "django/django",
+      "difficulty": "<15 min fix",
+      "patch_chars_gold": 1256
+    }
+  ]
+}

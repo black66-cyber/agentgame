@@ -1,0 +1,13 @@
+diff --git a/requests/sessions.py b/requests/sessions.py
+index 40f3d14..5d3e9e1 100644
+--- a/requests/sessions.py
++++ b/requests/sessions.py
+@@ -421,7 +421,7 @@ class Session(SessionRedirectMixin):
+         :rtype: requests.Response
+         """
+ 
+-        method = builtin_str(method)
++        method = builtin_str(method.decode('ascii') if isinstance(method, bytes) else method)
+ 
+         # Create the Request.
+         req = Request(

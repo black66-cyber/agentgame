@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "text": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1194,7 +1194,7 @@ class QuerySet:\n         connection = connections[self.db]\n         ops = connection.ops\n         max_batch_size = max(ops.bulk_batch_size(fields, objs), 1)\n-        batch_size = batch_size or max_batch_size\n+        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\n         inserted_rows = []\n         bulk_return = connection.features.can_return_rows_from_bulk_insert\n         for item in [objs[i:i + batch_size] for i in range(0, len(objs), batch_size)]:",
+  "error": null,
+  "llm_patch_seconds": 34.06,
+  "usage": {
+    "input": 1037,
+    "output": 640,
+    "total": 1677
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1037,\"output\":640,\"total\":1677},\"retry_errors\":[\"fetch failed\"],\"text_preview\":\"--- a/django/db/models/query.py\\n+++ b/django/db/models/query.py\\n@@ -1194,7 +1194,7 @@ class QuerySet:\\n         connection = connections[self.db]\\n         ops = connection.ops\\n         max_batch_size = max(ops.bulk_batch_size(fields, objs), 1)\\n-        batch_size = batch_size or max_batch_size\\n+        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\\n         inserted_rows = []\\n         bulk_return = connection.features.can_return_rows_from_bulk_insert\\n         for item in [objs[i:i + batch_size] for i in range(0, len(objs), batch_size)]:\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [
+    "fetch failed"
+  ],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1194,7 +1194,7 @@ class QuerySet:\n         connection = connections[self.db]\n         ops = connection.ops\n         max_batch_size = max(ops.bulk_batch_size(fields, objs), 1)\n-        batch_size = batch_size or max_batch_size\n+        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\n         inserted_rows = []\n         bulk_return = connection.features.can_return_rows_from_bulk_insert\n         for item in [objs[i:i + batch_size] for i in range(0, len(objs), batch_size)]:\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

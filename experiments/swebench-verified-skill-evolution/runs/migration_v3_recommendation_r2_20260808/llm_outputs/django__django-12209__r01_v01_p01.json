@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/db/models/base.py b/django/db/models/base.py\n--- a/django/db/models/base.py\n+++ b/django/db/models/base.py\n@@ -874,12 +874,6 @@ def _save_table(self, raw=False, cls=None, force_insert=False,\n         if not pk_set and (force_update or update_fields):\n             raise ValueError(\"Cannot force an update in save() with no primary key.\")\n         updated = False\n-        # Skip an UPDATE when adding an instance and primary key has a default.\n-        if (not raw and not force_insert and self._state.adding and\n-                meta.pk.default and meta.pk.default is not NOT_PROVIDED):\n-            force_insert = True\n-\n-        # If possible, try an UPDATE. If that doesn't update anything, do INSERT.\n         if pk_set and not force_insert:\n             base_qs = cls._base_manager.using(using)\n             values = [",
+  "error": null,
+  "llm_patch_seconds": 118.23,
+  "usage": {
+    "input": 834,
+    "output": 3180,
+    "total": 4014
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":834,\"output\":3180,\"total\":4014},\"retry_errors\":[\"fetch failed\"],\"text_preview\":\"diff --git a/django/db/models/base.py b/django/db/models/base.py\\n--- a/django/db/models/base.py\\n+++ b/django/db/models/base.py\\n@@ -874,12 +874,6 @@ def _save_table(self, raw=False, cls=None, force_insert=False,\\n         if not pk_set and (force_update or update_fields):\\n             raise ValueError(\\\"Cannot force an update in save() with no primary key.\\\")\\n         updated = False\\n-        # Skip an UPDATE when adding an instance and primary key has a default.\\n-        if (not raw and not force_insert and self._state.adding and\\n-                meta.pk.default and meta.pk.default is not NOT_PROVIDED):\\n-            force_insert = True\\n-\\n-        # If possible, try an UPDATE. If that doesn't update anything, do INSERT.\\n         if pk_set and not force_insert:\\n             base_qs = cls._base_manager.using(using)\\n             values = [\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [
+    "fetch failed"
+  ],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/db/models/base.py b/django/db/models/base.py\n--- a/django/db/models/base.py\n+++ b/django/db/models/base.py\n@@ -874,12 +874,6 @@ def _save_table(self, raw=False, cls=None, force_insert=False,\n         if not pk_set and (force_update or update_fields):\n             raise ValueError(\"Cannot force an update in save() with no primary key.\")\n         updated = False\n-        # Skip an UPDATE when adding an instance and primary key has a default.\n-        if (not raw and not force_insert and self._state.adding and\n-                meta.pk.default and meta.pk.default is not NOT_PROVIDED):\n-            force_insert = True\n-\n-        # If possible, try an UPDATE. If that doesn't update anything, do INSERT.\n         if pk_set and not force_insert:\n             base_qs = cls._base_manager.using(using)\n             values = [\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

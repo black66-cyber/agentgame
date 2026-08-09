@@ -1,0 +1,45 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -459,6 +459,7 @@ class Model(AltersData, metaclass=ModelBase):
+ 
+         # Set up the storage for instance state
+         self._state = ModelState()
++        self._pk_set_explicitly = False
+ 
+         if len(args) > len(opts.concrete_fields):
+             # Daft, but matches the old exception sans the err info.
+@@ -471,6 +472,8 @@ class Model(AltersData, metaclass=ModelBase):
+                 if val is _DEFERRED:
+                     continue
+                 _setattr(self, field.attname, val)
++                if field is opts.pk and val is not None:
++                    self._pk_set_explicitly = True
+         else:
+             fields_iter = iter(opts.fields)
+             for val, field in zip(args, fields_iter):
+@@ -478,6 +481,8 @@ class Model(AltersData, metaclass=ModelBase):
+                     continue
+                 _setattr(self, field.attname, val)
++                if field is opts.pk and val is not None:
++                    self._pk_set_explicitly = True
+             for field in fields_iter:
+                 if kwargs:
+                     if field.attname in kwargs:
+@@ -485,8 +490,12 @@ class Model(AltersData, metaclass=ModelBase):
++                        if field is opts.pk and val is not None:
++                            self._pk_set_explicitly = True
+                     elif field.name in kwargs:
+                         val = kwargs.pop(field.name)
++                        if field is opts.pk and val is not None:
++                            self._pk_set_explicitly = True
+                     else:
+                         val = field.get_default()
+                 else:
+@@ -949,6 +958,7 @@ class Model(AltersData, metaclass=ModelBase):
+             not force_insert
+             and self._state.adding
+             and meta.pk.default is not NOT_PROVIDED
++            and not getattr(self, "_pk_set_explicitly", False)
+         ):
+             force_insert = True

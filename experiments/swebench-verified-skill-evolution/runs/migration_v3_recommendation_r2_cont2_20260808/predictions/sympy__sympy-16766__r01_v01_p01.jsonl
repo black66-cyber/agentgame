@@ -1,0 +1,1 @@
+{"instance_id":"sympy__sympy-16766","model_name_or_path":"openclaw-real-llm-patch-generation-r01_v01_p01","model_patch":"diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\n--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -1,1 +1,1 @@\n-from __future__ import print_function, division\n+from __future__ import print_function, division\n"}

@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/db/models/query.py b/django/db/models/query.py\nindex 5d6b2f3..1d8a6f0 100644\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1290,7 +1290,7 @@ class QuerySet:\n     def ordered(self):\n         \"\"\"\n         Return True if the QuerySet is ordered -- i.e. has an order_by()\n         clause or a default ordering on the model (or is empty).\n         \"\"\"\n         if self.query.extra_order_by or self.query.order_by:\n             return True\n-        return self.query.default_ordering and self.query.get_meta().ordering\n+        return self.query.default_ordering and self.query.get_meta().ordering and not self.query.group_by",
+  "error": null,
+  "llm_patch_seconds": 15.74,
+  "usage": {
+    "input": 4976,
+    "output": 742,
+    "total": 5718
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":4976,\"output\":742,\"total\":5718},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/db/models/query.py b/django/db/models/query.py\\nindex 5d6b2f3..1d8a6f0 100644\\n--- a/django/db/models/query.py\\n+++ b/django/db/models/query.py\\n@@ -1290,7 +1290,7 @@ class QuerySet:\\n     def ordered(self):\\n         \\\"\\\"\\\"\\n         Return True if the QuerySet is ordered -- i.e. has an order_by()\\n         clause or a default ordering on the model (or is empty).\\n         \\\"\\\"\\\"\\n         if self.query.extra_order_by or self.query.order_by:\\n             return True\\n-        return self.query.default_ordering and self.query.get_meta().ordering\\n+        return self.query.default_ordering and self.query.get_meta().ordering and not self.query.group_by\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/db/models/query.py b/django/db/models/query.py\nindex 5d6b2f3..1d8a6f0 100644\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1290,7 +1290,7 @@ class QuerySet:\n     def ordered(self):\n         \"\"\"\n         Return True if the QuerySet is ordered -- i.e. has an order_by()\n         clause or a default ordering on the model (or is empty).\n         \"\"\"\n         if self.query.extra_order_by or self.query.order_by:\n             return True\n-        return self.query.default_ordering and self.query.get_meta().ordering\n+        return self.query.default_ordering and self.query.get_meta().ordering and not self.query.group_by\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

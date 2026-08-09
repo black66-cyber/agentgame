@@ -1,0 +1,24 @@
+diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py
+index 7bd975e62..2f9c51b7a 100644
+--- a/src/_pytest/skipping.py
++++ b/src/_pytest/skipping.py
+@@ -272,6 +272,19 @@ def pytest_runtest_makereport(
+     outcome = yield
+     rep = outcome.get_result()
+     xfailed = item._store.get(xfailed_key, None)
++    if (
++        item.config.option.runxfail
++        and rep.skipped
++        and call.excinfo
++        and isinstance(call.excinfo.value, skip.Exception)
++        and call.excinfo.value._use_item_location
++    ):
++        assert isinstance(rep.longrepr, tuple)
++        _, _, reason = rep.longrepr
++        filename, lineno, _ = item.location
++        assert lineno is not None
++        rep.longrepr = filename, lineno + 1, reason
++
+     # unittest special case, see setting of unexpectedsuccess_key
+     if unexpectedsuccess_key in item._store and rep.when == "call":
+         reason = item._store[unexpectedsuccess_key]

@@ -1,0 +1,17 @@
+diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py
+--- a/django/contrib/auth/forms.py
++++ b/django/contrib/auth/forms.py
+@@ -164,7 +164,11 @@ def __init__(self, *args, **kwargs):
+         super().__init__(*args, **kwargs)
+         password = self.fields.get("password")
+         if password:
+-            password.help_text = password.help_text.format("../password/")
++            password_url = (
++                "../password/"
++                if self.instance.pk is None
++                else f"../../{self.instance.pk}/password/"
++            )
++            password.help_text = password.help_text.format(password_url)
+ 
+     def clean_password(self):
+         # Regardless of what the user provides, return the initial value.

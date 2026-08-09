@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py\n--- a/django/contrib/auth/forms.py\n+++ b/django/contrib/auth/forms.py\n@@ -164,7 +164,11 @@ def __init__(self, *args, **kwargs):\n         super().__init__(*args, **kwargs)\n         password = self.fields.get(\"password\")\n         if password:\n-            password.help_text = password.help_text.format(\"../password/\")\n+            password_url = (\n+                \"../password/\"\n+                if self.instance.pk is None\n+                else f\"../../{self.instance.pk}/password/\"\n+            )\n+            password.help_text = password.help_text.format(password_url)\n \n     def clean_password(self):\n         # Regardless of what the user provides, return the initial value.",
+  "error": null,
+  "llm_patch_seconds": 17.47,
+  "usage": {
+    "input": 2258,
+    "output": 764,
+    "total": 3022
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2258,\"output\":764,\"total\":3022},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py\\n--- a/django/contrib/auth/forms.py\\n+++ b/django/contrib/auth/forms.py\\n@@ -164,7 +164,11 @@ def __init__(self, *args, **kwargs):\\n         super().__init__(*args, **kwargs)\\n         password = self.fields.get(\\\"password\\\")\\n         if password:\\n-            password.help_text = password.help_text.format(\\\"../password/\\\")\\n+            password_url = (\\n+                \\\"../password/\\\"\\n+                if self.instance.pk is None\\n+                else f\\\"../../{self.instance.pk}/password/\\\"\\n+            )\\n+            password.help_text = password.help_text.format(password_url)\\n \\n     def clean_password(self):\\n         # Regardless of what the user provides, return the initial value.\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py\n--- a/django/contrib/auth/forms.py\n+++ b/django/contrib/auth/forms.py\n@@ -164,7 +164,11 @@ def __init__(self, *args, **kwargs):\n         super().__init__(*args, **kwargs)\n         password = self.fields.get(\"password\")\n         if password:\n-            password.help_text = password.help_text.format(\"../password/\")\n+            password_url = (\n+                \"../password/\"\n+                if self.instance.pk is None\n+                else f\"../../{self.instance.pk}/password/\"\n+            )\n+            password.help_text = password.help_text.format(password_url)\n \n     def clean_password(self):\n         # Regardless of what the user provides, return the initial value.\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

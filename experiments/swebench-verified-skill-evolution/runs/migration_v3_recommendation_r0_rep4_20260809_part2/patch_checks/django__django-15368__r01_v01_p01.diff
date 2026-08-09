@@ -1,0 +1,15 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index 4f91b7f8c4..b6f5b0fca6 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -671,7 +671,7 @@ class QuerySet:
+             update_kwargs = {}
+             for field in fields:
+                 when_statements = []
+                 for obj in batch_objs:
+                     attr = getattr(obj, field.attname)
+-                    if not isinstance(attr, Expression):
++                    if not hasattr(attr, 'resolve_expression'):
+                         attr = Value(attr, output_field=field)
+                     when_statements.append(When(pk=obj.pk, then=attr))
+                 case_statement = Case(*when_statements, output_field=field)

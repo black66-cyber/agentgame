@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py\n--- a/django/db/models/aggregates.py\n+++ b/django/db/models/aggregates.py\n@@ -76,7 +76,7 @@ def get_source_expressions(self):\n         return source_expressions\n \n     def as_sql(self, compiler, connection, **extra_context):\n-        extra_context['distinct'] = 'DISTINCT' if self.distinct else ''\n+        extra_context['distinct'] = 'DISTINCT ' if self.distinct else ''\n         if self.filter:\n             if connection.features.supports_aggregate_filter_clause:\n                 try:",
+  "error": null,
+  "llm_patch_seconds": 123.82,
+  "usage": {
+    "input": 1410,
+    "output": 554,
+    "total": 1964
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1410,\"output\":554,\"total\":1964},\"retry_errors\":[\"fetch failed\",\"fetch failed\",\"fetch failed\",\"fetch failed\",\"fetch failed\"],\"text_preview\":\"diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py\\n--- a/django/db/models/aggregates.py\\n+++ b/django/db/models/aggregates.py\\n@@ -76,7 +76,7 @@ def get_source_expressions(self):\\n         return source_expressions\\n \\n     def as_sql(self, compiler, connection, **extra_context):\\n-        extra_context['distinct'] = 'DISTINCT' if self.distinct else ''\\n+        extra_context['distinct'] = 'DISTINCT ' if self.distinct else ''\\n         if self.filter:\\n             if connection.features.supports_aggregate_filter_clause:\\n                 try:\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed"
+  ],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py\n--- a/django/db/models/aggregates.py\n+++ b/django/db/models/aggregates.py\n@@ -76,7 +76,7 @@ def get_source_expressions(self):\n         return source_expressions\n \n     def as_sql(self, compiler, connection, **extra_context):\n-        extra_context['distinct'] = 'DISTINCT' if self.distinct else ''\n+        extra_context['distinct'] = 'DISTINCT ' if self.distinct else ''\n         if self.filter:\n             if connection.features.supports_aggregate_filter_clause:\n                 try:\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

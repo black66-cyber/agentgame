@@ -1,0 +1,336 @@
+{
+  "generated_at": "2026-08-07T19:01:54.472Z",
+  "benchmark": "SWE-bench Verified",
+  "recommendation": {
+    "r1": "LLM rerank over training round02 Skills",
+    "r2": "LLM rerank over training round05 Skills"
+  },
+  "aggregate": {
+    "r1": {
+      "n": 20,
+      "pass_count": 3,
+      "Q": {
+        "n": 20,
+        "mean": 0.15,
+        "sd": 0.36634754853252316,
+        "sem": 0.0819178021909125
+      },
+      "agent_time_s": {
+        "n": 20,
+        "mean": 40.9975,
+        "sd": 42.92441163806074,
+        "sem": 9.59819023168869
+      },
+      "agent_tokens": {
+        "n": 20,
+        "mean": 4844.5,
+        "sd": 6802.39320502641,
+        "sem": 1521.0613616121716
+      }
+    },
+    "r2": {
+      "n": 20,
+      "pass_count": 6,
+      "Q": {
+        "n": 20,
+        "mean": 0.3,
+        "sd": 0.4701623459816272,
+        "sem": 0.10513149660756935
+      },
+      "agent_time_s": {
+        "n": 20,
+        "mean": 62.84000000000001,
+        "sd": 71.18369291377138,
+        "sem": 15.917157624466288
+      },
+      "agent_tokens": {
+        "n": 20,
+        "mean": 4932.9,
+        "sd": 6873.888916150662,
+        "sem": 1537.0482886295233
+      }
+    }
+  },
+  "rows": {
+    "sympy__sympy-13647": {
+      "r1": {
+        "selected_skill_id": "sympy__sympy-23950",
+        "Q": 0,
+        "agent_time_s": 22.67,
+        "agent_tokens": 2802
+      },
+      "r2": {
+        "selected_skill_id": "sympy__sympy-16886",
+        "Q": 0,
+        "agent_time_s": 36.51,
+        "agent_tokens": 3319
+      }
+    },
+    "pytest-dev__pytest-7432": {
+      "r1": {
+        "selected_skill_id": "pytest-dev__pytest-7982",
+        "Q": 0,
+        "agent_time_s": 27.89,
+        "agent_tokens": 3554
+      },
+      "r2": {
+        "selected_skill_id": "pytest-dev__pytest-6202",
+        "Q": 0,
+        "agent_time_s": 69.52,
+        "agent_tokens": 5817
+      }
+    },
+    "django__django-15741": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 1,
+        "agent_time_s": 22.45,
+        "agent_tokens": 3382
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 24.7,
+        "agent_tokens": 3406
+      }
+    },
+    "django__django-12209": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 64.54,
+        "agent_tokens": 4259
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 118.23,
+        "agent_tokens": 4014
+      }
+    },
+    "scikit-learn__scikit-learn-13439": {
+      "r1": {
+        "selected_skill_id": "scikit-learn__scikit-learn-14141",
+        "Q": 1,
+        "agent_time_s": 15.81,
+        "agent_tokens": 2165
+      },
+      "r2": {
+        "selected_skill_id": "scikit-learn__scikit-learn-14141",
+        "Q": 1,
+        "agent_time_s": 22.12,
+        "agent_tokens": 2685
+      }
+    },
+    "django__django-10999": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 8.35,
+        "agent_tokens": 1149
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 8.06,
+        "agent_tokens": 1164
+      }
+    },
+    "pylint-dev__pylint-4970": {
+      "r1": {
+        "selected_skill_id": "pylint-dev__pylint-7080",
+        "Q": 0,
+        "agent_time_s": 51.1,
+        "agent_tokens": 3714
+      },
+      "r2": {
+        "selected_skill_id": "pylint-dev__pylint-7080",
+        "Q": 0,
+        "agent_time_s": 313.37,
+        "agent_tokens": 4197
+      }
+    },
+    "django__django-10097": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 25.21,
+        "agent_tokens": 33085
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 30.14,
+        "agent_tokens": 33392
+      }
+    },
+    "django__django-10914": {
+      "r1": {
+        "selected_skill_id": "django__django-14089",
+        "Q": 0,
+        "agent_time_s": 13.86,
+        "agent_tokens": 2504
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 122.12,
+        "agent_tokens": 2557
+      }
+    },
+    "sympy__sympy-16766": {
+      "r1": {
+        "selected_skill_id": "sympy__sympy-23950",
+        "Q": 0,
+        "agent_time_s": 42.21,
+        "agent_tokens": 2991
+      },
+      "r2": {
+        "selected_skill_id": "sympy__sympy-16886",
+        "Q": 0,
+        "agent_time_s": 122.23,
+        "agent_tokens": 1878
+      }
+    },
+    "astropy__astropy-14309": {
+      "r1": {
+        "selected_skill_id": "__no_skill__",
+        "Q": 0,
+        "agent_time_s": 9.03,
+        "agent_tokens": 5211
+      },
+      "r2": {
+        "selected_skill_id": "__no_skill__",
+        "Q": 0,
+        "agent_time_s": 76.47,
+        "agent_tokens": 5167
+      }
+    },
+    "django__django-10880": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 1,
+        "agent_time_s": 123.82,
+        "agent_tokens": 1964
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 31.62,
+        "agent_tokens": 2130
+      }
+    },
+    "django__django-13417": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 13.83,
+        "agent_tokens": 5620
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 1,
+        "agent_time_s": 111.66,
+        "agent_tokens": 5533
+      }
+    },
+    "django__django-16139": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 17.47,
+        "agent_tokens": 3022
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 1,
+        "agent_time_s": 10.14,
+        "agent_tokens": 2702
+      }
+    },
+    "psf__requests-2317": {
+      "r1": {
+        "selected_skill_id": "psf__requests-1921",
+        "Q": 0,
+        "agent_time_s": 183.3,
+        "agent_tokens": 6083
+      },
+      "r2": {
+        "selected_skill_id": "psf__requests-1921",
+        "Q": 1,
+        "agent_time_s": 51.84,
+        "agent_tokens": 5706
+      }
+    },
+    "django__django-15930": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 53.08,
+        "agent_tokens": 4929
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 25.56,
+        "agent_tokens": 3373
+      }
+    },
+    "psf__requests-1724": {
+      "r1": {
+        "selected_skill_id": "psf__requests-1921",
+        "Q": 0,
+        "agent_time_s": 30.31,
+        "agent_tokens": 5132
+      },
+      "r2": {
+        "selected_skill_id": "psf__requests-1921",
+        "Q": 1,
+        "agent_time_s": 40.14,
+        "agent_tokens": 6102
+      }
+    },
+    "django__django-11951": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 34.06,
+        "agent_tokens": 1677
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 11.42,
+        "agent_tokens": 1546
+      }
+    },
+    "django__django-15368": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 9.75,
+        "agent_tokens": 1679
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 1,
+        "agent_time_s": 14.56,
+        "agent_tokens": 2000
+      }
+    },
+    "django__django-13512": {
+      "r1": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 51.21,
+        "agent_tokens": 1968
+      },
+      "r2": {
+        "selected_skill_id": "django__django-16429",
+        "Q": 0,
+        "agent_time_s": 16.39,
+        "agent_tokens": 1970
+      }
+    }
+  }
+}

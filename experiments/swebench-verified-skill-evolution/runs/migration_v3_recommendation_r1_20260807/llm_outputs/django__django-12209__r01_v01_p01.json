@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/db/models/base.py b/django/db/models/base.py\n--- a/django/db/models/base.py\n+++ b/django/db/models/base.py\n@@ -413,6 +413,15 @@ def __init__(self, *args, **kwargs):\n         # Set up the storage for instance state\n         self._state = ModelState()\n \n+        # Track if the primary key was provided explicitly, as opposed to\n+        # being assigned from the field's default in this initializer.\n+        self._state.pk_set_explicitly = (\n+            any(\n+                field.primary_key and val is not _DEFERRED\n+                for field, val in zip(opts.concrete_fields, args)\n+            ) or opts.pk.attname in kwargs or opts.pk.name in kwargs or\n+            'pk' in kwargs\n+        )\n+\n         # There is a rather weird disparity here; if kwargs, it's set, then args\n         # overrides it. It should be one or the other; don't duplicate the work\n         # The reason for the kwargs check is that standard iterator passes in by\n@@ -876,6 +885,7 @@ def _save_table(self, raw=False, cls=None, force_insert=False,\n             not raw and\n             not force_insert and\n             self._state.adding and\n+            not getattr(self._state, 'pk_set_explicitly', False) and\n             meta.pk.default and\n             meta.pk.default is not NOT_PROVIDED\n         ):",
+  "error": null,
+  "llm_patch_seconds": 64.54,
+  "usage": {
+    "input": 834,
+    "output": 3425,
+    "total": 4259
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":834,\"output\":3425,\"total\":4259},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/db/models/base.py b/django/db/models/base.py\\n--- a/django/db/models/base.py\\n+++ b/django/db/models/base.py\\n@@ -413,6 +413,15 @@ def __init__(self, *args, **kwargs):\\n         # Set up the storage for instance state\\n         self._state = ModelState()\\n \\n+        # Track if the primary key was provided explicitly, as opposed to\\n+        # being assigned from the field's default in this initializer.\\n+        self._state.pk_set_explicitly = (\\n+            any(\\n+                field.primary_key and val is not _DEFERRED\\n+                for field, val in zip(opts.concrete_fields, args)\\n+            ) or opts.pk.attname in kwargs or opts.pk.name in kwargs or\\n+            'pk' in kwargs\\n+        )\\n+\\n         # There is a rather weird disparity here; if kwargs, it's set, then args\\n         # overrides it. It should be one or the other; don't duplicate the work\\n         # The reason for the kwargs check is that standard iterator passes in by\\n@@ -876,6 +885,7 @@ def _save_table(self, raw=False, cls=None, force_insert=False,\\n             not raw and\\n             not force_insert and\\n             self._state.adding and\\n+            not getattr(self._state, 'pk_set_explicitly', False) and\\n             meta.pk.default and\\n             meta.pk.default is not NOT_PROVIDED\\n         ):\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/db/models/base.py b/django/db/models/base.py\n--- a/django/db/models/base.py\n+++ b/django/db/models/base.py\n@@ -413,6 +413,15 @@ def __init__(self, *args, **kwargs):\n         # Set up the storage for instance state\n         self._state = ModelState()\n \n+        # Track if the primary key was provided explicitly, as opposed to\n+        # being assigned from the field's default in this initializer.\n+        self._state.pk_set_explicitly = (\n+            any(\n+                field.primary_key and val is not _DEFERRED\n+                for field, val in zip(opts.concrete_fields, args)\n+            ) or opts.pk.attname in kwargs or opts.pk.name in kwargs or\n+            'pk' in kwargs\n+        )\n+\n         # There is a rather weird disparity here; if kwargs, it's set, then args\n         # overrides it. It should be one or the other; don't duplicate the work\n         # The reason for the kwargs check is that standard iterator passes in by\n@@ -876,6 +885,7 @@ def _save_table(self, raw=False, cls=None, force_insert=False,\n             not raw and\n             not force_insert and\n             self._state.adding and\n+            not getattr(self._state, 'pk_set_explicitly', False) and\n             meta.pk.default and\n             meta.pk.default is not NOT_PROVIDED\n         ):\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

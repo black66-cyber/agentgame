@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/core/validators.py b/django/core/validators.py\n--- a/django/core/validators.py\n+++ b/django/core/validators.py\n@@ -91,7 +91,7 @@ class URLValidator(RegexValidator):\n \n     regex = _lazy_re_compile(\n         r'^(?:[a-z0-9\\.\\-\\+]*)://'  # scheme is validated separately\n-        r'(?:\\S+(?::\\S*)?@)?'  # user:pass authentication\n+        r'(?:[^\\s:/?#@]+(?::[^\\s:/?#@]*)?@)?'  # user:pass authentication\n         r'(?:' + ipv4_re + '|' + ipv6_re + '|' + host_re + ')'\n         r'(?::\\d{2,5})?'  # port\n         r'(?:[/?#][^\\s]*)?'  # resource path",
+  "error": null,
+  "llm_patch_seconds": 65.13,
+  "usage": {
+    "input": 31548,
+    "output": 3324,
+    "total": 34872
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":31548,\"output\":3324,\"total\":34872},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/core/validators.py b/django/core/validators.py\\n--- a/django/core/validators.py\\n+++ b/django/core/validators.py\\n@@ -91,7 +91,7 @@ class URLValidator(RegexValidator):\\n \\n     regex = _lazy_re_compile(\\n         r'^(?:[a-z0-9\\\\.\\\\-\\\\+]*)://'  # scheme is validated separately\\n-        r'(?:\\\\S+(?::\\\\S*)?@)?'  # user:pass authentication\\n+        r'(?:[^\\\\s:/?#@]+(?::[^\\\\s:/?#@]*)?@)?'  # user:pass authentication\\n         r'(?:' + ipv4_re + '|' + ipv6_re + '|' + host_re + ')'\\n         r'(?::\\\\d{2,5})?'  # port\\n         r'(?:[/?#][^\\\\s]*)?'  # resource path\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/core/validators.py b/django/core/validators.py\n--- a/django/core/validators.py\n+++ b/django/core/validators.py\n@@ -91,7 +91,7 @@ class URLValidator(RegexValidator):\n \n     regex = _lazy_re_compile(\n         r'^(?:[a-z0-9\\.\\-\\+]*)://'  # scheme is validated separately\n-        r'(?:\\S+(?::\\S*)?@)?'  # user:pass authentication\n+        r'(?:[^\\s:/?#@]+(?::[^\\s:/?#@]*)?@)?'  # user:pass authentication\n         r'(?:' + ipv4_re + '|' + ipv6_re + '|' + host_re + ')'\n         r'(?::\\d{2,5})?'  # port\n         r'(?:[/?#][^\\s]*)?'  # resource path\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

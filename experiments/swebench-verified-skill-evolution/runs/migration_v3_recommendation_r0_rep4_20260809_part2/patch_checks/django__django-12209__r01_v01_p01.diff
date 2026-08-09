@@ -1,0 +1,14 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 2d9a8e2c7c..9f6b8f89aa 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -1050,7 +1050,7 @@ class Model:
+         updated = False
+         # Skip an UPDATE when adding an instance and primary key has a default.
+         if (
+-            not raw and not force_insert and self._state.adding and meta.pk.default
++            not raw and not force_insert and self._state.adding and not pk_set and meta.pk.default
+         ):
+             force_insert = True
+ 
+         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.

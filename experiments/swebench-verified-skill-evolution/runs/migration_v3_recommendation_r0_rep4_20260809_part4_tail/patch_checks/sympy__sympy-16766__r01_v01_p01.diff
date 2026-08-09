@@ -1,0 +1,14 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -426,6 +426,10 @@ def _print_ImaginaryUnit(self, expr):
+ 
+     def _print_Idx(self, expr):
+         return expr.label.name
++
++    def _print_Indexed(self, expr):
++        base, *index = expr.args
++        return "%s[%s]" % (base, ", ".join([self._print(ind) for ind in index]))
+ 
+     def _print_Rational(self, expr):
+         p, q = int(expr.p), int(expr.q)

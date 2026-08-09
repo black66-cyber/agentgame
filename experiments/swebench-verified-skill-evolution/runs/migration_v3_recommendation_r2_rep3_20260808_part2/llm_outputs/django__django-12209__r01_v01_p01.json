@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "--- a/django/db/models/base.py\n+++ b/django/db/models/base.py\n@@ -888,8 +888,6 @@ class Model(AltersData, metaclass=ModelBase):\n         if update_fields is not None:\n             non_pks_non_generated = [\n                 f\n                 for f in non_pks_non_generated\n                 if f.name in update_fields or f.attname in update_fields\n             ]\n-        if self._state.adding and meta.pk.default is not NOT_PROVIDED:\n-            force_insert = True\n \n         if not meta.auto_created:\n             updated = self._do_update(                 ",
+  "error": null,
+  "llm_patch_seconds": 299.15,
+  "usage": {
+    "input": 834,
+    "output": 16317,
+    "total": 17151
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":834,\"output\":16317,\"total\":17151},\"retry_errors\":[],\"text_preview\":\"--- a/django/db/models/base.py\\n+++ b/django/db/models/base.py\\n@@ -888,8 +888,6 @@ class Model(AltersData, metaclass=ModelBase):\\n         if update_fields is not None:\\n             non_pks_non_generated = [\\n                 f\\n                 for f in non_pks_non_generated\\n                 if f.name in update_fields or f.attname in update_fields\\n             ]\\n-        if self._state.adding and meta.pk.default is not NOT_PROVIDED:\\n-            force_insert = True\\n \\n         if not meta.auto_created:\\n             updated = self._do_update(                 \"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "--- a/django/db/models/base.py\n+++ b/django/db/models/base.py\n@@ -888,8 +888,6 @@ class Model(AltersData, metaclass=ModelBase):\n         if update_fields is not None:\n             non_pks_non_generated = [\n                 f\n                 for f in non_pks_non_generated\n                 if f.name in update_fields or f.attname in update_fields\n             ]\n-        if self._state.adding and meta.pk.default is not NOT_PROVIDED:\n-            force_insert = True\n \n         if not meta.auto_created:\n             updated = self._do_update(\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

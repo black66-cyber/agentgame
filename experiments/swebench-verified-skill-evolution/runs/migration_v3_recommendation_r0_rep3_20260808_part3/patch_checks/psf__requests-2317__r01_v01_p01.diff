@@ -1,0 +1,10 @@
+--- a/requests/sessions.py
++++ b/requests/sessions.py
+@@ -423,7 +423,9 @@
+-        method = builtin_str(method)
++        if isinstance(method, bytes):
++            method = method.decode('ascii')
++        method = builtin_str(method)
+ 
+         # Create the Request.
+         req = Request(

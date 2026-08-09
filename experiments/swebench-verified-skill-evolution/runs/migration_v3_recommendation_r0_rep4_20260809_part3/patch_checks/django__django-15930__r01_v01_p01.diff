@@ -1,0 +1,27 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -6,7 +6,7 @@ import inspect
+ import uuid
+ from decimal import Decimal
+ from itertools import chain
+ 
+-from django.core.exceptions import EmptyResultSet, FieldError
++from django.core.exceptions import EmptyResultSet, FieldError, FullResultSet
+ from django.db import DatabaseError, NotSupportedError
+ from django.db.models import fields
+ from django.db.models.constants import LOOKUP_SEP
+@@ -1424,7 +1424,12 @@ class When(Expression):
+         connection.ops.check_expression_support(self)
+         template_params = extra_context
+         sql_params = []
+-        condition_sql, condition_params = compiler.compile(self.condition)
++        try:
++            condition_sql, condition_params = compiler.compile(self.condition)
++        except FullResultSet:
++            condition_sql, condition_params = "1=1", []
++        if not condition_sql:
++            condition_sql, condition_params = "1=1", []
+         template_params["condition"] = condition_sql
+         result_sql, result_params = compiler.compile(self.result)
+         template_params["result"] = result_sql

@@ -1,0 +1,21 @@
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -1259,7 +1259,7 @@ class JSONField(CharField):
+     def prepare_value(self, value):
+         if isinstance(value, InvalidJSONInput):
+             return value
+-        return json.dumps(value, cls=self.encoder)
++        return json.dumps(value, ensure_ascii=False, cls=self.encoder)
+ 
+     def has_changed(self, initial, data):
+         if super().has_changed(initial, data):
+--- a/django/contrib/admin/utils.py
++++ b/django/contrib/admin/utils.py
+@@ -410,7 +410,7 @@ def display_for_field(value, field, empty_value_display):
+     elif isinstance(field, models.JSONField) and value:
+         try:
+-            return json.dumps(value, cls=field.encoder)
++            return json.dumps(value, ensure_ascii=False, cls=field.encoder)
+         except TypeError:
+             return display_for_value(value, empty_value_display)
+     else:

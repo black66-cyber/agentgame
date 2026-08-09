@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py\n--- a/sklearn/pipeline.py\n+++ b/sklearn/pipeline.py\n@@ -225,6 +225,10 @@ def __getitem__(self, ind):\n             return self.named_steps[ind]\n         return est\n \n+    def __len__(self):\n+        \"\"\"Returns the length of the Pipeline\"\"\"\n+        return len(self.steps)\n+\n     @property\n     def _estimator_type(self):\n         return self.steps[-1][1]._estimator_type",
+  "error": null,
+  "llm_patch_seconds": 28.31,
+  "usage": {
+    "input": 1245,
+    "output": 1443,
+    "total": 2688
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1245,\"output\":1443,\"total\":2688},\"retry_errors\":[],\"text_preview\":\"diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py\\n--- a/sklearn/pipeline.py\\n+++ b/sklearn/pipeline.py\\n@@ -225,6 +225,10 @@ def __getitem__(self, ind):\\n             return self.named_steps[ind]\\n         return est\\n \\n+    def __len__(self):\\n+        \\\"\\\"\\\"Returns the length of the Pipeline\\\"\\\"\\\"\\n+        return len(self.steps)\\n+\\n     @property\\n     def _estimator_type(self):\\n         return self.steps[-1][1]._estimator_type\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py\n--- a/sklearn/pipeline.py\n+++ b/sklearn/pipeline.py\n@@ -225,6 +225,10 @@ def __getitem__(self, ind):\n             return self.named_steps[ind]\n         return est\n \n+    def __len__(self):\n+        \"\"\"Returns the length of the Pipeline\"\"\"\n+        return len(self.steps)\n+\n     @property\n     def _estimator_type(self):\n         return self.steps[-1][1]._estimator_type\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

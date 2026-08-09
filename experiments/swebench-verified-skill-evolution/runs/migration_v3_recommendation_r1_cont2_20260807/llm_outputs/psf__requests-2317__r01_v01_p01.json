@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "text": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -26,7 +26,7 @@ from .models import Request, PreparedRequest, DEFAULT_REDIRECT_LIMIT\n from .hooks import default_hooks, dispatch_hook\n from .utils import (\n     requote_uri, get_environ_proxies, get_netrc_auth, should_bypass_proxies,\n-    get_auth_from_url, rewind_body\n+    get_auth_from_url, rewind_body, to_native_string\n )\n from .status_codes import codes\n \n@@ -456,7 +456,7 @@ class Session(SessionRedirectMixin):\n         :rtype: requests.Response\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request( \n",
+  "error": null,
+  "llm_patch_seconds": 183.3,
+  "usage": {
+    "input": 2973,
+    "output": 3110,
+    "total": 6083
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2973,\"output\":3110,\"total\":6083},\"retry_errors\":[\"fetch failed\",\"fetch failed\",\"fetch failed\",\"fetch failed\",\"fetch failed\"],\"text_preview\":\"diff --git a/requests/sessions.py b/requests/sessions.py\\n--- a/requests/sessions.py\\n+++ b/requests/sessions.py\\n@@ -26,7 +26,7 @@ from .models import Request, PreparedRequest, DEFAULT_REDIRECT_LIMIT\\n from .hooks import default_hooks, dispatch_hook\\n from .utils import (\\n     requote_uri, get_environ_proxies, get_netrc_auth, should_bypass_proxies,\\n-    get_auth_from_url, rewind_body\\n+    get_auth_from_url, rewind_body, to_native_string\\n )\\n from .status_codes import codes\\n \\n@@ -456,7 +456,7 @@ class Session(SessionRedirectMixin):\\n         :rtype: requests.Response\\n         \\\"\\\"\\\"\\n \\n-        method = builtin_str(method)\\n+        method = to_native_string(method)\\n \\n         # Create the Request.\\n         req = Request( \\n\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed"
+  ],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -26,7 +26,7 @@ from .models import Request, PreparedRequest, DEFAULT_REDIRECT_LIMIT\n from .hooks import default_hooks, dispatch_hook\n from .utils import (\n     requote_uri, get_environ_proxies, get_netrc_auth, should_bypass_proxies,\n-    get_auth_from_url, rewind_body\n+    get_auth_from_url, rewind_body, to_native_string\n )\n from .status_codes import codes\n \n@@ -456,7 +456,7 @@ class Session(SessionRedirectMixin):\n         :rtype: requests.Response\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request(\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

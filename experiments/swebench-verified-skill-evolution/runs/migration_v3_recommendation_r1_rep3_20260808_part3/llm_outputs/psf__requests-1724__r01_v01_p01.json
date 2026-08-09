@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/requests/models.py b/requests/models.py\n--- a/requests/models.py\n+++ b/requests/models.py\n@@ -301,7 +301,7 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):\n         \"\"\"Prepares the given HTTP method.\"\"\"\n         self.method = method\n         if self.method is not None:\n-            self.method = self.method.upper()\n+            self.method = builtin_str(self.method.upper())\n \n     def prepare_url(self, url, params):\n         \"\"\"Prepares the given HTTP URL.\"\"\"",
+  "error": null,
+  "llm_patch_seconds": 41.97,
+  "usage": {
+    "input": 3983,
+    "output": 2188,
+    "total": 6171
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":3983,\"output\":2188,\"total\":6171},\"retry_errors\":[],\"text_preview\":\"diff --git a/requests/models.py b/requests/models.py\\n--- a/requests/models.py\\n+++ b/requests/models.py\\n@@ -301,7 +301,7 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):\\n         \\\"\\\"\\\"Prepares the given HTTP method.\\\"\\\"\\\"\\n         self.method = method\\n         if self.method is not None:\\n-            self.method = self.method.upper()\\n+            self.method = builtin_str(self.method.upper())\\n \\n     def prepare_url(self, url, params):\\n         \\\"\\\"\\\"Prepares the given HTTP URL.\\\"\\\"\\\"\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/requests/models.py b/requests/models.py\n--- a/requests/models.py\n+++ b/requests/models.py\n@@ -301,7 +301,7 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):\n         \"\"\"Prepares the given HTTP method.\"\"\"\n         self.method = method\n         if self.method is not None:\n-            self.method = self.method.upper()\n+            self.method = builtin_str(self.method.upper())\n \n     def prepare_url(self, url, params):\n         \"\"\"Prepares the given HTTP URL.\"\"\"\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

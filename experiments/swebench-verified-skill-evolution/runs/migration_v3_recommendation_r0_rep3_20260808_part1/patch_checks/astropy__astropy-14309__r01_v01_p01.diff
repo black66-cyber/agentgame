@@ -1,0 +1,10 @@
+--- a/astropy/io/fits/connect.py
++++ b/astropy/io/fits/connect.py
+@@ -66,7 +66,9 @@ def is_fits(origin, filepath, fileobj, *args, **kwargs):
+         return True
+     if filepath is None:
+         return False
+-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
++    if not args:
++        return False
++    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))

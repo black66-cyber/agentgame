@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "*** Begin Patch\n*** Update File: sympy/printing/pycode.py\n@@\n class PythonCodePrinter(CodePrinter):\n+    def _print_Indexed(self, expr):\n+        base, *indices = expr.args\n+        return '{}[{}]'.format(self._print(base), ', '.join(self._print(ind) for ind in indices))\n+\n     printmethod = \"_pythoncode\"\n*** End Patch",
+  "error": null,
+  "llm_patch_seconds": 79.09,
+  "usage": {
+    "input": 758,
+    "output": 4234,
+    "total": 4992
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":758,\"output\":4234,\"total\":4992},\"retry_errors\":[],\"text_preview\":\"*** Begin Patch\\n*** Update File: sympy/printing/pycode.py\\n@@\\n class PythonCodePrinter(CodePrinter):\\n+    def _print_Indexed(self, expr):\\n+        base, *indices = expr.args\\n+        return '{}[{}]'.format(self._print(base), ', '.join(self._print(ind) for ind in indices))\\n+\\n     printmethod = \\\"_pythoncode\\\"\\n*** End Patch\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

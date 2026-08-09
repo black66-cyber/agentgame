@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/db/models/query.py b/django/db/models/query.py\nindex 4f91b7f8c4..b6f5b0fca6 100644\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -671,7 +671,7 @@ class QuerySet:\n             update_kwargs = {}\n             for field in fields:\n                 when_statements = []\n                 for obj in batch_objs:\n                     attr = getattr(obj, field.attname)\n-                    if not isinstance(attr, Expression):\n+                    if not hasattr(attr, 'resolve_expression'):\n                         attr = Value(attr, output_field=field)\n                     when_statements.append(When(pk=obj.pk, then=attr))\n                 case_statement = Case(*when_statements, output_field=field)\n",
+  "error": null,
+  "llm_patch_seconds": 7.22,
+  "usage": {
+    "input": 1042,
+    "output": 244,
+    "total": 1286
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1042,\"output\":244,\"total\":1286},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/db/models/query.py b/django/db/models/query.py\\nindex 4f91b7f8c4..b6f5b0fca6 100644\\n--- a/django/db/models/query.py\\n+++ b/django/db/models/query.py\\n@@ -671,7 +671,7 @@ class QuerySet:\\n             update_kwargs = {}\\n             for field in fields:\\n                 when_statements = []\\n                 for obj in batch_objs:\\n                     attr = getattr(obj, field.attname)\\n-                    if not isinstance(attr, Expression):\\n+                    if not hasattr(attr, 'resolve_expression'):\\n                         attr = Value(attr, output_field=field)\\n                     when_statements.append(When(pk=obj.pk, then=attr))\\n                 case_statement = Case(*when_statements, output_field=field)\\n\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/db/models/query.py b/django/db/models/query.py\nindex 4f91b7f8c4..b6f5b0fca6 100644\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -671,7 +671,7 @@ class QuerySet:\n             update_kwargs = {}\n             for field in fields:\n                 when_statements = []\n                 for obj in batch_objs:\n                     attr = getattr(obj, field.attname)\n-                    if not isinstance(attr, Expression):\n+                    if not hasattr(attr, 'resolve_expression'):\n                         attr = Value(attr, output_field=field)\n                     when_statements.append(When(pk=obj.pk, then=attr))\n                 case_statement = Case(*when_statements, output_field=field)\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

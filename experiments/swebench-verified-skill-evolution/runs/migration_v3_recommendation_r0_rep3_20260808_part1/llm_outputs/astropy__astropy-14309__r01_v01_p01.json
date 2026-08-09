@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -66,7 +66,9 @@ def is_fits(origin, filepath, fileobj, *args, **kwargs):\n         return True\n     if filepath is None:\n         return False\n-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n+    if not args:\n+        return False\n+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))",
+  "error": null,
+  "llm_patch_seconds": 9.91,
+  "usage": {
+    "input": 4976,
+    "output": 382,
+    "total": 5358
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":4976,\"output\":382,\"total\":5358},\"retry_errors\":[],\"text_preview\":\"--- a/astropy/io/fits/connect.py\\n+++ b/astropy/io/fits/connect.py\\n@@ -66,7 +66,9 @@ def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n         return True\\n     if filepath is None:\\n         return False\\n-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\\n+    if not args:\\n+        return False\\n+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -66,7 +66,9 @@ def is_fits(origin, filepath, fileobj, *args, **kwargs):\n         return True\n     if filepath is None:\n         return False\n-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n+    if not args:\n+        return False\n+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

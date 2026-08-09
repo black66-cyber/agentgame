@@ -1,0 +1,12 @@
+{
+  "astropy__astropy-12907": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_20add_recovery_astropy_20260722/skills/astropy__astropy-14539__round_05.SKILL.md",
+  "django__django-11880": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_4simple_evolving_5round_nozero_20260722/skills/django__django-10097__round_05.SKILL.md",
+  "django__django-13406": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_4simple_evolving_5round_nozero_20260722/skills/django__django-10097__round_05.SKILL.md",
+  "django__django-14534": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_4simple_evolving_5round_nozero_20260722/skills/django__django-10097__round_05.SKILL.md",
+  "django__django-16333": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_4simple_evolving_5round_nozero_20260722/skills/django__django-10097__round_05.SKILL.md",
+  "pytest-dev__pytest-7432": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_15more_evolving_5round_direct_llm_20260715__pytest-dev__pytest-5262__evolving_skill/skills/pytest-dev__pytest-5262__round_05.SKILL.md",
+  "scikit-learn__scikit-learn-10908": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10new_recovery4_evolving_5round_nozero_20260720/skills/scikit-learn__scikit-learn-13439__round_05.SKILL.md",
+  "scikit-learn__scikit-learn-14141": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/swebench_verified_10new_recovery4_evolving_5round_nozero_20260720/skills/scikit-learn__scikit-learn-13439__round_05.SKILL.md",
+  "sympy__sympy-13647": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/real_llm_2short_5round_20260713__sympy__sympy-22914/skills/sympy__sympy-22914__round_05.SKILL.md",
+  "sympy__sympy-19637": "/Users/brq/Documents/openclaw开发/experiments/swebench-verified-skill-evolution/runs/real_llm_2short_5round_20260713__sympy__sympy-22914/skills/sympy__sympy-22914__round_05.SKILL.md"
+}

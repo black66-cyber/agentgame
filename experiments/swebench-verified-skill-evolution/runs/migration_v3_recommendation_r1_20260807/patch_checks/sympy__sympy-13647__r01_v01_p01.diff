@@ -1,0 +1,9 @@
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -85,7 +85,7 @@ def _eval_col_insert(self, pos, other):
+         return self._new(self.rows, self.cols + other.cols,
+                 lambda i, j: self[i, j] if j < pos
+                 else other[i, j - pos] if j < pos + other.cols
+-                else self[i, j - pos - other.cols])
++                else self[i, j - other.cols])

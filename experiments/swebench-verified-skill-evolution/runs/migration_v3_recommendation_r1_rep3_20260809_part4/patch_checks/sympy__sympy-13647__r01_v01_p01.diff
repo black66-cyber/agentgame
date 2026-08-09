@@ -1,0 +1,11 @@
+diff --git a/sympy/matrices/matrixbase.py b/sympy/matrices/matrixbase.py
+index 3f5f7a1..c3b5c5e 100644
+--- a/sympy/matrices/matrixbase.py
++++ b/sympy/matrices/matrixbase.py
+@@ -2771,7 +2771,7 @@ class MatrixBase:
+         if pos == 0:
+             return other.row_join(self)
+         elif pos == self.cols:
+             return self.row_join(other)
+-        return self[:, :pos].row_join(other).row_join(self[:, :pos])
++        return self[:, :pos].row_join(other).row_join(self[:, pos:])

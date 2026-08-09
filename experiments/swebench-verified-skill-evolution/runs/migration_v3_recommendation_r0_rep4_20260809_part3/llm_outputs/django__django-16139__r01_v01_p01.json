@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py\nindex 7cf4fca4d4..a0cfed099f 100644\n--- a/django/contrib/auth/forms.py\n+++ b/django/contrib/auth/forms.py\n@@ -196,7 +196,9 @@ class UserChangeForm(forms.ModelForm):\n         super().__init__(*args, **kwargs)\n         password = self.fields.get(\"password\")\n         if password:\n-            password.help_text = password.help_text.format(\"../password/\")\n+            password.help_text = password.help_text.format(\n+                f\"../../{self.instance.pk}/password/\"\n+            )\n \n     def clean_password(self):\n         # Regardless of what the user provides, return the initial value.",
+  "error": null,
+  "llm_patch_seconds": 11.65,
+  "usage": {
+    "input": 1965,
+    "output": 523,
+    "total": 2488
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1965,\"output\":523,\"total\":2488},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py\\nindex 7cf4fca4d4..a0cfed099f 100644\\n--- a/django/contrib/auth/forms.py\\n+++ b/django/contrib/auth/forms.py\\n@@ -196,7 +196,9 @@ class UserChangeForm(forms.ModelForm):\\n         super().__init__(*args, **kwargs)\\n         password = self.fields.get(\\\"password\\\")\\n         if password:\\n-            password.help_text = password.help_text.format(\\\"../password/\\\")\\n+            password.help_text = password.help_text.format(\\n+                f\\\"../../{self.instance.pk}/password/\\\"\\n+            )\\n \\n     def clean_password(self):\\n         # Regardless of what the user provides, return the initial value.\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py\nindex 7cf4fca4d4..a0cfed099f 100644\n--- a/django/contrib/auth/forms.py\n+++ b/django/contrib/auth/forms.py\n@@ -196,7 +196,9 @@ class UserChangeForm(forms.ModelForm):\n         super().__init__(*args, **kwargs)\n         password = self.fields.get(\"password\")\n         if password:\n-            password.help_text = password.help_text.format(\"../password/\")\n+            password.help_text = password.help_text.format(\n+                f\"../../{self.instance.pk}/password/\"\n+            )\n \n     def clean_password(self):\n         # Regardless of what the user provides, return the initial value.\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

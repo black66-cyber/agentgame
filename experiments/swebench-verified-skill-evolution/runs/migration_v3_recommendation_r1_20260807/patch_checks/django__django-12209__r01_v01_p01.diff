@@ -1,0 +1,28 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -413,6 +413,15 @@ def __init__(self, *args, **kwargs):
+         # Set up the storage for instance state
+         self._state = ModelState()
+ 
++        # Track if the primary key was provided explicitly, as opposed to
++        # being assigned from the field's default in this initializer.
++        self._state.pk_set_explicitly = (
++            any(
++                field.primary_key and val is not _DEFERRED
++                for field, val in zip(opts.concrete_fields, args)
++            ) or opts.pk.attname in kwargs or opts.pk.name in kwargs or
++            'pk' in kwargs
++        )
++
+         # There is a rather weird disparity here; if kwargs, it's set, then args
+         # overrides it. It should be one or the other; don't duplicate the work
+         # The reason for the kwargs check is that standard iterator passes in by
+@@ -876,6 +885,7 @@ def _save_table(self, raw=False, cls=None, force_insert=False,
+             not raw and
+             not force_insert and
+             self._state.adding and
++            not getattr(self._state, 'pk_set_explicitly', False) and
+             meta.pk.default and
+             meta.pk.default is not NOT_PROVIDED
+         ):

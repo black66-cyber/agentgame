@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py\n--- a/pylint/checkers/similar.py\n+++ b/pylint/checkers/similar.py\n@@ -637,6 +637,8 @@ class Similar:\n \n     def run(self) -> None:\n         \"\"\"start looking for similarities and display results on stdout\"\"\"\n+        if self.min_lines <= 0:\n+            return\n         self._compute_sims()\n         self._display_sims()\n",
+  "error": null,
+  "llm_patch_seconds": 51.1,
+  "usage": {
+    "input": 1010,
+    "output": 2704,
+    "total": 3714
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":1010,\"output\":2704,\"total\":3714},\"retry_errors\":[],\"text_preview\":\"diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py\\n--- a/pylint/checkers/similar.py\\n+++ b/pylint/checkers/similar.py\\n@@ -637,6 +637,8 @@ class Similar:\\n \\n     def run(self) -> None:\\n         \\\"\\\"\\\"start looking for similarities and display results on stdout\\\"\\\"\\\"\\n+        if self.min_lines <= 0:\\n+            return\\n         self._compute_sims()\\n         self._display_sims()\\n\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py\n--- a/pylint/checkers/similar.py\n+++ b/pylint/checkers/similar.py\n@@ -637,6 +637,8 @@ class Similar:\n \n     def run(self) -> None:\n         \"\"\"start looking for similarities and display results on stdout\"\"\"\n+        if self.min_lines <= 0:\n+            return\n         self._compute_sims()\n         self._display_sims()\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

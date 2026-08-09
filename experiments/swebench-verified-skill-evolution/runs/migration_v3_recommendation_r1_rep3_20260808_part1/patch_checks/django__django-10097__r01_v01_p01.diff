@@ -1,0 +1,12 @@
+diff --git a/django/core/validators.py b/django/core/validators.py
+index 6d61c3c..c248f8c 100644
+--- a/django/core/validators.py
++++ b/django/core/validators.py
+@@ -145,7 +145,7 @@ class URLValidator(RegexValidator):
+     regex = re.compile(
+         r'^(?:[a-z0-9\.\-\+]*)://'  # scheme is validated separately
+-        r'(?:\S+(?::\S*)?@)?'
++        r'(?:[^\s/:@]+(?::[^\s/:@]*)?@)?'
+         r'(?:'
+         r'(?:(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])'
+         r'(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}'

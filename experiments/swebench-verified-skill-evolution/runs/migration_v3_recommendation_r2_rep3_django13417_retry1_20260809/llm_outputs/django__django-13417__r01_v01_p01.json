@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/db/models/query.py b/django/db/models/query.py\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1187,7 +1187,7 @@ def ordered(self):\n             return True\n         if self.query.extra_order_by or self.query.order_by:\n             return True\n-        elif self.query.default_ordering and self.query.get_meta().ordering:\n+        elif self.query.default_ordering and self.query.get_meta().ordering and not self.query.group_by:\n             return True\n         else:\n             return False",
+  "error": null,
+  "llm_patch_seconds": 12.8,
+  "usage": {
+    "input": 4976,
+    "output": 484,
+    "total": 5460
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":4976,\"output\":484,\"total\":5460},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/db/models/query.py b/django/db/models/query.py\\n--- a/django/db/models/query.py\\n+++ b/django/db/models/query.py\\n@@ -1187,7 +1187,7 @@ def ordered(self):\\n             return True\\n         if self.query.extra_order_by or self.query.order_by:\\n             return True\\n-        elif self.query.default_ordering and self.query.get_meta().ordering:\\n+        elif self.query.default_ordering and self.query.get_meta().ordering and not self.query.group_by:\\n             return True\\n         else:\\n             return False\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/db/models/query.py b/django/db/models/query.py\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1187,7 +1187,7 @@ def ordered(self):\n             return True\n         if self.query.extra_order_by or self.query.order_by:\n             return True\n-        elif self.query.default_ordering and self.query.get_meta().ordering:\n+        elif self.query.default_ordering and self.query.get_meta().ordering and not self.query.group_by:\n             return True\n         else:\n             return False\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

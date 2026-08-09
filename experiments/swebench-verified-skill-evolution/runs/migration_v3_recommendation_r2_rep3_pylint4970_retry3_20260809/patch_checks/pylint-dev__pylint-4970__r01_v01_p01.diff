@@ -1,0 +1,12 @@
+diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py
+--- a/pylint/checkers/similar.py
++++ b/pylint/checkers/similar.py
+@@ -675,6 +675,8 @@ def similarities(
+     of `min_lines`.
+     """
+     linesets = list(linesets)
++    if min_lines == 0:
++        return
+     if len(linesets) < 2:
+         return
+     for idx, lineset in enumerate(linesets[:-1]):

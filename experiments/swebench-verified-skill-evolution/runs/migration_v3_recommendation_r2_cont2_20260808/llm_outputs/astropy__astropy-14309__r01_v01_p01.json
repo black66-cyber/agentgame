@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "text": "diff --git a/astropy/io/fits/connect.py b/astropy/io/fits/connect.py\n--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -69,7 +69,7 @@ def is_fits(origin, filepath, fileobj, *args, **kwargs):\n             (\".fits\", \".fits.gz\", \".fit\", \".fit.gz\", \".fts\", \".fts.gz\")\n         ):\n             return True\n-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n+    return len(args) > 0 and isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))",
+  "error": null,
+  "llm_patch_seconds": 76.47,
+  "usage": {
+    "input": 4957,
+    "output": 210,
+    "total": 5167
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":4957,\"output\":210,\"total\":5167},\"retry_errors\":[\"fetch failed\",\"fetch failed\",\"fetch failed\"],\"text_preview\":\"diff --git a/astropy/io/fits/connect.py b/astropy/io/fits/connect.py\\n--- a/astropy/io/fits/connect.py\\n+++ b/astropy/io/fits/connect.py\\n@@ -69,7 +69,7 @@ def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n             (\\\".fits\\\", \\\".fits.gz\\\", \\\".fit\\\", \\\".fit.gz\\\", \\\".fts\\\", \\\".fts.gz\\\")\\n         ):\\n             return True\\n-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\\n+    return len(args) > 0 and isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [
+    "fetch failed",
+    "fetch failed",
+    "fetch failed"
+  ],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/astropy/io/fits/connect.py b/astropy/io/fits/connect.py\n--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -69,7 +69,7 @@ def is_fits(origin, filepath, fileobj, *args, **kwargs):\n             (\".fits\", \".fits.gz\", \".fit\", \".fit.gz\", \".fts\", \".fts.gz\")\n         ):\n             return True\n-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n+    return len(args) > 0 and isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

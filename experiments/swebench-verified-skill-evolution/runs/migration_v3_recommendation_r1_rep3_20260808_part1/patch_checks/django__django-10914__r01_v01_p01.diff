@@ -1,0 +1,12 @@
+diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py
+--- a/django/conf/global_settings.py
++++ b/django/conf/global_settings.py
+@@ -292,6 +292,6 @@
+ FILE_UPLOAD_HANDLERS = (
+     'django.core.files.uploadhandler.MemoryFileUploadHandler',
+     'django.core.files.uploadhandler.TemporaryFileUploadHandler',
+ )
+ FILE_UPLOAD_MAX_MEMORY_SIZE = 2621440
+-FILE_UPLOAD_PERMISSIONS = None
++FILE_UPLOAD_PERMISSIONS = 0o644
+ FILE_UPLOAD_DIRECTORY_PERMISSIONS = None

@@ -1,0 +1,12 @@
+diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py
+--- a/src/_pytest/skipping.py
++++ b/src/_pytest/skipping.py
+@@ -236,7 +236,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[Non
+ 
+     # unittest special case, see setting of _store[xfailed_key] in pytest_runtest_setup
+     if item.config.option.runxfail:
+-        return
++        pass
+     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):
+         assert call.excinfo.value.msg is not None
+         rep.wasxfail = "reason: " + call.excinfo.value.msg

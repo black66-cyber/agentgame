@@ -1,0 +1,11 @@
+--- a/sympy/matrices/matrixbase.py
++++ b/sympy/matrices/matrixbase.py
+@@ -1,7 +1,7 @@
+         if pos < 0 or pos > self.cols:
+             raise IndexError("Column index out of range")
+         if pos == 0:
+             return other.row_join(self)
+         if pos == self.cols:
+             return self.row_join(other)
+-        return self._eval_col_insert(pos, other)
++        return self.T.row_insert(pos, other.T).T

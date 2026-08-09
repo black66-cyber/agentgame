@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\nindex 8c4b81d5d..6f8f9b0d9 100644\n--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -276,7 +276,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[Non\n                 rep.outcome = \"failed\"\n                 rep.longrepr = \"[XPASS(strict)] \" + xfailed.reason\n             else:\n                 rep.outcome = \"passed\"\n                 rep.wasxfail = xfailed.reason\n-    elif (\n+    if (\n         item._store.get(skipped_by_mark_key, True)\n         and rep.skipped\n         and type(call.excinfo.value) is skip.Exception\n",
+  "error": null,
+  "llm_patch_seconds": 33.61,
+  "usage": {
+    "input": 2117,
+    "output": 1737,
+    "total": 3854
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2117,\"output\":1737,\"total\":3854},\"retry_errors\":[],\"text_preview\":\"diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\\nindex 8c4b81d5d..6f8f9b0d9 100644\\n--- a/src/_pytest/skipping.py\\n+++ b/src/_pytest/skipping.py\\n@@ -276,7 +276,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[Non\\n                 rep.outcome = \\\"failed\\\"\\n                 rep.longrepr = \\\"[XPASS(strict)] \\\" + xfailed.reason\\n             else:\\n                 rep.outcome = \\\"passed\\\"\\n                 rep.wasxfail = xfailed.reason\\n-    elif (\\n+    if (\\n         item._store.get(skipped_by_mark_key, True)\\n         and rep.skipped\\n         and type(call.excinfo.value) is skip.Exception\\n\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/src/_pytest/skipping.py b/src/_pytest/skipping.py\nindex 8c4b81d5d..6f8f9b0d9 100644\n--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -276,7 +276,7 @@ def pytest_runtest_makereport(item: Item, call: CallInfo[None]) -> Generator[Non\n                 rep.outcome = \"failed\"\n                 rep.longrepr = \"[XPASS(strict)] \" + xfailed.reason\n             else:\n                 rep.outcome = \"passed\"\n                 rep.wasxfail = xfailed.reason\n-    elif (\n+    if (\n         item._store.get(skipped_by_mark_key, True)\n         and rep.skipped\n         and type(call.excinfo.value) is skip.Exception\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

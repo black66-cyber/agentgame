@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/requests/sessions.py b/requests/sessions.py\nindex 40f3d14..5d3e9e1 100644\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -421,7 +421,7 @@ class Session(SessionRedirectMixin):\n         :rtype: requests.Response\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = builtin_str(method.decode('ascii') if isinstance(method, bytes) else method)\n \n         # Create the Request.\n         req = Request(",
+  "error": null,
+  "llm_patch_seconds": 44.49,
+  "usage": {
+    "input": 2973,
+    "output": 2193,
+    "total": 5166
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2973,\"output\":2193,\"total\":5166},\"retry_errors\":[],\"text_preview\":\"diff --git a/requests/sessions.py b/requests/sessions.py\\nindex 40f3d14..5d3e9e1 100644\\n--- a/requests/sessions.py\\n+++ b/requests/sessions.py\\n@@ -421,7 +421,7 @@ class Session(SessionRedirectMixin):\\n         :rtype: requests.Response\\n         \\\"\\\"\\\"\\n \\n-        method = builtin_str(method)\\n+        method = builtin_str(method.decode('ascii') if isinstance(method, bytes) else method)\\n \\n         # Create the Request.\\n         req = Request(\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/requests/sessions.py b/requests/sessions.py\nindex 40f3d14..5d3e9e1 100644\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -421,7 +421,7 @@ class Session(SessionRedirectMixin):\n         :rtype: requests.Response\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = builtin_str(method.decode('ascii') if isinstance(method, bytes) else method)\n \n         # Create the Request.\n         req = Request(\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "text": "diff --git a/django/utils/formats.py b/django/utils/formats.py\n--- a/django/utils/formats.py\n+++ b/django/utils/formats.py\n@@ -104,6 +104,7 @@ def get_format(format_type, lang=None, use_l10n=None):\n         use_l10n = settings.USE_L10N\n     if use_l10n and lang is None:\n         lang = get_language()\n+    format_type = str(format_type)\n     cache_key = (format_type, lang)\n     try:\n         return _format_cache[cache_key]",
+  "error": null,
+  "llm_patch_seconds": 24.7,
+  "usage": {
+    "input": 2244,
+    "output": 1162,
+    "total": 3406
+  },
+  "tool_call_count": 0,
+  "tool_call_names": [],
+  "tool_call_source": "llm_adapter_response",
+  "raw": "{\"provider\":\"custom-xiaoai-plus\",\"model\":\"gpt-5.5\",\"purpose\":\"swebench_verified_patch_generation\",\"used_llm\":true,\"error\":null,\"usage\":{\"input\":2244,\"output\":1162,\"total\":3406},\"retry_errors\":[],\"text_preview\":\"diff --git a/django/utils/formats.py b/django/utils/formats.py\\n--- a/django/utils/formats.py\\n+++ b/django/utils/formats.py\\n@@ -104,6 +104,7 @@ def get_format(format_type, lang=None, use_l10n=None):\\n         use_l10n = settings.USE_L10N\\n     if use_l10n and lang is None:\\n         lang = get_language()\\n+    format_type = str(format_type)\\n     cache_key = (format_type, lang)\\n     try:\\n         return _format_cache[cache_key]\"}",
+  "backend": "direct_llm",
+  "provider": "custom-xiaoai-plus",
+  "model": "gpt-5.5",
+  "retry_errors": [],
+  "session_key": null,
+  "session_id": null,
+  "attempt_label": "r01_v01_p01",
+  "normalized_patch": "diff --git a/django/utils/formats.py b/django/utils/formats.py\n--- a/django/utils/formats.py\n+++ b/django/utils/formats.py\n@@ -104,6 +104,7 @@ def get_format(format_type, lang=None, use_l10n=None):\n         use_l10n = settings.USE_L10N\n     if use_l10n and lang is None:\n         lang = get_language()\n+    format_type = str(format_type)\n     cache_key = (format_type, lang)\n     try:\n         return _format_cache[cache_key]\n",
+  "value_attempt": 1,
+  "patch_attempt": 1
+}

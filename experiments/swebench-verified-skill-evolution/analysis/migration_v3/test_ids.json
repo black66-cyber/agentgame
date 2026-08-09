@@ -1,0 +1,22 @@
+[
+  "django__django-10097",
+  "django__django-10880",
+  "django__django-10914",
+  "django__django-10999",
+  "django__django-11880",
+  "django__django-12209",
+  "django__django-13406",
+  "django__django-14534",
+  "django__django-15741",
+  "django__django-15863",
+  "pytest-dev__pytest-5262",
+  "pytest-dev__pytest-7432",
+  "pytest-dev__pytest-7521",
+  "scikit-learn__scikit-learn-13439",
+  "scikit-learn__scikit-learn-14141",
+  "pylint-dev__pylint-4970",
+  "sphinx-doc__sphinx-8621",
+  "sympy__sympy-23534",
+  "psf__requests-1921",
+  "matplotlib__matplotlib-13989"
+]
